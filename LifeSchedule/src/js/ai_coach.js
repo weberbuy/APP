@@ -1161,45 +1161,63 @@ function retryLastGeminiCall(btnEl) {
     }
 }
 
+function scoreGeminiFallbackModel(modelName) {
+    const m = String(modelName || '').toLowerCase();
+    const isLite = m.includes('lite');
+    const isLatestAlias = m.endsWith('-latest');
+    const isPreview = /preview|exp/i.test(m);
+
+    // 分級權重（分數越高越優先作為備援）：
+    // 1. 標準穩定版主力模型 (2.5-flash / 2.5-pro / 3-flash / 3.1-pro / 2.0-flash) 優先
+    // 2. 預覽版標準 Flash / Pro 次之
+    // 3. flash-lite 與 -latest 滾動別名放最後墊底，僅在主力全壅塞時保底
+    let score = 50;
+    if (m === 'gemini-2.5-flash') score = 100;
+    else if (m === 'gemini-2.5-pro') score = 96;
+    else if (m === 'gemini-3-flash') score = 94;
+    else if (m === 'gemini-3.1-pro' || m === 'gemini-3-pro') score = 92;
+    else if (m === 'gemini-2.0-flash') score = 88;
+    else if (m.includes('2.5') && m.includes('flash') && !isLite) score = 84;
+    else if (m.includes('2.5') && m.includes('pro')) score = 82;
+    else if (m.includes('3') && m.includes('flash') && !isLite) score = 80;
+    else if (m.includes('3') && m.includes('pro')) score = 78;
+    else if (m.includes('2.0') && m.includes('flash') && !isLite) score = 74;
+    else if (m === 'gemini-flash-latest') score = 60;
+    else if (m === 'gemini-pro-latest') score = 58;
+
+    if (isPreview) score -= 12;
+    if (isLite) score -= 45;
+    if (isLatestAlias && isLite) score -= 15;
+    return score;
+}
+
 function pickBestGeminiModel(models) {
     if (!models || models.length === 0) return null;
     const chatModels = models.filter(isTextChatGeminiModel);
     const pool = chatModels.length > 0 ? chatModels : models;
-    // 優先挑選非 preview/exp 的穩定版 Flash，降低尖峰時段 503 high demand 機率
-    const stablePool = pool.filter(m => !/preview|exp/i.test(m));
-    return stablePool.find(m => m.match(/gemini-2\.5-flash$/i)) ||
-           stablePool.find(m => m.match(/gemini-3.*flash/i)) ||
-           stablePool.find(m => m.match(/gemini-2.*flash/i)) ||
-           pool.find(m => m.match(/gemini-2\.5-flash/i)) ||
-           pool.find(m => m.match(/gemini-3.*flash/i)) ||
-           pool.find(m => m.match(/gemini-2.*flash/i)) ||
-           pool.find(m => m.includes('flash')) ||
-           pool[0];
+    const ranked = [...pool].sort((a, b) => scoreGeminiFallbackModel(b) - scoreGeminiFallbackModel(a));
+    return ranked[0] || pool[0];
 }
 
 function buildOrderedFallbackModels(primaryModel, cachedModels) {
-    const rawList = [];
-    if (primaryModel) rawList.push(primaryModel);
-    // 內建高穩定度備援梯隊（避免首選預覽版 503 時無備援可切）
-    const stableBackups = [
+    // 內建高穩定度主力梯隊（標準 Flash / Pro 優先，lite 放最後墊底）
+    const builtInBackups = [
         'gemini-2.5-flash',
-        'gemini-2.5-flash-lite',
-        'gemini-2.0-flash',
-        'gemini-2.0-flash-lite',
         'gemini-2.5-pro',
         'gemini-3-flash',
-        'gemini-3.1-pro'
+        'gemini-3.1-pro',
+        'gemini-2.0-flash',
+        'gemini-2.5-flash-lite'
     ];
+
+    const poolSet = new Set(builtInBackups);
     if (Array.isArray(cachedModels)) {
-        const validCached = cachedModels.filter(isTextChatGeminiModel);
-        // 優先將穩定版排在預覽版之前作為備援
-        const stableCached = validCached.filter(m => !/preview|exp/i.test(m));
-        const previewCached = validCached.filter(m => /preview|exp/i.test(m));
-        rawList.push(...stableCached, ...stableBackups, ...previewCached);
-    } else {
-        rawList.push(...stableBackups);
+        cachedModels.filter(isTextChatGeminiModel).forEach(m => poolSet.add(m));
     }
-    return [...new Set(rawList.filter(Boolean))];
+    if (primaryModel) poolSet.delete(primaryModel);
+
+    const rankedBackups = Array.from(poolSet).sort((a, b) => scoreGeminiFallbackModel(b) - scoreGeminiFallbackModel(a));
+    return primaryModel ? [primaryModel, ...rankedBackups] : rankedBackups;
 }
 
 async function detectAvailableGeminiModel(apiKey) {
@@ -1379,10 +1397,16 @@ async function requestGeminiGenerateContent(contentsPayload, requestJsonMime = f
             for (let attempt = 1; attempt <= maxAttempts; attempt++) {
                 try {
                     const u = `https://generativelanguage.googleapis.com/${ver}/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-                    const bodyObj = { contents: contentsPayload };
+                    const genConfig = {
+                        temperature: requestJsonMime ? 0.2 : 0.45
+                    };
                     if (requestJsonMime && ver === 'v1beta') {
-                        bodyObj.generationConfig = { responseMimeType: 'application/json' };
+                        genConfig.responseMimeType = 'application/json';
                     }
+                    const bodyObj = {
+                        contents: contentsPayload,
+                        generationConfig: genConfig
+                    };
                     const response = await fetch(u, {
                         method: 'POST',
                         headers: {
@@ -1415,8 +1439,8 @@ async function requestGeminiGenerateContent(contentsPayload, requestJsonMime = f
                         const err = await response.json().catch(() => ({}));
                         lastErrorMsg = err.error?.message || `HTTP ${response.status}`;
 
-                        // 若部分模型在 v1beta 不支援 responseMimeType，自動降級為純文字重試一次
-                        if (requestJsonMime && response.status === 400) {
+                        // 若部分模型不支援特定 generationConfig 參數，自動降級為純 contents 重試一次
+                        if (response.status === 400) {
                             const fallbackRes = await fetch(u, {
                                 method: 'POST',
                                 headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
