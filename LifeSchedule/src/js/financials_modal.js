@@ -13,7 +13,7 @@ function openMonthlyFinanceModal(mKey, e) {
     // 如果當月已有資料，載入深拷貝；若無，以預設範本初始化
     const existing = monthlyFinancials[currentEditingFinanceMonthKey];
     if (existing) {
-        currentEditingFinanceData = JSON.parse(JSON.stringify(existing));
+        currentEditingFinanceData = structuredClone(existing);
     } else {
         currentEditingFinanceData = {
             active: (financialTemplates.active || []).map(name => ({ name, amount: 0 })),
@@ -43,13 +43,13 @@ function openMonthlyFinanceModal(mKey, e) {
 
 
     const modal = document.getElementById('monthlyFinanceModal');
-    if (modal) modal.classList.remove('hidden');
+    if (modal) openNativeDialog(modal);
 }
 
 
 function closeMonthlyFinanceModal() {
     const modal = document.getElementById('monthlyFinanceModal');
-    if (modal) modal.classList.add('hidden');
+    if (modal) closeNativeDialog(modal);
     currentEditingFinanceMonthKey = null;
     currentEditingFinanceData = null;
 }
@@ -160,9 +160,9 @@ function copyPreviousMonthFinanceData() {
     if (typeof confirm !== 'undefined' && !confirm(`確定要將上月 (${prevKey}) 的各項金額與項目完整複製至本月 (${currentEditingFinanceMonthKey}) 嗎？`)) {
         return;
     }
-    currentEditingFinanceData.active = JSON.parse(JSON.stringify(prevData.active || []));
-    currentEditingFinanceData.passive = JSON.parse(JSON.stringify(prevData.passive || []));
-    currentEditingFinanceData.expenses = JSON.parse(JSON.stringify(prevData.expenses || []));
+    currentEditingFinanceData.active = structuredClone(prevData.active || []);
+    currentEditingFinanceData.passive = structuredClone(prevData.passive || []);
+    currentEditingFinanceData.expenses = structuredClone(prevData.expenses || []);
     if (prevData.reminderDay) currentEditingFinanceData.reminderDay = prevData.reminderDay;
     const rEl = document.getElementById('finModalReminderDay');
     if (rEl) rEl.value = currentEditingFinanceData.reminderDay;

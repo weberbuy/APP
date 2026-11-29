@@ -329,7 +329,7 @@ async function decryptBackupPayload(envelope, passphrase) {
         const normalized = String(passphrase || '').trim();
         // 若輸入為 LS- 開頭回復碼，優先嘗試 recovery 金鑰槽；否則逐槽嘗試
         const orderedSlots = normalized.toUpperCase().startsWith('LS-')
-            ? [...envelope.keySlots].sort((a, b) => (a.id === 'recovery' ? -1 : 1))
+            ? envelope.keySlots.toSorted((a, b) => (a.id === 'recovery' ? -1 : 1))
             : envelope.keySlots;
         let lastErr = null;
         for (const slot of orderedSlots) {
@@ -564,7 +564,8 @@ function openE2eePassphraseModal(mode = 'unlock', onSuccess = null, customEnvelo
     }
 
     if (modal) {
-        modal.classList.remove('hidden');
+        modal.dataset.closedBySuccess = '';
+        openNativeDialog(modal);
         setTimeout(() => { if (input1) input1.focus(); }, 60);
     }
 }
@@ -575,7 +576,10 @@ function closeE2eePassphraseModal(fromSuccess = false) {
     const input2 = document.getElementById('e2eePassphraseConfirmInput');
     if (input1) input1.value = '';
     if (input2) input2.value = '';
-    if (modal) modal.classList.add('hidden');
+    if (modal) {
+        modal.dataset.closedBySuccess = fromSuccess ? '1' : '';
+        closeNativeDialog(modal);
+    }
     updateE2eeSettingsUI();
     if (typeof updateHeaderLockButtonUI === 'function') updateHeaderLockButtonUI();
     // 【v6.0.1 第三段防線】：若本機已有未上傳修改但使用者按了取消關閉彈窗，維持紅燈警示並彈出 Toast 提醒
@@ -773,7 +777,7 @@ async function generateAndBindRecoveryCodeFlow() {
                 const codeEl = document.getElementById('e2eeRecoveryCodeDisplay');
                 const modalEl = document.getElementById('e2eeRecoveryCodeModal');
                 if (codeEl) codeEl.textContent = recoveryCode;
-                if (modalEl) modalEl.classList.remove('hidden');
+                if (modalEl) openNativeDialog(modalEl);
             } catch (err) {
                 alert('❌ 產生緊急回復碼失敗：' + (err.message || err));
             }
@@ -798,7 +802,7 @@ function closeRecoveryCodeModal() {
     const codeEl = document.getElementById('e2eeRecoveryCodeDisplay');
     const modalEl = document.getElementById('e2eeRecoveryCodeModal');
     if (codeEl) codeEl.textContent = '';
-    if (modalEl) modalEl.classList.add('hidden');
+    if (modalEl) closeNativeDialog(modalEl);
 }
 
 function getEnvelopeSaltB64(env) {
@@ -1108,24 +1112,64 @@ function updatePiSyncBadge(statusText, badgeClass) {
 }
 
 
-        // 日間/夜間模式切換功能 (與首頁 weber_theme 完全同步)
+        // 日間/夜間模式切換功能 (與首頁 weber_theme 完全同步，並驅動 <meta name="color-scheme">)
+        function syncColorSchemeMeta(scheme) {
+            const meta = document.querySelector('meta[name="color-scheme"]');
+            if (meta) meta.content = (scheme === 'dark' || scheme === 'light') ? scheme : 'light dark';
+        }
+
+        function getSystemPrefersDark() {
+            return Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        }
+
         function toggleDarkMode() {
-            const isDark = document.documentElement.classList.toggle('dark');
-            localStorage.setItem('weber_theme', isDark ? 'dark' : 'light');
+            const currentlyDark = document.documentElement.classList.contains('dark');
+            const targetScheme = currentlyDark ? 'light' : 'dark';
+            const systemScheme = getSystemPrefersDark() ? 'dark' : 'light';
+            const isDark = targetScheme === 'dark';
+
+            document.documentElement.classList.toggle('dark', isDark);
+            // 若目標與系統偏好一致，移除覆寫回到跟隨系統（light dark）；否則明確儲存覆寫
+            try {
+                if (targetScheme === systemScheme) {
+                    localStorage.removeItem('weber_theme');
+                    syncColorSchemeMeta('light dark');
+                } else {
+                    localStorage.setItem('weber_theme', targetScheme);
+                    syncColorSchemeMeta(targetScheme);
+                }
+            } catch (e) {
+                syncColorSchemeMeta(targetScheme);
+            }
             updateThemeUI(isDark);
         }
 
 
         function initTheme() {
-            const saved = localStorage.getItem('weber_theme');
-            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            const isDark = saved === 'dark' || (!saved && prefersDark);
-            if (isDark) {
-                document.documentElement.classList.add('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-            }
+            let saved = null;
+            try {
+                saved = localStorage.getItem('weber_theme');
+            } catch (e) {}
+            const prefersDark = getSystemPrefersDark();
+            const isDark = saved === 'dark' || (saved !== 'light' && prefersDark);
+            document.documentElement.classList.toggle('dark', isDark);
+            syncColorSchemeMeta(saved === 'dark' || saved === 'light' ? saved : 'light dark');
             updateThemeUI(isDark);
+        }
+
+        // 跨分頁同步主題覆寫，並在無覆寫時即時跟隨系統深淺色變更（不主動清除使用者已釘選的覆寫）
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'weber_theme') initTheme();
+        });
+        if (window.matchMedia) {
+            const lsColorSchemeMql = window.matchMedia('(prefers-color-scheme: dark)');
+            if (typeof lsColorSchemeMql.addEventListener === 'function') {
+                lsColorSchemeMql.addEventListener('change', () => {
+                    let saved = null;
+                    try { saved = localStorage.getItem('weber_theme'); } catch (e) {}
+                    if (saved !== 'dark' && saved !== 'light') initTheme();
+                });
+            }
         }
 
 
@@ -1151,27 +1195,7 @@ function closeSettingsModal() {
 }
 
 
-function handleModalBackdropClick(event) {
-    if (event.target && event.target.id === 'piSettingsModal') {
-        closePiSettingsModal();
-    }
-}
-
-
-// 支援鍵盤 ESC 快速關閉彈窗 (優先關閉上層通行碼彈窗)
-window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        const e2eeModal = document.getElementById('e2eePassphraseModal');
-        if (e2eeModal && !e2eeModal.classList.contains('hidden')) {
-            closeE2eePassphraseModal();
-            return;
-        }
-        const modal = document.getElementById('piSettingsModal');
-        if (modal && !modal.classList.contains('hidden')) {
-            closePiSettingsModal();
-        }
-    }
-});
+// 原生 <dialog closedby="any"> 已內建 Esc 與點外關閉（含 Safari pointer fallback），無需手動監聽 Escape
 
 
 function openPiSettingsModal() {
@@ -1204,7 +1228,7 @@ function openPiSettingsModal() {
     const gasStatusEl = document.getElementById('gasConnectionStatusText');
     if (gasStatusEl) { gasStatusEl.textContent = ''; gasStatusEl.className = 'text-[11px] font-mono mt-1 hidden'; }
     updateE2eeSettingsUI();
-    if (modal) modal.classList.remove('hidden');
+    if (modal) openNativeDialog(modal);
 }
 
 
@@ -1212,7 +1236,7 @@ function closePiSettingsModal() {
 
 
     const modal = document.getElementById('piSettingsModal');
-    if (modal) modal.classList.add('hidden');
+    if (modal) closeNativeDialog(modal);
 }
 
 
@@ -1807,7 +1831,7 @@ function triggerAutoSaveToPi() {
     if (isE2eeEnabled() && !_e2eeSessionKey) {
         updatePiSyncBadge('🚨 本機修改尚未上傳雲端 (點擊輸入通行碼)', 'bg-rose-100 text-rose-900 border-rose-400 animate-pulse');
         const e2eeModal = document.getElementById('e2eePassphraseModal');
-        if (!e2eeModal || e2eeModal.classList.contains('hidden')) {
+        if (!e2eeModal || !isNativeDialogOpen(e2eeModal)) {
             openE2eePassphraseModal(
                 hasE2eeRemoteOrSession() ? 'unlock' : 'setup',
                 null,

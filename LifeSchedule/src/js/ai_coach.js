@@ -299,7 +299,7 @@ function classifyAmountMagnitude(rawMatch) {
 function createAiSanitizerSession() {
     const cfg = normalizeAiPrivacyConfig(aiPrivacyConfig);
     // 依真實詞長度由長到短排序，避免短詞切碎長詞（例如「台灣積體電路」優先於「台積電」）
-    const sortedDict = [...cfg.dictionary].sort((a, b) => b.real.length - a.real.length);
+    const sortedDict = cfg.dictionary.toSorted((a, b) => b.real.length - a.real.length);
     const reverseMap = new Map(); // alias -> real
     const forwardAutoMap = new Map(); // rawPii -> alias
     const usedAliases = new Set();
@@ -584,7 +584,7 @@ function openAiCoachModal(thoughtId, preferredMode = 'diagnose') {
     hideAiProposalPanel();
 
     const modal = document.getElementById('aiCoachModal');
-    if (modal) modal.classList.remove('hidden');
+    if (modal) openNativeDialog(modal);
 
     populateAiTargetSelect();
     refreshAiModeTabsUI();
@@ -603,7 +603,7 @@ function openGlobalAiPartnerModal(openPrivacyDrawer = false) {
     hideAiProposalPanel();
 
     const modal = document.getElementById('aiCoachModal');
-    if (modal) modal.classList.remove('hidden');
+    if (modal) openNativeDialog(modal);
 
     populateAiTargetSelect();
     refreshAiModeTabsUI();
@@ -672,7 +672,7 @@ function populateAiTargetSelect() {
     row.classList.remove('hidden');
 
     const list = Array.isArray(thoughts) ? thoughts : [];
-    sel.innerHTML = '';
+    sel.replaceChildren();
     list.forEach(t => {
         const opt = document.createElement('option');
         opt.value = String(t.id);
@@ -778,7 +778,7 @@ function startAiSessionForCurrentMode(forceOverridePrivate = false, forceFresh =
     currentAiProposals = [];
 
     const historyContainer = document.getElementById('aiChatHistory');
-    if (historyContainer) historyContainer.innerHTML = '';
+    if (historyContainer) historyContainer.replaceChildren();
     const inputEl = document.getElementById('aiChatInput');
     if (inputEl) {
         inputEl.value = '';
@@ -1022,8 +1022,13 @@ function renderAiPrivacyDictionaryList() {
 // ---------- 7. 視窗滿版切換、關閉自動暫存與聊天訊息收發 ----------
 function toggleAiCoachFullscreen() {
     _isAiModalFullscreen = !_isAiModalFullscreen;
+    const modal = document.getElementById('aiCoachModal');
     const dialog = document.getElementById('aiCoachModalDialog');
     const btn = document.getElementById('aiFullscreenToggleBtn');
+    if (modal) {
+        modal.classList.toggle('max-w-4xl', !_isAiModalFullscreen);
+        modal.classList.toggle('max-w-[98vw]', _isAiModalFullscreen);
+    }
     if (dialog) {
         if (_isAiModalFullscreen) {
             dialog.classList.remove('max-w-4xl', 'h-[94vh]', 'sm:h-[90vh]', 'max-h-[960px]', 'rounded-3xl');
@@ -1045,7 +1050,7 @@ function closeAiCoachModal() {
         saveCurrentAiChatDraft({ silent: true, triggerCloudSync: true });
     }
     const modal = document.getElementById('aiCoachModal');
-    if (modal) modal.classList.add('hidden');
+    if (modal) closeNativeDialog(modal);
     hideAiProposalPanel();
     aiChatContext = [];
     aiDisplayMessages = [];
@@ -1190,7 +1195,7 @@ function pickBestGeminiModel(models) {
     if (!models || models.length === 0) return null;
     const chatModels = models.filter(isTextChatGeminiModel);
     const pool = chatModels.length > 0 ? chatModels : models;
-    const ranked = [...pool].sort((a, b) => scoreGeminiFallbackModel(b) - scoreGeminiFallbackModel(a));
+    const ranked = pool.toSorted((a, b) => scoreGeminiFallbackModel(b) - scoreGeminiFallbackModel(a));
     return ranked[0] || pool[0];
 }
 
@@ -1252,7 +1257,7 @@ function updateGeminiModelUI(models, selectedModel) {
     }
 
     if (selectEl && Array.isArray(models) && models.length > 0) {
-        selectEl.innerHTML = '';
+        selectEl.replaceChildren();
         models.forEach(m => {
             const opt = document.createElement('option');
             opt.value = m;

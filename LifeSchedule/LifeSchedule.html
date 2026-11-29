@@ -6,6 +6,7 @@
     <title>思緒拆解與時間軸目標規劃</title>
     <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" content="#4f46e5">
+    <meta name="color-scheme" content="light dark">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -17,16 +18,87 @@
         tailwind.config = {
             darkMode: 'class'
         };
-        // 預載深淺色主題防止頁面載入閃爍 (FOUC)
+        // 預載深淺色主題防止頁面載入閃爍 (FOUC)，並同步 <meta name="color-scheme">
         (function() {
-            const saved = localStorage.getItem('weber_theme');
+            let saved = null;
+            try { saved = localStorage.getItem('weber_theme'); } catch (e) {}
+            const meta = document.querySelector('meta[name="color-scheme"]');
+            if (meta) meta.content = (saved === 'dark' || saved === 'light') ? saved : 'light dark';
             const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (saved === 'dark' || (!saved && prefersDark)) {
+            if (saved === 'dark' || (saved !== 'light' && prefersDark)) {
                 document.documentElement.classList.add('dark');
             }
         })();
     </script>
     <style>
+        /* 瀏覽器原生控制項（日期選擇器、下拉選單、捲軸）隨 <meta name="color-scheme"> 同步深淺色 */
+        :root {
+            color-scheme: light dark;
+        }
+        :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+            color-scheme: dark;
+        }
+        :root:has(> head > meta[name="color-scheme"][content="light"]) {
+            color-scheme: light;
+        }
+
+        /* 原生 <dialog> 現代化樣式與底層防捲動穿透 (prevent-page-scroll-under-modal-dialog) */
+        dialog.ls-modal {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            margin: auto;
+            color: inherit;
+            max-width: calc(100vw - 1.5rem);
+            max-height: calc(100dvh - 1.5rem);
+            overflow: visible;
+        }
+        dialog.ls-modal:modal {
+            overscroll-behavior: contain;
+        }
+        dialog.ls-modal::backdrop {
+            background: rgba(15, 23, 42, 0.65);
+            overflow: hidden;
+            overscroll-behavior: contain;
+        }
+        dialog.ls-modal.ls-modal-blur::backdrop {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(4px);
+        }
+
+        /* Top-Layer Toast Popover (persistent-toast-notifications) */
+        #lsToastContainer[popover] {
+            inset: auto;
+            top: 1rem;
+            right: 1rem;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            overflow: visible;
+        }
+        #lsToastContainer[popover]:is(:popover-open, .\:popover-open) {
+            display: flex;
+        }
+
+        /* AI 對話輸入框依內容自動延展 (browser-ui-theming) */
+        @supports (field-sizing: content) {
+            #aiChatInput {
+                field-sizing: content;
+                min-height: 3.25rem;
+                max-height: 10rem;
+                resize: none;
+            }
+        }
+
+        /* 尊重系統減少動態偏好 (prefers-reduced-motion) */
+        @media (prefers-reduced-motion: reduce) {
+            #lsToastContainer * {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
+
         /* ============================================================
            深色/夜間模式 (Dark Mode) 專業級全域高對比調色盤
            徹底解決總覽模式、看板與時間軸等白色卡片白字難以閱讀問題
@@ -323,7 +395,7 @@
             <div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <h1 class="text-2xl font-bold text-slate-900 tracking-tight">🧠 思緒卡片與目標拆解</h1>
-<span id="app-version" class="text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200 shadow-2xs">v6.4.4 (2026-11-29)</span>
+<span id="app-version" class="text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200 shadow-2xs">v6.5.0 (2026-11-29)</span>
                 </div>
                 <p class="text-xs text-slate-500 mt-1">100% 本地儲存 · 雙擊目標/步驟精密區分跳轉編輯</p>
             </div>
@@ -470,7 +542,7 @@
         <!-- ⚙️ 資料管理與同步設定彈出視窗 (整合本機備份、匯入、樹莓派同步與連線設定) -->
 
 
-        <div id="piSettingsModal" class="fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 hidden z-50 transition-opacity duration-200" onclick="handleModalBackdropClick(event)">
+        <dialog id="piSettingsModal" class="ls-modal w-[calc(100vw-2rem)] max-w-md" closedby="any" aria-label="設定與雲端同步">
             <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-5 max-h-[92vh] overflow-y-auto" onclick="event.stopPropagation()">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <div class="flex items-center gap-2">
@@ -713,11 +785,11 @@
                     </button>
                 </div>
             </div>
-        </div>
+        </dialog>
 
 
         <!-- 🔐 【v6.0.0 新增 / v6.1.0 升級指紋與表單】：端對端加密 (E2EE) 通行碼設定與解鎖專用彈窗 -->
-        <div id="e2eePassphraseModal" style="z-index: 60;" class="fixed inset-0 bg-slate-900/70 flex items-center justify-center p-4 hidden transition-opacity duration-200" onclick="if(event.target && event.target.id === 'e2eePassphraseModal') closeE2eePassphraseModal()">
+        <dialog id="e2eePassphraseModal" class="ls-modal w-[calc(100vw-2rem)] max-w-md" closedby="any" aria-labelledby="e2eeModalTitle">
             <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4 max-h-[92vh] overflow-y-auto" onclick="event.stopPropagation()">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <div class="flex items-center gap-2">
@@ -779,7 +851,7 @@
                     </div>
                 </form>
             </div>
-        </div>
+        </dialog>
 
 
         <!-- 🛡️ 【v6.1.0 最高防護】：全螢幕開頁鎖定遮罩 (App Lock Overlay) -->
@@ -817,7 +889,7 @@
         </div>
 
         <!-- 🆘 【v6.2.0 E2EE V2】緊急回復碼顯示彈窗 -->
-        <div id="e2eeRecoveryCodeModal" style="z-index: 85;" class="fixed inset-0 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+        <dialog id="e2eeRecoveryCodeModal" class="ls-modal ls-modal-blur w-[calc(100vw-2rem)] max-w-md" closedby="none" aria-label="緊急回復碼">
             <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-rose-200 dark:border-rose-800 space-y-4">
                 <div class="flex items-start justify-between gap-2">
                     <div class="flex items-center gap-2">
@@ -838,13 +910,13 @@
                     <button type="button" onclick="closeRecoveryCodeModal()" class="px-4 py-2 text-xs bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 rounded-xl font-bold transition-colors cursor-pointer">我已妥善保存</button>
                 </div>
             </div>
-        </div>
+        </dialog>
 
 
         <!-- 日期選擇器彈出視窗 -->
 
 
-        <div id="datePickerModal" class="fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 hidden z-50">
+        <dialog id="datePickerModal" class="ls-modal w-[calc(100vw-2rem)] max-w-sm" closedby="any" aria-label="設定預計達成日期">
             <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-xl border border-slate-100 space-y-4 max-h-[92vh] overflow-y-auto">
                 <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
                     <span>📅 請點選新預期日期與時段</span>
@@ -865,11 +937,11 @@
                     <button onclick="confirmModalDate()" class="px-4 py-2 text-xs bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-medium transition-colors shadow-sm">💾 確定指定</button>
                 </div>
             </div>
-        </div>
+        </dialog>
 
 
         <!-- 💡 習慣健康診斷與調整建議彈窗 (Habit Diagnostics & Adaptation Modal) -->
-    <div id="habitDiagnosticModal" class="fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-50 hidden max-h-[92vh] overflow-y-auto">
+    <dialog id="habitDiagnosticModal" class="ls-modal w-[calc(100vw-2rem)] max-w-lg" closedby="any" aria-label="習慣診斷與調整">
         <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-5 animate-in fade-in zoom-in duration-200">
             <!-- 彈窗頁首 -->
             <div class="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-700 pb-3">
@@ -990,11 +1062,11 @@
                 </button>
             </div>
         </div>
-    </div>
+    </dialog>
 
 
         <!-- 【v5.1.0 階段接力目標設定彈出視窗】(支援日曆選取、快速預排與時段設定) -->
-        <div id="milestoneModal" class="fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 hidden z-50">
+        <dialog id="milestoneModal" class="ls-modal w-[calc(100vw-2rem)] max-w-md" closedby="any" aria-labelledby="milestoneModalHeading">
             <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4 max-h-[92vh] overflow-y-auto">
                 <div class="flex items-center justify-between">
                     <h3 id="milestoneModalHeading" class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
@@ -1064,11 +1136,11 @@
                     </button>
                 </div>
             </div>
-        </div>
+        </dialog>
 
 
         <!-- 【v5.3.0 空白領域構思新目標彈出視窗】(支援日曆選取、快速預排與時段設定) -->
-        <div id="quickAddGoalModal" class="fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 hidden z-50">
+        <dialog id="quickAddGoalModal" class="ls-modal w-[calc(100vw-2rem)] max-w-md" closedby="any" aria-label="快速新增目標">
             <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4 max-h-[92vh] overflow-y-auto">
                 <div class="flex items-center justify-between">
                     <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
@@ -1137,14 +1209,14 @@
                     </button>
                 </div>
             </div>
-        </div>
+        </dialog>
 
 
         <!-- 主顯示區塊 -->
 
 
         <!-- 🤖 【v6.4.2 整合升級】：AI 戰略夥伴 & 第一性原理思維教練彈窗（大視窗閱讀 + 滿版切換 + 跨裝置對話暫存） -->
-        <div id="aiCoachModal" class="fixed inset-0 bg-slate-900/65 flex items-center justify-center p-2 sm:p-4 z-50 hidden" onclick="if(event.target && event.target.id === 'aiCoachModal') closeAiCoachModal()">
+        <dialog id="aiCoachModal" class="ls-modal w-[calc(100vw-1rem)] sm:w-[calc(100vw-2rem)] max-w-4xl" closedby="any" aria-labelledby="aiCoachModalMainTitle">
             <div id="aiCoachModalDialog" class="bg-white dark:bg-slate-800 rounded-3xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col h-[94vh] sm:h-[90vh] max-h-[960px] transition-all duration-200" onclick="event.stopPropagation()">
                 <!-- 標題列 -->
                 <div class="flex items-start justify-between gap-2 border-b border-slate-100 dark:border-slate-700 pb-2.5 shrink-0 flex-wrap">
@@ -1223,7 +1295,7 @@
                         <div id="aiQuickPromptBar" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
 
                         <div class="flex gap-2">
-                            <textarea id="aiChatInput" rows="2" oninput="updateAiPayloadPreviewUI()" onkeydown="if((event.ctrlKey || event.metaKey) && event.key === 'Enter'){ event.preventDefault(); sendAiMessage(); }" placeholder="輸入你的想法、補充限制，或請 AI 調整建議方向 (Ctrl+Enter 送出)..." class="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 resize-none"></textarea>
+                            <textarea id="aiChatInput" rows="2" oninput="updateAiPayloadPreviewUI()" onkeydown="if((event.ctrlKey || event.metaKey) && event.key === 'Enter'){ event.preventDefault(); sendAiMessage(); }" placeholder="輸入你的想法、補充限制，或請 AI 調整建議方向 (Ctrl+Enter 送出)..." class="w-full px-3 py-2 text-sm border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 resize-y"></textarea>
                             <button type="button" onclick="sendAiMessage()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 rounded-xl shadow-md transition-colors cursor-pointer self-end py-3 whitespace-nowrap">
                                 送出
                             </button>
@@ -1256,7 +1328,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </dialog>
 
 
         <div id="mainContentList" class="space-y-6"></div>
@@ -1284,7 +1356,7 @@
         </button>
     </div>
     <script>
-window.APP_VERSION = "v6.4.4 (2026-11-29)";
+window.APP_VERSION = "v6.5.0 (2026-11-29)";
 const _bootAppLockProtected = (function() {
     try {
         return localStorage.getItem('ls_applock_enabled') === 'true' && localStorage.getItem('ls_e2ee_enabled') === 'true';
@@ -1949,7 +2021,7 @@ async function decryptBackupPayload(envelope, passphrase) {
         const normalized = String(passphrase || '').trim();
         // 若輸入為 LS- 開頭回復碼，優先嘗試 recovery 金鑰槽；否則逐槽嘗試
         const orderedSlots = normalized.toUpperCase().startsWith('LS-')
-            ? [...envelope.keySlots].sort((a, b) => (a.id === 'recovery' ? -1 : 1))
+            ? envelope.keySlots.toSorted((a, b) => (a.id === 'recovery' ? -1 : 1))
             : envelope.keySlots;
         let lastErr = null;
         for (const slot of orderedSlots) {
@@ -2184,7 +2256,8 @@ function openE2eePassphraseModal(mode = 'unlock', onSuccess = null, customEnvelo
     }
 
     if (modal) {
-        modal.classList.remove('hidden');
+        modal.dataset.closedBySuccess = '';
+        openNativeDialog(modal);
         setTimeout(() => { if (input1) input1.focus(); }, 60);
     }
 }
@@ -2195,7 +2268,10 @@ function closeE2eePassphraseModal(fromSuccess = false) {
     const input2 = document.getElementById('e2eePassphraseConfirmInput');
     if (input1) input1.value = '';
     if (input2) input2.value = '';
-    if (modal) modal.classList.add('hidden');
+    if (modal) {
+        modal.dataset.closedBySuccess = fromSuccess ? '1' : '';
+        closeNativeDialog(modal);
+    }
     updateE2eeSettingsUI();
     if (typeof updateHeaderLockButtonUI === 'function') updateHeaderLockButtonUI();
     // 【v6.0.1 第三段防線】：若本機已有未上傳修改但使用者按了取消關閉彈窗，維持紅燈警示並彈出 Toast 提醒
@@ -2393,7 +2469,7 @@ async function generateAndBindRecoveryCodeFlow() {
                 const codeEl = document.getElementById('e2eeRecoveryCodeDisplay');
                 const modalEl = document.getElementById('e2eeRecoveryCodeModal');
                 if (codeEl) codeEl.textContent = recoveryCode;
-                if (modalEl) modalEl.classList.remove('hidden');
+                if (modalEl) openNativeDialog(modalEl);
             } catch (err) {
                 alert('❌ 產生緊急回復碼失敗：' + (err.message || err));
             }
@@ -2418,7 +2494,7 @@ function closeRecoveryCodeModal() {
     const codeEl = document.getElementById('e2eeRecoveryCodeDisplay');
     const modalEl = document.getElementById('e2eeRecoveryCodeModal');
     if (codeEl) codeEl.textContent = '';
-    if (modalEl) modalEl.classList.add('hidden');
+    if (modalEl) closeNativeDialog(modalEl);
 }
 
 function getEnvelopeSaltB64(env) {
@@ -2728,24 +2804,64 @@ function updatePiSyncBadge(statusText, badgeClass) {
 }
 
 
-        // 日間/夜間模式切換功能 (與首頁 weber_theme 完全同步)
+        // 日間/夜間模式切換功能 (與首頁 weber_theme 完全同步，並驅動 <meta name="color-scheme">)
+        function syncColorSchemeMeta(scheme) {
+            const meta = document.querySelector('meta[name="color-scheme"]');
+            if (meta) meta.content = (scheme === 'dark' || scheme === 'light') ? scheme : 'light dark';
+        }
+
+        function getSystemPrefersDark() {
+            return Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        }
+
         function toggleDarkMode() {
-            const isDark = document.documentElement.classList.toggle('dark');
-            localStorage.setItem('weber_theme', isDark ? 'dark' : 'light');
+            const currentlyDark = document.documentElement.classList.contains('dark');
+            const targetScheme = currentlyDark ? 'light' : 'dark';
+            const systemScheme = getSystemPrefersDark() ? 'dark' : 'light';
+            const isDark = targetScheme === 'dark';
+
+            document.documentElement.classList.toggle('dark', isDark);
+            // 若目標與系統偏好一致，移除覆寫回到跟隨系統（light dark）；否則明確儲存覆寫
+            try {
+                if (targetScheme === systemScheme) {
+                    localStorage.removeItem('weber_theme');
+                    syncColorSchemeMeta('light dark');
+                } else {
+                    localStorage.setItem('weber_theme', targetScheme);
+                    syncColorSchemeMeta(targetScheme);
+                }
+            } catch (e) {
+                syncColorSchemeMeta(targetScheme);
+            }
             updateThemeUI(isDark);
         }
 
 
         function initTheme() {
-            const saved = localStorage.getItem('weber_theme');
-            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            const isDark = saved === 'dark' || (!saved && prefersDark);
-            if (isDark) {
-                document.documentElement.classList.add('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-            }
+            let saved = null;
+            try {
+                saved = localStorage.getItem('weber_theme');
+            } catch (e) {}
+            const prefersDark = getSystemPrefersDark();
+            const isDark = saved === 'dark' || (saved !== 'light' && prefersDark);
+            document.documentElement.classList.toggle('dark', isDark);
+            syncColorSchemeMeta(saved === 'dark' || saved === 'light' ? saved : 'light dark');
             updateThemeUI(isDark);
+        }
+
+        // 跨分頁同步主題覆寫，並在無覆寫時即時跟隨系統深淺色變更（不主動清除使用者已釘選的覆寫）
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'weber_theme') initTheme();
+        });
+        if (window.matchMedia) {
+            const lsColorSchemeMql = window.matchMedia('(prefers-color-scheme: dark)');
+            if (typeof lsColorSchemeMql.addEventListener === 'function') {
+                lsColorSchemeMql.addEventListener('change', () => {
+                    let saved = null;
+                    try { saved = localStorage.getItem('weber_theme'); } catch (e) {}
+                    if (saved !== 'dark' && saved !== 'light') initTheme();
+                });
+            }
         }
 
 
@@ -2771,27 +2887,7 @@ function closeSettingsModal() {
 }
 
 
-function handleModalBackdropClick(event) {
-    if (event.target && event.target.id === 'piSettingsModal') {
-        closePiSettingsModal();
-    }
-}
-
-
-// 支援鍵盤 ESC 快速關閉彈窗 (優先關閉上層通行碼彈窗)
-window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        const e2eeModal = document.getElementById('e2eePassphraseModal');
-        if (e2eeModal && !e2eeModal.classList.contains('hidden')) {
-            closeE2eePassphraseModal();
-            return;
-        }
-        const modal = document.getElementById('piSettingsModal');
-        if (modal && !modal.classList.contains('hidden')) {
-            closePiSettingsModal();
-        }
-    }
-});
+// 原生 <dialog closedby="any"> 已內建 Esc 與點外關閉（含 Safari pointer fallback），無需手動監聽 Escape
 
 
 function openPiSettingsModal() {
@@ -2824,7 +2920,7 @@ function openPiSettingsModal() {
     const gasStatusEl = document.getElementById('gasConnectionStatusText');
     if (gasStatusEl) { gasStatusEl.textContent = ''; gasStatusEl.className = 'text-[11px] font-mono mt-1 hidden'; }
     updateE2eeSettingsUI();
-    if (modal) modal.classList.remove('hidden');
+    if (modal) openNativeDialog(modal);
 }
 
 
@@ -2832,7 +2928,7 @@ function closePiSettingsModal() {
 
 
     const modal = document.getElementById('piSettingsModal');
-    if (modal) modal.classList.add('hidden');
+    if (modal) closeNativeDialog(modal);
 }
 
 
@@ -3427,7 +3523,7 @@ function triggerAutoSaveToPi() {
     if (isE2eeEnabled() && !_e2eeSessionKey) {
         updatePiSyncBadge('🚨 本機修改尚未上傳雲端 (點擊輸入通行碼)', 'bg-rose-100 text-rose-900 border-rose-400 animate-pulse');
         const e2eeModal = document.getElementById('e2eePassphraseModal');
-        if (!e2eeModal || e2eeModal.classList.contains('hidden')) {
+        if (!e2eeModal || !isNativeDialogOpen(e2eeModal)) {
             openE2eePassphraseModal(
                 hasE2eeRemoteOrSession() ? 'unlock' : 'setup',
                 null,
@@ -5970,7 +6066,7 @@ function updateContainerWidth() {
             const modal = document.getElementById('datePickerModal');
             const picker = document.getElementById('modalDatePicker');
             if (picker) picker.value = new Date().toISOString().slice(0, 10);
-            if (modal) modal.classList.remove('hidden');
+            if (modal) openNativeDialog(modal);
         }
 
 
@@ -5979,7 +6075,7 @@ function updateContainerWidth() {
 
 
             const modal = document.getElementById('datePickerModal');
-            if (modal) modal.classList.add('hidden');
+            if (modal) closeNativeDialog(modal);
         }
 
 
@@ -6431,7 +6527,7 @@ function updateContainerWidth() {
             }
 
 
-            modal.classList.remove('hidden');
+            openNativeDialog(modal);
             if (titleInput) {
                 titleInput.focus();
                 titleInput.select();
@@ -6441,7 +6537,7 @@ function updateContainerWidth() {
 
         function closeMilestoneModal() {
             const modal = document.getElementById('milestoneModal');
-            if (modal) modal.classList.add('hidden');
+            if (modal) closeNativeDialog(modal);
         }
 
 
@@ -6571,14 +6667,14 @@ function updateContainerWidth() {
             if (slotSelect) slotSelect.value = '全天';
 
 
-            modal.classList.remove('hidden');
+            openNativeDialog(modal);
             if (titleInput) titleInput.focus();
         }
 
 
         function closeQuickAddGoalModal() {
             const modal = document.getElementById('quickAddGoalModal');
-            if (modal) modal.classList.add('hidden');
+            if (modal) closeNativeDialog(modal);
         }
 
 
@@ -6670,7 +6766,7 @@ function updateContainerWidth() {
 
 
             if (quickContainer) {
-                quickContainer.innerHTML = '';
+                quickContainer.replaceChildren();
             }
         }
 
@@ -6883,51 +6979,230 @@ function updateContainerWidth() {
         // ============================================================
 
 
+        // ============================================================
+        // 【v6.5.0 原生 <dialog> 管理與 Safari closedby 漸進降級】
+        // ============================================================
+        function openNativeDialog(modalEl) {
+            if (!modalEl) return;
+            if (typeof modalEl.showModal === 'function') {
+                if (!modalEl.open) modalEl.showModal();
+            } else {
+                modalEl.classList.remove('hidden');
+            }
+        }
+
+        function closeNativeDialog(modalEl) {
+            if (!modalEl) return;
+            if (typeof modalEl.close === 'function') {
+                if (modalEl.open) modalEl.close();
+            } else {
+                modalEl.classList.add('hidden');
+            }
+        }
+
+        function isNativeDialogOpen(modalEl) {
+            if (!modalEl) return false;
+            return typeof modalEl.open === 'boolean' ? modalEl.open : !modalEl.classList.contains('hidden');
+        }
+
+        function initNativeDialogs() {
+            // 1. 緊急回復碼彈窗：即使在不支援 closedby="none" 的瀏覽器也攔截 Esc，防止未複製即誤關
+            const recoveryModal = document.getElementById('e2eeRecoveryCodeModal');
+            if (recoveryModal && !recoveryModal.dataset.lsDialogBound) {
+                recoveryModal.dataset.lsDialogBound = '1';
+                recoveryModal.addEventListener('cancel', (e) => {
+                    e.preventDefault();
+                });
+            }
+
+            // 2. 具清理副作用的彈窗：透過原生 close 事件確保 Esc / 點外關閉與按鈕關閉行為一致
+            const aiModal = document.getElementById('aiCoachModal');
+            if (aiModal && !aiModal.dataset.lsDialogBound) {
+                aiModal.dataset.lsDialogBound = '1';
+                aiModal.addEventListener('close', () => {
+                    if (typeof aiChatContext !== 'undefined' && Array.isArray(aiChatContext) && aiChatContext.length >= 2 && typeof closeAiCoachModal === 'function') {
+                        closeAiCoachModal();
+                    }
+                });
+            }
+
+            const e2eeModal = document.getElementById('e2eePassphraseModal');
+            if (e2eeModal && !e2eeModal.dataset.lsDialogBound) {
+                e2eeModal.dataset.lsDialogBound = '1';
+                e2eeModal.addEventListener('close', () => {
+                    if (e2eeModal.dataset.closedBySuccess !== '1') {
+                        const input1 = document.getElementById('e2eePassphraseInput');
+                        const input2 = document.getElementById('e2eePassphraseConfirmInput');
+                        if (input1) input1.value = '';
+                        if (input2) input2.value = '';
+                        if (typeof updateE2eeSettingsUI === 'function') updateE2eeSettingsUI();
+                        if (typeof updateHeaderLockButtonUI === 'function') updateHeaderLockButtonUI();
+                        if (typeof _hasUnsavedCloudChanges !== 'undefined' && _hasUnsavedCloudChanges && typeof isE2eeEnabled === 'function' && isE2eeEnabled() && (typeof _e2eeSessionKey === 'undefined' || !_e2eeSessionKey)) {
+                            if (typeof updatePiSyncBadge === 'function') {
+                                updatePiSyncBadge('🚨 本機修改尚未上傳雲端 (點擊輸入通行碼)', 'bg-rose-100 text-rose-900 border-rose-400 animate-pulse');
+                            }
+                            showToast('⚠️ 注意：您的修改僅存於本機，尚未加密上傳雲端！離開前請點擊上方紅燈徽章解鎖備份。', 'info');
+                        }
+                    }
+                    e2eeModal.dataset.closedBySuccess = '';
+                });
+            }
+
+            const finModal = document.getElementById('monthlyFinanceModal');
+            if (finModal && !finModal.dataset.lsDialogBound) {
+                finModal.dataset.lsDialogBound = '1';
+                finModal.addEventListener('close', () => {
+                    if (typeof currentEditingFinanceMonthKey !== 'undefined') currentEditingFinanceMonthKey = null;
+                    if (typeof currentEditingFinanceData !== 'undefined') currentEditingFinanceData = null;
+                });
+            }
+
+            const diagModal = document.getElementById('habitDiagnosticModal');
+            if (diagModal && !diagModal.dataset.lsDialogBound) {
+                diagModal.dataset.lsDialogBound = '1';
+                diagModal.addEventListener('close', () => {
+                    if (typeof currentDiagnosticTarget !== 'undefined') currentDiagnosticTarget = null;
+                });
+            }
+
+            const dateModal = document.getElementById('datePickerModal');
+            if (dateModal && !dateModal.dataset.lsDialogBound) {
+                dateModal.dataset.lsDialogBound = '1';
+                dateModal.addEventListener('close', () => {
+                    if (typeof pendingDropItem !== 'undefined') pendingDropItem = null;
+                });
+            }
+
+            // 3. Safari closedby="any" 降級方案：要求按下與放開皆在彈窗外，避免反白拖曳誤關
+            if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+                const isOutsideDialog = (e, dialog) => {
+                    const r = dialog.getBoundingClientRect();
+                    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+                };
+                document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
+                    let pressedOutside = false;
+                    dialog.addEventListener('pointerdown', (e) => { pressedOutside = isOutsideDialog(e, dialog); });
+                    dialog.addEventListener('pointerup', (e) => {
+                        if (pressedOutside && isOutsideDialog(e, dialog)) dialog.close();
+                    });
+                });
+            }
+        }
+
+        function ensureToastLiveRegion() {
+            let live = document.getElementById('lsToastLiveRegion');
+            if (!live) {
+                live = document.createElement('div');
+                live.id = 'lsToastLiveRegion';
+                live.className = 'sr-only';
+                live.setAttribute('aria-live', 'polite');
+                live.setAttribute('aria-atomic', 'true');
+                document.body.appendChild(live);
+            }
+            return live;
+        }
+
         function showToast(message, type = 'success') {
+            const plainMessage = String(message ?? '');
+            const supportsPopover = typeof HTMLElement !== 'undefined' && Object.hasOwn(HTMLElement.prototype, 'popover');
+
             let container = document.getElementById('lsToastContainer');
             if (!container) {
                 container = document.createElement('div');
                 container.id = 'lsToastContainer';
-                container.className = 'fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0';
+                container.setAttribute('role', 'region');
+                container.setAttribute('aria-label', '通知訊息');
+                if (supportsPopover) {
+                    container.setAttribute('popover', 'manual');
+                    container.className = 'flex-col gap-2 max-w-sm w-[calc(100vw-2rem)] sm:w-full pointer-events-none';
+                } else {
+                    container.className = 'fixed top-4 right-4 z-[95] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0';
+                }
                 document.body.appendChild(container);
             }
 
+            if (supportsPopover && typeof container.showPopover === 'function') {
+                try {
+                    if (container.matches && container.matches(':popover-open')) {
+                        container.hidePopover();
+                    }
+                    container.showPopover();
+                } catch (e) {}
+            }
 
             const toast = document.createElement('div');
-            const bgClass = type === 'success' 
-                ? 'bg-emerald-600 text-white shadow-emerald-900/30' 
+            const bgClass = type === 'success'
+                ? 'bg-emerald-600 text-white shadow-emerald-900/30'
                 : type === 'warning'
                 ? 'bg-amber-500 text-white shadow-amber-900/30'
                 : type === 'error'
                 ? 'bg-rose-600 text-white shadow-rose-900/30'
                 : 'bg-indigo-600 text-white shadow-indigo-900/30';
 
-
             toast.className = `${bgClass} pointer-events-auto px-4 py-3 rounded-2xl shadow-xl flex items-start gap-2.5 text-xs sm:text-sm font-bold transition-all duration-300 transform translate-y-[-10px] opacity-0 border border-white/20`;
-            
-            const icon = type === 'success' ? '🎉' : type === 'warning' ? '⚠️' : type === 'error' ? '❌' : 'ℹ️';
-            toast.innerHTML = `
-                <span class="text-base select-none">${icon}</span>
-                <div class="flex-1 leading-snug break-words">${message}</div>
-            `;
 
+            const iconSpan = document.createElement('span');
+            iconSpan.className = 'text-base select-none';
+            iconSpan.setAttribute('aria-hidden', 'true');
+            iconSpan.textContent = type === 'success' ? '🎉' : type === 'warning' ? '⚠️' : type === 'error' ? '❌' : 'ℹ️';
 
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'flex-1 leading-snug break-words';
+            msgDiv.textContent = plainMessage;
+
+            const closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'shrink-0 text-white/80 hover:text-white leading-none px-1 py-0.5 rounded focus:outline-none focus:ring-2 focus:ring-white/80 cursor-pointer';
+            closeBtn.setAttribute('aria-label', '關閉通知');
+            closeBtn.textContent = '✕';
+
+            toast.appendChild(iconSpan);
+            toast.appendChild(msgDiv);
+            toast.appendChild(closeBtn);
             container.appendChild(toast);
 
+            // 螢幕閱讀器通知：優先使用原生 ariaNotify()，否則退回預先掛載之 ARIA live region
+            if (typeof document.ariaNotify === 'function') {
+                try {
+                    document.ariaNotify(plainMessage, { priority: type === 'error' ? 'high' : 'normal' });
+                } catch (e) {}
+            } else {
+                const live = ensureToastLiveRegion();
+                live.textContent = '';
+                requestAnimationFrame(() => { live.textContent = plainMessage; });
+            }
+
+            let dismissed = false;
+            let dismissTimer = null;
+            const removeToast = () => {
+                if (dismissed) return;
+                dismissed = true;
+                if (dismissTimer) clearTimeout(dismissTimer);
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-[-10px]', 'opacity-0');
+                setTimeout(() => {
+                    if (toast.parentNode) toast.parentNode.removeChild(toast);
+                    if (supportsPopover && container.children.length === 0 && typeof container.hidePopover === 'function') {
+                        try { container.hidePopover(); } catch (e) {}
+                    }
+                }, 300);
+            };
+
+            const scheduleDismiss = () => {
+                if (dismissTimer) clearTimeout(dismissTimer);
+                dismissTimer = setTimeout(removeToast, 3200);
+            };
+
+            closeBtn.addEventListener('click', removeToast);
+            toast.addEventListener('focusin', () => { if (dismissTimer) clearTimeout(dismissTimer); });
+            toast.addEventListener('focusout', () => { if (!dismissed) scheduleDismiss(); });
 
             requestAnimationFrame(() => {
                 toast.classList.remove('translate-y-[-10px]', 'opacity-0');
                 toast.classList.add('translate-y-0', 'opacity-100');
             });
 
-
-            setTimeout(() => {
-                toast.classList.remove('translate-y-0', 'opacity-100');
-                toast.classList.add('translate-y-[-10px]', 'opacity-0');
-                setTimeout(() => {
-                    if (toast.parentNode) toast.parentNode.removeChild(toast);
-                }, 300);
-            }, 2800);
+            scheduleDismiss();
         }
 
 
@@ -7052,7 +7327,7 @@ function updateContainerWidth() {
 
             const totalToday = dueTodayList.length + overdueList.length + completedTodayList.length;
             if (totalToday === 0) {
-                hub.innerHTML = '';
+                hub.replaceChildren();
                 return;
             }
 
@@ -7527,13 +7802,13 @@ function updateContainerWidth() {
             if (slotSelect) slotSelect.value = s.stepTimeSlot || '上午';
 
 
-            modal.classList.remove('hidden');
+            openNativeDialog(modal);
         }
 
 
         function closeHabitDiagnosticModal() {
             const modal = document.getElementById('habitDiagnosticModal');
-            if (modal) modal.classList.add('hidden');
+            if (modal) closeNativeDialog(modal);
             currentDiagnosticTarget = null;
         }
 
@@ -10381,7 +10656,7 @@ function classifyAmountMagnitude(rawMatch) {
 function createAiSanitizerSession() {
     const cfg = normalizeAiPrivacyConfig(aiPrivacyConfig);
     // 依真實詞長度由長到短排序，避免短詞切碎長詞（例如「台灣積體電路」優先於「台積電」）
-    const sortedDict = [...cfg.dictionary].sort((a, b) => b.real.length - a.real.length);
+    const sortedDict = cfg.dictionary.toSorted((a, b) => b.real.length - a.real.length);
     const reverseMap = new Map(); // alias -> real
     const forwardAutoMap = new Map(); // rawPii -> alias
     const usedAliases = new Set();
@@ -10666,7 +10941,7 @@ function openAiCoachModal(thoughtId, preferredMode = 'diagnose') {
     hideAiProposalPanel();
 
     const modal = document.getElementById('aiCoachModal');
-    if (modal) modal.classList.remove('hidden');
+    if (modal) openNativeDialog(modal);
 
     populateAiTargetSelect();
     refreshAiModeTabsUI();
@@ -10685,7 +10960,7 @@ function openGlobalAiPartnerModal(openPrivacyDrawer = false) {
     hideAiProposalPanel();
 
     const modal = document.getElementById('aiCoachModal');
-    if (modal) modal.classList.remove('hidden');
+    if (modal) openNativeDialog(modal);
 
     populateAiTargetSelect();
     refreshAiModeTabsUI();
@@ -10754,7 +11029,7 @@ function populateAiTargetSelect() {
     row.classList.remove('hidden');
 
     const list = Array.isArray(thoughts) ? thoughts : [];
-    sel.innerHTML = '';
+    sel.replaceChildren();
     list.forEach(t => {
         const opt = document.createElement('option');
         opt.value = String(t.id);
@@ -10860,7 +11135,7 @@ function startAiSessionForCurrentMode(forceOverridePrivate = false, forceFresh =
     currentAiProposals = [];
 
     const historyContainer = document.getElementById('aiChatHistory');
-    if (historyContainer) historyContainer.innerHTML = '';
+    if (historyContainer) historyContainer.replaceChildren();
     const inputEl = document.getElementById('aiChatInput');
     if (inputEl) {
         inputEl.value = '';
@@ -11104,8 +11379,13 @@ function renderAiPrivacyDictionaryList() {
 // ---------- 7. 視窗滿版切換、關閉自動暫存與聊天訊息收發 ----------
 function toggleAiCoachFullscreen() {
     _isAiModalFullscreen = !_isAiModalFullscreen;
+    const modal = document.getElementById('aiCoachModal');
     const dialog = document.getElementById('aiCoachModalDialog');
     const btn = document.getElementById('aiFullscreenToggleBtn');
+    if (modal) {
+        modal.classList.toggle('max-w-4xl', !_isAiModalFullscreen);
+        modal.classList.toggle('max-w-[98vw]', _isAiModalFullscreen);
+    }
     if (dialog) {
         if (_isAiModalFullscreen) {
             dialog.classList.remove('max-w-4xl', 'h-[94vh]', 'sm:h-[90vh]', 'max-h-[960px]', 'rounded-3xl');
@@ -11127,7 +11407,7 @@ function closeAiCoachModal() {
         saveCurrentAiChatDraft({ silent: true, triggerCloudSync: true });
     }
     const modal = document.getElementById('aiCoachModal');
-    if (modal) modal.classList.add('hidden');
+    if (modal) closeNativeDialog(modal);
     hideAiProposalPanel();
     aiChatContext = [];
     aiDisplayMessages = [];
@@ -11272,7 +11552,7 @@ function pickBestGeminiModel(models) {
     if (!models || models.length === 0) return null;
     const chatModels = models.filter(isTextChatGeminiModel);
     const pool = chatModels.length > 0 ? chatModels : models;
-    const ranked = [...pool].sort((a, b) => scoreGeminiFallbackModel(b) - scoreGeminiFallbackModel(a));
+    const ranked = pool.toSorted((a, b) => scoreGeminiFallbackModel(b) - scoreGeminiFallbackModel(a));
     return ranked[0] || pool[0];
 }
 
@@ -11334,7 +11614,7 @@ function updateGeminiModelUI(models, selectedModel) {
     }
 
     if (selectEl && Array.isArray(models) && models.length > 0) {
-        selectEl.innerHTML = '';
+        selectEl.replaceChildren();
         models.forEach(m => {
             const opt = document.createElement('option');
             opt.value = m;
@@ -12840,7 +13120,7 @@ function renderCards(container) {
             const categoriesList = getOrderedCategories();
             const tabsContainer = document.getElementById('categoryTabs');
             if (tabsContainer) {
-                tabsContainer.innerHTML = '';
+                tabsContainer.replaceChildren();
 
 
                 const displayCategories = ['全部', ...categoriesList];
@@ -13331,7 +13611,7 @@ const card = document.createElement('div');
                                         </button>
                                     </div>
                                     <div class="flex flex-col gap-2">
-                                        <input type="text" id="step-text-${thought.id}" placeholder="+ 新增步驟內容..." class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white" onkeypress="if (event.key === 'Enter') addStep(${thought.id})">
+                                        <input type="text" id="step-text-${thought.id}" placeholder="+ 新增步驟內容..." class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white" onkeydown="if (event.key === 'Enter') { if (event.isComposing || event.keyCode === 229) return; event.preventDefault(); addStep(${thought.id}); }">
                                         
                                         <!-- 【v5.1.0 歸屬目標棒次選單】：選擇此步驟專屬服務之階段接力目標 -->
                                         <div class="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 bg-slate-100/60 dark:bg-slate-750/60 p-1.5 rounded-lg border border-slate-200/70 dark:border-slate-700">
@@ -13449,8 +13729,12 @@ const card = document.createElement('div');
 
             const thoughtInput = document.getElementById('thoughtInput');
             if (thoughtInput) {
-                thoughtInput.addEventListener('keypress', function (e) {
-                    if (e.key === 'Enter') addThought();
+                thoughtInput.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') {
+                        if (e.isComposing || e.keyCode === 229) return;
+                        e.preventDefault();
+                        addThought();
+                    }
                 });
             }
 
@@ -13502,7 +13786,7 @@ function render() {
 
     const container = document.getElementById('mainContentList');
     if (!container) return;
-    container.innerHTML = '';
+    container.replaceChildren();
     if (viewMode === 'overview') renderOverview(container);
     else if (viewMode === 'timeline') renderTimelineMatrix(container);
     else renderCards(container);
@@ -13516,6 +13800,8 @@ function registerLifeSchedulePWA() {
 }
 function bootstrapLifeScheduleApp() {
     initTheme();
+    initNativeDialogs();
+    ensureToastLiveRegion();
     registerLifeSchedulePWA();
     if (typeof updateE2eeSettingsUI === 'function') updateE2eeSettingsUI();
     if (typeof updateBiometricSettingsUI === 'function') updateBiometricSettingsUI();
@@ -13564,7 +13850,7 @@ function openMonthlyFinanceModal(mKey, e) {
     // 如果當月已有資料，載入深拷貝；若無，以預設範本初始化
     const existing = monthlyFinancials[currentEditingFinanceMonthKey];
     if (existing) {
-        currentEditingFinanceData = JSON.parse(JSON.stringify(existing));
+        currentEditingFinanceData = structuredClone(existing);
     } else {
         currentEditingFinanceData = {
             active: (financialTemplates.active || []).map(name => ({ name, amount: 0 })),
@@ -13594,13 +13880,13 @@ function openMonthlyFinanceModal(mKey, e) {
 
 
     const modal = document.getElementById('monthlyFinanceModal');
-    if (modal) modal.classList.remove('hidden');
+    if (modal) openNativeDialog(modal);
 }
 
 
 function closeMonthlyFinanceModal() {
     const modal = document.getElementById('monthlyFinanceModal');
-    if (modal) modal.classList.add('hidden');
+    if (modal) closeNativeDialog(modal);
     currentEditingFinanceMonthKey = null;
     currentEditingFinanceData = null;
 }
@@ -13711,9 +13997,9 @@ function copyPreviousMonthFinanceData() {
     if (typeof confirm !== 'undefined' && !confirm(`確定要將上月 (${prevKey}) 的各項金額與項目完整複製至本月 (${currentEditingFinanceMonthKey}) 嗎？`)) {
         return;
     }
-    currentEditingFinanceData.active = JSON.parse(JSON.stringify(prevData.active || []));
-    currentEditingFinanceData.passive = JSON.parse(JSON.stringify(prevData.passive || []));
-    currentEditingFinanceData.expenses = JSON.parse(JSON.stringify(prevData.expenses || []));
+    currentEditingFinanceData.active = structuredClone(prevData.active || []);
+    currentEditingFinanceData.passive = structuredClone(prevData.passive || []);
+    currentEditingFinanceData.expenses = structuredClone(prevData.expenses || []);
     if (prevData.reminderDay) currentEditingFinanceData.reminderDay = prevData.reminderDay;
     const rEl = document.getElementById('finModalReminderDay');
     if (rEl) rEl.value = currentEditingFinanceData.reminderDay;
@@ -13791,7 +14077,7 @@ window.addEventListener('resize', () => {
 
 
     <!-- 【v5.4.0 月度財務收支管理彈窗】 (Monthly Finance Management Modal) -->
-    <div id="monthlyFinanceModal" class="fixed inset-0 bg-slate-900/60 flex items-center justify-center p-3 sm:p-4 z-50 hidden max-h-[96vh] overflow-y-auto">
+    <dialog id="monthlyFinanceModal" class="ls-modal w-[calc(100vw-1.5rem)] sm:w-[calc(100vw-2rem)] max-w-2xl" closedby="any" aria-label="月度財務收支管理">
         <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4 animate-in fade-in zoom-in duration-200 flex flex-col max-h-[90vh]">
             <!-- 彈窗頁首 -->
             <div class="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-700 pb-3 shrink-0">
@@ -13902,7 +14188,7 @@ window.addEventListener('resize', () => {
                 </div>
             </div>
         </div>
-    </div>
+    </dialog>
 
 
     <!-- 輕量浮動通知容器 (Toast Container) -->
