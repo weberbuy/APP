@@ -1167,27 +1167,22 @@ function scoreGeminiFallbackModel(modelName) {
     const isLatestAlias = m.endsWith('-latest');
     const isPreview = /preview|exp/i.test(m);
 
-    // 分級權重（分數越高越優先作為備援）：
-    // 1. 標準穩定版主力模型 (2.5-flash / 2.5-pro / 3-flash / 3.1-pro / 2.0-flash) 優先
-    // 2. 預覽版標準 Flash / Pro 次之
-    // 3. flash-lite 與 -latest 滾動別名放最後墊底，僅在主力全壅塞時保底
-    let score = 50;
-    if (m === 'gemini-2.5-flash') score = 100;
-    else if (m === 'gemini-2.5-pro') score = 96;
-    else if (m === 'gemini-3-flash') score = 94;
-    else if (m === 'gemini-3.1-pro' || m === 'gemini-3-pro') score = 92;
-    else if (m === 'gemini-2.0-flash') score = 88;
-    else if (m.includes('2.5') && m.includes('flash') && !isLite) score = 84;
-    else if (m.includes('2.5') && m.includes('pro')) score = 82;
-    else if (m.includes('3') && m.includes('flash') && !isLite) score = 80;
-    else if (m.includes('3') && m.includes('pro')) score = 78;
-    else if (m.includes('2.0') && m.includes('flash') && !isLite) score = 74;
-    else if (m === 'gemini-flash-latest') score = 60;
-    else if (m === 'gemini-pro-latest') score = 58;
+    // 動態解析任意世代版本號 (如 3.8, 3.5, 3.1, 2.5)，自動跟進未來新模型
+    const verMatch = m.match(/gemini-(\d+(?:\.\d+)?)/);
+    const verNum = verMatch ? parseFloat(verMatch[1]) : 2.5;
 
-    if (isPreview) score -= 12;
-    if (isLite) score -= 45;
-    if (isLatestAlias && isLite) score -= 15;
+    let score = verNum * 20;
+    if (m.includes('flash') && !isLite) score += 16;
+    else if (m.includes('pro')) score += 13;
+    else if (isLite) score -= 28;
+
+    // 穩定版優先於預覽版；-latest 滾動別名略低於固定版，flash-lite-latest 墊底
+    if (!isPreview && !isLatestAlias) score += 8;
+    if (isPreview) score -= 6;
+    if (isLatestAlias) score -= (isLite ? 18 : 8);
+
+    // 已知退役世代大幅降權，僅在無其他選擇時留底
+    if (verNum <= 2.0) score -= 60;
     return score;
 }
 
@@ -1200,19 +1195,14 @@ function pickBestGeminiModel(models) {
 }
 
 function buildOrderedFallbackModels(primaryModel, cachedModels) {
-    // 內建高穩定度主力梯隊（標準 Flash / Pro 優先，lite 放最後墊底）
-    const builtInBackups = [
-        'gemini-2.5-flash',
-        'gemini-2.5-pro',
-        'gemini-3-flash',
-        'gemini-3.1-pro',
-        'gemini-2.0-flash',
-        'gemini-2.5-flash-lite'
-    ];
+    // 核心原則：若已有從 Google /models 探測到的真實可用清單，只從真實清單排備援，
+    // 絕不把未經驗證或已退役的硬寫死名稱插隊搶佔備援額度！
+    const validCached = Array.isArray(cachedModels) ? cachedModels.filter(isTextChatGeminiModel) : [];
+    const poolSet = new Set(validCached);
 
-    const poolSet = new Set(builtInBackups);
-    if (Array.isArray(cachedModels)) {
-        cachedModels.filter(isTextChatGeminiModel).forEach(m => poolSet.add(m));
+    if (poolSet.size === 0) {
+        // 僅在完全沒有快取清單時使用精簡兜底清單
+        ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-flash-latest'].forEach(m => poolSet.add(m));
     }
     if (primaryModel) poolSet.delete(primaryModel);
 
@@ -1359,34 +1349,36 @@ async function requestGeminiGenerateContent(contentsPayload, requestJsonMime = f
         }
     } catch (e) {}
 
-    if (!_geminiWorkingModel && cachedModels.length === 0) {
+    if (cachedModels.length === 0) {
         const detected = await detectAvailableGeminiModel(apiKey);
         if (detected) {
-            _geminiWorkingModel = detected.model;
+            if (!_geminiWorkingModel) _geminiWorkingModel = detected.model;
             _geminiWorkingVersion = detected.version;
             cachedModels = detected.allUsable;
             try {
-                localStorage.setItem('gemini_preferred_model', detected.model);
+                localStorage.setItem('gemini_preferred_model', _geminiWorkingModel);
                 localStorage.setItem('gemini_preferred_version', detected.version);
                 localStorage.setItem('gemini_cached_models', JSON.stringify(detected.allUsable));
             } catch (e) {}
         }
     }
 
-    const primaryModel = _geminiWorkingModel || cachedModels[0] || 'gemini-2.5-flash';
-    // 最多嘗試 6 個不同候選模型（首選 + 5 個高穩定度備援），避免尖峰壅塞卡死
-    const uniqueCandidates = buildOrderedFallbackModels(primaryModel, cachedModels).slice(0, 6);
+    const primaryModel = _geminiWorkingModel || cachedModels[0] || 'gemini-3.8-flash';
+    const allCandidates = buildOrderedFallbackModels(primaryModel, cachedModels);
     const versions = [_geminiWorkingVersion, 'v1beta', 'v1'].filter(Boolean);
     const uniqueVersions = [...new Set(versions)];
 
     let lastErrorMsg = '';
     let hadTransientSpike = false;
+    let transientTriedCount = 0;
+    const MAX_TRANSIENT_MODELS = 6;
 
-    for (let mIdx = 0; mIdx < uniqueCandidates.length; mIdx++) {
-        const model = uniqueCandidates[mIdx];
+    for (let mIdx = 0; mIdx < allCandidates.length; mIdx++) {
+        if (transientTriedCount >= MAX_TRANSIENT_MODELS) break;
+        const model = allCandidates[mIdx];
         const isPrimary = (mIdx === 0);
         if (!isPrimary && typeof onStatusUpdate === 'function') {
-            onStatusUpdate(`⚡ 主模型壅塞，自動切換備援模型 (${model}) 推演中...`);
+            onStatusUpdate(`⚡ 自動切換備援模型 (${model}) 推演中...`);
         }
 
         for (const ver of uniqueVersions) {
@@ -1438,6 +1430,19 @@ async function requestGeminiGenerateContent(contentsPayload, requestJsonMime = f
                     } else {
                         const err = await response.json().catch(() => ({}));
                         lastErrorMsg = err.error?.message || `HTTP ${response.status}`;
+                        const lowerErr = lastErrorMsg.toLowerCase();
+
+                        // 辨識已退役 / 不存在模型 (404 / 410 / no longer available / not found)：
+                        // 直接略過切換下一個模型，不佔用 503 壅塞備援額度
+                        if (response.status === 404 || response.status === 410 ||
+                            lowerErr.includes('not found') ||
+                            lowerErr.includes('no longer available') ||
+                            lowerErr.includes('deprecated')) {
+                            if (lowerErr.includes('no longer available')) {
+                                shouldSwitchModel = true;
+                            }
+                            break;
+                        }
 
                         // 若部分模型不支援特定 generationConfig 參數，自動降級為純 contents 重試一次
                         if (response.status === 400) {
@@ -1458,11 +1463,6 @@ async function requestGeminiGenerateContent(contentsPayload, requestJsonMime = f
                             }
                         }
 
-                        // 404 Not Found：嘗試下一個 API 版本或下一個模型
-                        if (response.status === 404 || lastErrorMsg.toLowerCase().includes('not found')) {
-                            break;
-                        }
-
                         // 503 High Demand / 429 Quota / 500 暫時壅塞：退避重試後自動切換備援模型
                         if (isTransientGeminiError(response.status, lastErrorMsg)) {
                             hadTransientSpike = true;
@@ -1473,6 +1473,7 @@ async function requestGeminiGenerateContent(contentsPayload, requestJsonMime = f
                                 await sleepMs(1200);
                                 continue;
                             }
+                            transientTriedCount++;
                             shouldSwitchModel = true;
                             break;
                         }
@@ -1494,7 +1495,7 @@ async function requestGeminiGenerateContent(contentsPayload, requestJsonMime = f
     if (hadTransientSpike) {
         return {
             ok: false,
-            error: `Google 伺服器目前多組模型皆處於尖峰高負載狀態（已自動重試並嘗試 ${uniqueCandidates.length} 組備援模型仍壅塞）。\n最後回應：${lastErrorMsg}\n\n💡 建議：點擊下方「🔄 立即重試」，或至「⚙️ 設定」改選較穩定的模型（如 gemini-2.5-flash）。`
+            error: `Google 伺服器目前多組可用模型皆處於尖峰高負載狀態（已自動重試並嘗試 ${transientTriedCount} 組真實可用模型仍壅塞）。\n最後回應：${lastErrorMsg}\n\n💡 建議：點擊下方「🔄 立即重試」，或至「⚙️ 設定」點擊「⚡ 檢測金鑰與可用模型」刷新最新模型清單。`
         };
     }
 
