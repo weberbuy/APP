@@ -449,7 +449,7 @@
             <div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <h1 class="text-2xl font-bold text-slate-900 tracking-tight">🧠 思緒卡片與目標拆解</h1>
-<span id="app-version" class="text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200 shadow-2xs">v6.5.2 (2026-12-01)</span>
+<span id="app-version" class="text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200 shadow-2xs">v6.5.3 (2026-12-01)</span>
                 </div>
                 <p class="text-xs text-slate-500 mt-1">100% 本地儲存 · 雙擊目標/步驟精密區分跳轉編輯</p>
             </div>
@@ -1412,7 +1412,7 @@
         </button>
     </div>
     <script>
-window.APP_VERSION = "v6.5.2 (2026-12-01)";
+window.APP_VERSION = "v6.5.3 (2026-12-01)";
 const _bootAppLockProtected = (function() {
     try {
         return localStorage.getItem('ls_applock_enabled') === 'true' && localStorage.getItem('ls_e2ee_enabled') === 'true';
@@ -3877,6 +3877,8 @@ function updateContainerWidth() {
             if (aiModal && !aiModal.dataset.lsDialogBound) {
                 aiModal.dataset.lsDialogBound = '1';
                 aiModal.addEventListener('close', () => {
+                    // 切換「並排側欄 ⇄ 彈窗」模式時會短暫呼叫 close() 再重開，不可清空對話
+                    if (aiModal.dataset.switchingLayout === '1') return;
                     if (typeof aiChatContext !== 'undefined' && Array.isArray(aiChatContext) && aiChatContext.length >= 2 && typeof closeAiCoachModal === 'function') {
                         closeAiCoachModal();
                     }
@@ -3930,7 +3932,7 @@ function updateContainerWidth() {
                 });
             }
 
-            // 3. Safari closedby="any" 降級方案：要求按下與放開皆在彈窗外，避免反白拖曳誤關
+            // 3. Safari closedby="any" 降級方案：要求按下與放開皆在彈窗外，避免反白拖曳誤關（並排側欄模式不觸發）
             if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
                 const isOutsideDialog = (e, dialog) => {
                     const r = dialog.getBoundingClientRect();
@@ -3938,8 +3940,12 @@ function updateContainerWidth() {
                 };
                 document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
                     let pressedOutside = false;
-                    dialog.addEventListener('pointerdown', (e) => { pressedOutside = isOutsideDialog(e, dialog); });
+                    dialog.addEventListener('pointerdown', (e) => {
+                        if (dialog.classList.contains('ls-ai-docked')) { pressedOutside = false; return; }
+                        pressedOutside = isOutsideDialog(e, dialog);
+                    });
                     dialog.addEventListener('pointerup', (e) => {
+                        if (dialog.classList.contains('ls-ai-docked')) return;
                         if (pressedOutside && isOutsideDialog(e, dialog)) dialog.close();
                     });
                 });

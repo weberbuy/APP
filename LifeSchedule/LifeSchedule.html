@@ -449,7 +449,7 @@
             <div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <h1 class="text-2xl font-bold text-slate-900 tracking-tight">🧠 思緒卡片與目標拆解</h1>
-<span id="app-version" class="text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200 shadow-2xs">v6.5.2 (2026-12-01)</span>
+<span id="app-version" class="text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200 shadow-2xs">v6.5.3 (2026-12-01)</span>
                 </div>
                 <p class="text-xs text-slate-500 mt-1">100% 本地儲存 · 雙擊目標/步驟精密區分跳轉編輯</p>
             </div>
@@ -1412,7 +1412,7 @@
         </button>
     </div>
     <script>
-window.APP_VERSION = "v6.5.2 (2026-12-01)";
+window.APP_VERSION = "v6.5.3 (2026-12-01)";
 const _bootAppLockProtected = (function() {
     try {
         return localStorage.getItem('ls_applock_enabled') === 'true' && localStorage.getItem('ls_e2ee_enabled') === 'true';
@@ -7076,6 +7076,8 @@ function updateContainerWidth() {
             if (aiModal && !aiModal.dataset.lsDialogBound) {
                 aiModal.dataset.lsDialogBound = '1';
                 aiModal.addEventListener('close', () => {
+                    // 切換「並排側欄 ⇄ 彈窗」模式時會短暫呼叫 close() 再重開，不可清空對話
+                    if (aiModal.dataset.switchingLayout === '1') return;
                     if (typeof aiChatContext !== 'undefined' && Array.isArray(aiChatContext) && aiChatContext.length >= 2 && typeof closeAiCoachModal === 'function') {
                         closeAiCoachModal();
                     }
@@ -7129,7 +7131,7 @@ function updateContainerWidth() {
                 });
             }
 
-            // 3. Safari closedby="any" 降級方案：要求按下與放開皆在彈窗外，避免反白拖曳誤關
+            // 3. Safari closedby="any" 降級方案：要求按下與放開皆在彈窗外，避免反白拖曳誤關（並排側欄模式不觸發）
             if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
                 const isOutsideDialog = (e, dialog) => {
                     const r = dialog.getBoundingClientRect();
@@ -7137,8 +7139,12 @@ function updateContainerWidth() {
                 };
                 document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
                     let pressedOutside = false;
-                    dialog.addEventListener('pointerdown', (e) => { pressedOutside = isOutsideDialog(e, dialog); });
+                    dialog.addEventListener('pointerdown', (e) => {
+                        if (dialog.classList.contains('ls-ai-docked')) { pressedOutside = false; return; }
+                        pressedOutside = isOutsideDialog(e, dialog);
+                    });
                     dialog.addEventListener('pointerup', (e) => {
+                        if (dialog.classList.contains('ls-ai-docked')) return;
                         if (pressedOutside && isOutsideDialog(e, dialog)) dialog.close();
                     });
                 });
@@ -11477,6 +11483,8 @@ function applyAiCoachLayoutClasses() {
         if (modal) {
             modal.classList.add('ls-ai-docked');
             modal.classList.remove('max-w-4xl', 'max-w-[98vw]');
+            // 關鍵防雷：移除 Light Dismiss，避免在左側點擊/拖拉 Forteller 表格時瀏覽器自動關掉右側 AI 側欄
+            if (typeof modal.setAttribute === 'function') modal.setAttribute('closedby', 'none');
         }
         if (dialog) {
             dialog.classList.remove('max-w-4xl', 'max-w-[98vw]', 'h-[94vh]', 'sm:h-[90vh]', 'h-[97vh]', 'max-h-[960px]', 'rounded-3xl', 'rounded-2xl');
@@ -11491,6 +11499,7 @@ function applyAiCoachLayoutClasses() {
             modal.classList.remove('ls-ai-docked');
             modal.classList.toggle('max-w-4xl', !_isAiModalFullscreen);
             modal.classList.toggle('max-w-[98vw]', _isAiModalFullscreen);
+            if (typeof modal.setAttribute === 'function') modal.setAttribute('closedby', 'any');
         }
         if (dialog) {
             dialog.classList.remove('h-full', 'rounded-none', 'border-y-0', 'border-r-0');
@@ -11531,9 +11540,12 @@ function openAiDialogWithCurrentLayout(forceDocked = null) {
     }
 
     const useDocked = Boolean(_isAiModalDocked && canUseAiSideDock());
-    // HTML <dialog> 若已開啟在另一種模式（modal vs non-modal），必須先 close() 再切換
+    // HTML <dialog> 若已開啟在另一種模式（modal vs non-modal），必須先 close() 再切換；
+    // 先標記 switchingLayout='1' 避免 close 事件誤清空當前對話上下文
     if (modal.open && typeof modal.close === 'function') {
+        if (modal.dataset) modal.dataset.switchingLayout = '1';
         modal.close();
+        if (modal.dataset) modal.dataset.switchingLayout = '';
     }
     applyAiCoachLayoutClasses();
 
@@ -12160,7 +12172,7 @@ function normalizeRawProposals(parsedObj) {
     ops.forEach((rawOp, idx) => {
         if (!rawOp || typeof rawOp !== 'object') return;
         const opType = String(rawOp.op || '').trim();
-        if (!['add_step', 'update_step', 'add_milestone', 'add_thought', 'update_thought'].includes(opType)) return;
+        if (!['add_step', 'update_step', 'delete_step', 'add_milestone', 'add_thought', 'update_thought', 'delete_thought'].includes(opType)) return;
 
         let targetThoughtId = rawOp.thoughtId ? Number(rawOp.thoughtId) : null;
         if (!targetThoughtId && currentAiMode !== 'global' && currentAiCoachThoughtId) {
@@ -12171,6 +12183,38 @@ function normalizeRawProposals(parsedObj) {
             : null;
 
         if (opType !== 'add_thought' && !targetThought) return;
+
+        if (opType === 'delete_step') {
+            const stepId = Number(rawOp.stepId);
+            const existingStep = (targetThought.steps || []).find(st => st.id === stepId);
+            if (!existingStep) return;
+            validOps.push({
+                uid: `prop_${idx}_${Date.now()}`,
+                checked: false, // 刪除屬高風險操作，預設不勾選，須由使用者手動打勾確認
+                op: 'delete_step',
+                thoughtId: targetThought.id,
+                thoughtLabel: targetThought.goal || targetThought.text,
+                stepId: existingStep.id,
+                oldText: existingStep.text || '',
+                oldDate: existingStep.stepDate || '',
+                reason: String(rawOp.reason || '移除冗餘或已不適用之步驟').trim()
+            });
+            return;
+        }
+
+        if (opType === 'delete_thought') {
+            validOps.push({
+                uid: `prop_${idx}_${Date.now()}`,
+                checked: false, // 刪除目標卡屬高風險操作，預設不勾選，須由使用者手動打勾確認
+                op: 'delete_thought',
+                thoughtId: targetThought.id,
+                thoughtLabel: targetThought.goal || targetThought.text,
+                category: targetThought.category || '💼 事業',
+                stepCount: Array.isArray(targetThought.steps) ? targetThought.steps.length : 0,
+                reason: String(rawOp.reason || '移除已取消、重複或不符當前優先級之目標卡片').trim()
+            });
+            return;
+        }
 
         if (opType === 'update_step') {
             const stepId = Number(rawOp.stepId);
@@ -12320,9 +12364,9 @@ JSON 格式規範如下：
   "summary": "一句話總結本次建議變更重點",
   "operations": [
     {
-      "op": "add_step | update_step | add_milestone | add_thought | update_thought",
+      "op": "add_step | update_step | delete_step | add_milestone | add_thought | update_thought | delete_thought",
       "thoughtId": 數字ID(對應上方出現過的目標卡片ID；若為 add_thought 則省略),
-      "stepId": 數字ID(僅 update_step 必填，對應上方出現過的 [stepId:XXX]),
+      "stepId": 數字ID(僅 update_step / delete_step 必填，對應上方出現過的 [stepId:XXX]),
       "category": "領域名稱(如 💼 事業、❤️ 健康，僅 add_thought 需要)",
       "text": "步驟內容 (add_step/update_step) 或 新卡片標題 (add_thought)",
       "goal": "最終目標名稱 (add_thought / update_thought 使用)",
@@ -12390,9 +12434,11 @@ function renderAiProposalPanel(summaryText = '') {
     const badgeMap = {
         add_step: { label: '➕ 新增步驟', cls: 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800' },
         update_step: { label: '✏️ 改寫既有步驟', cls: 'bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-800' },
+        delete_step: { label: '🗑️ 刪除既有步驟', cls: 'bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-950 dark:text-rose-300 dark:border-rose-800' },
         add_milestone: { label: '🏁 新增接力里程碑', cls: 'bg-purple-100 text-purple-800 border-purple-300 dark:bg-purple-950 dark:text-purple-300 dark:border-purple-800' },
         add_thought: { label: '🌟 新增長程目標卡', cls: 'bg-indigo-100 text-indigo-800 border-indigo-300 dark:bg-indigo-950 dark:text-indigo-300 dark:border-indigo-800' },
-        update_thought: { label: '📝 調整目標卡定義', cls: 'bg-sky-100 text-sky-800 border-sky-300 dark:bg-sky-950 dark:text-sky-300 dark:border-sky-800' }
+        update_thought: { label: '📝 調整目標卡定義', cls: 'bg-sky-100 text-sky-800 border-sky-300 dark:bg-sky-950 dark:text-sky-300 dark:border-sky-800' },
+        delete_thought: { label: '🗑️ 刪除整張目標卡', cls: 'bg-rose-600 text-white border-rose-700' }
     };
 
     listEl.innerHTML = currentAiProposals.map((item, idx) => {
@@ -12403,6 +12449,40 @@ function renderAiProposalPanel(summaryText = '') {
         const conflictHtml = slotConflict
             ? `<div class="text-[11px] font-bold text-rose-600 dark:text-rose-400">⚠️ 注意：${escapeHtml(item.stepDate)} [${escapeHtml(item.stepTimeSlot)}] 為已鎖定不可排程時段，建議改期或留空日期。</div>`
             : '';
+
+        if (item.op === 'delete_step') {
+            return `
+                <div class="p-3 rounded-2xl border border-rose-300 dark:border-rose-800 bg-rose-50/60 dark:bg-rose-950/35 space-y-2">
+                    <label class="flex items-center gap-2 cursor-pointer select-none flex-wrap">
+                        <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="onToggleProposalCheck(${idx}, this.checked)" class="w-4 h-4 accent-rose-600 rounded cursor-pointer">
+                        <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md border ${b.cls}">${b.label}</span>
+                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate max-w-[220px]">🎯 ${escapeHtml(item.thoughtLabel || '')}</span>
+                    </label>
+                    <div class="text-xs font-bold text-rose-900 dark:text-rose-200 bg-white/80 dark:bg-slate-800 px-2.5 py-1.5 rounded-lg border border-rose-200 dark:border-rose-800/70 line-through">
+                        ${escapeHtml(item.oldText)} ${item.oldDate ? '(' + escapeHtml(item.oldDate) + ')' : ''}
+                    </div>
+                    ${item.reason ? `<div class="text-[11px] text-rose-700 dark:text-rose-300">💡 建議刪除理由：${escapeHtml(item.reason)}</div>` : ''}
+                    <div class="text-[10px] font-bold text-rose-600 dark:text-rose-400">⚠️ 防誤刪保護：刪除提案預設不勾選，請確認後手動打勾才會移除（套用後仍可一鍵復原）。</div>
+                </div>
+            `;
+        }
+
+        if (item.op === 'delete_thought') {
+            return `
+                <div class="p-3 rounded-2xl border-2 border-rose-400 dark:border-rose-700 bg-rose-50/80 dark:bg-rose-950/50 space-y-2">
+                    <label class="flex items-center gap-2 cursor-pointer select-none flex-wrap">
+                        <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="onToggleProposalCheck(${idx}, this.checked)" class="w-4 h-4 accent-rose-600 rounded cursor-pointer">
+                        <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md border ${b.cls}">${b.label}</span>
+                        <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300">[${escapeHtml(item.category || '')}]</span>
+                    </label>
+                    <div class="text-xs font-extrabold text-rose-950 dark:text-rose-200 bg-white/85 dark:bg-slate-800 px-2.5 py-2 rounded-lg border border-rose-200 dark:border-rose-800 line-through">
+                        🎯 ${escapeHtml(item.thoughtLabel || '')}（內含 ${Number(item.stepCount || 0)} 個步驟）
+                    </div>
+                    ${item.reason ? `<div class="text-[11px] text-rose-800 dark:text-rose-300">💡 建議刪除理由：${escapeHtml(item.reason)}</div>` : ''}
+                    <div class="text-[10px] font-bold text-rose-600 dark:text-rose-400">⚠️ 高風險刪除：預設不勾選，請手動打勾確認移除整張卡片（套用後仍可透過「↩️ 復原修改」救回）。</div>
+                </div>
+            `;
+        }
 
         if (item.op === 'add_step' || item.op === 'update_step') {
             return `
@@ -12556,6 +12636,30 @@ function applySelectedAiProposals() {
     let focusJumpThoughtId = currentAiCoachThoughtId;
 
     selected.forEach(item => {
+        if (item.op === 'delete_step') {
+            const t = thoughts.find(x => x.id === item.thoughtId);
+            if (!t || !Array.isArray(t.steps)) return;
+            const beforeLen = t.steps.length;
+            t.steps = t.steps.filter(st => st.id !== item.stepId);
+            if (t.steps.length < beforeLen) {
+                focusJumpThoughtId = t.id;
+                appliedCount++;
+            }
+            return;
+        }
+
+        if (item.op === 'delete_thought') {
+            const beforeLen = thoughts.length;
+            thoughts = thoughts.filter(x => x.id !== item.thoughtId);
+            if (thoughts.length < beforeLen) {
+                if (currentAiCoachThoughtId === item.thoughtId) {
+                    currentAiCoachThoughtId = thoughts[0] ? thoughts[0].id : null;
+                }
+                appliedCount++;
+            }
+            return;
+        }
+
         if (item.op === 'add_step') {
             const t = thoughts.find(x => x.id === item.thoughtId);
             if (!t || !String(item.text || '').trim()) return;
