@@ -27,6 +27,15 @@ let currentAiProposals = [];
 let _lastAiMutationSnapshot = null; // { createdAt, summary, count, thoughtsJson }
 let _aiEntityIdSeed = 0;
 let _isAiModalFullscreen = false;
+let _isAiModalDocked = (function() {
+    try { return localStorage.getItem('ls_ai_dock_mode') === 'true'; } catch (e) { return false; }
+})();
+let _aiDockWidthPx = (function() {
+    try {
+        const v = parseInt(localStorage.getItem('ls_ai_dock_width') || '460', 10);
+        return (Number.isFinite(v) && v >= 360 && v <= 760) ? v : 460;
+    } catch (e) { return 460; }
+})();
 
 let aiPrivacyConfig = {
     autoMaskPii: true,
@@ -579,11 +588,11 @@ function ensureGeminiApiKeyOrPrompt() {
     return geminiKey.trim();
 }
 
-function openAiCoachModal(thoughtId, preferredMode = 'diagnose') {
+function openAiCoachModal(thoughtId, preferredMode = 'diagnose', forceDocked = null) {
     if (!ensureGeminiApiKeyOrPrompt()) return;
     const t = Array.isArray(thoughts) ? thoughts.find(x => x.id === thoughtId) : null;
     if (!t && preferredMode !== 'global') {
-        openGlobalAiPartnerModal();
+        openGlobalAiPartnerModal(false, forceDocked);
         return;
     }
 
@@ -591,8 +600,7 @@ function openAiCoachModal(thoughtId, preferredMode = 'diagnose') {
     currentAiMode = preferredMode || 'diagnose';
     hideAiProposalPanel();
 
-    const modal = document.getElementById('aiCoachModal');
-    if (modal) openNativeDialog(modal);
+    openAiDialogWithCurrentLayout(forceDocked);
 
     populateAiTargetSelect();
     refreshAiModeTabsUI();
@@ -601,7 +609,7 @@ function openAiCoachModal(thoughtId, preferredMode = 'diagnose') {
     startAiSessionForCurrentMode(false);
 }
 
-function openGlobalAiPartnerModal(openPrivacyDrawer = false) {
+function openGlobalAiPartnerModal(openPrivacyDrawer = false, forceDocked = null) {
     if (!openPrivacyDrawer && !ensureGeminiApiKeyOrPrompt()) return;
     if (!currentAiCoachThoughtId && Array.isArray(thoughts) && thoughts.length > 0) {
         const firstPublic = thoughts.find(x => !x.goalDone && !isThoughtEffectivelyAiPrivate(x)) || thoughts[0];
@@ -610,8 +618,7 @@ function openGlobalAiPartnerModal(openPrivacyDrawer = false) {
     currentAiMode = 'global';
     hideAiProposalPanel();
 
-    const modal = document.getElementById('aiCoachModal');
-    if (modal) openNativeDialog(modal);
+    openAiDialogWithCurrentLayout(forceDocked);
 
     populateAiTargetSelect();
     refreshAiModeTabsUI();
@@ -1027,29 +1034,147 @@ function renderAiPrivacyDictionaryList() {
     `).join('');
 }
 
-// ---------- 7. 視窗滿版切換、關閉自動暫存與聊天訊息收發 ----------
-function toggleAiCoachFullscreen() {
-    _isAiModalFullscreen = !_isAiModalFullscreen;
+// ---------- 7. 視窗並排側欄 (Side Dock)、滿版切換、關閉自動暫存與聊天訊息收發 ----------
+function canUseAiSideDock() {
+    return typeof window !== 'undefined' && (window.innerWidth === undefined || window.innerWidth >= 1024);
+}
+
+function applyAiDockWidthCss(px) {
+    const clamped = Math.max(360, Math.min(760, Math.round(Number(px) || 460)));
+    _aiDockWidthPx = clamped;
+    if (typeof document !== 'undefined' && document.documentElement && document.documentElement.style && document.documentElement.style.setProperty) {
+        document.documentElement.style.setProperty('--ls-ai-dock-width', `${clamped}px`);
+    }
+}
+
+function applyAiCoachLayoutClasses() {
     const modal = document.getElementById('aiCoachModal');
     const dialog = document.getElementById('aiCoachModalDialog');
-    const btn = document.getElementById('aiFullscreenToggleBtn');
-    if (modal) {
-        modal.classList.toggle('max-w-4xl', !_isAiModalFullscreen);
-        modal.classList.toggle('max-w-[98vw]', _isAiModalFullscreen);
-    }
-    if (dialog) {
-        if (_isAiModalFullscreen) {
-            dialog.classList.remove('max-w-4xl', 'h-[94vh]', 'sm:h-[90vh]', 'max-h-[960px]', 'rounded-3xl');
-            dialog.classList.add('max-w-[98vw]', 'h-[97vh]', 'max-h-none', 'rounded-2xl');
-        } else {
-            dialog.classList.remove('max-w-[98vw]', 'h-[97vh]', 'max-h-none', 'rounded-2xl');
-            dialog.classList.add('max-w-4xl', 'h-[94vh]', 'sm:h-[90vh]', 'max-h-[960px]', 'rounded-3xl');
+    const fsBtn = document.getElementById('aiFullscreenToggleBtn');
+    const dockBtn = document.getElementById('aiDockToggleBtn');
+    const handle = document.getElementById('aiDockResizeHandle');
+    const isDockedActive = Boolean(_isAiModalDocked && canUseAiSideDock());
+
+    if (isDockedActive) {
+        applyAiDockWidthCss(_aiDockWidthPx);
+        if (modal) {
+            modal.classList.add('ls-ai-docked');
+            modal.classList.remove('max-w-4xl', 'max-w-[98vw]');
+        }
+        if (dialog) {
+            dialog.classList.remove('max-w-4xl', 'max-w-[98vw]', 'h-[94vh]', 'sm:h-[90vh]', 'h-[97vh]', 'max-h-[960px]', 'rounded-3xl', 'rounded-2xl');
+            dialog.classList.add('h-full', 'max-h-none', 'rounded-none', 'border-y-0', 'border-r-0');
+        }
+        if (handle) handle.classList.remove('hidden');
+        if (document.body && document.body.classList) {
+            document.body.classList.add('ls-ai-docked-active');
+        }
+    } else {
+        if (modal) {
+            modal.classList.remove('ls-ai-docked');
+            modal.classList.toggle('max-w-4xl', !_isAiModalFullscreen);
+            modal.classList.toggle('max-w-[98vw]', _isAiModalFullscreen);
+        }
+        if (dialog) {
+            dialog.classList.remove('h-full', 'rounded-none', 'border-y-0', 'border-r-0');
+            if (_isAiModalFullscreen) {
+                dialog.classList.remove('max-w-4xl', 'h-[94vh]', 'sm:h-[90vh]', 'max-h-[960px]', 'rounded-3xl');
+                dialog.classList.add('max-w-[98vw]', 'h-[97vh]', 'max-h-none', 'rounded-2xl');
+            } else {
+                dialog.classList.remove('max-w-[98vw]', 'h-[97vh]', 'max-h-none', 'rounded-2xl');
+                dialog.classList.add('max-w-4xl', 'h-[94vh]', 'sm:h-[90vh]', 'max-h-[960px]', 'rounded-3xl');
+            }
+        }
+        if (handle) handle.classList.add('hidden');
+        if (document.body && document.body.classList) {
+            document.body.classList.remove('ls-ai-docked-active');
         }
     }
-    if (btn) {
-        btn.textContent = _isAiModalFullscreen ? '🗗 縮回' : '⛶ 滿版';
-        btn.title = _isAiModalFullscreen ? '恢復標準大視窗尺寸' : '切換全螢幕寬闊閱讀模式';
+
+    if (dockBtn) {
+        dockBtn.textContent = isDockedActive ? '🪟 彈窗' : '📐 並排';
+        dockBtn.title = isDockedActive ? '切回置中大彈窗模式' : '停靠在螢幕右側並排顯示，方便同時拉動左側 Forteller 與目標畫面';
     }
+    if (fsBtn) {
+        fsBtn.textContent = (_isAiModalFullscreen && !isDockedActive) ? '🗗 縮回' : '⛶ 滿版';
+        fsBtn.title = (_isAiModalFullscreen && !isDockedActive) ? '恢復標準大視窗尺寸' : '切換全螢幕寬闊閱讀模式';
+    }
+}
+
+function openAiDialogWithCurrentLayout(forceDocked = null) {
+    const modal = document.getElementById('aiCoachModal');
+    if (!modal) return;
+    if (forceDocked === true && canUseAiSideDock()) {
+        _isAiModalDocked = true;
+        _isAiModalFullscreen = false;
+        try { localStorage.setItem('ls_ai_dock_mode', 'true'); } catch (e) {}
+    } else if (forceDocked === false) {
+        _isAiModalDocked = false;
+        try { localStorage.setItem('ls_ai_dock_mode', 'false'); } catch (e) {}
+    }
+
+    const useDocked = Boolean(_isAiModalDocked && canUseAiSideDock());
+    // HTML <dialog> 若已開啟在另一種模式（modal vs non-modal），必須先 close() 再切換
+    if (modal.open && typeof modal.close === 'function') {
+        modal.close();
+    }
+    applyAiCoachLayoutClasses();
+
+    if (useDocked) {
+        if (typeof modal.show === 'function') {
+            modal.show();
+        } else {
+            modal.classList.remove('hidden');
+        }
+    } else {
+        openNativeDialog(modal);
+    }
+}
+
+function toggleAiCoachDockMode() {
+    if (!canUseAiSideDock()) {
+        if (typeof showToast === 'function') showToast('📐 並排側欄模式需於電腦寬螢幕 (≥1024px) 使用。', 'info');
+        return;
+    }
+    _isAiModalDocked = !_isAiModalDocked;
+    if (_isAiModalDocked) _isAiModalFullscreen = false;
+    try { localStorage.setItem('ls_ai_dock_mode', String(_isAiModalDocked)); } catch (e) {}
+    openAiDialogWithCurrentLayout(_isAiModalDocked);
+    if (_isAiModalDocked && typeof showToast === 'function') {
+        showToast('📐 已切換右側並排側欄！現在可自由滾動、拖拉左側 Forteller 並同步對話（側欄左緣可拖曳調寬）。', 'info');
+    }
+}
+
+function startAiDockResize(evt) {
+    if (!evt || !_isAiModalDocked || !canUseAiSideDock()) return;
+    evt.preventDefault();
+    const handle = document.getElementById('aiDockResizeHandle');
+    if (handle) handle.classList.add('is-resizing');
+
+    const onMove = (moveEvt) => {
+        const newWidth = window.innerWidth - moveEvt.clientX;
+        applyAiDockWidthCss(newWidth);
+    };
+    const onUp = () => {
+        if (handle) handle.classList.remove('is-resizing');
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onUp);
+        try { localStorage.setItem('ls_ai_dock_width', String(_aiDockWidthPx)); } catch (e) {}
+    };
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+}
+
+function toggleAiCoachFullscreen() {
+    if (_isAiModalDocked) {
+        _isAiModalDocked = false;
+        _isAiModalFullscreen = true;
+        try { localStorage.setItem('ls_ai_dock_mode', 'false'); } catch (e) {}
+        openAiDialogWithCurrentLayout(false);
+        return;
+    }
+    _isAiModalFullscreen = !_isAiModalFullscreen;
+    applyAiCoachLayoutClasses();
 }
 
 function closeAiCoachModal() {
@@ -1058,7 +1183,13 @@ function closeAiCoachModal() {
         saveCurrentAiChatDraft({ silent: true, triggerCloudSync: true });
     }
     const modal = document.getElementById('aiCoachModal');
-    if (modal) closeNativeDialog(modal);
+    if (modal) {
+        modal.classList.remove('ls-ai-docked');
+        closeNativeDialog(modal);
+    }
+    if (document.body && document.body.classList) {
+        document.body.classList.remove('ls-ai-docked-active');
+    }
     hideAiProposalPanel();
     aiChatContext = [];
     aiDisplayMessages = [];
@@ -2155,12 +2286,19 @@ function applySelectedAiProposals() {
 
     saveData();
     updateAiUndoButtonsUI();
-    closeAiCoachModal();
     render();
+    if (_isAiModalDocked && canUseAiSideDock()) {
+        // 並排側欄模式：套用後不關窗，讓左側 Forteller 與看板即時更新，方便繼續討論
+        hideAiProposalPanel();
+        appendSystemProtectionBanner(`✅ 已將 ${appliedCount} 項修改即時套用至左側畫面！（如需退回可點擊右上角「↩️ 復原修改」）`);
+        saveCurrentAiChatDraft({ silent: true, triggerCloudSync: true });
+    } else {
+        closeAiCoachModal();
+    }
     if (typeof showToast === 'function') {
         showToast(`⚡ 已成功套用 ${appliedCount} 項 AI 戰略修改！（如需退回可點擊頂部「↩️ 復原 AI 修改」）`, 'success');
     }
-    if (focusJumpThoughtId && currentAiMode !== 'global' && typeof jumpToGoalCard === 'function') {
+    if (focusJumpThoughtId && currentAiMode !== 'global' && !_isAiModalDocked && typeof jumpToGoalCard === 'function') {
         setTimeout(() => jumpToGoalCard(focusJumpThoughtId), 280);
     }
 }
@@ -2238,6 +2376,8 @@ window.createAiSanitizerSession = createAiSanitizerSession;
 window.isThoughtEffectivelyAiPrivate = isThoughtEffectivelyAiPrivate;
 window.retryLastGeminiCall = retryLastGeminiCall;
 window.toggleAiCoachFullscreen = toggleAiCoachFullscreen;
+window.toggleAiCoachDockMode = toggleAiCoachDockMode;
+window.startAiDockResize = startAiDockResize;
 window.saveCurrentAiChatDraft = saveCurrentAiChatDraft;
 window.clearCurrentAiChatDraftAndRestart = clearCurrentAiChatDraftAndRestart;
 window.getAiChatDraftsForVault = getAiChatDraftsForVault;

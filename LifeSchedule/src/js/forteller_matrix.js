@@ -757,7 +757,7 @@
 
 
             return `
-                <div class="${isFullscreen ? 'fixed inset-0 z-50 bg-slate-50 dark:bg-slate-950 p-2 flex flex-col gap-1.5 overflow-hidden' : 'space-y-2'} text-slate-800 dark:text-slate-100">
+                <div class="${isFullscreen ? 'ls-forteller-fullscreen-shell fixed inset-0 z-50 bg-slate-50 dark:bg-slate-950 p-2 flex flex-col gap-1.5 overflow-hidden' : 'space-y-2'} text-slate-800 dark:text-slate-100">
                     <!-- 【v6.3.0 極簡單行工具列】：收折非高頻設定，最大化表格可視面積 -->
                     <div class="shrink-0 bg-white dark:bg-slate-800 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-2xs space-y-2">
                         <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -782,8 +782,12 @@
                                 </div>
                             </div>
 
-                            <!-- 右側：密度切換、篩選與設定抽屜、圖例彈窗、一鍵滿版 -->
+                            <!-- 右側：並排問 AI、密度切換、篩選與設定抽屜、圖例彈窗、一鍵滿版 -->
                             <div class="flex items-center gap-1.5 flex-wrap text-xs">
+                                <button type="button" onclick="openGlobalAiPartnerModal(false, true)" class="hidden lg:inline-flex px-2.5 py-1 rounded-lg border border-indigo-500 bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition-all cursor-pointer items-center gap-1 shadow-2xs" title="在螢幕右側並排開啟 AI 戰略夥伴，同時自由拖拉左側 Forteller 畫面">
+                                    <span>🤖</span>
+                                    <span>並排問 AI</span>
+                                </button>
                                 <button type="button" onclick="toggleFortellerCompactMode()" class="px-2 py-1 rounded-lg border font-bold transition-all cursor-pointer flex items-center gap-1 ${isCompact ? 'bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-200 border-teal-300 dark:border-teal-700' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50'}" title="切換緊湊 / 標準顯示密度（緊湊模式會精簡內距、棒次標記與表頭財務條）">
                                     <span>${isCompact ? '🗜️ 緊湊' : '📐 標準'}</span>
                                 </button>

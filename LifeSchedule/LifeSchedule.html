@@ -66,6 +66,60 @@
             backdrop-filter: blur(4px);
         }
 
+        /* 【v6.5.2 AI 戰略夥伴右側並排側欄模式 (Side Dock)】：支援大螢幕邊拖拉 Forteller 邊與 AI 對話 */
+        :root {
+            --ls-ai-dock-width: 460px;
+        }
+        dialog.ls-modal.ls-ai-docked {
+            position: fixed !important;
+            top: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            left: auto !important;
+            margin: 0 !important;
+            width: var(--ls-ai-dock-width) !important;
+            max-width: 92vw !important;
+            height: 100dvh !important;
+            max-height: 100dvh !important;
+            z-index: 60 !important;
+        }
+        dialog.ls-modal.ls-ai-docked::backdrop {
+            display: none !important;
+            background: transparent !important;
+            pointer-events: none !important;
+        }
+        @media (min-width: 1024px) {
+            body.ls-ai-docked-active {
+                padding-right: var(--ls-ai-dock-width) !important;
+            }
+            body.ls-ai-docked-active .ls-forteller-fullscreen-shell {
+                right: var(--ls-ai-dock-width) !important;
+            }
+            body.ls-ai-docked-active #floatingActionGroup {
+                right: calc(var(--ls-ai-dock-width) + 1.5rem) !important;
+            }
+        }
+        #aiDockResizeHandle {
+            position: absolute;
+            top: 0;
+            left: -4px;
+            width: 8px;
+            height: 100%;
+            cursor: col-resize;
+            z-index: 65;
+        }
+        #aiDockResizeHandle:hover::after,
+        #aiDockResizeHandle.is-resizing::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 3px;
+            width: 3px;
+            height: 100%;
+            background: #6366f1;
+            border-radius: 9999px;
+        }
+
         /* Top-Layer Toast Popover (persistent-toast-notifications) */
         #lsToastContainer[popover] {
             inset: auto;
@@ -395,7 +449,7 @@
             <div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <h1 class="text-2xl font-bold text-slate-900 tracking-tight">🧠 思緒卡片與目標拆解</h1>
-<span id="app-version" class="text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200 shadow-2xs">v6.5.1 (2026-11-30)</span>
+<span id="app-version" class="text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200 shadow-2xs">v6.5.2 (2026-12-01)</span>
                 </div>
                 <p class="text-xs text-slate-500 mt-1">100% 本地儲存 · 雙擊目標/步驟精密區分跳轉編輯</p>
             </div>
@@ -1215,9 +1269,10 @@
         <!-- 主顯示區塊 -->
 
 
-        <!-- 🤖 【v6.4.2 整合升級】：AI 戰略夥伴 & 第一性原理思維教練彈窗（大視窗閱讀 + 滿版切換 + 跨裝置對話暫存） -->
+        <!-- 🤖 【v6.5.2 整合升級】：AI 戰略夥伴 & 第一性原理思維教練（支援大螢幕右側並排邊看 Forteller 邊對話 + 滿版切換 + 跨裝置對話暫存） -->
         <dialog id="aiCoachModal" class="ls-modal w-[calc(100vw-1rem)] sm:w-[calc(100vw-2rem)] max-w-4xl" closedby="any" aria-labelledby="aiCoachModalMainTitle">
-            <div id="aiCoachModalDialog" class="bg-white dark:bg-slate-800 rounded-3xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col h-[94vh] sm:h-[90vh] max-h-[960px] transition-all duration-200" onclick="event.stopPropagation()">
+            <div id="aiCoachModalDialog" class="relative bg-white dark:bg-slate-800 rounded-3xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col h-[94vh] sm:h-[90vh] max-h-[960px] transition-all duration-200" onclick="event.stopPropagation()">
+                <div id="aiDockResizeHandle" class="hidden" onmousedown="startAiDockResize(event)" title="按住左右拖曳調整 AI 側欄寬度"></div>
                 <!-- 標題列 -->
                 <div class="flex items-start justify-between gap-2 border-b border-slate-100 dark:border-slate-700 pb-2.5 shrink-0 flex-wrap">
                     <div class="flex items-center gap-2.5 min-w-0 flex-1">
@@ -1231,6 +1286,7 @@
                         <button type="button" id="modalAiUndoBtn" onclick="undoLastAiMutation()" class="hidden text-[11px] font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 px-2.5 py-1 rounded-lg border border-amber-300 cursor-pointer transition-colors" title="退回上一次套用的 AI 修改">↩️ 復原修改</button>
                         <button type="button" onclick="saveCurrentAiChatDraft({ silent: false, triggerCloudSync: true })" class="text-[11px] font-bold bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/70 text-emerald-800 dark:text-emerald-300 px-2.5 py-1 rounded-lg border border-emerald-200 dark:border-emerald-800 cursor-pointer transition-colors" title="立即暫存目前對話並同步雲端，方便回來或換裝置接著談">💾 暫存</button>
                         <button type="button" onclick="clearCurrentAiChatDraftAndRestart()" class="text-[11px] font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-600 cursor-pointer transition-colors" title="清空目前暫存並以最新卡片狀態重新盤點">🆕 重來</button>
+                        <button type="button" id="aiDockToggleBtn" onclick="toggleAiCoachDockMode()" class="hidden lg:inline-flex items-center gap-1 text-[11px] font-bold bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/60 dark:hover:bg-teal-900/70 text-teal-800 dark:text-teal-300 px-2.5 py-1 rounded-lg border border-teal-200 dark:border-teal-800 cursor-pointer transition-colors" title="停靠在螢幕右側並排顯示，方便同時拉動左側 Forteller 與目標畫面">📐 並排</button>
                         <button type="button" id="aiFullscreenToggleBtn" onclick="toggleAiCoachFullscreen()" class="text-[11px] font-bold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/70 text-indigo-700 dark:text-indigo-300 px-2.5 py-1 rounded-lg border border-indigo-200 dark:border-indigo-800 cursor-pointer transition-colors" title="切換全螢幕寬闊閱讀模式">⛶ 滿版</button>
                         <button type="button" onclick="closeAiCoachModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-lg px-1.5 py-0.5 cursor-pointer" title="關閉並自動暫存對話">✕</button>
                     </div>
@@ -1356,7 +1412,7 @@
         </button>
     </div>
     <script>
-window.APP_VERSION = "v6.5.1 (2026-11-30)";
+window.APP_VERSION = "v6.5.2 (2026-12-01)";
 const _bootAppLockProtected = (function() {
     try {
         return localStorage.getItem('ls_applock_enabled') === 'true' && localStorage.getItem('ls_e2ee_enabled') === 'true';
@@ -9582,7 +9638,7 @@ function renderTimelineMatrix(container) {
 
 
             return `
-                <div class="${isFullscreen ? 'fixed inset-0 z-50 bg-slate-50 dark:bg-slate-950 p-2 flex flex-col gap-1.5 overflow-hidden' : 'space-y-2'} text-slate-800 dark:text-slate-100">
+                <div class="${isFullscreen ? 'ls-forteller-fullscreen-shell fixed inset-0 z-50 bg-slate-50 dark:bg-slate-950 p-2 flex flex-col gap-1.5 overflow-hidden' : 'space-y-2'} text-slate-800 dark:text-slate-100">
                     <!-- 【v6.3.0 極簡單行工具列】：收折非高頻設定，最大化表格可視面積 -->
                     <div class="shrink-0 bg-white dark:bg-slate-800 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-2xs space-y-2">
                         <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -9607,8 +9663,12 @@ function renderTimelineMatrix(container) {
                                 </div>
                             </div>
 
-                            <!-- 右側：密度切換、篩選與設定抽屜、圖例彈窗、一鍵滿版 -->
+                            <!-- 右側：並排問 AI、密度切換、篩選與設定抽屜、圖例彈窗、一鍵滿版 -->
                             <div class="flex items-center gap-1.5 flex-wrap text-xs">
+                                <button type="button" onclick="openGlobalAiPartnerModal(false, true)" class="hidden lg:inline-flex px-2.5 py-1 rounded-lg border border-indigo-500 bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition-all cursor-pointer items-center gap-1 shadow-2xs" title="在螢幕右側並排開啟 AI 戰略夥伴，同時自由拖拉左側 Forteller 畫面">
+                                    <span>🤖</span>
+                                    <span>並排問 AI</span>
+                                </button>
                                 <button type="button" onclick="toggleFortellerCompactMode()" class="px-2 py-1 rounded-lg border font-bold transition-all cursor-pointer flex items-center gap-1 ${isCompact ? 'bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-200 border-teal-300 dark:border-teal-700' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50'}" title="切換緊湊 / 標準顯示密度（緊湊模式會精簡內距、棒次標記與表頭財務條）">
                                     <span>${isCompact ? '🗜️ 緊湊' : '📐 標準'}</span>
                                 </button>
@@ -10384,6 +10444,15 @@ let currentAiProposals = [];
 let _lastAiMutationSnapshot = null; // { createdAt, summary, count, thoughtsJson }
 let _aiEntityIdSeed = 0;
 let _isAiModalFullscreen = false;
+let _isAiModalDocked = (function() {
+    try { return localStorage.getItem('ls_ai_dock_mode') === 'true'; } catch (e) { return false; }
+})();
+let _aiDockWidthPx = (function() {
+    try {
+        const v = parseInt(localStorage.getItem('ls_ai_dock_width') || '460', 10);
+        return (Number.isFinite(v) && v >= 360 && v <= 760) ? v : 460;
+    } catch (e) { return 460; }
+})();
 
 let aiPrivacyConfig = {
     autoMaskPii: true,
@@ -10936,11 +11005,11 @@ function ensureGeminiApiKeyOrPrompt() {
     return geminiKey.trim();
 }
 
-function openAiCoachModal(thoughtId, preferredMode = 'diagnose') {
+function openAiCoachModal(thoughtId, preferredMode = 'diagnose', forceDocked = null) {
     if (!ensureGeminiApiKeyOrPrompt()) return;
     const t = Array.isArray(thoughts) ? thoughts.find(x => x.id === thoughtId) : null;
     if (!t && preferredMode !== 'global') {
-        openGlobalAiPartnerModal();
+        openGlobalAiPartnerModal(false, forceDocked);
         return;
     }
 
@@ -10948,8 +11017,7 @@ function openAiCoachModal(thoughtId, preferredMode = 'diagnose') {
     currentAiMode = preferredMode || 'diagnose';
     hideAiProposalPanel();
 
-    const modal = document.getElementById('aiCoachModal');
-    if (modal) openNativeDialog(modal);
+    openAiDialogWithCurrentLayout(forceDocked);
 
     populateAiTargetSelect();
     refreshAiModeTabsUI();
@@ -10958,7 +11026,7 @@ function openAiCoachModal(thoughtId, preferredMode = 'diagnose') {
     startAiSessionForCurrentMode(false);
 }
 
-function openGlobalAiPartnerModal(openPrivacyDrawer = false) {
+function openGlobalAiPartnerModal(openPrivacyDrawer = false, forceDocked = null) {
     if (!openPrivacyDrawer && !ensureGeminiApiKeyOrPrompt()) return;
     if (!currentAiCoachThoughtId && Array.isArray(thoughts) && thoughts.length > 0) {
         const firstPublic = thoughts.find(x => !x.goalDone && !isThoughtEffectivelyAiPrivate(x)) || thoughts[0];
@@ -10967,8 +11035,7 @@ function openGlobalAiPartnerModal(openPrivacyDrawer = false) {
     currentAiMode = 'global';
     hideAiProposalPanel();
 
-    const modal = document.getElementById('aiCoachModal');
-    if (modal) openNativeDialog(modal);
+    openAiDialogWithCurrentLayout(forceDocked);
 
     populateAiTargetSelect();
     refreshAiModeTabsUI();
@@ -11384,29 +11451,147 @@ function renderAiPrivacyDictionaryList() {
     `).join('');
 }
 
-// ---------- 7. 視窗滿版切換、關閉自動暫存與聊天訊息收發 ----------
-function toggleAiCoachFullscreen() {
-    _isAiModalFullscreen = !_isAiModalFullscreen;
+// ---------- 7. 視窗並排側欄 (Side Dock)、滿版切換、關閉自動暫存與聊天訊息收發 ----------
+function canUseAiSideDock() {
+    return typeof window !== 'undefined' && (window.innerWidth === undefined || window.innerWidth >= 1024);
+}
+
+function applyAiDockWidthCss(px) {
+    const clamped = Math.max(360, Math.min(760, Math.round(Number(px) || 460)));
+    _aiDockWidthPx = clamped;
+    if (typeof document !== 'undefined' && document.documentElement && document.documentElement.style && document.documentElement.style.setProperty) {
+        document.documentElement.style.setProperty('--ls-ai-dock-width', `${clamped}px`);
+    }
+}
+
+function applyAiCoachLayoutClasses() {
     const modal = document.getElementById('aiCoachModal');
     const dialog = document.getElementById('aiCoachModalDialog');
-    const btn = document.getElementById('aiFullscreenToggleBtn');
-    if (modal) {
-        modal.classList.toggle('max-w-4xl', !_isAiModalFullscreen);
-        modal.classList.toggle('max-w-[98vw]', _isAiModalFullscreen);
-    }
-    if (dialog) {
-        if (_isAiModalFullscreen) {
-            dialog.classList.remove('max-w-4xl', 'h-[94vh]', 'sm:h-[90vh]', 'max-h-[960px]', 'rounded-3xl');
-            dialog.classList.add('max-w-[98vw]', 'h-[97vh]', 'max-h-none', 'rounded-2xl');
-        } else {
-            dialog.classList.remove('max-w-[98vw]', 'h-[97vh]', 'max-h-none', 'rounded-2xl');
-            dialog.classList.add('max-w-4xl', 'h-[94vh]', 'sm:h-[90vh]', 'max-h-[960px]', 'rounded-3xl');
+    const fsBtn = document.getElementById('aiFullscreenToggleBtn');
+    const dockBtn = document.getElementById('aiDockToggleBtn');
+    const handle = document.getElementById('aiDockResizeHandle');
+    const isDockedActive = Boolean(_isAiModalDocked && canUseAiSideDock());
+
+    if (isDockedActive) {
+        applyAiDockWidthCss(_aiDockWidthPx);
+        if (modal) {
+            modal.classList.add('ls-ai-docked');
+            modal.classList.remove('max-w-4xl', 'max-w-[98vw]');
+        }
+        if (dialog) {
+            dialog.classList.remove('max-w-4xl', 'max-w-[98vw]', 'h-[94vh]', 'sm:h-[90vh]', 'h-[97vh]', 'max-h-[960px]', 'rounded-3xl', 'rounded-2xl');
+            dialog.classList.add('h-full', 'max-h-none', 'rounded-none', 'border-y-0', 'border-r-0');
+        }
+        if (handle) handle.classList.remove('hidden');
+        if (document.body && document.body.classList) {
+            document.body.classList.add('ls-ai-docked-active');
+        }
+    } else {
+        if (modal) {
+            modal.classList.remove('ls-ai-docked');
+            modal.classList.toggle('max-w-4xl', !_isAiModalFullscreen);
+            modal.classList.toggle('max-w-[98vw]', _isAiModalFullscreen);
+        }
+        if (dialog) {
+            dialog.classList.remove('h-full', 'rounded-none', 'border-y-0', 'border-r-0');
+            if (_isAiModalFullscreen) {
+                dialog.classList.remove('max-w-4xl', 'h-[94vh]', 'sm:h-[90vh]', 'max-h-[960px]', 'rounded-3xl');
+                dialog.classList.add('max-w-[98vw]', 'h-[97vh]', 'max-h-none', 'rounded-2xl');
+            } else {
+                dialog.classList.remove('max-w-[98vw]', 'h-[97vh]', 'max-h-none', 'rounded-2xl');
+                dialog.classList.add('max-w-4xl', 'h-[94vh]', 'sm:h-[90vh]', 'max-h-[960px]', 'rounded-3xl');
+            }
+        }
+        if (handle) handle.classList.add('hidden');
+        if (document.body && document.body.classList) {
+            document.body.classList.remove('ls-ai-docked-active');
         }
     }
-    if (btn) {
-        btn.textContent = _isAiModalFullscreen ? '🗗 縮回' : '⛶ 滿版';
-        btn.title = _isAiModalFullscreen ? '恢復標準大視窗尺寸' : '切換全螢幕寬闊閱讀模式';
+
+    if (dockBtn) {
+        dockBtn.textContent = isDockedActive ? '🪟 彈窗' : '📐 並排';
+        dockBtn.title = isDockedActive ? '切回置中大彈窗模式' : '停靠在螢幕右側並排顯示，方便同時拉動左側 Forteller 與目標畫面';
     }
+    if (fsBtn) {
+        fsBtn.textContent = (_isAiModalFullscreen && !isDockedActive) ? '🗗 縮回' : '⛶ 滿版';
+        fsBtn.title = (_isAiModalFullscreen && !isDockedActive) ? '恢復標準大視窗尺寸' : '切換全螢幕寬闊閱讀模式';
+    }
+}
+
+function openAiDialogWithCurrentLayout(forceDocked = null) {
+    const modal = document.getElementById('aiCoachModal');
+    if (!modal) return;
+    if (forceDocked === true && canUseAiSideDock()) {
+        _isAiModalDocked = true;
+        _isAiModalFullscreen = false;
+        try { localStorage.setItem('ls_ai_dock_mode', 'true'); } catch (e) {}
+    } else if (forceDocked === false) {
+        _isAiModalDocked = false;
+        try { localStorage.setItem('ls_ai_dock_mode', 'false'); } catch (e) {}
+    }
+
+    const useDocked = Boolean(_isAiModalDocked && canUseAiSideDock());
+    // HTML <dialog> 若已開啟在另一種模式（modal vs non-modal），必須先 close() 再切換
+    if (modal.open && typeof modal.close === 'function') {
+        modal.close();
+    }
+    applyAiCoachLayoutClasses();
+
+    if (useDocked) {
+        if (typeof modal.show === 'function') {
+            modal.show();
+        } else {
+            modal.classList.remove('hidden');
+        }
+    } else {
+        openNativeDialog(modal);
+    }
+}
+
+function toggleAiCoachDockMode() {
+    if (!canUseAiSideDock()) {
+        if (typeof showToast === 'function') showToast('📐 並排側欄模式需於電腦寬螢幕 (≥1024px) 使用。', 'info');
+        return;
+    }
+    _isAiModalDocked = !_isAiModalDocked;
+    if (_isAiModalDocked) _isAiModalFullscreen = false;
+    try { localStorage.setItem('ls_ai_dock_mode', String(_isAiModalDocked)); } catch (e) {}
+    openAiDialogWithCurrentLayout(_isAiModalDocked);
+    if (_isAiModalDocked && typeof showToast === 'function') {
+        showToast('📐 已切換右側並排側欄！現在可自由滾動、拖拉左側 Forteller 並同步對話（側欄左緣可拖曳調寬）。', 'info');
+    }
+}
+
+function startAiDockResize(evt) {
+    if (!evt || !_isAiModalDocked || !canUseAiSideDock()) return;
+    evt.preventDefault();
+    const handle = document.getElementById('aiDockResizeHandle');
+    if (handle) handle.classList.add('is-resizing');
+
+    const onMove = (moveEvt) => {
+        const newWidth = window.innerWidth - moveEvt.clientX;
+        applyAiDockWidthCss(newWidth);
+    };
+    const onUp = () => {
+        if (handle) handle.classList.remove('is-resizing');
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onUp);
+        try { localStorage.setItem('ls_ai_dock_width', String(_aiDockWidthPx)); } catch (e) {}
+    };
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+}
+
+function toggleAiCoachFullscreen() {
+    if (_isAiModalDocked) {
+        _isAiModalDocked = false;
+        _isAiModalFullscreen = true;
+        try { localStorage.setItem('ls_ai_dock_mode', 'false'); } catch (e) {}
+        openAiDialogWithCurrentLayout(false);
+        return;
+    }
+    _isAiModalFullscreen = !_isAiModalFullscreen;
+    applyAiCoachLayoutClasses();
 }
 
 function closeAiCoachModal() {
@@ -11415,7 +11600,13 @@ function closeAiCoachModal() {
         saveCurrentAiChatDraft({ silent: true, triggerCloudSync: true });
     }
     const modal = document.getElementById('aiCoachModal');
-    if (modal) closeNativeDialog(modal);
+    if (modal) {
+        modal.classList.remove('ls-ai-docked');
+        closeNativeDialog(modal);
+    }
+    if (document.body && document.body.classList) {
+        document.body.classList.remove('ls-ai-docked-active');
+    }
     hideAiProposalPanel();
     aiChatContext = [];
     aiDisplayMessages = [];
@@ -12512,12 +12703,19 @@ function applySelectedAiProposals() {
 
     saveData();
     updateAiUndoButtonsUI();
-    closeAiCoachModal();
     render();
+    if (_isAiModalDocked && canUseAiSideDock()) {
+        // 並排側欄模式：套用後不關窗，讓左側 Forteller 與看板即時更新，方便繼續討論
+        hideAiProposalPanel();
+        appendSystemProtectionBanner(`✅ 已將 ${appliedCount} 項修改即時套用至左側畫面！（如需退回可點擊右上角「↩️ 復原修改」）`);
+        saveCurrentAiChatDraft({ silent: true, triggerCloudSync: true });
+    } else {
+        closeAiCoachModal();
+    }
     if (typeof showToast === 'function') {
         showToast(`⚡ 已成功套用 ${appliedCount} 項 AI 戰略修改！（如需退回可點擊頂部「↩️ 復原 AI 修改」）`, 'success');
     }
-    if (focusJumpThoughtId && currentAiMode !== 'global' && typeof jumpToGoalCard === 'function') {
+    if (focusJumpThoughtId && currentAiMode !== 'global' && !_isAiModalDocked && typeof jumpToGoalCard === 'function') {
         setTimeout(() => jumpToGoalCard(focusJumpThoughtId), 280);
     }
 }
@@ -12595,6 +12793,8 @@ window.createAiSanitizerSession = createAiSanitizerSession;
 window.isThoughtEffectivelyAiPrivate = isThoughtEffectivelyAiPrivate;
 window.retryLastGeminiCall = retryLastGeminiCall;
 window.toggleAiCoachFullscreen = toggleAiCoachFullscreen;
+window.toggleAiCoachDockMode = toggleAiCoachDockMode;
+window.startAiDockResize = startAiDockResize;
 window.saveCurrentAiChatDraft = saveCurrentAiChatDraft;
 window.clearCurrentAiChatDraftAndRestart = clearCurrentAiChatDraftAndRestart;
 window.getAiChatDraftsForVault = getAiChatDraftsForVault;
