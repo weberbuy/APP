@@ -479,6 +479,224 @@
         body, header, div, input, button, select, textarea {
             transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
         }
+
+        /* 【v6.5.5 手機與平板直立/水平旋轉看板排版防跑版與 Container Query 適配】 */
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+        body {
+            overflow-x: clip;
+        }
+        .ls-kanban-card {
+            container: ls-kanban-card / inline-size;
+            min-inline-size: 0;
+            max-inline-size: 100%;
+        }
+        .ls-kanban-card .ls-card-header {
+            display: flex;
+            flex-direction: column;
+            gap: 0.625rem;
+        }
+        .ls-kanban-card .ls-card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 0.375rem;
+            min-inline-size: 0;
+            max-inline-size: 100%;
+        }
+        .ls-kanban-card .ls-card-actions > button {
+            white-space: nowrap;
+        }
+        .ls-kanban-card .ls-card-body-indent {
+            margin-inline-start: 0;
+            min-inline-size: 0;
+        }
+        .ls-kanban-card .ls-card-ai-actions {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0.5rem;
+        }
+        .ls-kanban-card .ls-milestone-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.375rem;
+            min-inline-size: 0;
+        }
+        .ls-kanban-card .ls-milestone-main {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            min-inline-size: 0;
+            width: 100%;
+        }
+        .ls-kanban-card .ls-milestone-title {
+            min-inline-size: 0;
+            flex: 1 1 0%;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            line-height: 1.4;
+        }
+        .ls-kanban-card .ls-milestone-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding-inline-start: 1.5rem;
+            padding-block-start: 0.25rem;
+            border-top: 1px solid rgba(226, 232, 240, 0.8);
+            min-inline-size: 0;
+        }
+        html.dark .ls-kanban-card .ls-milestone-meta {
+            border-top-color: rgba(51, 65, 85, 0.7);
+        }
+        .ls-kanban-card .ls-milestone-edit-label {
+            display: inline;
+        }
+        .ls-kanban-card .ls-step-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            min-inline-size: 0;
+        }
+        .ls-kanban-card .ls-step-main {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.625rem;
+            min-inline-size: 0;
+            width: 100%;
+        }
+        .ls-kanban-card .ls-step-text {
+            min-inline-size: 0;
+            flex: 1 1 0%;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            line-height: 1.45;
+        }
+        .ls-kanban-card .ls-step-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 0.375rem;
+            margin-inline-start: 1.5rem;
+            min-inline-size: 0;
+            max-inline-size: 100%;
+        }
+        .ls-kanban-card .ls-step-edit-grid,
+        .ls-kanban-card .ls-step-add-grid,
+        .ls-kanban-card .ls-card-edit-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0.5rem;
+        }
+        .ls-kanban-card .ls-step-edit-grid > *,
+        .ls-kanban-card .ls-step-add-grid > *,
+        .ls-kanban-card .ls-card-edit-grid > * {
+            min-inline-size: 0;
+            max-inline-size: 100%;
+        }
+        .ls-kanban-card input,
+        .ls-kanban-card select,
+        .ls-kanban-card textarea {
+            min-inline-size: 0;
+            max-inline-size: 100%;
+        }
+
+        /* 中等寬度卡片容器（手機橫向 / 平板直立 / 並排側欄開啟）：安全兩欄表單，避免日期與下拉選單互壓 */
+        @container ls-kanban-card (inline-size >= 500px) {
+            .ls-kanban-card .ls-card-ai-actions {
+                grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+            }
+            .ls-kanban-card .ls-step-edit-grid,
+            .ls-kanban-card .ls-step-add-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .ls-kanban-card .ls-step-add-grid .ls-step-add-submit {
+                grid-column: 1 / -1;
+            }
+        }
+
+        /* 寬版卡片容器（>= 640px）：里程碑與編輯卡片展開為舒適水平排列 */
+        @container ls-kanban-card (inline-size >= 640px) {
+            .ls-kanban-card .ls-card-body-indent {
+                margin-inline-start: 2.5rem;
+            }
+            .ls-kanban-card .ls-card-edit-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            .ls-kanban-card .ls-card-edit-grid .ls-span-2 {
+                grid-column: span 2 / span 2;
+            }
+            .ls-kanban-card .ls-card-edit-grid .ls-span-3 {
+                grid-column: 1 / -1;
+            }
+            .ls-kanban-card .ls-milestone-row {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.75rem;
+            }
+            .ls-kanban-card .ls-milestone-main {
+                align-items: center;
+                flex: 1 1 0%;
+                width: auto;
+            }
+            .ls-kanban-card .ls-milestone-meta {
+                flex-shrink: 0;
+                justify-content: flex-end;
+                padding-inline-start: 0;
+                padding-block-start: 0;
+                border-top: 0;
+            }
+            .ls-kanban-card .ls-milestone-edit-label {
+                display: none;
+            }
+        }
+
+        /* 桌面與平板橫向寬版卡片容器（>= 760px）：標題/按鈕、步驟列與 4~5 欄表單單行展開，確保不擠壓文字 */
+        @container ls-kanban-card (inline-size >= 760px) {
+            .ls-kanban-card .ls-card-header {
+                flex-direction: row;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 0.75rem;
+            }
+            .ls-kanban-card .ls-card-actions {
+                flex: 0 1 auto;
+                justify-content: flex-end;
+                max-inline-size: 52%;
+                gap: 0.5rem;
+            }
+            .ls-kanban-card .ls-step-row {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.75rem;
+            }
+            .ls-kanban-card .ls-step-main {
+                flex: 1 1 0%;
+                width: auto;
+            }
+            .ls-kanban-card .ls-step-meta {
+                flex: 0 1 auto;
+                justify-content: flex-end;
+                margin-inline-start: 0;
+                max-inline-size: 56%;
+            }
+            .ls-kanban-card .ls-step-edit-grid {
+                grid-template-columns: minmax(145px, 1.25fr) minmax(0, 0.9fr) minmax(0, 1.35fr) minmax(0, 0.85fr);
+            }
+            .ls-kanban-card .ls-step-add-grid {
+                grid-template-columns: minmax(145px, 1.25fr) minmax(0, 0.85fr) minmax(0, 1.3fr) minmax(0, 0.8fr) auto;
+            }
+            .ls-kanban-card .ls-step-add-grid .ls-step-add-submit {
+                grid-column: auto;
+            }
+        }
     </style>
 </head>
 <body class="bg-slate-50 min-h-screen py-6 px-4 text-slate-800">
@@ -497,7 +715,7 @@
             <div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <h1 class="text-2xl font-bold text-slate-900 tracking-tight">🧠 思緒卡片與目標拆解</h1>
-<span id="app-version" class="text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200 shadow-2xs">v6.5.4 (2026-12-01)</span>
+<span id="app-version" class="text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200 shadow-2xs">v6.5.5 (2026-12-01)</span>
                 </div>
                 <p class="text-xs text-slate-500 mt-1">100% 本地儲存 · 雙擊目標/步驟精密區分跳轉編輯</p>
             </div>
@@ -1460,7 +1678,7 @@
         </button>
     </div>
     <script>
-window.APP_VERSION = "v6.5.4 (2026-12-01)";
+window.APP_VERSION = "v6.5.5 (2026-12-01)";
 const _bootAppLockProtected = (function() {
     try {
         return localStorage.getItem('ls_applock_enabled') === 'true' && localStorage.getItem('ls_e2ee_enabled') === 'true';
@@ -7633,7 +7851,7 @@ function updateContainerWidth() {
 
 
                     <!-- 右側：週期、Fail Rate 指標與快捷行動 -->
-                    <div class="flex items-center gap-1.5 text-xs shrink-0 flex-wrap justify-end">
+                    <div class="flex items-center gap-1.5 text-xs min-w-0 max-w-full flex-wrap justify-start sm:justify-end">
                         <span class="text-[10px] font-medium bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 px-1.5 py-0.5 rounded border border-teal-200 dark:border-teal-800">
                             🔄 ${recLabel}
                         </span>
@@ -13633,7 +13851,7 @@ function renderCards(container) {
             function createGoalCardElement(thought, index, isFrozen = false) {
 const card = document.createElement('div');
                 card.id = isFrozen ? `frozen-card-${thought.id}` : `card-${thought.id}`;
-                card.className = isFrozen ? "bg-white dark:bg-slate-800/95 rounded-2xl shadow-2xs border border-slate-300 dark:border-slate-700 overflow-hidden opacity-95 hover:opacity-100 transition-all" : "bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden";
+                card.className = isFrozen ? "ls-kanban-card bg-white dark:bg-slate-800/95 rounded-2xl shadow-2xs border border-slate-300 dark:border-slate-700 overflow-hidden opacity-95 hover:opacity-100 transition-all" : "ls-kanban-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden";
 
 
                 const isEdit = (editingId === thought.id);
@@ -13693,19 +13911,19 @@ const card = document.createElement('div');
                                     </div>
                                 </div>
                                 <input type="text" id="edit-step-text-${thought.id}-${s.id}" value="${s.text.replace(/"/g, '\&quot;')}" class="w-full px-2.5 py-1 text-xs border border-slate-300 rounded focus:outline-none focus:ring-1 focus:ring-indigo-500">
-                                <div class="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 mb-1">
+                                <div class="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 mb-1 min-w-0">
                                     <span class="shrink-0 font-bold text-[10px]">🎯 歸屬棒次：</span>
-                                    <select id="edit-step-milestone-${thought.id}-${s.id}" class="w-full px-2 py-1 text-xs border border-slate-300 rounded bg-white text-slate-800 font-medium">
+                                    <select id="edit-step-milestone-${thought.id}-${s.id}" class="flex-1 min-w-0 w-full px-2 py-1 text-xs border border-slate-300 rounded bg-white text-slate-800 font-medium">
                                         ${getThoughtMilestones(thought).map((m, mIdx) => {
                                             const isSelected = (String(s.milestoneId) === String(m.id)) || (!s.milestoneId && !m.done);
                                             return `<option value="${m.id}" ${isSelected ? 'selected' : ''}>第 ${mIdx + 1} 棒 · ${escapeHtml(m.title)}</option>`;
                                         }).join('')}
                                     </select>
                                 </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
-                                    <input type="date" id="edit-step-date-${thought.id}-${s.id}" value="${s.stepDate || ''}" ${maxDateAttr} class="px-2 py-1 text-xs border border-slate-300 rounded text-slate-700">
-                                    <div class="relative w-full">
-                                        <select id="edit-step-slot-${thought.id}-${s.id}" class="w-full px-2 py-1 text-xs border border-slate-300 rounded bg-white text-slate-800 font-medium">
+                                <div class="ls-step-edit-grid">
+                                    <input type="date" id="edit-step-date-${thought.id}-${s.id}" value="${s.stepDate || ''}" ${maxDateAttr} class="w-full min-w-0 px-2 py-1 text-xs border border-slate-300 rounded text-slate-700">
+                                    <div class="relative w-full min-w-0">
+                                        <select id="edit-step-slot-${thought.id}-${s.id}" class="w-full min-w-0 px-2 py-1 text-xs border border-slate-300 rounded bg-white text-slate-800 font-medium">
                                             <option value="全天" ${s.stepTimeSlot === '全天' ? 'selected' : ''}>全天</option>
                                             <option value="上午" ${s.stepTimeSlot === '上午' ? 'selected' : ''}>上午</option>
                                             <option value="下午" ${s.stepTimeSlot === '下午' ? 'selected' : ''}>下午</option>
@@ -13713,8 +13931,8 @@ const card = document.createElement('div');
                                             <option value="夜間" ${s.stepTimeSlot === '夜間' ? 'selected' : ''}>夜間</option>
                                         </select>
                                     </div>
-                                    <div class="relative w-full">
-                                        <select id="edit-step-recurrence-${thought.id}-${s.id}" class="w-full px-2 py-1 text-xs border border-slate-300 rounded bg-white text-slate-800 font-medium">
+                                    <div class="relative w-full min-w-0">
+                                        <select id="edit-step-recurrence-${thought.id}-${s.id}" class="w-full min-w-0 px-2 py-1 text-xs border border-slate-300 rounded bg-white text-slate-800 font-medium">
                                             <option value="none" ${(s.recurrence || 'none') === 'none' ? 'selected' : ''}>單次任務 (不重複)</option>
                                             <option value="daily" ${s.recurrence === 'daily' ? 'selected' : ''}>🔄 每日循環</option>
                                             <option value="weekdays" ${s.recurrence === 'weekdays' ? 'selected' : ''}>🔄 工作日 (週一~五)</option>
@@ -13723,15 +13941,15 @@ const card = document.createElement('div');
                                             <option value="monthly" ${s.recurrence === 'monthly' ? 'selected' : ''}>🔄 每月循環</option>
                                         </select>
                                     </div>
-                                    <input type="number" min="0.1" max="24" step="0.5" id="edit-step-time-${thought.id}-${s.id}" value="${parseHours(s.stepTime) || ''}" placeholder="工時(小時)" class="px-2 py-1 text-xs border border-slate-300 rounded font-bold bg-white text-center">
+                                    <input type="number" min="0.1" max="24" step="0.5" id="edit-step-time-${thought.id}-${s.id}" value="${parseHours(s.stepTime) || ''}" placeholder="工時(小時)" class="w-full min-w-0 px-2 py-1 text-xs border border-slate-300 rounded font-bold bg-white text-center">
                                 </div>
                             </li>
                         `;
                     } else {
                         return `
-                            <li id="step-item-${thought.id}-${s.id}" class="flex flex-col sm:flex-row sm:items-center justify-between py-2 px-3 bg-slate-50 rounded-xl gap-2">
-                                <label class="flex items-center gap-2.5 cursor-pointer flex-1">
-                                    <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleStep(${thought.id}, ${s.id})" class="w-4 h-4 text-indigo-600 rounded border-slate-300">
+                            <li id="step-item-${thought.id}-${s.id}" class="ls-step-row py-2 px-3 bg-slate-50 rounded-xl">
+                                <label class="ls-step-main cursor-pointer">
+                                    <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleStep(${thought.id}, ${s.id})" class="w-4 h-4 text-indigo-600 rounded border-slate-300 shrink-0 mt-0.5">
                                     <!-- 【v5.2.0 目標棒次下拉選單】：可直接點選切換此步驟為哪一棒服務，永久綁定不跳動 -->
                                     ${(() => {
                                         const tMilestones = getThoughtMilestones(thought);
@@ -13753,8 +13971,8 @@ const card = document.createElement('div');
                                         const tooltipText = `所屬目標：${escapeAttr(targetTitle)} (點擊可切換棒次)`;
                                         return `
                                             <!-- 【v5.3.4 方案 A：純棒次精簡標籤】：外觀小巧精美，懸停顯示完整目標文字，點擊展開完整選單 -->
-                                            <div class="relative inline-flex items-center shrink-0 cursor-pointer" onclick="event.stopPropagation()" title="${tooltipText}">
-                                                <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${stageStyle.className} border select-none pointer-events-none flex items-center gap-0.5 shadow-2xs">
+                                            <div class="relative inline-flex items-center shrink-0 cursor-pointer mt-0.5" onclick="event.stopPropagation()" title="${tooltipText}">
+                                                <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${stageStyle.className} border select-none pointer-events-none flex items-center gap-0.5 shadow-2xs whitespace-nowrap">
                                                     <span>${stageStyle.icon} 第 ${mIndex + 1} 棒</span>
                                                     <span class="text-[9px] opacity-75">▾</span>
                                                 </span>
@@ -13768,35 +13986,35 @@ const card = document.createElement('div');
                                             </div>
                                         `;
                                     })()}
-                                    <span class="${s.done ? 'line-through text-slate-400' : 'text-slate-700'} text-sm font-medium">${escapeHtml(s.text)}</span>
+                                    <span class="ls-step-text ${s.done ? 'line-through text-slate-400' : 'text-slate-700'} text-sm font-medium">${escapeHtml(s.text)}</span>
                                 </label>
-                                <div class="flex items-center gap-1.5 text-[11px] ml-6 sm:ml-0 flex-wrap">
+                                <div class="ls-step-meta text-[11px]">
                                     <span class="inline-flex gap-0.5 bg-slate-200/80 rounded px-1 text-slate-600 font-bold">
                                         <button type="button" onclick="moveStepUp(${thought.id}, ${s.id})" class="hover:text-indigo-600 px-0.5" title="往上移">▲</button>
                                         <button type="button" onclick="moveStepDown(${thought.id}, ${s.id})" class="hover:text-indigo-600 px-0.5" title="往下移">▼</button>
                                     </span>
-                                    ${s.stepDate ? `<span class="bg-indigo-50 text-indigo-700 border border-indigo-100 px-2 py-0.5 rounded-md font-medium">📅 ${s.stepDate} [${s.stepTimeSlot || '全天'}]</span>` : ''}
-                                    ${s.recurrence && s.recurrence !== 'none' ? `<span class="bg-teal-50 text-teal-800 border border-teal-200 px-2 py-0.5 rounded-md font-medium">🔄 ${getRecurrenceLabel(s.recurrence)}</span>` : ''}
-                                    ${s.stepTime ? `<span class="bg-amber-50 text-amber-700 border border-amber-100 px-2 py-0.5 rounded-md font-medium">⏰ ${s.stepTime}</span>` : ''}
-                                    <button onclick="startEditStep(${thought.id}, ${s.id})" class="bg-slate-200/80 hover:bg-slate-300 text-slate-700 px-2 py-0.5 rounded-md font-medium transition-colors">✏️ 編輯</button>
+                                    ${s.stepDate ? `<span class="bg-indigo-50 text-indigo-700 border border-indigo-100 px-2 py-0.5 rounded-md font-medium whitespace-nowrap">📅 ${s.stepDate} [${s.stepTimeSlot || '全天'}]</span>` : ''}
+                                    ${s.recurrence && s.recurrence !== 'none' ? `<span class="bg-teal-50 text-teal-800 border border-teal-200 px-2 py-0.5 rounded-md font-medium whitespace-nowrap">🔄 ${getRecurrenceLabel(s.recurrence)}</span>` : ''}
+                                    ${s.stepTime ? `<span class="bg-amber-50 text-amber-700 border border-amber-100 px-2 py-0.5 rounded-md font-medium whitespace-nowrap">⏰ ${s.stepTime}</span>` : ''}
+                                    <button onclick="startEditStep(${thought.id}, ${s.id})" class="bg-slate-200/80 hover:bg-slate-300 text-slate-700 px-2 py-0.5 rounded-md font-medium transition-colors whitespace-nowrap">✏️ 編輯</button>
                                     ${s.linkedThoughtId && thoughts.find(x => x.id === s.linkedThoughtId) ? (() => {
                                         const linkedT = thoughts.find(x => x.id === s.linkedThoughtId);
                                         const linkedGoalTitle = linkedT.goal || linkedT.text;
                                         return `
                                             <!-- 【v5.3.6 方案 B：獨立目標智慧限寬截斷】：外觀精簡整齊、懸停完整Tooltip、點擊直接跳轉 -->
-                                            <span onclick="jumpToGoalEdit(${s.linkedThoughtId})" class="inline-flex items-center gap-1 text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-md font-bold cursor-pointer transition-colors shadow-2xs max-w-[130px] sm:max-w-[170px]" title="🌱 獨立拆解目標：${escapeAttr(linkedGoalTitle)} (點擊跳轉)">
+                                            <span onclick="jumpToGoalEdit(${s.linkedThoughtId})" class="inline-flex items-center gap-1 text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-md font-bold cursor-pointer transition-colors shadow-2xs max-w-[150px] sm:max-w-[180px] min-w-0" title="🌱 獨立拆解目標：${escapeAttr(linkedGoalTitle)} (點擊跳轉)">
                                                 <span class="shrink-0">🌱 獨立:</span>
-                                                <span class="truncate">${escapeHtml(linkedGoalTitle)}</span>
+                                                <span class="min-w-0 truncate">${escapeHtml(linkedGoalTitle)}</span>
                                                 <span class="shrink-0 text-[10px]">🔗</span>
                                             </span>
                                         `;
                                     })() : `
-                                        <button onclick="promoteStepToGoal(${thought.id}, ${s.id})" class="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-2.5 py-1 rounded-lg font-bold border border-emerald-200 transition-colors shadow-2xs">
+                                        <button onclick="promoteStepToGoal(${thought.id}, ${s.id})" class="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-2.5 py-1 rounded-lg font-bold border border-emerald-200 transition-colors shadow-2xs whitespace-nowrap">
                                             🌱 轉目標
                                         </button>
                                     `}
-                                    <button onclick="duplicateStep(${thought.id}, ${s.id})" class="bg-slate-200/80 hover:bg-slate-300 text-slate-700 px-2 py-0.5 rounded-md font-medium transition-colors">📋 複製</button>
-                                    <button onclick="deleteStep(${thought.id}, ${s.id})" class="text-slate-400 hover:text-red-500 px-1 py-1">🗑️ 刪除</button>
+                                    <button onclick="duplicateStep(${thought.id}, ${s.id})" class="bg-slate-200/80 hover:bg-slate-300 text-slate-700 px-2 py-0.5 rounded-md font-medium transition-colors whitespace-nowrap">📋 複製</button>
+                                    <button onclick="deleteStep(${thought.id}, ${s.id})" class="text-slate-400 hover:text-red-500 px-1 py-1 whitespace-nowrap">🗑️ 刪除</button>
                                 </div>
                             </li>
                         `;
@@ -13854,32 +14072,32 @@ const card = document.createElement('div');
                                     ` : ''}
                                 </div>
                             </div>
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div class="ls-card-edit-grid gap-3">
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-600 mb-1">領域類別：</label>
-                                    <input type="text" id="edit-cat-${thought.id}" value="${(thought.category || '💼 事業').replace(/"/g, '\&quot;')}" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg bg-white">
+                                    <input type="text" id="edit-cat-${thought.id}" value="${(thought.category || '💼 事業').replace(/"/g, '\&quot;')}" class="w-full min-w-0 px-3 py-1.5 text-sm border border-slate-300 rounded-lg bg-white">
                                 </div>
-                                <div class="md:col-span-2">
+                                <div class="ls-span-2">
                                     <label class="block text-xs font-semibold text-slate-600 mb-1">思緒 / 想法主題：</label>
-                                    <input type="text" id="edit-text-${thought.id}" value="${thought.text.replace(/"/g, '\&quot;')}" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg">
+                                    <input type="text" id="edit-text-${thought.id}" value="${thought.text.replace(/"/g, '\&quot;')}" class="w-full min-w-0 px-3 py-1.5 text-sm border border-slate-300 rounded-lg">
                                 </div>
-                                <div class="md:col-span-3">
+                                <div class="ls-span-3">
                                     <label class="block text-xs font-semibold text-slate-600 mb-1">📝 詳細思緒 / 備忘說明 (可斷行)：</label>
-                                    <textarea id="edit-detail-${thought.id}" rows="3" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg">${thought.detail || ''}</textarea>
+                                    <textarea id="edit-detail-${thought.id}" rows="3" class="w-full min-w-0 px-3 py-1.5 text-sm border border-slate-300 rounded-lg">${thought.detail || ''}</textarea>
                                 </div>
                             </div>
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div class="ls-card-edit-grid gap-3">
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-600 mb-1">🎯 最終目標：</label>
-                                    <input type="text" id="edit-goal-${thought.id}" value="${(thought.goal || '').replace(/"/g, '\&quot;')}" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg">
+                                    <input type="text" id="edit-goal-${thought.id}" value="${(thought.goal || '').replace(/"/g, '\&quot;')}" class="w-full min-w-0 px-3 py-1.5 text-sm border border-slate-300 rounded-lg">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-600 mb-1">📅 預期達成日期：</label>
-                                    <input type="date" id="edit-date-${thought.id}" value="${thought.targetDate !== '未指定日期' ? (thought.targetDate || '') : ''}" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg">
+                                    <input type="date" id="edit-date-${thought.id}" value="${thought.targetDate !== '未指定日期' ? (thought.targetDate || '') : ''}" class="w-full min-w-0 px-3 py-1.5 text-sm border border-slate-300 rounded-lg">
                                 </div>
-                                <div class="relative w-full">
+                                <div class="relative w-full min-w-0">
                                     <label class="block text-xs font-semibold text-slate-600 mb-1">⏰ 目標時段：</label>
-                                    <select id="edit-slot-${thought.id}" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg bg-white font-medium">
+                                    <select id="edit-slot-${thought.id}" class="w-full min-w-0 px-3 py-1.5 text-sm border border-slate-300 rounded-lg bg-white font-medium">
                                         <option value="全天" ${thought.targetTimeSlot === '全天' ? 'selected' : ''}>全天</option>
                                         <option value="上午" ${thought.targetTimeSlot === '上午' ? 'selected' : ''}>上午</option>
                                         <option value="下午" ${thought.targetTimeSlot === '下午' ? 'selected' : ''}>下午</option>
@@ -13893,11 +14111,11 @@ const card = document.createElement('div');
                 } else {
                     card.innerHTML = `
                         <div class="p-4 border-b border-slate-100 bg-slate-50/50">
-                            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 mb-2">
+                            <div class="ls-card-header mb-2">
                                 <div class="flex items-start gap-2.5 sm:gap-3 flex-1 min-w-0">
                                     <span class="inline-flex items-center justify-center bg-indigo-100 text-indigo-700 font-bold text-sm w-7 h-7 rounded-full shrink-0 mt-0.5">${isFrozen ? "🧊" : (index + 1)}</span>
                                     <div class="flex-1 min-w-0">
-                                        <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                                        <div class="flex flex-wrap items-center gap-1.5 mb-1.5 min-w-0">
                                             <span class="inline-block bg-slate-200/80 text-slate-700 font-semibold text-[10px] px-2 py-0.5 rounded-md dark:bg-slate-700 dark:text-slate-200">${thought.category || '💼 事業'}</span>
                                             <span class="inline-flex items-center gap-1 font-bold text-[11px] px-2.5 py-0.5 rounded-md border shadow-2xs ${focusTag.badgeClass}">
                                                 ${focusTag.label}
@@ -13908,15 +14126,15 @@ const card = document.createElement('div');
                                                 </span>
                                             ` : ''}
                                             ${thought.parentStepInfo && thoughts.find(x => x.id === thought.parentStepInfo.parentThoughtId) ? `
-                                                <span onclick="jumpToStepEdit(${thought.parentStepInfo.parentThoughtId}, ${thought.parentStepInfo.parentStepId})" class="inline-flex items-center gap-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-[11px] px-2.5 py-0.5 rounded-md cursor-pointer transition-colors shadow-2xs break-words" title="點擊直接跳轉至母思緒卡片的對應步驟">
+                                                <span onclick="jumpToStepEdit(${thought.parentStepInfo.parentThoughtId}, ${thought.parentStepInfo.parentStepId})" class="inline-flex items-center gap-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-[11px] px-2.5 py-0.5 rounded-md cursor-pointer transition-colors shadow-2xs max-w-full min-w-0 break-words [overflow-wrap:anywhere]" title="點擊直接跳轉至母思緒卡片的對應步驟">
                                                     🔗 來自母步驟：${escapeAttr(thoughts.find(x => x.id === thought.parentStepInfo.parentThoughtId).text)}
                                                 </span>
                                             ` : ''}
                                         </div>
-                                        <h2 class="font-bold text-slate-800 text-base sm:text-lg leading-snug break-words">${escapeHtml(thought.text)}</h2>
+                                        <h2 class="font-bold text-slate-800 text-base sm:text-lg leading-snug break-words [overflow-wrap:anywhere]">${escapeHtml(thought.text)}</h2>
                                     </div>
                                 </div>
-                                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 self-end sm:self-start pt-0.5 flex-wrap">
+                                <div class="ls-card-actions pt-0.5">
                                     <button type="button" onclick="toggleMainFocus(${thought.id})" class="text-xs font-bold px-2.5 py-1 rounded-md transition-all border cursor-pointer select-none ${
                                         thought.isMainFocus ? 'bg-amber-500 hover:bg-amber-600 text-white border-amber-600 shadow-xs' : 'bg-slate-100 hover:bg-amber-50 text-slate-600 hover:text-amber-700 border-slate-200 dark:bg-slate-700 dark:text-slate-200 dark:border-slate-600 dark:hover:bg-slate-600'
                                     }" title="${thought.isMainFocus ? '點擊取消主推進' : '點擊設為主推進 (上限 3 個)'}">
@@ -13932,72 +14150,73 @@ const card = document.createElement('div');
                                     <button onclick="deleteThought(${thought.id})" class="text-xs text-slate-400 hover:text-red-500 px-1 py-1">刪除</button>
                                 </div>
                             </div>
-                            <div class="ml-0 sm:ml-10 space-y-2 mt-2">
-                                ${thought.detail ? `<p class="text-xs text-slate-600 bg-white/80 p-2.5 rounded-xl whitespace-pre-wrap leading-relaxed border border-slate-200/60">📝 ${escapeHtml(thought.detail)}</p>` : ''}
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                                    <button type="button" onclick="openAiCoachModal(${thought.id}, 'diagnose')" class="sm:col-span-2 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-2 rounded-xl transition-all cursor-pointer shadow-2xs flex items-center justify-center gap-1.5 active:scale-[0.98]">
-                                        <span class="text-sm">🩺</span>
+                            <div class="ls-card-body-indent space-y-2 mt-2">
+                                ${thought.detail ? `<p class="text-xs text-slate-600 bg-white/80 p-2.5 rounded-xl whitespace-pre-wrap break-words [overflow-wrap:anywhere] leading-relaxed border border-slate-200/60">📝 ${escapeHtml(thought.detail)}</p>` : ''}
+                                <div class="ls-card-ai-actions">
+                                    <button type="button" onclick="openAiCoachModal(${thought.id}, 'diagnose')" class="text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-2 rounded-xl transition-all cursor-pointer shadow-2xs flex items-center justify-center gap-1.5 text-center leading-snug active:scale-[0.98]">
+                                        <span class="text-sm shrink-0">🩺</span>
                                         <span>呼叫 AI 戰略夥伴：診斷現有步驟・拆解目標</span>
                                     </button>
-                                    <button type="button" onclick="openAiCoachModal(${thought.id}, 'socratic')" class="text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 border border-slate-200 dark:border-slate-600 px-3 py-2 rounded-xl transition-all cursor-pointer shadow-2xs flex items-center justify-center gap-1 active:scale-[0.98]">
-                                        <span>⚡</span>
+                                    <button type="button" onclick="openAiCoachModal(${thought.id}, 'socratic')" class="text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 border border-slate-200 dark:border-slate-600 px-3 py-2 rounded-xl transition-all cursor-pointer shadow-2xs flex items-center justify-center gap-1 text-center leading-snug active:scale-[0.98]">
+                                        <span class="shrink-0">⚡</span>
                                         <span>第一性原理拷問</span>
                                     </button>
                                 </div>
-                                <div class="flex flex-wrap gap-2 text-xs">
+                                <div class="w-full min-w-0 text-xs">
                                     <!-- 【v5.0.0 階段接力目標鏈】：單卡多階段生命週期管理 -->
-                                <div class="space-y-1.5 bg-slate-50/70 dark:bg-slate-750/50 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-700">
-                                    <div class="flex items-center justify-between gap-2 flex-wrap">
-                                        <div class="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200">
-                                            <span>🎯 階段接力目標鏈</span>
-                                            <span class="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-200">
-                                                ${getThoughtMilestones(thought).filter(m => m.done).length} / ${getThoughtMilestones(thought).length} 達成
-                                            </span>
+                                    <div class="w-full min-w-0 space-y-1.5 bg-slate-50/70 dark:bg-slate-750/50 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-700">
+                                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                                            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200 flex-wrap">
+                                                <span>🎯 階段接力目標鏈</span>
+                                                <span class="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-200 whitespace-nowrap">
+                                                    ${getThoughtMilestones(thought).filter(m => m.done).length} / ${getThoughtMilestones(thought).length} 達成
+                                                </span>
+                                            </div>
+                                            <button type="button" onclick="addMilestoneToThought(${thought.id})" class="inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white px-2 py-0.5 rounded-lg font-bold text-[11px] cursor-pointer shadow-2xs transition-colors whitespace-nowrap" title="在同張卡片上規劃下一棒接力新目標（半年/一年/兩年後）">
+                                                <span>➕ 接力新目標</span>
+                                            </button>
                                         </div>
-                                        <button type="button" onclick="addMilestoneToThought(${thought.id})" class="inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white px-2 py-0.5 rounded-lg font-bold text-[11px] cursor-pointer shadow-2xs transition-colors" title="在同張卡片上規劃下一棒接力新目標（半年/一年/兩年後）">
-                                            <span>➕ 接力新目標</span>
-                                        </button>
-                                    </div>
-                                    <div class="space-y-1 mt-1">
-                                        ${getThoughtMilestones(thought).map((m, mIdx) => {
-                                            const allM = getThoughtMilestones(thought);
-                                            const isDone = m.done;
-                                            const isCurrent = !isDone && (mIdx === 0 || allM[mIdx - 1]?.done);
-                                            const isLast = (mIdx === allM.length - 1);
-                                            const stageStyle = getMilestoneStageStyle(mIdx, isDone);
-                                            const statusLabel = isDone ? '已達成' : (isCurrent ? '衝刺中' : (isLast ? '終局目標' : '接力預排'));
-                                            const badgeText = `第 ${mIdx + 1} 棒 · ${stageStyle.icon} ${statusLabel}`;
-                                            const badgeClass = stageStyle.paletteClass || stageStyle.className;
+                                        <div class="space-y-1.5 mt-1 min-w-0">
+                                            ${getThoughtMilestones(thought).map((m, mIdx) => {
+                                                const allM = getThoughtMilestones(thought);
+                                                const isDone = m.done;
+                                                const isCurrent = !isDone && (mIdx === 0 || allM[mIdx - 1]?.done);
+                                                const isLast = (mIdx === allM.length - 1);
+                                                const stageStyle = getMilestoneStageStyle(mIdx, isDone);
+                                                const statusLabel = isDone ? '已達成' : (isCurrent ? '衝刺中' : (isLast ? '終局目標' : '接力預排'));
+                                                const badgeText = `第 ${mIdx + 1} 棒 · ${stageStyle.icon} ${statusLabel}`;
+                                                const badgeClass = stageStyle.paletteClass || stageStyle.className;
 
 
-                                            return `
-                                                <!-- 【v5.3.12 手機看板目標卡片響應式排版】：手機雙層流式展開，大按鈕好按防溢出；桌機水平整齊單行 -->
-                                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs py-1.5 px-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 shadow-2xs">
-                                                    <label class="flex items-start sm:items-center gap-2 cursor-pointer select-none grow min-w-0">
-                                                        <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleMilestoneDone(${thought.id}, ${m.id})" class="w-4 h-4 text-amber-600 rounded border-slate-300 shrink-0 mt-0.5 sm:mt-0">
-                                                        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded border font-bold ${badgeClass} shrink-0 shadow-2xs">
-                                                            ${badgeText}
-                                                        </span>
-                                                        <span class="break-words sm:truncate ${isDone ? 'line-through text-slate-400 font-normal' : 'font-bold text-slate-800 dark:text-slate-100'}">
-                                                            ${escapeHtml(m.title)}
-                                                        </span>
-                                                    </label>
-                                                    <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0 text-xs text-slate-500 font-mono pl-6 sm:pl-0 pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-700/60">
-                                                        <span class="text-[11px] text-slate-600 dark:text-slate-300 font-bold">📅 ${m.targetDate || '未指定'}</span>
-                                                        <div class="flex items-center gap-1.5">
-                                                            <button type="button" onclick="editMilestone(${thought.id}, ${m.id})" class="px-2.5 py-1 text-xs bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 rounded-lg font-bold border border-indigo-200 dark:border-indigo-800 cursor-pointer flex items-center gap-1 transition-all shadow-2xs active:scale-95" title="編輯里程碑目標與日期">
-                                                                <span>✏️</span><span class="sm:hidden">編輯</span>
-                                                            </button>
-                                                            ${allM.length > 1 ? `
-                                                                <button type="button" onclick="deleteMilestone(${thought.id}, ${m.id})" class="px-2 py-1 text-xs bg-slate-100 hover:bg-rose-50 dark:bg-slate-700 dark:hover:bg-rose-950/60 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg font-medium border border-slate-200 dark:border-slate-600 cursor-pointer transition-all active:scale-95" title="刪除此接力目標">
-                                                                    <span>🗑️</span>
+                                                return `
+                                                    <!-- 【v6.5.5 Container Query 看板目標卡片響應式排版】：依卡片實際寬度切換雙層/水平排版，直立與旋轉零重疊 -->
+                                                    <div class="ls-milestone-row text-xs py-1.5 px-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 shadow-2xs">
+                                                        <label class="ls-milestone-main cursor-pointer select-none">
+                                                            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleMilestoneDone(${thought.id}, ${m.id})" class="w-4 h-4 text-amber-600 rounded border-slate-300 shrink-0 mt-0.5">
+                                                            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded border font-bold ${badgeClass} shrink-0 shadow-2xs whitespace-nowrap">
+                                                                ${badgeText}
+                                                            </span>
+                                                            <span class="ls-milestone-title ${isDone ? 'line-through text-slate-400 font-normal' : 'font-bold text-slate-800 dark:text-slate-100'}">
+                                                                ${escapeHtml(m.title)}
+                                                            </span>
+                                                        </label>
+                                                        <div class="ls-milestone-meta text-xs text-slate-500 font-mono">
+                                                            <span class="text-[11px] text-slate-600 dark:text-slate-300 font-bold whitespace-nowrap">📅 ${m.targetDate || '未指定'}</span>
+                                                            <div class="flex items-center gap-1.5 shrink-0">
+                                                                <button type="button" onclick="editMilestone(${thought.id}, ${m.id})" class="px-2.5 py-1 text-xs bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 rounded-lg font-bold border border-indigo-200 dark:border-indigo-800 cursor-pointer flex items-center gap-1 transition-all shadow-2xs active:scale-95 whitespace-nowrap" title="編輯里程碑目標與日期">
+                                                                    <span>✏️</span><span class="ls-milestone-edit-label">編輯</span>
                                                                 </button>
-                                                            ` : ''}
+                                                                ${allM.length > 1 ? `
+                                                                    <button type="button" onclick="deleteMilestone(${thought.id}, ${m.id})" class="px-2 py-1 text-xs bg-slate-100 hover:bg-rose-50 dark:bg-slate-700 dark:hover:bg-rose-950/60 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg font-medium border border-slate-200 dark:border-slate-600 cursor-pointer transition-all active:scale-95" title="刪除此接力目標">
+                                                                        <span>🗑️</span>
+                                                                    </button>
+                                                                ` : ''}
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
-                                            `;
-                                        }).join('')}
+                                                `;
+                                            }).join('')}
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -14016,15 +14235,15 @@ const card = document.createElement('div');
                                         </button>
                                     </div>
                                     <div class="flex flex-col gap-2">
-                                        <input type="text" id="step-text-${thought.id}" placeholder="+ 新增步驟內容..." class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white" onkeydown="if (event.key === 'Enter') { if (event.isComposing || event.keyCode === 229) return; event.preventDefault(); addStep(${thought.id}); }">
+                                        <input type="text" id="step-text-${thought.id}" placeholder="+ 新增步驟內容..." class="w-full min-w-0 px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white" onkeydown="if (event.key === 'Enter') { if (event.isComposing || event.keyCode === 229) return; event.preventDefault(); addStep(${thought.id}); }">
                                         
                                         <!-- 【v5.1.0 歸屬目標棒次選單】：選擇此步驟專屬服務之階段接力目標 -->
-                                        <div class="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 bg-slate-100/60 dark:bg-slate-750/60 p-1.5 rounded-lg border border-slate-200/70 dark:border-slate-700">
+                                        <div class="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 bg-slate-100/60 dark:bg-slate-750/60 p-1.5 rounded-lg border border-slate-200/70 dark:border-slate-700 min-w-0">
                                             <span class="shrink-0 font-bold text-[11px] flex items-center gap-1 text-slate-700 dark:text-slate-200">
                                                 <span>🎯</span>
                                                 <span>歸屬棒次：</span>
                                             </span>
-                                            <select id="step-milestone-${thought.id}" class="grow px-2 py-1 text-xs border border-slate-300 dark:border-slate-600 rounded-md text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-bold" title="選擇此步驟為哪一棒接力目標服務">
+                                            <select id="step-milestone-${thought.id}" class="flex-1 min-w-0 w-full px-2 py-1 text-xs border border-slate-300 dark:border-slate-600 rounded-md text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-bold" title="選擇此步驟為哪一棒接力目標服務">
                                                 ${getThoughtMilestones(thought).map((m, mIdx) => {
                                                     const allM = getThoughtMilestones(thought);
                                                     const isCurrent = !m.done && (mIdx === 0 || allM[mIdx - 1]?.done);
@@ -14033,10 +14252,10 @@ const card = document.createElement('div');
                                                 }).join('')}
                                             </select>
                                         </div>
-                                        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
-                                            <input type="date" id="step-date-${thought.id}" ${maxDateAttr} class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
-                                            <div class="relative w-full">
-                                                <select id="step-slot-${thought.id}" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium">
+                                        <div class="ls-step-add-grid">
+                                            <input type="date" id="step-date-${thought.id}" ${maxDateAttr} class="w-full min-w-0 px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
+                                            <div class="relative w-full min-w-0">
+                                                <select id="step-slot-${thought.id}" class="w-full min-w-0 px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium">
                                                     <option value="全天">全天</option>
                                                     <option value="上午">上午</option>
                                                     <option value="下午">下午</option>
@@ -14044,8 +14263,8 @@ const card = document.createElement('div');
                                                     <option value="夜間">夜間</option>
                                                 </select>
                                             </div>
-                                            <div class="relative w-full">
-                                                <select id="step-recurrence-${thought.id}" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium">
+                                            <div class="relative w-full min-w-0">
+                                                <select id="step-recurrence-${thought.id}" class="w-full min-w-0 px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium">
                                                     <option value="none">單次任務 (不重複)</option>
                                                     <option value="daily">🔄 每日循環</option>
                                                     <option value="weekdays">🔄 工作日 (週一~五)</option>
@@ -14054,8 +14273,8 @@ const card = document.createElement('div');
                                                     <option value="monthly">🔄 每月循環</option>
                                                 </select>
                                             </div>
-                                            <input type="number" min="0.1" max="24" step="0.5" id="step-time-${thought.id}" value="0.5" placeholder="預估工時(小時)" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white text-center font-bold">
-                                            <button onclick="addStep(${thought.id})" class="w-full bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition-colors shadow-xs whitespace-nowrap cursor-pointer">
+                                            <input type="number" min="0.1" max="24" step="0.5" id="step-time-${thought.id}" value="0.5" placeholder="預估工時(小時)" class="w-full min-w-0 px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white text-center font-bold">
+                                            <button onclick="addStep(${thought.id})" class="ls-step-add-submit w-full bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition-colors shadow-xs whitespace-nowrap cursor-pointer">
                                                 ➕ 新增步驟
                                             </button>
                                         </div>
