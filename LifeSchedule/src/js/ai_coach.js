@@ -7,7 +7,15 @@ const AI_CHAT_DRAFTS_STORAGE_KEY = 'my_ai_chat_drafts';
 const AI_MAX_DRAFTS_COUNT = 12;
 const AI_MAX_TURNS_PER_DRAFT = 40;
 const AI_VALID_SLOTS = ['全天', '上午', '下午', '晚上', '夜間'];
-const AI_VALID_RECURRENCES = ['none', 'daily', 'weekdays', 'weekly', 'monthly'];
+const AI_VALID_RECURRENCES = ['none', 'daily', 'weekdays', 'weekends', 'weekly', 'monthly'];
+const AI_RECURRENCE_OPTIONS = [
+    { value: 'none', label: '單次任務 (不循環)' },
+    { value: 'daily', label: '🔄 每日循環' },
+    { value: 'weekdays', label: '🔄 工作日(一~五)' },
+    { value: 'weekends', label: '🔄 週末循環(六、日)' },
+    { value: 'weekly', label: '🔄 每週循環' },
+    { value: 'monthly', label: '🔄 每月循環' }
+];
 
 let currentAiCoachThoughtId = null;
 let currentAiMode = 'diagnose'; // 'diagnose' | 'global' | 'socratic'
@@ -1646,10 +1654,12 @@ function normalizeRawProposals(parsedObj) {
                 oldText: existingStep.text || '',
                 oldDate: existingStep.stepDate || '',
                 oldTime: existingStep.stepTime || '',
+                oldRecurrence: existingStep.recurrence || 'none',
                 text: String(rawOp.text || existingStep.text || '').trim(),
                 stepDate: rawOp.stepDate !== undefined ? sanitizeDateField(rawOp.stepDate, false) : (existingStep.stepDate || ''),
                 stepTime: String(rawOp.stepTime || existingStep.stepTime || '1小時').trim(),
                 stepTimeSlot: AI_VALID_SLOTS.includes(rawOp.stepTimeSlot) ? rawOp.stepTimeSlot : (existingStep.stepTimeSlot || '全天'),
+                recurrence: AI_VALID_RECURRENCES.includes(rawOp.recurrence) ? rawOp.recurrence : (existingStep.recurrence || 'none'),
                 reason: String(rawOp.reason || '具體化並優化執行步驟').trim()
             });
             return;
@@ -1719,7 +1729,8 @@ function normalizeRawProposals(parsedObj) {
                         text: String(st.text).trim(),
                         stepDate: sanitizeDateField(st.stepDate, false),
                         stepTime: String(st.stepTime || '1小時').trim(),
-                        stepTimeSlot: AI_VALID_SLOTS.includes(st.stepTimeSlot) ? st.stepTimeSlot : '全天'
+                        stepTimeSlot: AI_VALID_SLOTS.includes(st.stepTimeSlot) ? st.stepTimeSlot : '全天',
+                        recurrence: AI_VALID_RECURRENCES.includes(st.recurrence) ? st.recurrence : 'none'
                     }))
                 : [];
             validOps.push({
@@ -1773,8 +1784,8 @@ JSON 格式規範如下：
       "stepDate": "YYYY-MM-DD 或空字串",
       "stepTime": "預估工時如 0.5小時、1小時、2小時",
       "stepTimeSlot": "全天 | 上午 | 下午 | 晚上 | 夜間",
-      "recurrence": "none | daily | weekdays | weekly",
-      "steps": [ { "text": "初始步驟", "stepDate": "YYYY-MM-DD或空字串", "stepTime": "1小時", "stepTimeSlot": "全天" } ],
+      "recurrence": "none | daily | weekdays | weekends | weekly | monthly",
+      "steps": [ { "text": "初始步驟", "stepDate": "YYYY-MM-DD或空字串", "stepTime": "1小時", "stepTimeSlot": "全天", "recurrence": "none | daily | weekdays | weekends | weekly | monthly" } ],
       "reason": "簡短說明為什麼建議此項新增或改寫"
     }
   ]
@@ -1858,11 +1869,14 @@ function renderAiProposalPanel(summaryText = '') {
                     ${item.op === 'update_step' ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 bg-white/70 dark:bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200/70 dark:border-slate-700 line-through">原步驟：${escapeHtml(item.oldText)} ${item.oldDate ? '(' + escapeHtml(item.oldDate) + ')' : ''}</div>` : ''}
                     ${item.reason ? `<div class="text-[11px] text-indigo-700 dark:text-indigo-300">💡 理由：${escapeHtml(item.reason)}</div>` : ''}
                     <input type="text" value="${escapeAttr(item.text)}" oninput="onEditProposalField(${idx}, 'text', this.value)" class="w-full px-2.5 py-1.5 text-xs font-bold border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100">
-                    <div class="grid grid-cols-3 gap-2">
-                        <input type="date" value="${escapeAttr(item.stepDate || '')}" onchange="onEditProposalField(${idx}, 'stepDate', this.value)" class="px-2 py-1 text-[11px] border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200">
-                        <input type="text" value="${escapeAttr(item.stepTime || '')}" placeholder="如 1小時" oninput="onEditProposalField(${idx}, 'stepTime', this.value)" class="px-2 py-1 text-[11px] border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200">
-                        <select onchange="onEditProposalField(${idx}, 'stepTimeSlot', this.value)" class="px-2 py-1 text-[11px] border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <input type="date" value="${escapeAttr(item.stepDate || '')}" onchange="onEditProposalField(${idx}, 'stepDate', this.value)" class="px-2 py-1 text-[11px] border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200" title="排程日期">
+                        <input type="text" value="${escapeAttr(item.stepTime || '')}" placeholder="如 1小時" oninput="onEditProposalField(${idx}, 'stepTime', this.value)" class="px-2 py-1 text-[11px] border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200" title="預估工時">
+                        <select onchange="onEditProposalField(${idx}, 'stepTimeSlot', this.value)" class="px-2 py-1 text-[11px] border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200" title="執行時段">
                             ${AI_VALID_SLOTS.map(sl => `<option value="${sl}" ${item.stepTimeSlot === sl ? 'selected' : ''}>${sl}</option>`).join('')}
+                        </select>
+                        <select onchange="onEditProposalField(${idx}, 'recurrence', this.value)" class="px-2 py-1 text-[11px] font-bold border border-indigo-200 dark:border-indigo-700 rounded-lg bg-indigo-50/60 dark:bg-slate-800 text-indigo-900 dark:text-indigo-200 cursor-pointer" title="選擇單次或循環頻率">
+                            ${AI_RECURRENCE_OPTIONS.map(opt => `<option value="${opt.value}" ${(item.recurrence || 'none') === opt.value ? 'selected' : ''}>${opt.label}</option>`).join('')}
                         </select>
                     </div>
                     ${conflictHtml}
@@ -1906,7 +1920,14 @@ function renderAiProposalPanel(summaryText = '') {
         }
 
         // add_thought
-        const subStepPreview = (item.steps || []).map(st => `• ${escapeHtml(st.text)} (${escapeHtml(st.stepTime || '1小時')})`).join('<br>');
+        const subStepRowsHtml = (item.steps || []).map((st, sIdx) => `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 py-1 border-t border-slate-100 dark:border-slate-700/70 first:border-t-0">
+                <span class="text-[11px] text-slate-700 dark:text-slate-200 flex-1 min-w-0">• ${escapeHtml(st.text)} <span class="text-slate-400">(${escapeHtml(st.stepTime || '1小時')})</span></span>
+                <select onchange="onEditProposalSubStepField(${idx}, ${sIdx}, 'recurrence', this.value)" class="px-2 py-0.5 text-[11px] font-bold border border-indigo-200 dark:border-indigo-700 rounded-lg bg-indigo-50/60 dark:bg-slate-900 text-indigo-900 dark:text-indigo-200 cursor-pointer shrink-0" title="設定此初始步驟的循環頻率">
+                    ${AI_RECURRENCE_OPTIONS.map(opt => `<option value="${opt.value}" ${(st.recurrence || 'none') === opt.value ? 'selected' : ''}>${opt.label}</option>`).join('')}
+                </select>
+            </div>
+        `).join('');
         return `
             <div class="p-3 rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/40 dark:bg-indigo-950/30 space-y-2">
                 <label class="flex items-center gap-2 cursor-pointer select-none flex-wrap">
@@ -1922,7 +1943,7 @@ function renderAiProposalPanel(summaryText = '') {
                     <input type="text" value="${escapeAttr(item.goal)}" placeholder="最終目標" oninput="onEditProposalField(${idx}, 'goal', this.value)" class="sm:col-span-2 px-2.5 py-1.5 text-xs border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100">
                     <input type="date" value="${escapeAttr(item.targetDate !== '未指定日期' ? item.targetDate : '')}" onchange="onEditProposalField(${idx}, 'targetDate', this.value || '未指定日期')" class="px-2 py-1 text-[11px] border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200">
                 </div>
-                ${subStepPreview ? `<div class="text-[11px] text-slate-600 dark:text-slate-300 bg-white/80 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700"><strong>隨附初始步驟 (${item.steps.length} 項)：</strong><br>${subStepPreview}</div>` : ''}
+                ${subStepRowsHtml ? `<div class="text-[11px] text-slate-600 dark:text-slate-300 bg-white/80 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700 space-y-1"><strong>隨附初始步驟 (${item.steps.length} 項)：</strong>${subStepRowsHtml}</div>` : ''}
             </div>
         `;
     }).join('');
@@ -1952,6 +1973,12 @@ function setAllAiProposalsChecked(checked) {
 function onEditProposalField(index, field, value) {
     if (currentAiProposals[index]) {
         currentAiProposals[index][field] = value;
+    }
+}
+
+function onEditProposalSubStepField(propIndex, stepIndex, field, value) {
+    if (currentAiProposals[propIndex] && Array.isArray(currentAiProposals[propIndex].steps) && currentAiProposals[propIndex].steps[stepIndex]) {
+        currentAiProposals[propIndex].steps[stepIndex][field] = value;
     }
 }
 
@@ -2021,6 +2048,7 @@ function applySelectedAiProposals() {
             st.stepDate = safeDate;
             st.stepTime = String(item.stepTime || '').trim();
             st.stepTimeSlot = safeSlot;
+            st.recurrence = AI_VALID_RECURRENCES.includes(item.recurrence) ? item.recurrence : (st.recurrence || 'none');
             focusJumpThoughtId = t.id;
             appliedCount++;
             return;
@@ -2085,7 +2113,7 @@ function applySelectedAiProposals() {
                     stepDate: sDate,
                     stepTime: String(st.stepTime || '1小時').trim(),
                     stepTimeSlot: sSlot,
-                    recurrence: 'none',
+                    recurrence: AI_VALID_RECURRENCES.includes(st.recurrence) ? st.recurrence : 'none',
                     milestoneId: initMilestoneId,
                     done: false
                 };
@@ -2200,6 +2228,7 @@ window.hideAiProposalPanel = hideAiProposalPanel;
 window.onToggleProposalCheck = onToggleProposalCheck;
 window.setAllAiProposalsChecked = setAllAiProposalsChecked;
 window.onEditProposalField = onEditProposalField;
+window.onEditProposalSubStepField = onEditProposalSubStepField;
 window.applySelectedAiProposals = applySelectedAiProposals;
 window.undoLastAiMutation = undoLastAiMutation;
 window.getAiPrivacyConfigForVault = getAiPrivacyConfigForVault;
