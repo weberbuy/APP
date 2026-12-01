@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WordChecking | 1200 單字小幫手 (v2.16.0)</title>
+  <title>WordChecking | 1200 單字小幫手 (v2.16.1)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -151,6 +151,13 @@
       background-color: #e11d48;
       color: #ffffff;
     }
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    body {
+      overflow-x: clip;
+    }
 </style>
 </head>
 <body class="bg-amber-50/40 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
@@ -167,7 +174,7 @@
               <span>WordChecking</span>
               <span class="text-sm">🐾</span>
             </h1>
-            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800" id="versionTag">v2.16.0 (2026-11-25)</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800" id="versionTag">v2.16.1 (2026-12-01)</span>
           </div>
           <p class="text-xs text-slate-500 dark:text-slate-400">國中 1200 單字 🐾 喵喵學伴多主題背單字系統</p>
         </div>
@@ -437,13 +444,13 @@
         </div>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2.5 px-0.5">
-        <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
-          <div class="flex items-center space-x-1.5 bg-amber-100/85 dark:bg-slate-800 px-3.5 py-2 rounded-2xl border border-amber-300 dark:border-amber-400/50 shadow-sm transition-colors">
-            <label for="themeSelect" class="text-xs font-black text-amber-900 dark:text-amber-300 whitespace-nowrap flex items-center gap-1">
+        <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto min-w-0">
+          <div class="flex items-center space-x-1.5 bg-amber-100/85 dark:bg-slate-800 px-3 py-1 rounded-2xl border border-amber-300 dark:border-amber-400/50 shadow-sm transition-colors max-w-full min-w-0">
+            <label for="themeSelect" class="text-xs font-black text-amber-900 dark:text-amber-300 whitespace-nowrap flex items-center gap-1 shrink-0">
               <span>📚</span>
               <span>單元：</span>
             </label>
-            <select id="themeSelect" onchange="onThemeChange()" class="bg-transparent text-xs sm:text-sm font-bold text-slate-900 dark:text-amber-100 focus:outline-none cursor-pointer">
+            <select id="themeSelect" onchange="onThemeChange()" class="bg-transparent text-xs sm:text-sm font-bold text-slate-900 dark:text-amber-100 focus:outline-none cursor-pointer min-w-0 max-w-full py-1.5 min-h-[32px]">
               <option value="all1200" class="dark:bg-slate-800 dark:text-slate-100">📚 全集篇：國中會考 1200 單字全集</option>
               <option value="grade7_1st_exam" class="dark:bg-slate-800 dark:text-slate-100">🎯 段考篇：七年級一上第一次段考 (Get Ready ~ L2)</option>
               <option value="grade7_2nd_exam" class="dark:bg-slate-800 dark:text-slate-100">🎯 段考篇：七年級一上第二次段考 (Lesson 3 ~ L4)</option>
@@ -451,22 +458,22 @@
               <option value="family" class="dark:bg-slate-800 dark:text-slate-100">👨‍👩‍👧‍👦 專題篇：人物與家庭親屬</option>
             </select>
           </div>
-          <div class="flex items-center space-x-1.5 bg-white dark:bg-slate-800 px-3.5 py-2 rounded-2xl border border-slate-300 dark:border-rose-400/50 shadow-sm transition-colors">
-            <label for="scopeFilter" class="text-xs font-bold text-slate-700 dark:text-rose-300 whitespace-nowrap flex items-center gap-1">
+          <div class="flex items-center space-x-1.5 bg-white dark:bg-slate-800 px-3 py-1 rounded-2xl border border-slate-300 dark:border-rose-400/50 shadow-sm transition-colors max-w-full min-w-0">
+            <label for="scopeFilter" class="text-xs font-bold text-slate-700 dark:text-rose-300 whitespace-nowrap flex items-center gap-1 shrink-0">
               <span>🎯</span>
               <span>範圍：</span>
             </label>
-            <select id="scopeFilter" onchange="onScopeChange()" class="bg-transparent text-xs sm:text-sm font-bold text-slate-900 dark:text-rose-100 focus:outline-none cursor-pointer">
+            <select id="scopeFilter" onchange="onScopeChange()" class="bg-transparent text-xs sm:text-sm font-bold text-slate-900 dark:text-rose-100 focus:outline-none cursor-pointer min-w-0 max-w-full py-1.5 min-h-[32px]">
               <option value="all" class="dark:bg-slate-800 dark:text-slate-100">全部單字</option>
               <option value="weak" class="dark:bg-slate-800 dark:text-slate-100">★ 貓貓待加強清單</option>
             </select>
           </div>
-          <div class="flex items-center space-x-2 bg-rose-50/80 dark:bg-slate-700/60 px-3 py-1.5 rounded-xl border border-rose-200/80 dark:border-slate-600 transition-colors">
-            <label for="topStudyOrderSelect" class="text-xs font-bold text-rose-700 dark:text-rose-300 whitespace-nowrap flex items-center gap-1">
+          <div class="flex items-center space-x-2 bg-rose-50/80 dark:bg-slate-700/60 px-3 py-1 rounded-xl border border-rose-200/80 dark:border-slate-600 transition-colors max-w-full min-w-0">
+            <label for="topStudyOrderSelect" class="text-xs font-bold text-rose-700 dark:text-rose-300 whitespace-nowrap flex items-center gap-1 shrink-0">
               <span>🗂️</span>
               <span>出題/學習順序：</span>
             </label>
-            <select id="topStudyOrderSelect" onchange="onGlobalStudyOrderChange()" class="bg-transparent text-xs sm:text-sm font-bold text-slate-900 dark:text-rose-100 focus:outline-none cursor-pointer">
+            <select id="topStudyOrderSelect" onchange="onGlobalStudyOrderChange()" class="bg-transparent text-xs sm:text-sm font-bold text-slate-900 dark:text-rose-100 focus:outline-none cursor-pointer min-w-0 max-w-full py-1.5 min-h-[32px]">
               <option value="default" class="dark:bg-slate-800 dark:text-slate-100">預設（依編號/隨機）</option>
               <option value="newFirst" class="dark:bg-slate-800 dark:text-slate-100">✨ 優先練習新單字</option>
               <option value="newAndWeakFirst" class="dark:bg-slate-800 dark:text-slate-100">🔥 優先新單字 + 待加強</option>
@@ -511,14 +518,14 @@
       <div id="advWorldBanner" class="p-4 rounded-2xl border transition-all shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-800 border-amber-200 dark:border-slate-700">
       </div>
       <div class="relative bg-gradient-to-b from-amber-50/50 via-rose-50/30 to-amber-50/60 dark:from-slate-800/80 dark:via-slate-800/60 dark:to-slate-900/90 rounded-3xl p-4 sm:p-8 border border-amber-200/80 dark:border-slate-700 overflow-hidden shadow-inner min-h-[580px]">
-        <div class="absolute -top-10 -right-10 w-48 h-48 bg-amber-400/10 dark:bg-amber-400/5 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-10 -left-10 w-48 h-48 bg-rose-400/10 dark:bg-rose-400/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-0 right-0 w-44 h-44 bg-amber-400/10 dark:bg-amber-400/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-44 h-44 bg-rose-400/10 dark:bg-rose-400/5 rounded-full blur-3xl pointer-events-none"></div>
         <div id="advStageNodesContainer" class="relative max-w-sm mx-auto py-6 space-y-12">
         </div>
       </div>
     </section>
     <div id="advStageModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden z-50 transition-opacity duration-200" onclick="WordCheckingAdventure.closeStageModal()">
-      <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-amber-200 dark:border-slate-700 space-y-4 max-h-[92vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-amber-200 dark:border-slate-700 space-y-4 max-h-[92dvh] overflow-y-auto" onclick="event.stopPropagation()">
         <div class="flex items-center justify-between border-b border-amber-100 dark:border-slate-700 pb-3">
           <div class="flex items-center gap-2.5">
             <div id="advStageModalIcon" class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-400 to-rose-400 flex items-center justify-center text-white text-xl shadow-md">
@@ -1339,7 +1346,7 @@
       </div>
     </div>
     <div id="wardrobeModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden z-50 transition-opacity duration-200" onclick="closeWardrobeModal()">
-      <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-3xl w-full p-5 sm:p-6 shadow-2xl border border-pink-200 dark:border-slate-700 space-y-4 max-h-[92vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-3xl w-full p-5 sm:p-6 shadow-2xl border border-pink-200 dark:border-slate-700 space-y-4 max-h-[92dvh] overflow-y-auto" onclick="event.stopPropagation()">
         <div class="flex items-center justify-between border-b border-pink-100 dark:border-slate-700 pb-3">
           <div class="flex items-center gap-2.5">
             <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pink-400 via-rose-400 to-purple-500 flex items-center justify-center text-white text-xl shadow-md shadow-pink-500/20">
@@ -1479,7 +1486,7 @@
       </div>
     </div>
     <div id="catGrowthGuideModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden z-50 transition-opacity duration-200" onclick="closeCatGrowthGuideModal()">
-      <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-5 max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-5 max-h-[90dvh] overflow-y-auto" onclick="event.stopPropagation()">
         <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-3">
           <div class="flex items-center gap-2">
             <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-400 to-rose-400 text-white flex items-center justify-center text-xl shadow-sm">
@@ -1580,7 +1587,7 @@
       </div>
     </div>
     <div id="piSettingsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden z-50 transition-opacity duration-200" onclick="handleModalBackdropClick(event)">
-      <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-5 max-h-[92vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-5 max-h-[92dvh] overflow-y-auto" onclick="event.stopPropagation()">
         <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-3">
           <div class="flex items-center gap-2">
             <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg">
@@ -1713,17 +1720,17 @@
         </g>
       </svg>
     </div>
-    <div class="pointer-events-auto flex items-center justify-center gap-1 mt-0.5">
-      <button id="screenPetModeToggle" onclick="toggleScreenPetRoamingMode(event)" class="text-[10px] font-bold bg-white/90 dark:bg-slate-800/90 hover:bg-rose-50 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-full shadow border border-amber-200 dark:border-slate-700 backdrop-blur transition" title="切換漫遊或靠邊坐下">
+    <div class="pointer-events-auto flex items-center justify-center gap-1.5 mt-0.5">
+      <button id="screenPetModeToggle" onclick="toggleScreenPetRoamingMode(event)" class="text-[10px] font-bold bg-white/90 dark:bg-slate-800/90 hover:bg-rose-50 text-slate-600 dark:text-slate-300 px-2.5 py-1 min-h-[28px] rounded-full shadow border border-amber-200 dark:border-slate-700 backdrop-blur transition inline-flex items-center gap-0.5" title="切換漫遊或靠邊坐下">
         <span id="screenPetModeIcon">🐾</span> <span id="screenPetModeText">漫遊中</span>
       </button>
-      <button onclick="petRoamingMimi(event)" class="text-[10px] font-bold bg-rose-500 hover:bg-rose-600 text-white px-1.5 py-0.5 rounded-full shadow transition" title="摸摸咪咪">
+      <button onclick="petRoamingMimi(event)" class="text-[10px] font-bold bg-rose-500 hover:bg-rose-600 text-white px-2.5 py-1 min-h-[28px] rounded-full shadow transition inline-flex items-center" title="摸摸咪咪">
         ❤️ 摸摸
       </button>
     </div>
   </div>
   <script>
-window.APP_VERSION = "v2.16.0 (2026-11-25)";
+window.APP_VERSION = "v2.16.1 (2026-12-01)";
 let sharedAudioCtx = null;
 function getSharedAudioContext() {
   try {
@@ -6140,7 +6147,7 @@ var WordCheckingAdventure = (typeof window !== 'undefined' && window.WordCheckin
     function getExportPayload() {
       return {
         app: "WordChecking",
-        version: window.APP_VERSION || "v2.16.0 (2026-11-25)",
+        version: window.APP_VERSION || "v2.16.1 (2026-12-01)",
         account: piAccount || "default",
         exportDate: new Date().toISOString(),
         fishCount: fishCount,

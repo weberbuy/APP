@@ -1064,7 +1064,7 @@ function applyAiCoachLayoutClasses() {
             if (typeof modal.setAttribute === 'function') modal.setAttribute('closedby', 'none');
         }
         if (dialog) {
-            dialog.classList.remove('max-w-4xl', 'max-w-[98vw]', 'h-[94vh]', 'sm:h-[90vh]', 'h-[97vh]', 'max-h-[960px]', 'rounded-3xl', 'rounded-2xl');
+            dialog.classList.remove('max-w-4xl', 'max-w-[98vw]', 'h-[94dvh]', 'sm:h-[90dvh]', 'h-[97dvh]', 'max-h-[960px]', 'rounded-3xl', 'rounded-2xl');
             dialog.classList.add('h-full', 'max-h-none', 'rounded-none', 'border-y-0', 'border-r-0');
         }
         if (handle) handle.classList.remove('hidden');
@@ -1081,11 +1081,11 @@ function applyAiCoachLayoutClasses() {
         if (dialog) {
             dialog.classList.remove('h-full', 'rounded-none', 'border-y-0', 'border-r-0');
             if (_isAiModalFullscreen) {
-                dialog.classList.remove('max-w-4xl', 'h-[94vh]', 'sm:h-[90vh]', 'max-h-[960px]', 'rounded-3xl');
-                dialog.classList.add('max-w-[98vw]', 'h-[97vh]', 'max-h-none', 'rounded-2xl');
+                dialog.classList.remove('max-w-4xl', 'h-[94dvh]', 'sm:h-[90dvh]', 'max-h-[960px]', 'rounded-3xl');
+                dialog.classList.add('max-w-[98vw]', 'h-[97dvh]', 'max-h-none', 'rounded-2xl');
             } else {
-                dialog.classList.remove('max-w-[98vw]', 'h-[97vh]', 'max-h-none', 'rounded-2xl');
-                dialog.classList.add('max-w-4xl', 'h-[94vh]', 'sm:h-[90vh]', 'max-h-[960px]', 'rounded-3xl');
+                dialog.classList.remove('max-w-[98vw]', 'h-[97dvh]', 'max-h-none', 'rounded-2xl');
+                dialog.classList.add('max-w-4xl', 'h-[94dvh]', 'sm:h-[90dvh]', 'max-h-[960px]', 'rounded-3xl');
             }
         }
         if (handle) handle.classList.add('hidden');
@@ -2098,13 +2098,13 @@ function renderAiProposalPanel(summaryText = '') {
                     ${item.op === 'update_step' ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 bg-white/70 dark:bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200/70 dark:border-slate-700 line-through">原步驟：${escapeHtml(item.oldText)} ${item.oldDate ? '(' + escapeHtml(item.oldDate) + ')' : ''}</div>` : ''}
                     ${item.reason ? `<div class="text-[11px] text-indigo-700 dark:text-indigo-300">💡 理由：${escapeHtml(item.reason)}</div>` : ''}
                     <input type="text" value="${escapeAttr(item.text)}" oninput="onEditProposalField(${idx}, 'text', this.value)" class="w-full px-2.5 py-1.5 text-xs font-bold border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100">
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                        <input type="date" value="${escapeAttr(item.stepDate || '')}" onchange="onEditProposalField(${idx}, 'stepDate', this.value)" class="px-2 py-1 text-[11px] border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200" title="排程日期">
-                        <input type="text" value="${escapeAttr(item.stepTime || '')}" placeholder="如 1小時" oninput="onEditProposalField(${idx}, 'stepTime', this.value)" class="px-2 py-1 text-[11px] border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200" title="預估工時">
-                        <select onchange="onEditProposalField(${idx}, 'stepTimeSlot', this.value)" class="px-2 py-1 text-[11px] border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200" title="執行時段">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                        <input type="date" value="${escapeAttr(item.stepDate || '')}" onchange="onEditProposalField(${idx}, 'stepDate', this.value)" class="w-full min-w-0 px-2 py-1 text-[11px] border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200" title="排程日期">
+                        <input type="text" value="${escapeAttr(item.stepTime || '')}" placeholder="如 1小時" oninput="onEditProposalField(${idx}, 'stepTime', this.value)" class="w-full min-w-0 px-2 py-1 text-[11px] border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200" title="預估工時">
+                        <select onchange="onEditProposalField(${idx}, 'stepTimeSlot', this.value)" class="w-full min-w-0 px-2 py-1 text-[11px] border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200" title="執行時段">
                             ${AI_VALID_SLOTS.map(sl => `<option value="${sl}" ${item.stepTimeSlot === sl ? 'selected' : ''}>${sl}</option>`).join('')}
                         </select>
-                        <select onchange="onEditProposalField(${idx}, 'recurrence', this.value)" class="px-2 py-1 text-[11px] font-bold border border-indigo-200 dark:border-indigo-700 rounded-lg bg-indigo-50/60 dark:bg-slate-800 text-indigo-900 dark:text-indigo-200 cursor-pointer" title="選擇單次或循環頻率">
+                        <select onchange="onEditProposalField(${idx}, 'recurrence', this.value)" class="w-full min-w-0 px-2 py-1 text-[11px] font-bold border border-indigo-200 dark:border-indigo-700 rounded-lg bg-indigo-50/60 dark:bg-slate-800 text-indigo-900 dark:text-indigo-200 cursor-pointer" title="選擇單次或循環頻率">
                             ${AI_RECURRENCE_OPTIONS.map(opt => `<option value="${opt.value}" ${(item.recurrence || 'none') === opt.value ? 'selected' : ''}>${opt.label}</option>`).join('')}
                         </select>
                     </div>
