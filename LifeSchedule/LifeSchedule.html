@@ -102,22 +102,70 @@
         #aiDockResizeHandle {
             position: absolute;
             top: 0;
-            left: -4px;
-            width: 8px;
+            left: -10px;
+            width: 20px;
             height: 100%;
             cursor: col-resize;
             z-index: 65;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
         }
         #aiDockResizeHandle:hover::after,
         #aiDockResizeHandle.is-resizing::after {
             content: '';
             position: absolute;
             top: 0;
-            left: 3px;
+            left: 9px;
             width: 3px;
             height: 100%;
             background: #6366f1;
             border-radius: 9999px;
+            pointer-events: none;
+        }
+        #aiDockResizeHandle .ls-dock-resize-grip {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 52px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(148, 163, 184, 0.65);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+        }
+        .dark #aiDockResizeHandle .ls-dock-resize-grip {
+            background: rgba(30, 41, 59, 0.94);
+            border-color: rgba(100, 116, 139, 0.75);
+        }
+        #aiDockResizeHandle .ls-dock-resize-grip::before {
+            content: '';
+            width: 3px;
+            height: 22px;
+            border-radius: 9999px;
+            background: #94a3b8;
+            transition: background-color 0.15s ease;
+        }
+        #aiDockResizeHandle:hover .ls-dock-resize-grip,
+        #aiDockResizeHandle.is-resizing .ls-dock-resize-grip {
+            background: #eef2ff;
+            border-color: #6366f1;
+            transform: translate(-50%, -50%) scale(1.06);
+        }
+        .dark #aiDockResizeHandle:hover .ls-dock-resize-grip,
+        .dark #aiDockResizeHandle.is-resizing .ls-dock-resize-grip {
+            background: #312e81;
+            border-color: #818cf8;
+        }
+        #aiDockResizeHandle:hover .ls-dock-resize-grip::before,
+        #aiDockResizeHandle.is-resizing .ls-dock-resize-grip::before {
+            background: #6366f1;
         }
 
         /* Top-Layer Toast Popover (persistent-toast-notifications) */
@@ -449,7 +497,7 @@
             <div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <h1 class="text-2xl font-bold text-slate-900 tracking-tight">🧠 思緒卡片與目標拆解</h1>
-<span id="app-version" class="text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200 shadow-2xs">v6.5.3 (2026-12-01)</span>
+<span id="app-version" class="text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200 shadow-2xs">v6.5.4 (2026-12-01)</span>
                 </div>
                 <p class="text-xs text-slate-500 mt-1">100% 本地儲存 · 雙擊目標/步驟精密區分跳轉編輯</p>
             </div>
@@ -1272,7 +1320,7 @@
         <!-- 🤖 【v6.5.2 整合升級】：AI 戰略夥伴 & 第一性原理思維教練（支援大螢幕右側並排邊看 Forteller 邊對話 + 滿版切換 + 跨裝置對話暫存） -->
         <dialog id="aiCoachModal" class="ls-modal w-[calc(100vw-1rem)] sm:w-[calc(100vw-2rem)] max-w-4xl" closedby="any" aria-labelledby="aiCoachModalMainTitle">
             <div id="aiCoachModalDialog" class="relative bg-white dark:bg-slate-800 rounded-3xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col h-[94vh] sm:h-[90vh] max-h-[960px] transition-all duration-200" onclick="event.stopPropagation()">
-                <div id="aiDockResizeHandle" class="hidden" onmousedown="startAiDockResize(event)" title="按住左右拖曳調整 AI 側欄寬度"></div>
+                <div id="aiDockResizeHandle" class="hidden" onpointerdown="startAiDockResize(event)" role="separator" aria-orientation="vertical" aria-label="左右拖曳調整 AI 側欄寬度" title="按住（滑鼠或手指）左右拖曳調整 AI 側欄寬度"><span class="ls-dock-resize-grip" aria-hidden="true"></span></div>
                 <!-- 標題列 -->
                 <div class="flex items-start justify-between gap-2 border-b border-slate-100 dark:border-slate-700 pb-2.5 shrink-0 flex-wrap">
                     <div class="flex items-center gap-2.5 min-w-0 flex-1">
@@ -1412,7 +1460,7 @@
         </button>
     </div>
     <script>
-window.APP_VERSION = "v6.5.3 (2026-12-01)";
+window.APP_VERSION = "v6.5.4 (2026-12-01)";
 const _bootAppLockProtected = (function() {
     try {
         return localStorage.getItem('ls_applock_enabled') === 'true' && localStorage.getItem('ls_e2ee_enabled') === 'true';
@@ -11576,22 +11624,46 @@ function toggleAiCoachDockMode() {
 
 function startAiDockResize(evt) {
     if (!evt || !_isAiModalDocked || !canUseAiSideDock()) return;
+    // 滑鼠模式僅回應左鍵，避免右鍵選單誤觸發拖曳
+    if (evt.pointerType === 'mouse' && evt.button !== 0) return;
     evt.preventDefault();
+    if (typeof evt.stopPropagation === 'function') evt.stopPropagation();
+
     const handle = document.getElementById('aiDockResizeHandle');
-    if (handle) handle.classList.add('is-resizing');
+    const pointerId = evt.pointerId;
+    if (handle) {
+        handle.classList.add('is-resizing');
+        // 使用 setPointerCapture 確保手指或滑鼠快速拖曳移出邊緣時不掉幀、不中斷
+        if (pointerId !== undefined && typeof handle.setPointerCapture === 'function') {
+            try { handle.setPointerCapture(pointerId); } catch (e) {}
+        }
+    }
 
     const onMove = (moveEvt) => {
-        const newWidth = window.innerWidth - moveEvt.clientX;
+        if (pointerId !== undefined && moveEvt.pointerId !== undefined && moveEvt.pointerId !== pointerId) return;
+        const clientX = typeof moveEvt.clientX === 'number'
+            ? moveEvt.clientX
+            : (moveEvt.touches && moveEvt.touches[0] ? moveEvt.touches[0].clientX : null);
+        if (clientX === null) return;
+        const newWidth = window.innerWidth - clientX;
         applyAiDockWidthCss(newWidth);
     };
-    const onUp = () => {
-        if (handle) handle.classList.remove('is-resizing');
-        window.removeEventListener('mousemove', onMove);
-        window.removeEventListener('mouseup', onUp);
+    const cleanup = (endEvt) => {
+        if (endEvt && pointerId !== undefined && endEvt.pointerId !== undefined && endEvt.pointerId !== pointerId) return;
+        if (handle) {
+            handle.classList.remove('is-resizing');
+            if (pointerId !== undefined && typeof handle.releasePointerCapture === 'function') {
+                try { handle.releasePointerCapture(pointerId); } catch (e) {}
+            }
+        }
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', cleanup);
+        window.removeEventListener('pointercancel', cleanup);
         try { localStorage.setItem('ls_ai_dock_width', String(_aiDockWidthPx)); } catch (e) {}
     };
-    window.addEventListener('mousemove', onMove);
-    window.addEventListener('mouseup', onUp);
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', cleanup);
+    window.addEventListener('pointercancel', cleanup);
 }
 
 function toggleAiCoachFullscreen() {

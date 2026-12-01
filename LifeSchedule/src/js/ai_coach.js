@@ -1153,22 +1153,46 @@ function toggleAiCoachDockMode() {
 
 function startAiDockResize(evt) {
     if (!evt || !_isAiModalDocked || !canUseAiSideDock()) return;
+    // 滑鼠模式僅回應左鍵，避免右鍵選單誤觸發拖曳
+    if (evt.pointerType === 'mouse' && evt.button !== 0) return;
     evt.preventDefault();
+    if (typeof evt.stopPropagation === 'function') evt.stopPropagation();
+
     const handle = document.getElementById('aiDockResizeHandle');
-    if (handle) handle.classList.add('is-resizing');
+    const pointerId = evt.pointerId;
+    if (handle) {
+        handle.classList.add('is-resizing');
+        // 使用 setPointerCapture 確保手指或滑鼠快速拖曳移出邊緣時不掉幀、不中斷
+        if (pointerId !== undefined && typeof handle.setPointerCapture === 'function') {
+            try { handle.setPointerCapture(pointerId); } catch (e) {}
+        }
+    }
 
     const onMove = (moveEvt) => {
-        const newWidth = window.innerWidth - moveEvt.clientX;
+        if (pointerId !== undefined && moveEvt.pointerId !== undefined && moveEvt.pointerId !== pointerId) return;
+        const clientX = typeof moveEvt.clientX === 'number'
+            ? moveEvt.clientX
+            : (moveEvt.touches && moveEvt.touches[0] ? moveEvt.touches[0].clientX : null);
+        if (clientX === null) return;
+        const newWidth = window.innerWidth - clientX;
         applyAiDockWidthCss(newWidth);
     };
-    const onUp = () => {
-        if (handle) handle.classList.remove('is-resizing');
-        window.removeEventListener('mousemove', onMove);
-        window.removeEventListener('mouseup', onUp);
+    const cleanup = (endEvt) => {
+        if (endEvt && pointerId !== undefined && endEvt.pointerId !== undefined && endEvt.pointerId !== pointerId) return;
+        if (handle) {
+            handle.classList.remove('is-resizing');
+            if (pointerId !== undefined && typeof handle.releasePointerCapture === 'function') {
+                try { handle.releasePointerCapture(pointerId); } catch (e) {}
+            }
+        }
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', cleanup);
+        window.removeEventListener('pointercancel', cleanup);
         try { localStorage.setItem('ls_ai_dock_width', String(_aiDockWidthPx)); } catch (e) {}
     };
-    window.addEventListener('mousemove', onMove);
-    window.addEventListener('mouseup', onUp);
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', cleanup);
+    window.addEventListener('pointercancel', cleanup);
 }
 
 function toggleAiCoachFullscreen() {
