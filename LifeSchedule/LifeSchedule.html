@@ -715,7 +715,7 @@
             <div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <h1 class="text-2xl font-bold text-slate-900 tracking-tight">🧠 思緒卡片與目標拆解</h1>
-<span id="app-version" class="text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200 shadow-2xs">v6.5.6 (2026-12-01)</span>
+<span id="app-version" class="text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200 shadow-2xs">v6.5.7 (2026-12-03)</span>
                 </div>
                 <p class="text-xs text-slate-500 mt-1">100% 本地儲存 · 雙擊目標/步驟精密區分跳轉編輯</p>
             </div>
@@ -1678,7 +1678,7 @@
         </button>
     </div>
     <script>
-window.APP_VERSION = "v6.5.6 (2026-12-01)";
+window.APP_VERSION = "v6.5.7 (2026-12-03)";
 const _bootAppLockProtected = (function() {
     try {
         return localStorage.getItem('ls_applock_enabled') === 'true' && localStorage.getItem('ls_e2ee_enabled') === 'true';
@@ -14817,5 +14817,8 @@ window.addEventListener('resize', () => {
 
     <!-- 輕量浮動通知容器 (Toast Container) -->
     <div id="lsToastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- 跨 App 通用匿名回饋元件（左下角，避免與右下角懸浮快捷鍵重疊） -->
+    <script defer src="../shared/feedback-widget.js" data-app="LifeSchedule" data-position="bottom-left"></script>
 </body>
 </html>
