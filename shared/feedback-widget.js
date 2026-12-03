@@ -14,8 +14,8 @@
   if (typeof window === 'undefined' || typeof customElements === 'undefined') return;
   if (customElements.get('weber-feedback')) return;
 
-  // 部署完 Cloudflare Worker 後，將網址填入此處即可讓全部 App 立即生效（例如 'https://weber-feedback.<你的帳號>.workers.dev'）
-  const DEFAULT_ENDPOINT = '';
+  // 部署完 Cloudflare Worker 後，將網址填入此處即可讓全部 App 立即生效
+  const DEFAULT_ENDPOINT = 'https://weber-feedback.weberbuy.workers.dev';
   const STORAGE_TICKETS_KEY = 'weber_feedback_tickets_v1';
   const STORAGE_DRAFT_KEY = 'weber_feedback_draft_v1';
   const STORAGE_ENDPOINT_OVERRIDE_KEY = 'weber_feedback_endpoint';
