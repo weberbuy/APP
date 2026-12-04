@@ -540,6 +540,7 @@ function buildLocalVaultPlainObject() {
         categoryOrder: Array.isArray(categoryOrder) ? categoryOrder : [],
         aiPrivacyConfig: (typeof getAiPrivacyConfigForVault === 'function' ? getAiPrivacyConfigForVault() : undefined),
         aiChatDrafts: (typeof getAiChatDraftsForVault === 'function' ? getAiChatDraftsForVault() : {}),
+        feedbackTickets: (typeof getFeedbackTicketsForBackup === 'function' ? getFeedbackTicketsForBackup() : []),
         apiKeys: {
             pi_api_key: _unlockedApiKeys.pi_api_key || piApiKey || '',
             gas_api_key: _unlockedApiKeys.gas_api_key || '',
@@ -582,6 +583,9 @@ function applyDecryptedLocalVault(vaultData) {
     }
     if (vaultData.aiChatDrafts && typeof applyAiChatDraftsFromVault === 'function') {
         applyAiChatDraftsFromVault(vaultData.aiChatDrafts);
+    }
+    if (Array.isArray(vaultData.feedbackTickets) && typeof applyFeedbackTicketsFromBackup === 'function') {
+        applyFeedbackTicketsFromBackup(vaultData.feedbackTickets);
     }
     if (vaultData.apiKeys && typeof vaultData.apiKeys === 'object') {
         _unlockedApiKeys = {

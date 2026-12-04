@@ -20,7 +20,14 @@
   const STORAGE_DRAFT_KEY = 'weber_feedback_draft_v1';
   const STORAGE_ENDPOINT_OVERRIDE_KEY = 'weber_feedback_endpoint';
   const POLL_COOLDOWN_MS = 5 * 60 * 1000; // 同票單每 5 分鐘最多自動查詢一次
-  const MAX_STORED_TICKETS = 20;
+  const MAX_STORED_TICKETS = 50;
+  const STATUS_RANK = {
+    new: 1,
+    triaged: 2,
+    'in-progress': 3,
+    completed: 4,
+    not_planned: 4,
+  };
 
   function escapeHtml(str) {
     return String(str ?? '')
@@ -49,17 +56,176 @@
     }
   }
 
+  function normalizeTicket(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const ticketId = typeof raw.ticketId === 'string' ? raw.ticketId.trim() : '';
+    if (!ticketId) return null;
+    return {
+      ticketId,
+      app: typeof raw.app === 'string' && raw.app.trim() ? raw.app.trim() : 'Other',
+      type: typeof raw.type === 'string' && raw.type.trim() ? raw.type.trim() : 'other',
+      summary: typeof raw.summary === 'string' ? raw.summary : '',
+      createdAt: typeof raw.createdAt === 'string' ? raw.createdAt : '',
+      status: typeof raw.status === 'string' && raw.status.trim() ? raw.status.trim() : 'new',
+      reply: typeof raw.reply === 'string' && raw.reply.length > 0 ? raw.reply : null,
+      repliedAt: typeof raw.repliedAt === 'string' && raw.repliedAt.length > 0 ? raw.repliedAt : null,
+      lastCheckedAt: typeof raw.lastCheckedAt === 'number' && Number.isFinite(raw.lastCheckedAt) ? raw.lastCheckedAt : 0,
+      unread: Boolean(raw.unread),
+      readAt: typeof raw.readAt === 'number' && Number.isFinite(raw.readAt) ? raw.readAt : 0,
+    };
+  }
+
+  function parseIsoMs(isoStr) {
+    if (!isoStr) return 0;
+    const ms = Date.parse(isoStr);
+    return Number.isNaN(ms) ? 0 : ms;
+  }
+
+  function sortTicketsNewestFirst(list) {
+    return list.toSorted((a, b) => {
+      const diff = parseIsoMs(b.createdAt) - parseIsoMs(a.createdAt);
+      if (diff !== 0) return diff;
+      return b.ticketId.localeCompare(a.ticketId);
+    });
+  }
+
+  function mergeTicketPair(local, remote) {
+    const localRank = STATUS_RANK[local.status] || 0;
+    const remoteRank = STATUS_RANK[remote.status] || 0;
+
+    let status = local.status;
+    if (remoteRank > localRank) {
+      status = remote.status;
+    } else if (remoteRank === localRank && (remote.lastCheckedAt || 0) > (local.lastCheckedAt || 0)) {
+      status = remote.status;
+    }
+
+    let reply = local.reply;
+    let repliedAt = local.repliedAt;
+    if (!local.reply && remote.reply) {
+      reply = remote.reply;
+      repliedAt = remote.repliedAt;
+    } else if (local.reply && remote.reply) {
+      const localReplyMs = parseIsoMs(local.repliedAt);
+      const remoteReplyMs = parseIsoMs(remote.repliedAt);
+      if (remoteReplyMs > localReplyMs || (remoteReplyMs === localReplyMs && (remote.lastCheckedAt || 0) > (local.lastCheckedAt || 0))) {
+        reply = remote.reply;
+        repliedAt = remote.repliedAt;
+      }
+    }
+
+    const readAt = Math.max(local.readAt || 0, remote.readAt || 0);
+    const sameContent =
+      local.status === status &&
+      local.reply === reply &&
+      local.repliedAt === repliedAt;
+    const remoteMatchesMerged =
+      remote.status === status &&
+      remote.reply === reply &&
+      remote.repliedAt === repliedAt;
+
+    let unread;
+    if (sameContent && remoteMatchesMerged) {
+      // 兩端狀態與回覆相同：只要任一端已讀即視為已讀
+      unread = Boolean(local.unread && remote.unread);
+    } else if (remoteMatchesMerged && !sameContent) {
+      // 遠端帶來較新狀態或回覆：沿用遠端未讀狀態（若遠端已讀則不重複打擾）
+      unread = Boolean(remote.unread);
+    } else {
+      // 本機較新
+      unread = Boolean(local.unread);
+    }
+
+    return {
+      ticketId: local.ticketId,
+      app: local.app !== 'Other' ? local.app : remote.app,
+      type: local.type !== 'other' ? local.type : remote.type,
+      summary: local.summary || remote.summary,
+      createdAt: local.createdAt || remote.createdAt,
+      status,
+      reply,
+      repliedAt,
+      lastCheckedAt: Math.max(local.lastCheckedAt || 0, remote.lastCheckedAt || 0),
+      unread,
+      readAt,
+    };
+  }
+
+  function isSemanticTicketEqual(a, b) {
+    return (
+      a.ticketId === b.ticketId &&
+      a.app === b.app &&
+      a.type === b.type &&
+      a.summary === b.summary &&
+      a.createdAt === b.createdAt &&
+      a.status === b.status &&
+      a.reply === b.reply &&
+      a.repliedAt === b.repliedAt &&
+      a.unread === b.unread &&
+      a.readAt === b.readAt
+    );
+  }
+
+  function computeMergedTickets(localList, remoteList) {
+    const map = new Map();
+    const localMap = new Map();
+    for (const raw of localList) {
+      const t = normalizeTicket(raw);
+      if (t) {
+        map.set(t.ticketId, t);
+        localMap.set(t.ticketId, t);
+      }
+    }
+    let addedCount = 0;
+    let updatedCount = 0;
+    for (const raw of remoteList) {
+      const r = normalizeTicket(raw);
+      if (!r) continue;
+      const existing = map.get(r.ticketId);
+      if (!existing) {
+        map.set(r.ticketId, r);
+        addedCount++;
+      } else {
+        const merged = mergeTicketPair(existing, r);
+        map.set(r.ticketId, merged);
+        if (!isSemanticTicketEqual(existing, merged)) {
+          updatedCount++;
+        }
+      }
+    }
+    const mergedList = sortTicketsNewestFirst(Array.from(map.values())).slice(0, MAX_STORED_TICKETS);
+    const changed = addedCount > 0 || updatedCount > 0 || mergedList.length !== localMap.size;
+    return { mergedList, changed, addedCount, updatedCount };
+  }
+
   function loadTickets() {
     try {
       const parsed = JSON.parse(safeStorageGet(STORAGE_TICKETS_KEY, '[]'));
-      return Array.isArray(parsed) ? parsed : [];
+      if (!Array.isArray(parsed)) return [];
+      return parsed.map(normalizeTicket).filter(Boolean);
     } catch {
       return [];
     }
   }
 
   function saveTickets(list) {
-    safeStorageSet(STORAGE_TICKETS_KEY, JSON.stringify(list.slice(0, MAX_STORED_TICKETS)));
+    const normalized = sortTicketsNewestFirst(list.map(normalizeTicket).filter(Boolean)).slice(0, MAX_STORED_TICKETS);
+    safeStorageSet(STORAGE_TICKETS_KEY, JSON.stringify(normalized));
+    return normalized;
+  }
+
+  function emitTicketsChanged(reason, tickets) {
+    try {
+      window.dispatchEvent(
+        new CustomEvent('weber-feedback:changed', {
+          detail: { reason, tickets },
+          bubbles: true,
+          composed: true,
+        })
+      );
+    } catch {
+      // ignore
+    }
   }
 
   function formatLocalTime(isoStr) {
@@ -660,7 +826,7 @@
 
         <section id="panelHistory" class="fb-panel" role="tabpanel" aria-labelledby="tabHistory" hidden>
           <div class="fb-history-toolbar">
-            <span class="fb-history-hint">此裝置送出的回饋與開發者結案回覆</span>
+            <span class="fb-history-hint">本機與雲端同步的回饋紀錄及開發者回覆</span>
             <button type="button" class="fb-refresh-btn" id="fbRefreshBtn">🔄 重新整理狀態</button>
           </div>
           <div id="fbTicketList" class="fb-ticket-list"></div>
@@ -677,6 +843,15 @@
       this._selectedType = 'bug';
       this._submitting = false;
       this._themeObserver = null;
+      this._onExternalSync = (e) => {
+        this._updateUnreadBadge();
+        if (this.$dialog?.open && this.$panelHistory && !this.$panelHistory.hidden) {
+          this._renderTicketList();
+        }
+        if (e?.detail?.addedCount > 0) {
+          this._scheduleBackgroundPoll();
+        }
+      };
     }
 
     get appName() {
@@ -698,9 +873,11 @@
       this._updateContextLine();
       this._updateUnreadBadge();
       this._scheduleBackgroundPoll();
+      window.addEventListener('weber-feedback:synced', this._onExternalSync);
     }
 
     disconnectedCallback() {
+      window.removeEventListener('weber-feedback:synced', this._onExternalSync);
       if (this._themeObserver) {
         this._themeObserver.disconnect();
         this._themeObserver = null;
@@ -957,8 +1134,10 @@
           repliedAt: null,
           lastCheckedAt: Date.now(),
           unread: false,
+          readAt: 0,
         });
-        saveTickets(tickets);
+        const saved = saveTickets(tickets);
+        emitTicketsChanged('submit', saved);
 
         this.$summary.value = '';
         this.$message.value = '';
@@ -991,16 +1170,19 @@
 
     _markAllRead() {
       const tickets = loadTickets();
+      const now = Date.now();
       let changed = false;
       for (const t of tickets) {
         if (t.unread) {
           t.unread = false;
+          t.readAt = now;
           changed = true;
         }
       }
       if (changed) {
-        saveTickets(tickets);
+        const saved = saveTickets(tickets);
         this._updateUnreadBadge();
+        emitTicketsChanged('read', saved);
       }
     }
 
@@ -1058,6 +1240,7 @@
       }
 
       let updated = false;
+      let semanticChanged = false;
       for (const ticket of targets.slice(0, 5)) {
         try {
           const res = await fetch(
@@ -1079,6 +1262,9 @@
           if ((hasNewReply || statusChanged) && !this.$dialog.open) {
             ticket.unread = true;
           }
+          if (hasNewReply || statusChanged) {
+            semanticChanged = true;
+          }
           updated = true;
         } catch {
           // 靜默忽略單筆網路錯誤
@@ -1086,10 +1272,13 @@
       }
 
       if (updated) {
-        saveTickets(tickets);
+        const saved = saveTickets(tickets);
         this._updateUnreadBadge();
         if (this.$dialog.open && !this.$panelHistory.hidden) {
           this._renderTicketList();
+        }
+        if (semanticChanged) {
+          emitTicketsChanged('refresh', saved);
         }
       }
 
@@ -1110,6 +1299,42 @@
   }
 
   customElements.define('weber-feedback', WeberFeedbackElement);
+
+  // 跨 App 雲端備份同步橋接 API（供 LifeSchedule 等支援雲端備份的 App 呼叫）
+  window.WeberFeedback = {
+    STORAGE_KEY: STORAGE_TICKETS_KEY,
+    exportTickets() {
+      return loadTickets();
+    },
+    hasRemoteUpdates(remoteTickets) {
+      if (!Array.isArray(remoteTickets) || remoteTickets.length === 0) return false;
+      const local = loadTickets();
+      const { changed } = computeMergedTickets(local, remoteTickets);
+      return changed;
+    },
+    mergeTickets(remoteTickets) {
+      if (!Array.isArray(remoteTickets) || remoteTickets.length === 0) {
+        return { changed: false, addedCount: 0, updatedCount: 0, tickets: loadTickets() };
+      }
+      const local = loadTickets();
+      const { mergedList, changed, addedCount, updatedCount } = computeMergedTickets(local, remoteTickets);
+      if (changed) {
+        saveTickets(mergedList);
+        try {
+          window.dispatchEvent(
+            new CustomEvent('weber-feedback:synced', {
+              detail: { addedCount, updatedCount, tickets: mergedList },
+              bubbles: true,
+              composed: true,
+            })
+          );
+        } catch {
+          // ignore
+        }
+      }
+      return { changed, addedCount, updatedCount, tickets: mergedList };
+    },
+  };
 
   // 自動掛載：讀取引入本檔的 <script data-app="..." data-position="..." data-endpoint="...">
   const currentScript = document.currentScript;

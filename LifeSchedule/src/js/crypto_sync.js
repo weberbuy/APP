@@ -826,6 +826,73 @@ function canSessionDecryptEnvelope(env) {
 
 let _lastAppliedRemoteFileName = '';
 
+// 【v6.5.8 跨裝置回饋紀錄雲端同步橋接】：與 shared/feedback-widget.js 的 window.WeberFeedback 串接，
+// 確保同帳號在手機／平板／電腦間互通回饋票單與開發者回覆（採聯集合併，不覆蓋尚未上傳的本機票單）。
+const FEEDBACK_TICKETS_STORAGE_KEY = 'weber_feedback_tickets_v1';
+
+function getFeedbackTicketsForBackup() {
+    if (window.WeberFeedback && typeof window.WeberFeedback.exportTickets === 'function') {
+        try {
+            return window.WeberFeedback.exportTickets();
+        } catch (e) {}
+    }
+    try {
+        const raw = localStorage.getItem(FEEDBACK_TICKETS_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function hasRemoteFeedbackTicketUpdates(remoteTickets) {
+    if (!Array.isArray(remoteTickets) || remoteTickets.length === 0) return false;
+    if (window.WeberFeedback && typeof window.WeberFeedback.hasRemoteUpdates === 'function') {
+        try {
+            return Boolean(window.WeberFeedback.hasRemoteUpdates(remoteTickets));
+        } catch (e) {}
+    }
+    try {
+        const localIds = new Set(getFeedbackTicketsForBackup().map((t) => t && t.ticketId).filter(Boolean));
+        return remoteTickets.some((t) => t && t.ticketId && !localIds.has(t.ticketId));
+    } catch (e) {
+        return false;
+    }
+}
+
+function applyFeedbackTicketsFromBackup(remoteTickets) {
+    if (!Array.isArray(remoteTickets) || remoteTickets.length === 0) return false;
+    if (window.WeberFeedback && typeof window.WeberFeedback.mergeTickets === 'function') {
+        try {
+            const res = window.WeberFeedback.mergeTickets(remoteTickets);
+            return Boolean(res && res.changed);
+        } catch (e) {}
+    }
+    // 備援（若 feedback-widget.js 尚未 defer 載入完成）：以 ticketId 聯集合併寫回 localStorage
+    try {
+        const local = getFeedbackTicketsForBackup();
+        const map = new Map();
+        local.forEach((t) => { if (t && t.ticketId) map.set(t.ticketId, t); });
+        let changed = false;
+        remoteTickets.forEach((t) => {
+            if (!t || !t.ticketId) return;
+            if (!map.has(t.ticketId)) {
+                map.set(t.ticketId, t);
+                changed = true;
+            }
+        });
+        if (changed) {
+            const merged = Array.from(map.values()).toSorted((a, b) =>
+                (Date.parse(b.createdAt || '') || 0) - (Date.parse(a.createdAt || '') || 0)
+            ).slice(0, 50);
+            localStorage.setItem(FEEDBACK_TICKETS_STORAGE_KEY, JSON.stringify(merged));
+        }
+        return changed;
+    } catch (e) {
+        return false;
+    }
+}
+
 // 【v6.3.3 內容指紋比對自癒】：防止本機快取與 pi_last_synced_file 脫鉤或跨裝置時鐘微偏時，
 // 明明已拉回新版遠端備份卻因檔名字串比對為 false 而略過覆蓋並誤報「已是最新」。
 function hasRemoteBackupContentDiff(remoteData) {
@@ -852,6 +919,9 @@ function hasRemoteBackupContentDiff(remoteData) {
         }
         if (remoteData.aiPrivacyConfig !== undefined && typeof getAiPrivacyConfigForVault === 'function' &&
             JSON.stringify(remoteData.aiPrivacyConfig) !== JSON.stringify(getAiPrivacyConfigForVault() || {})) {
+            return true;
+        }
+        if (Array.isArray(remoteData.feedbackTickets) && hasRemoteFeedbackTicketUpdates(remoteData.feedbackTickets)) {
             return true;
         }
         return false;
@@ -958,7 +1028,9 @@ function getExportPayload() {
         fortellerShowFinancials: fortellerShowFinancials,
         // 【v6.4.2 新增】：AI 對話暫存與脫敏詞庫（隨 E2EE 端對端加密跨裝置同步，換裝置無縫接續）
         aiChatDrafts: (typeof getAiChatDraftsForVault === 'function' ? getAiChatDraftsForVault() : {}),
-        aiPrivacyConfig: (typeof getAiPrivacyConfigForVault === 'function' ? getAiPrivacyConfigForVault() : undefined)
+        aiPrivacyConfig: (typeof getAiPrivacyConfigForVault === 'function' ? getAiPrivacyConfigForVault() : undefined),
+        // 【v6.5.8 新增】：跨裝置匿名回饋紀錄同步（手機／平板／電腦共用回饋進度與開發者回覆）
+        feedbackTickets: getFeedbackTicketsForBackup()
     };
 }
 
@@ -1049,6 +1121,11 @@ function applyImportedData(backupData, fileName) {
         if (!_useEncryptedVault) {
             try { localStorage.setItem('my_ai_chat_drafts', JSON.stringify(getAiChatDraftsForVault())); } catch (e) {}
         }
+    }
+
+    // 【v6.5.8 還原並聯集合併跨裝置回饋紀錄】
+    if (Array.isArray(backupData.feedbackTickets)) {
+        applyFeedbackTicketsFromBackup(backupData.feedbackTickets);
     }
 
 
@@ -2182,3 +2259,22 @@ async function checkAndAutoSyncFromPi() {
         }
     }
 }
+
+// 【v6.5.8 跨裝置回饋同步自動上傳】：使用者送出回饋、收到開發者回覆或已讀時，
+// 在已解鎖且完成初次同步的前提下自動觸發雙軌雲端備份，不額外彈出通行碼視窗打擾。
+window.addEventListener('weber-feedback:changed', (e) => {
+    const reason = e && e.detail && e.detail.reason;
+    if (reason !== 'submit' && reason !== 'refresh' && reason !== 'read') return;
+    if (typeof isAppLockEnabled === 'function' && isAppLockEnabled() && typeof persistEncryptedLocalVault === 'function') {
+        persistEncryptedLocalVault();
+    }
+    const piUrl = (localStorage.getItem('pi_server_url') || '').trim();
+    const piKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (localStorage.getItem('pi_api_key') || '').trim());
+    const gasUrl = (localStorage.getItem('gas_sync_url') || '').trim();
+    const gasKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('gas_api_key') : (localStorage.getItem('gas_api_key') || '').trim());
+    if (!((piUrl && piKey) || (gasUrl && gasKey))) return;
+    if (!Array.isArray(thoughts) || thoughts.length === 0) return;
+    if (isE2eeEnabled() && !_e2eeSessionKey) return;
+    if (!isInitialSyncCompleted) return;
+    triggerAutoSaveToPi();
+});
