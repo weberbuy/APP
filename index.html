@@ -3,7 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Weber Workspace · 智慧首頁入口</title>
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('weber_theme');
+        var valid = (saved === 'dark' || saved === 'light') ? saved : null;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = valid || 'light dark';
+        var prefersDark = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = valid ? valid === 'dark' : prefersDark;
+        document.documentElement.classList.toggle('dark', isDark);
+      } catch (e) {}
+    })();
+  </script>
+  <title>Weber Workspace · 應用入口中心</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script>
@@ -22,12 +36,26 @@
           }
         }
       }
-    }
+    };
   </script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    :root {
+      color-scheme: light dark;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
     body {
       font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      overflow-x: clip;
     }
     .glass-card {
       background: rgba(255, 255, 255, 0.85);
@@ -37,23 +65,26 @@
       background: rgba(30, 41, 59, 0.85);
     }
     .app-card {
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease;
     }
-    .app-card:hover {
+    .app-card a.card-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+    .app-card a.card-link:focus-visible {
+      outline: none;
+    }
+    .app-card:has(a.card-link:focus-visible) {
+      outline: 2px solid #6366f1;
+      outline-offset: 2px;
+    }
+    .app-card:hover,
+    .app-card:has(a.card-link:hover) {
       transform: translateY(-4px);
       box-shadow: 0 12px 24px -8px rgba(99, 102, 241, 0.2);
-    }
-    html {
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-    }
-    body {
-      overflow-x: clip;
-    }
-    @media (hover: none), (pointer: coarse) {
-      .hp-touch-action {
-        opacity: 1 !important;
-      }
     }
   </style>
 </head>
@@ -61,229 +92,75 @@
   <!-- 主容器 -->
   <div class="max-w-6xl mx-auto px-4 py-8 sm:py-12">
 
-    <!-- 頁首與控制列 -->
-    <header class="glass-card p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-200/80 dark:border-slate-800 mb-8 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-4 w-full md:w-auto">
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white text-2xl shadow-lg shadow-indigo-500/30">
+    <!-- 頁首 -->
+    <header class="glass-card p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-200/80 dark:border-slate-800 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white text-2xl shadow-lg shadow-indigo-500/30" aria-hidden="true">
           <i class="fa-solid fa-shapes"></i>
         </div>
         <div>
-          <div class="flex items-center gap-2.5">
+          <div class="flex flex-wrap items-center gap-2.5">
             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-800 dark:from-white dark:via-indigo-200 dark:to-slate-200 bg-clip-text text-transparent">
               Weber Workspace
             </h1>
             <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
-              v1.1.2 (2026-12-03)
+              v1.2.0 (2026-12-04)
             </span>
           </div>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-2">
-            <span>自建雲端入口 · 集中化應用導航中心</span>
-            <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap items-center gap-2">
+            <span>集中化應用導航中心</span>
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
             <span id="currentDateStr" class="font-medium text-slate-600 dark:text-slate-300"></span>
           </p>
         </div>
       </div>
 
-      <!-- 即時時鐘與功能控制鈕 -->
-      <div class="flex flex-wrap items-center justify-between md:justify-end gap-3 w-full md:w-auto">
-        <!-- 時鐘 -->
-        <div class="px-4 py-2 rounded-2xl bg-slate-100/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center">
-          <div id="liveClock" class="text-lg font-bold font-mono tracking-wider text-slate-800 dark:text-slate-100">00:00:00</div>
-        </div>
-
-        <!-- 樹莓派/伺服器狀態按鈕 -->
-        <button onclick="openServerModal()" class="px-3.5 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-all">
-          <i class="fa-solid fa-server text-emerald-500"></i>
-          <span id="serverBadge">本地環境</span>
-        </button>
-
-        <!-- 暗色模式切換 -->
-        <button onclick="toggleDarkMode()" class="p-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-sm transition-all" title="切換深淺模式">
-          <i id="themeIcon" class="fa-solid fa-moon"></i>
-        </button>
-
-        <!-- 新增卡片 -->
-        <button onclick="openAddAppModal()" class="px-4 py-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md shadow-indigo-500/20 flex items-center gap-1.5 transition-all">
-          <i class="fa-solid fa-plus"></i>
-          <span>新增應用</span>
+      <!-- 主題切換 -->
+      <div class="flex items-center gap-3 self-end sm:self-center">
+        <button id="themeToggleBtn" type="button" onclick="toggleDarkMode()" class="min-w-11 min-h-11 px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-sm transition-all flex items-center justify-center gap-2" title="切換深淺模式" aria-label="切換深淺模式">
+          <i id="themeIcon" class="fa-solid fa-moon" aria-hidden="true"></i>
+          <span id="themeLabel" class="text-xs font-semibold">深色模式</span>
         </button>
       </div>
     </header>
 
-    <!-- 搜尋列與分類標籤 -->
-    <div class="mb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <!-- 搜尋框 -->
-      <div class="relative w-full sm:max-w-md">
-        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-        <input type="text" id="searchInput" oninput="filterApps()" placeholder="快速搜尋專案、工具或描述..." class="w-full pl-11 pr-4 py-3 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 transition-all shadow-2xs placeholder-slate-400 dark:placeholder-slate-500">
-      </div>
-
-      <!-- 分類標籤篩選 -->
-      <div class="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0" id="categoryFilters">
-        <button onclick="setCategoryFilter('all')" class="cat-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition-all" data-cat="all">全部</button>
-        <button onclick="setCategoryFilter('core')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 transition-all" data-cat="core">核心應用</button>
-        <button onclick="setCategoryFilter('learning')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 transition-all" data-cat="learning">學習教育</button>
-        <button onclick="setCategoryFilter('tools')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 transition-all" data-cat="tools">實用工具</button>
-      </div>
-    </div>
-
-    <!-- 應用卡片網格 -->
-    <div id="appsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-      <!-- 卡片由 JavaScript 動態渲染 -->
-    </div>
-
-    <!-- 快捷小工具區塊 (待辦便箋 & 系統狀態) -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <!-- 每日速記 / 靈感備忘 -->
-      <div class="lg:col-span-2 glass-card p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-2">
-            <i class="fa-solid fa-pen-fancy text-indigo-500"></i>
-            <h2 class="text-base font-bold text-slate-800 dark:text-slate-100">靈感速記 · Quick Scratchpad</h2>
-          </div>
-          <span id="noteSavedTime" class="text-xs text-slate-400 font-mono">自動儲存於本地</span>
+    <main>
+      <!-- 搜尋列與分類標籤 -->
+      <div class="mb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <!-- 搜尋框 -->
+        <div class="relative w-full sm:max-w-md">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm" aria-hidden="true"></i>
+          <input type="search" id="searchInput" oninput="filterApps()" aria-label="搜尋專案、工具或描述" placeholder="快速搜尋專案、工具或描述..." class="w-full pl-11 pr-4 py-3 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 transition-all shadow-2xs placeholder-slate-400 dark:placeholder-slate-500">
         </div>
-        <textarea id="scratchpadInput" oninput="saveScratchpad()" rows="4" placeholder="在此處快速記錄想法、待辦事項或終端指令..." class="w-full p-4 text-sm bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-700 dark:text-slate-200 transition-all resize-none"></textarea>
-      </div>
 
-      <!-- 快速連結與資料備份 -->
-      <div class="glass-card p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
-        <div>
-          <div class="flex items-center gap-2 mb-4">
-            <i class="fa-solid fa-sliders text-indigo-500"></i>
-            <h2 class="text-base font-bold text-slate-800 dark:text-slate-100">首頁管理與備份</h2>
-          </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4 leading-relaxed">
-            所有設定與自訂捷徑均安全保存在本機瀏覽器中，支援一鍵完整匯出與跨裝置同步。
-          </p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="exportConfig()" class="flex-1 py-2.5 px-3 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-xs font-bold transition-all flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-download"></i> 匯出設定
-          </button>
-          <label class="flex-1 py-2.5 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
-            <i class="fa-solid fa-upload"></i> 匯入設定
-            <input type="file" id="configFile" accept=".json" onchange="importConfig(event)" class="hidden">
-          </label>
+        <!-- 分類標籤篩選 -->
+        <div class="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0" id="categoryFilters" role="group" aria-label="應用分類篩選">
+          <button type="button" onclick="setCategoryFilter('all')" class="cat-btn active shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition-all" data-cat="all" aria-pressed="true">全部</button>
+          <button type="button" onclick="setCategoryFilter('core')" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" data-cat="core" aria-pressed="false">核心應用</button>
+          <button type="button" onclick="setCategoryFilter('learning')" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" data-cat="learning" aria-pressed="false">學習教育</button>
+          <button type="button" onclick="setCategoryFilter('tools')" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" data-cat="tools" aria-pressed="false">實用工具</button>
         </div>
       </div>
-    </div>
+
+      <!-- 應用卡片網格 -->
+      <section aria-label="應用清單">
+        <div id="appsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+          <!-- 卡片由 JavaScript 動態渲染 -->
+        </div>
+      </section>
+    </main>
 
     <!-- 頁尾資訊 -->
     <footer class="mt-12 text-center text-xs text-slate-400 dark:text-slate-600">
-      <p>Weber Personal Workspace · <span class="font-mono">homepage-1.0.3-test</span></p>
+      <p>Weber Workspace · <span class="font-mono">v1.2.0</span></p>
     </footer>
-  </div>
-
-  <!-- 彈出視窗：新增/編輯應用 -->
-  <div id="appModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 hidden">
-    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800">
-      <div class="flex items-center justify-between mb-6">
-        <h3 id="modalTitle" class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <i class="fa-solid fa-cube text-indigo-600"></i> 新增應用卡片
-        </h3>
-        <button onclick="closeAppModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-lg">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <form id="appForm" onsubmit="saveApp(event)" class="space-y-4">
-        <input type="hidden" id="appId">
-        
-        <div>
-          <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">應用名稱 *</label>
-          <input type="text" id="appName" required placeholder="例如：WordChecking" class="w-full px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">分類 *</label>
-            <select id="appCategory" class="w-full px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="core">核心應用 (core)</option>
-              <option value="learning">學習教育 (learning)</option>
-              <option value="tools">實用工具 (tools)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">圖示 (FontAwesome / Emoji)</label>
-            <input type="text" id="appIcon" placeholder="fa-book-bookmark 或 📚" class="w-full px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">相對路徑 / 連結 URL *</label>
-          <input type="text" id="appUrl" required placeholder="例如：WordChecking/WordChecking.html" class="w-full px-4 py-2.5 text-sm font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
-          <p class="text-[11px] text-slate-400 mt-1">目錄對應規則：LifeSchedule.html -> LifeSchedule, WordChecking.html -> WordChecking, MathChecking.html -> MathChecking</p>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">功能描述</label>
-          <textarea id="appDesc" rows="2" placeholder="簡短描述該應用的主要功能與亮點..." class="w-full px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"></textarea>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">標籤 (Badge)</label>
-            <input type="text" id="appBadge" placeholder="例如：v1.0.0 / 會考1200單" class="w-full px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">主題色系</label>
-            <select id="appColor" class="w-full px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="indigo">靛藍 (Indigo)</option>
-              <option value="emerald">翡翠綠 (Emerald)</option>
-              <option value="amber">琥珀金 (Amber)</option>
-              <option value="rose">玫瑰紅 (Rose)</option>
-              <option value="sky">天藍 (Sky)</option>
-              <option value="purple">紫色 (Purple)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
-          <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">取消</button>
-          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/20 transition-all">儲存應用</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 彈出視窗：伺服器與路徑設定 -->
-  <div id="serverModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 hidden">
-    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800">
-      <div class="flex items-center justify-between mb-6">
-        <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <i class="fa-solid fa-server text-emerald-500"></i> 伺服器與環境設定
-        </h3>
-        <button onclick="closeServerModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-lg">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <div class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">樹莓派 / 伺服器 Host</label>
-          <input type="text" id="serverHost" placeholder="例如：http://192.168.1.100:3000" class="w-full px-4 py-2.5 text-sm font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">應用根路徑前綴 (Base Path)</label>
-          <input type="text" id="basePath" placeholder="預設留空，或填入 /APP/" class="w-full px-4 py-2.5 text-sm font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
-        </div>
-        <p class="text-[11px] text-slate-500 leading-relaxed">
-          設定後將自動套用於各應用卡片的相對路徑跳轉。如直接本機開啟，保持預設即可。
-        </p>
-
-        <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
-          <button type="button" onclick="closeServerModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 transition-all">關閉</button>
-          <button type="button" onclick="saveServerSettings()" class="px-5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md transition-all">儲存設定</button>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- JavaScript 邏輯 -->
   <script>
-    window.APP_VERSION = "v1.1.2 (2026-12-03)";
-    // 預設應用資料庫 (符合 LifeSchedule.html->LifeSchedule, WordChecking.html->WordChecking, MathChecking.html->MathChecking 規則)
+    window.APP_VERSION = "v1.2.0 (2026-12-04)";
+
+    // 站台公開應用清單（由版主維護發布，所有讀者同步檢視）
     const DEFAULT_APPS = [
       {
         id: 'lifeschedule',
@@ -293,8 +170,7 @@
         url: 'LifeSchedule/LifeSchedule.html',
         desc: '雙擊目標/步驟跳轉編輯、步驟循環順延、時間軸對照矩陣與樹莓派遠端資料同步。',
         badge: 'v5.5.0 · 核心系統',
-        color: 'indigo',
-        isDefault: true
+        color: 'indigo'
       },
       {
         id: 'wordchecking',
@@ -304,8 +180,7 @@
         url: 'WordChecking/WordChecking.html',
         desc: '專為升國一設計之單字熟練與口語跟讀系統。整合主題分類、KK音標、間隔重複記憶箱與語音互動測驗。',
         badge: 'v2.14.0 · 英語大師',
-        color: 'emerald',
-        isDefault: true
+        color: 'emerald'
       },
       {
         id: 'mathchecking',
@@ -315,8 +190,7 @@
         url: 'MathChecking/MathChecking.html',
         desc: '段考數學試卷錯題複習、AI 盲算解題解析、原卷視窗視圖裁剪與錯題檢視題庫系統。',
         badge: 'v1.1.0 · 題庫系統',
-        color: 'amber',
-        isDefault: true
+        color: 'amber'
       },
       {
         id: 'vault',
@@ -326,120 +200,142 @@
         url: 'Vault/Vault.html',
         desc: '瀏覽器端 PBKDF2 + AES-256-GCM 零知識加密私人檔案、檔名隱匿與樹莓派＋Google Drive 雙軌自癒備份。',
         badge: 'v1.0.0 · 零知識加密',
-        color: 'purple',
-        isDefault: true
-      },
-      {
-        id: 'googledrive',
-        name: 'Google 雲端硬碟 (Star / 1200 plan)',
-        category: 'tools',
-        icon: 'fa-folder-tree',
-        url: 'https://drive.google.com/',
-        desc: '快速存取專案檔案、單字學習試算表與系統備份資料夾。',
-        badge: '雲端同步',
-        color: 'sky',
-        isDefault: true
+        color: 'purple'
       }
     ];
 
-    let currentApps = [];
     let activeCategory = 'all';
 
-    // 初始化載入
-    document.addEventListener('DOMContentLoaded', () => {
-      loadApps();
-      loadScratchpad();
-      loadServerSettings();
-      initClock();
-      initTheme();
-    });
-
-    // 時鐘與日期
-    function initClock() {
-      const updateTime = () => {
-        const now = new Date();
-        const timeStr = now.toLocaleTimeString('zh-TW', { hour12: false });
-        const dateStr = now.toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' });
-        
-        const clockEl = document.getElementById('liveClock');
-        const dateEl = document.getElementById('currentDateStr');
-        if (clockEl) clockEl.textContent = timeStr;
-        if (dateEl) dateEl.textContent = dateStr;
-      };
-      updateTime();
-      setInterval(updateTime, 1000);
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    // 載入應用清單
-    function loadApps() {
-      const saved = localStorage.getItem('weber_workspace_apps');
-      if (saved) {
-        try {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed)) {
-            // 自動合併 DEFAULT_APPS 中新增的預設應用（如 MathChecking），避免舊快取漏失
-            const existingIds = new Set(parsed.map(a => a.id));
-            const missingDefaults = DEFAULT_APPS.filter(d => !existingIds.has(d.id));
-            currentApps = [...parsed, ...missingDefaults];
-          } else {
-            currentApps = [...DEFAULT_APPS];
-          }
-        } catch (e) {
-          currentApps = [...DEFAULT_APPS];
-        }
-      } else {
-        currentApps = [...DEFAULT_APPS];
+    function readStoredTheme() {
+      try {
+        const saved = localStorage.getItem('weber_theme');
+        return (saved === 'dark' || saved === 'light') ? saved : null;
+      } catch (e) {
+        return null;
       }
-      saveAppsToStorage();
-      renderApps();
     }
 
-    function saveAppsToStorage() {
-      localStorage.setItem('weber_workspace_apps', JSON.stringify(currentApps));
+    function writeStoredTheme(value) {
+      try {
+        if (value === 'dark' || value === 'light') {
+          localStorage.setItem('weber_theme', value);
+        } else {
+          localStorage.removeItem('weber_theme');
+        }
+      } catch (e) {}
+    }
+
+    function getSystemScheme() {
+      return (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        ? 'dark'
+        : 'light';
+    }
+
+    function applyTheme(storedScheme) {
+      const valid = (storedScheme === 'dark' || storedScheme === 'light') ? storedScheme : null;
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.content = valid || 'light dark';
+
+      const resolved = valid || getSystemScheme();
+      const isDark = resolved === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      updateThemeControl(isDark);
+    }
+
+    function updateThemeControl(isDark) {
+      const icon = document.getElementById('themeIcon');
+      const label = document.getElementById('themeLabel');
+      const btn = document.getElementById('themeToggleBtn');
+      if (icon) {
+        icon.className = isDark ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon';
+      }
+      if (label) {
+        label.textContent = isDark ? '淺色模式' : '深色模式';
+      }
+      if (btn) {
+        const actionText = isDark ? '切換為淺色模式' : '切換為深色模式';
+        btn.title = actionText;
+        btn.setAttribute('aria-label', actionText);
+      }
+    }
+
+    // 兩態深淺色切換：目標與系統偏好一致時移除儲存值，回歸跟隨系統
+    function toggleDarkMode() {
+      const currentlyDark = document.documentElement.classList.contains('dark');
+      const target = currentlyDark ? 'light' : 'dark';
+      const systemScheme = getSystemScheme();
+      const nextStored = (target === systemScheme) ? null : target;
+      writeStoredTheme(nextStored);
+      applyTheme(nextStored);
+    }
+
+    function initTheme() {
+      applyTheme(readStoredTheme());
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'weber_theme') {
+          applyTheme(readStoredTheme());
+        }
+      });
+      if (typeof window.matchMedia === 'function') {
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        const onSystemChange = () => {
+          // 僅在未手動覆寫時跟隨系統切換，絕不主動刪除使用者的覆寫設定
+          if (!readStoredTheme()) {
+            applyTheme(null);
+          }
+        };
+        if (typeof mq.addEventListener === 'function') {
+          mq.addEventListener('change', onSystemChange);
+        }
+      }
+    }
+
+    function renderDate() {
+      const dateEl = document.getElementById('currentDateStr');
+      if (dateEl) {
+        const now = new Date();
+        dateEl.textContent = now.toLocaleDateString('zh-TW', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+          weekday: 'short'
+        });
+      }
     }
 
     // 取得顏色樣式映射
     function getColorClasses(color) {
       const map = {
         indigo: {
-          bg: 'bg-indigo-50 dark:bg-indigo-950/50',
-          text: 'text-indigo-600 dark:text-indigo-400',
-          border: 'border-indigo-100 dark:border-indigo-900',
           badge: 'bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300',
           gradient: 'from-indigo-600 to-indigo-500'
         },
         emerald: {
-          bg: 'bg-emerald-50 dark:bg-emerald-950/50',
-          text: 'text-emerald-600 dark:text-emerald-400',
-          border: 'border-emerald-100 dark:border-emerald-900',
           badge: 'bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300',
           gradient: 'from-emerald-600 to-teal-500'
         },
         amber: {
-          bg: 'bg-amber-50 dark:bg-amber-950/50',
-          text: 'text-amber-600 dark:text-amber-400',
-          border: 'border-amber-100 dark:border-amber-900',
           badge: 'bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-300',
           gradient: 'from-amber-500 to-orange-500'
         },
         rose: {
-          bg: 'bg-rose-50 dark:bg-rose-950/50',
-          text: 'text-rose-600 dark:text-rose-400',
-          border: 'border-rose-100 dark:border-rose-900',
           badge: 'bg-rose-100 dark:bg-rose-900 text-rose-700 dark:text-rose-300',
           gradient: 'from-rose-500 to-pink-500'
         },
         sky: {
-          bg: 'bg-sky-50 dark:bg-sky-950/50',
-          text: 'text-sky-600 dark:text-sky-400',
-          border: 'border-sky-100 dark:border-sky-900',
           badge: 'bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-300',
           gradient: 'from-sky-500 to-blue-500'
         },
         purple: {
-          bg: 'bg-purple-50 dark:bg-purple-950/50',
-          text: 'text-purple-600 dark:text-purple-400',
-          border: 'border-purple-100 dark:border-purple-900',
           badge: 'bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300',
           gradient: 'from-purple-600 to-violet-500'
         }
@@ -450,12 +346,14 @@
     // 渲染應用卡片
     function renderApps() {
       const grid = document.getElementById('appsGrid');
+      if (!grid) return;
+
       const searchQuery = document.getElementById('searchInput')?.value.toLowerCase().trim() || '';
-      
-      const filtered = currentApps.filter(app => {
+
+      const filtered = DEFAULT_APPS.filter(app => {
         const matchesCat = (activeCategory === 'all') || (app.category === activeCategory);
-        const matchesQuery = !searchQuery || 
-          app.name.toLowerCase().includes(searchQuery) || 
+        const matchesQuery = !searchQuery ||
+          app.name.toLowerCase().includes(searchQuery) ||
           app.desc.toLowerCase().includes(searchQuery) ||
           app.url.toLowerCase().includes(searchQuery);
         return matchesCat && matchesQuery;
@@ -464,67 +362,56 @@
       if (filtered.length === 0) {
         grid.innerHTML = `
           <div class="col-span-full text-center py-12 glass-card rounded-3xl border border-slate-200 dark:border-slate-800">
-            <i class="fa-solid fa-inbox text-4xl text-slate-300 dark:text-slate-600 mb-3"></i>
+            <i class="fa-solid fa-inbox text-4xl text-slate-300 dark:text-slate-600 mb-3" aria-hidden="true"></i>
             <p class="text-sm font-semibold text-slate-500">未找到符合條件的應用項目</p>
-            <button onclick="resetFilters()" class="mt-3 text-xs text-indigo-600 font-bold hover:underline">重設搜尋條件</button>
+            <button type="button" onclick="resetFilters()" class="mt-3 px-4 py-2 text-xs text-indigo-600 dark:text-indigo-400 font-bold hover:underline">重設搜尋條件</button>
           </div>
         `;
         return;
       }
 
-      const basePath = localStorage.getItem('weber_base_path') || '';
-
       grid.innerHTML = filtered.map(app => {
         const theme = getColorClasses(app.color || 'indigo');
-        const finalUrl = (app.url.startsWith('http://') || app.url.startsWith('https://')) 
-          ? app.url 
-          : (basePath ? `${basePath.replace(/\/+$/, '')}/${app.url}` : app.url);
+        const safeUrl = escapeHtml(app.url);
+        const safeName = escapeHtml(app.name);
+        const safeDesc = escapeHtml(app.desc || '暫無描述');
+        const safeBadge = escapeHtml(app.badge || '');
+        const isExternal = app.url.startsWith('http://') || app.url.startsWith('https://');
+        const externalAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
 
-        const isFaIcon = app.icon.startsWith('fa-');
-        const iconHtml = isFaIcon 
-          ? `<i class="fa-solid ${app.icon}"></i>` 
-          : `<span class="text-xl">${app.icon || '🚀'}</span>`;
+        const isFaIcon = typeof app.icon === 'string' && app.icon.startsWith('fa-');
+        const iconHtml = isFaIcon
+          ? `<i class="fa-solid ${escapeHtml(app.icon)}"></i>`
+          : `<span class="text-xl">${escapeHtml(app.icon || '🚀')}</span>`;
 
         return `
-          <div class="app-card glass-card rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between relative group">
-            <!-- 卡片頂部 -->
+          <article class="app-card glass-card rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between group">
             <div>
-              <div class="flex items-start justify-between gap-3 mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr ${theme.gradient} flex items-center justify-center text-white text-xl shadow-md">
+              <header class="flex items-start justify-between gap-3 mb-4">
+                <div class="w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-tr ${theme.gradient} flex items-center justify-center text-white text-xl shadow-md" aria-hidden="true">
                   ${iconHtml}
                 </div>
-                <div class="flex items-center gap-1.5">
-                  ${app.badge ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${theme.badge}">${app.badge}</span>` : ''}
-                  <button onclick="editApp('${app.id}')" class="hp-touch-action opacity-0 group-hover:opacity-100 focus-visible:opacity-100 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-opacity" title="編輯">
-                    <i class="fa-solid fa-pen-to-square text-xs"></i>
-                  </button>
-                  ${!app.isDefault ? `
-                    <button onclick="deleteApp('${app.id}')" class="hp-touch-action opacity-0 group-hover:opacity-100 focus-visible:opacity-100 p-1.5 rounded-lg text-slate-400 hover:text-rose-500 transition-opacity" title="刪除">
-                      <i class="fa-solid fa-trash-can text-xs"></i>
-                    </button>
-                  ` : ''}
-                </div>
-              </div>
+                ${safeBadge ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${theme.badge}">${safeBadge}</span>` : ''}
+              </header>
 
-              <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                ${app.name}
-              </h3>
+              <h2 class="text-base font-bold text-slate-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                <a href="${safeUrl}"${externalAttrs} class="card-link">${safeName}</a>
+              </h2>
               <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4 line-clamp-2">
-                ${app.desc || '暫無描述'}
+                ${safeDesc}
               </p>
             </div>
 
-            <!-- 卡片底部動作列 -->
-            <div class="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
-              <span class="text-[11px] font-mono text-slate-400 truncate max-w-[150px]" title="${finalUrl}">
-                ${app.url}
+            <footer class="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono text-slate-400 truncate max-w-[160px]" title="${safeUrl}">
+                ${safeUrl}
               </span>
-              <a href="${finalUrl}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-indigo-600 dark:bg-slate-800 dark:hover:bg-indigo-600 text-slate-700 hover:text-white dark:text-slate-200 text-xs font-bold transition-all shadow-2xs">
+              <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 group-hover:bg-indigo-600 dark:bg-slate-800 dark:group-hover:bg-indigo-600 text-slate-700 group-hover:text-white dark:text-slate-200 text-xs font-bold transition-all shadow-2xs" aria-hidden="true">
                 <span>啟動開啟</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-            </div>
-          </div>
+              </span>
+            </footer>
+          </article>
         `;
       }).join('');
     }
@@ -533,10 +420,12 @@
     function setCategoryFilter(cat) {
       activeCategory = cat;
       document.querySelectorAll('.cat-btn').forEach(btn => {
-        if (btn.dataset.cat === cat) {
-          btn.className = 'cat-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition-all';
+        const isActive = btn.dataset.cat === cat;
+        btn.setAttribute('aria-pressed', String(isActive));
+        if (isActive) {
+          btn.className = 'cat-btn active shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition-all';
         } else {
-          btn.className = 'cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 transition-all';
+          btn.className = 'cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
         }
       });
       renderApps();
@@ -547,202 +436,17 @@
     }
 
     function resetFilters() {
-      document.getElementById('searchInput').value = '';
+      const input = document.getElementById('searchInput');
+      if (input) input.value = '';
       setCategoryFilter('all');
     }
 
-    // 應用新增 / 編輯 Modal 操作
-    function openAddAppModal() {
-      document.getElementById('modalTitle').innerHTML = '<i class="fa-solid fa-cube text-indigo-600"></i> 新增應用卡片';
-      document.getElementById('appForm').reset();
-      document.getElementById('appId').value = '';
-      document.getElementById('appModal').classList.remove('hidden');
-    }
-
-    function editApp(id) {
-      const app = currentApps.find(a => a.id === id);
-      if (!app) return;
-
-      document.getElementById('modalTitle').innerHTML = '<i class="fa-solid fa-pen-to-square text-indigo-600"></i> 編輯應用卡片';
-      document.getElementById('appId').value = app.id;
-      document.getElementById('appName').value = app.name;
-      document.getElementById('appCategory').value = app.category;
-      document.getElementById('appIcon').value = app.icon;
-      document.getElementById('appUrl').value = app.url;
-      document.getElementById('appDesc').value = app.desc || '';
-      document.getElementById('appBadge').value = app.badge || '';
-      document.getElementById('appColor').value = app.color || 'indigo';
-
-      document.getElementById('appModal').classList.remove('hidden');
-    }
-
-    function closeAppModal() {
-      document.getElementById('appModal').classList.add('hidden');
-    }
-
-    function saveApp(e) {
-      e.preventDefault();
-      const id = document.getElementById('appId').value || 'app_' + Date.now();
-      const newApp = {
-        id,
-        name: document.getElementById('appName').value.trim(),
-        category: document.getElementById('appCategory').value,
-        icon: document.getElementById('appIcon').value.trim() || 'fa-cubes',
-        url: document.getElementById('appUrl').value.trim(),
-        desc: document.getElementById('appDesc').value.trim(),
-        badge: document.getElementById('appBadge').value.trim(),
-        color: document.getElementById('appColor').value,
-        isDefault: currentApps.find(a => a.id === id)?.isDefault || false
-      };
-
-      const existingIndex = currentApps.findIndex(a => a.id === id);
-      if (existingIndex >= 0) {
-        currentApps[existingIndex] = newApp;
-      } else {
-        currentApps.push(newApp);
-      }
-
-      saveAppsToStorage();
+    // 初始化載入
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderDate();
       renderApps();
-      closeAppModal();
-    }
-
-    function deleteApp(id) {
-      if (confirm('確定要刪除此應用卡片嗎？')) {
-        currentApps = currentApps.filter(a => a.id !== id);
-        saveAppsToStorage();
-        renderApps();
-      }
-    }
-
-    // 靈感速記 Scratchpad
-    function loadScratchpad() {
-      const saved = localStorage.getItem('weber_scratchpad');
-      if (saved) {
-        document.getElementById('scratchpadInput').value = saved;
-      }
-    }
-
-    function saveScratchpad() {
-      const val = document.getElementById('scratchpadInput').value;
-      localStorage.setItem('weber_scratchpad', val);
-      const timeEl = document.getElementById('noteSavedTime');
-      if (timeEl) {
-        const now = new Date();
-        timeEl.textContent = `已儲存 (${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}:${now.getSeconds().toString().padStart(2,'0')})`;
-      }
-    }
-
-    // 伺服器與路徑設定 Modal
-    function openServerModal() {
-      document.getElementById('serverHost').value = localStorage.getItem('weber_server_host') || '';
-      document.getElementById('basePath').value = localStorage.getItem('weber_base_path') || '';
-      document.getElementById('serverModal').classList.remove('hidden');
-    }
-
-    function closeServerModal() {
-      document.getElementById('serverModal').classList.add('hidden');
-    }
-
-    function saveServerSettings() {
-      const host = document.getElementById('serverHost').value.trim();
-      const path = document.getElementById('basePath').value.trim();
-      localStorage.setItem('weber_server_host', host);
-      localStorage.setItem('weber_base_path', path);
-
-      const badge = document.getElementById('serverBadge');
-      if (badge) {
-        badge.textContent = host ? '連線中' : '本地環境';
-      }
-      renderApps();
-      closeServerModal();
-    }
-
-    function loadServerSettings() {
-      const host = localStorage.getItem('weber_server_host') || '';
-      const badge = document.getElementById('serverBadge');
-      if (badge) {
-        badge.textContent = host ? '連線中' : '本地環境';
-      }
-    }
-
-    // 深色模式切換
-    function toggleDarkMode() {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('weber_theme', isDark ? 'dark' : 'light');
-      updateThemeIcon(isDark);
-    }
-
-    function initTheme() {
-      const saved = localStorage.getItem('weber_theme');
-      const prefersDark = (typeof window.matchMedia === 'function') 
-        ? window.matchMedia('(prefers-color-scheme: dark)').matches 
-        : false;
-      const isDark = saved === 'dark' || (!saved && prefersDark);
-      if (isDark) {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-      updateThemeIcon(isDark);
-    }
-
-    function updateThemeIcon(isDark) {
-      const icon = document.getElementById('themeIcon');
-      if (icon) {
-        icon.className = isDark ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon';
-      }
-    }
-
-    // 匯出 / 匯入設定
-    function exportConfig() {
-      const data = {
-        version: '1.0.3',
-        exportedAt: new Date().toISOString(),
-        apps: currentApps,
-        scratchpad: localStorage.getItem('weber_scratchpad') || '',
-        serverHost: localStorage.getItem('weber_server_host') || '',
-        basePath: localStorage.getItem('weber_base_path') || ''
-      };
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `weber_workspace_config_${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function importConfig(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        try {
-          const imported = JSON.parse(event.target.result);
-          if (imported.apps && Array.isArray(imported.apps)) {
-            currentApps = imported.apps;
-            saveAppsToStorage();
-            renderApps();
-          }
-          if (imported.scratchpad !== undefined) {
-            localStorage.setItem('weber_scratchpad', imported.scratchpad);
-            loadScratchpad();
-          }
-          if (imported.serverHost !== undefined) localStorage.setItem('weber_server_host', imported.serverHost);
-          if (imported.basePath !== undefined) localStorage.setItem('weber_base_path', imported.basePath);
-
-          loadServerSettings();
-          renderApps();
-          alert('設定匯入成功！');
-        } catch (err) {
-          alert('匯入失敗：JSON 格式無效');
-        }
-      };
-      reader.readAsText(file);
-    }
-
+    });
   </script>
   <!-- 跨 App 通用匿名回饋元件 -->
   <script defer src="./shared/feedback-widget.js" data-app="Homepage" data-position="bottom-left"></script>
