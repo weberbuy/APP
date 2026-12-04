@@ -174,7 +174,7 @@
               <span>WordChecking</span>
               <span class="text-sm">🐾</span>
             </h1>
-            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800" id="versionTag">v2.16.1 (2026-12-01)</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800" id="versionTag">v2.16.2 (2026-12-03)</span>
           </div>
           <p class="text-xs text-slate-500 dark:text-slate-400">國中 1200 單字 🐾 喵喵學伴多主題背單字系統</p>
         </div>
@@ -1730,7 +1730,7 @@
     </div>
   </div>
   <script>
-window.APP_VERSION = "v2.16.1 (2026-12-01)";
+window.APP_VERSION = "v2.16.2 (2026-12-03)";
 let sharedAudioCtx = null;
 function getSharedAudioContext() {
   try {
@@ -6147,7 +6147,7 @@ var WordCheckingAdventure = (typeof window !== 'undefined' && window.WordCheckin
     function getExportPayload() {
       return {
         app: "WordChecking",
-        version: window.APP_VERSION || "v2.16.1 (2026-12-01)",
+        version: window.APP_VERSION || "v2.16.2 (2026-12-03)",
         account: piAccount || "default",
         exportDate: new Date().toISOString(),
         fishCount: fishCount,
@@ -9700,5 +9700,7 @@ var WordCheckingAdventure = (typeof window !== 'undefined' && window.WordCheckin
       checkAndAutoSyncFromPi(true);
     });
   </script>
+  <!-- 跨 App 通用匿名回饋元件 -->
+  <script defer src="../shared/feedback-widget.js" data-app="WordChecking" data-position="bottom-left"></script>
 </body>
 </html>
