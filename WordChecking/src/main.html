@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WordChecking | 1200 單字小幫手 (v2.16.0)</title>
+  <title>WordChecking | 1200 單字小幫手 (v2.16.3)</title>
+  <script src="../shared/scoped-storage.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -3837,9 +3838,40 @@ if (typeof window !== 'undefined') {
         tbody.appendChild(tr);
       });
     }
-    let piServerUrl = (localStorage.getItem('pi_server_url') || '').trim();
-    let piApiKey = (localStorage.getItem('pi_api_key') || '').trim();
-    let piAccount = (localStorage.getItem('pi_account') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+    // 【v2.16.3 跨 App 獨立儲存鍵與安全防護】：避免與 LifeSchedule / Vault 的 App Lock 明文清理或帳號/同步標記互蓋
+    const wcPiStore = (typeof window !== 'undefined' && window.WeberStorage && window.WeberStorage.createScopedStorage)
+      ? window.WeberStorage.createScopedStorage('wordchecking_')
+      : {
+          get: (n, fb = '') => { try { const v = localStorage.getItem('wordchecking_' + n); return v === null ? fb : v; } catch (e) { return fb; } },
+          set: (n, v) => { try { localStorage.setItem('wordchecking_' + n, String(v)); return true; } catch (e) { return false; } },
+          remove: (n) => { try { localStorage.removeItem('wordchecking_' + n); return true; } catch (e) { return false; } },
+          getWithLegacy: (n, legacy, fb = '') => {
+            try {
+              const cur = localStorage.getItem('wordchecking_' + n);
+              if (cur !== null) return cur;
+              const list = Array.isArray(legacy) ? legacy : (legacy ? [legacy] : []);
+              for (const k of list) {
+                const lv = localStorage.getItem(k);
+                if (lv !== null && lv !== '') {
+                  localStorage.setItem('wordchecking_' + n, lv);
+                  return lv;
+                }
+              }
+            } catch (e) {}
+            return fb;
+          }
+        };
+    function readWcPiConfig() {
+      return {
+        url: wcPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '').trim(),
+        key: wcPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '').trim(),
+        acc: wcPiStore.getWithLegacy('pi_account', 'pi_account', '').trim().replace(/[^a-zA-Z0-9_-]/g, '')
+      };
+    }
+    const _initWcPiCfg = readWcPiConfig();
+    let piServerUrl = _initWcPiCfg.url;
+    let piApiKey = _initWcPiCfg.key;
+    let piAccount = _initWcPiCfg.acc;
     let autoSaveTimer = null;
     let isAutoSyncing = false;
     let isAutoSaving = false;
@@ -3865,9 +3897,10 @@ if (typeof window !== 'undefined') {
       }
     }
     function initPiSyncUI() {
-      piServerUrl = (localStorage.getItem('pi_server_url') || '').trim();
-      piApiKey = (localStorage.getItem('pi_api_key') || '').trim();
-      piAccount = (localStorage.getItem('pi_account') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      const cfg = readWcPiConfig();
+      piServerUrl = cfg.url;
+      piApiKey = cfg.key;
+      piAccount = cfg.acc;
       if (!piServerUrl || !piApiKey) {
         updatePiSyncBadge('未設定同步', 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600 hover:bg-slate-200', '⚪');
       } else {
@@ -3875,9 +3908,10 @@ if (typeof window !== 'undefined') {
       }
     }
     function openPiSettingsModal() {
-      document.getElementById('piServerUrlInput').value = localStorage.getItem('pi_server_url') || '';
-      document.getElementById('piAccountInput').value = localStorage.getItem('pi_account') || '';
-      document.getElementById('piApiKeyInput').value = localStorage.getItem('pi_api_key') || '';
+      const cfg = readWcPiConfig();
+      document.getElementById('piServerUrlInput').value = cfg.url;
+      document.getElementById('piAccountInput').value = cfg.acc;
+      document.getElementById('piApiKeyInput').value = cfg.key;
       document.getElementById('piSettingsModal').classList.remove('hidden');
     }
     function closePiSettingsModal() {
@@ -3890,17 +3924,17 @@ if (typeof window !== 'undefined') {
       const url = document.getElementById('piServerUrlInput').value.trim();
       const acc = document.getElementById('piAccountInput').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
       const key = document.getElementById('piApiKeyInput').value.trim();
-      const oldAcc = (localStorage.getItem('pi_account') || '').trim();
-      localStorage.setItem('pi_server_url', url);
-      localStorage.setItem('pi_account', acc);
-      localStorage.setItem('pi_api_key', key);
+      const oldAcc = readWcPiConfig().acc;
+      wcPiStore.set('pi_server_url', url);
+      wcPiStore.set('pi_account', acc);
+      wcPiStore.set('pi_api_key', key);
       piServerUrl = url;
       piAccount = acc;
       piApiKey = key;
       initPiSyncUI();
       closePiSettingsModal();
       if (oldAcc !== acc) {
-        localStorage.removeItem('pi_last_synced_file');
+        wcPiStore.remove('pi_last_synced_file');
         clearTimeout(autoSaveTimer);
         handleAccountSwitch(oldAcc, acc);
         return;
@@ -3956,7 +3990,7 @@ if (typeof window !== 'undefined') {
       try {
         const { backupData, fileName } = await fetchLatestBackupForAccount(newAcc);
         if (backupData && fileName && applyImportedData(backupData, fileName, true)) {
-          localStorage.setItem('pi_last_synced_file', fileName);
+          wcPiStore.set('pi_last_synced_file', fileName);
           saveAccountLocalSnapshot(newAcc);
           updatePiSyncBadge('已同步最新', 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700', '🟢');
           playCatMeowSound();
@@ -4055,9 +4089,10 @@ if (typeof window !== 'undefined') {
       };
     }
     function triggerAutoSaveToPi(forceImmediate = false) {
-      piServerUrl = (localStorage.getItem('pi_server_url') || '').trim();
-      piApiKey = (localStorage.getItem('pi_api_key') || '').trim();
-      piAccount = (localStorage.getItem('pi_account') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      const cfg = readWcPiConfig();
+      piServerUrl = cfg.url;
+      piApiKey = cfg.key;
+      piAccount = cfg.acc;
       if (!piServerUrl || !piApiKey) {
         return;
       }
@@ -4083,9 +4118,10 @@ if (typeof window !== 'undefined') {
       autoSaveTimer = setTimeout(performSilentAutoSave, delay);
     }
     async function performSilentAutoSave() {
-      piServerUrl = (localStorage.getItem('pi_server_url') || '').trim();
-      piApiKey = (localStorage.getItem('pi_api_key') || '').trim();
-      piAccount = (localStorage.getItem('pi_account') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      const cfg = readWcPiConfig();
+      piServerUrl = cfg.url;
+      piApiKey = cfg.key;
+      piAccount = cfg.acc;
       if (!piServerUrl || !piApiKey) return;
       if (isAutoSaving) return;
       if (autoSaveTimer) {
@@ -4100,7 +4136,7 @@ if (typeof window !== 'undefined') {
         const response = await uploadPayloadToPi(fileName, payload);
         lastAutoSaveTime = Date.now();
         if (response && response.ok) {
-          localStorage.setItem('pi_last_synced_file', fileName);
+          wcPiStore.set('pi_last_synced_file', fileName);
           hasPendingChangesToSync = false;
           pendingActionCount = 0;
           updatePiSyncBadge('已自動儲存', 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700', '💾');
@@ -4129,9 +4165,10 @@ if (typeof window !== 'undefined') {
       window.flushPendingSyncToPi = flushPendingSyncToPi;
     }
     async function checkAndAutoSyncFromPi(silent = true) {
-      piServerUrl = (localStorage.getItem('pi_server_url') || '').trim();
-      piApiKey = (localStorage.getItem('pi_api_key') || '').trim();
-      piAccount = (localStorage.getItem('pi_account') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      const cfg = readWcPiConfig();
+      piServerUrl = cfg.url;
+      piApiKey = cfg.key;
+      piAccount = cfg.acc;
       if (!piServerUrl || !piApiKey) {
         initPiSyncUI();
         return;
@@ -4143,11 +4180,11 @@ if (typeof window !== 'undefined') {
         const syncRes = await fetchLatestBackupForAccount(piAccount);
         const backupData = syncRes.backupData;
         const fileName = syncRes.fileName;
-        const lastSyncedFileName = localStorage.getItem('pi_last_synced_file') || '';
+        const lastSyncedFileName = wcPiStore.get('pi_last_synced_file', '');
         if (backupData && fileName) {
           if (!lastSyncedFileName || fileName > lastSyncedFileName) {
             if (applyImportedData(backupData, fileName, silent)) {
-              localStorage.setItem('pi_last_synced_file', fileName);
+              wcPiStore.set('pi_last_synced_file', fileName);
               updatePiSyncBadge('已同步最新', 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700', '🟢');
               if (!silent) {
                 sayCatSpeech(`已自動從樹莓派同步最新進度喵～🐾`, "同步成功");
@@ -4252,9 +4289,10 @@ if (typeof window !== 'undefined') {
       return { backupData: null, fileName: null, status: 0 };
     }
     async function exportToPi() {
-      piServerUrl = (localStorage.getItem('pi_server_url') || '').trim();
-      piApiKey = (localStorage.getItem('pi_api_key') || '').trim();
-      piAccount = (localStorage.getItem('pi_account') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      const cfg = readWcPiConfig();
+      piServerUrl = cfg.url;
+      piApiKey = cfg.key;
+      piAccount = cfg.acc;
       if (!piServerUrl || !piApiKey) {
         alert("請先填寫樹莓派伺服器網址 (URL) 與 API 金鑰！");
         openPiSettingsModal();
@@ -4266,7 +4304,7 @@ if (typeof window !== 'undefined') {
       try {
         const response = await uploadPayloadToPi(fileName, payload);
         if (response && response.ok) {
-          localStorage.setItem('pi_last_synced_file', fileName);
+          wcPiStore.set('pi_last_synced_file', fileName);
           initPiSyncUI();
           playCatMeowSound();
           alert(`🎉 成功上傳備份至樹莓派！\n帳號：${piAccount || '未指定'}\n檔名：${fileName}`);
@@ -4280,9 +4318,10 @@ if (typeof window !== 'undefined') {
       }
     }
     async function importFromPi() {
-      piServerUrl = (localStorage.getItem('pi_server_url') || '').trim();
-      piApiKey = (localStorage.getItem('pi_api_key') || '').trim();
-      piAccount = (localStorage.getItem('pi_account') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      const cfg = readWcPiConfig();
+      piServerUrl = cfg.url;
+      piApiKey = cfg.key;
+      piAccount = cfg.acc;
       if (!piServerUrl || !piApiKey) {
         alert("請先設定樹莓派伺服器網址與 API 金鑰！");
         openPiSettingsModal();
@@ -4295,7 +4334,7 @@ if (typeof window !== 'undefined') {
           const accLabel = piAccount ? ` [帳號: ${piAccount}]` : '';
           if (confirm(`確定從樹莓派載入最新進度？${accLabel}\n備份檔名：${fileName}`)) {
             if (applyImportedData(backupData, fileName, false)) {
-              localStorage.setItem('pi_last_synced_file', fileName);
+              wcPiStore.set('pi_last_synced_file', fileName);
               initPiSyncUI();
               playCatMeowSound();
               alert(`🎉 成功從樹莓派同步最新進度！${accLabel}`);
@@ -4528,20 +4567,42 @@ if (typeof window !== 'undefined') {
       return 'list';
     }
     function initTheme() {
-      const isDark = localStorage.getItem('theme') === 'dark' ||
-                     (!('theme' in localStorage) && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      if (isDark) {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
+      const readTheme = () => {
+        try {
+          const v = localStorage.getItem('weber_theme');
+          if (v === 'dark' || v === 'light') return v;
+          const legacy = localStorage.getItem('theme');
+          if (legacy === 'dark' || legacy === 'light') {
+            try { localStorage.setItem('weber_theme', legacy); } catch (e) {}
+            return legacy;
+          }
+        } catch (e) {}
+        return null;
+      };
+      const applyTheme = (mode) => {
+        const isDark = mode === 'dark' ||
+                       (!mode && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (isDark) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      };
+      applyTheme(readTheme());
       const toggleBtn = document.getElementById('themeToggle');
       if (toggleBtn) {
         toggleBtn.onclick = () => {
           document.documentElement.classList.toggle('dark');
           const darkActive = document.documentElement.classList.contains('dark');
-          localStorage.setItem('theme', darkActive ? 'dark' : 'light');
+          try { localStorage.setItem('weber_theme', darkActive ? 'dark' : 'light'); } catch (e) {}
         };
+      }
+      if (typeof window !== 'undefined' && window.addEventListener) {
+        window.addEventListener('storage', (e) => {
+          if (e && e.key === 'weber_theme') {
+            applyTheme(e.newValue === 'dark' || e.newValue === 'light' ? e.newValue : null);
+          }
+        });
       }
     }
     function onScopeChange() {

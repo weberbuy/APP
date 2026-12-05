@@ -13,6 +13,7 @@
     <meta name="apple-mobile-web-app-title" content="LifeSchedule">
     <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
     <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <script src="../shared/scoped-storage.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -715,7 +716,7 @@
             <div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <h1 class="text-2xl font-bold text-slate-900 tracking-tight">🧠 思緒卡片與目標拆解</h1>
-<span id="app-version" class="text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200 shadow-2xs">v6.5.8 (2026-12-04)</span>
+<span id="app-version" class="text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200 shadow-2xs">v6.5.9 (2026-12-05)</span>
                 </div>
                 <p class="text-xs text-slate-500 mt-1">100% 本地儲存 · 雙擊目標/步驟精密區分跳轉編輯</p>
             </div>
@@ -1678,7 +1679,7 @@
         </button>
     </div>
     <script>
-window.APP_VERSION = "v6.5.8 (2026-12-04)";
+window.APP_VERSION = "v6.5.9 (2026-12-05)";
 const _bootAppLockProtected = (function() {
     try {
         return localStorage.getItem('ls_applock_enabled') === 'true' && localStorage.getItem('ls_e2ee_enabled') === 'true';
@@ -1806,10 +1807,33 @@ let isReorderMode = false;
 let draggedItemInfo = null;
 let pendingDropItem = null;
 const slotPriorityMap = { '全天': 0, '上午': 1, '下午': 2, '晚上': 3, '夜間': 4 };
-let piServerUrl = (localStorage.getItem('pi_server_url') || '').trim();
-let piApiKey = _bootAppLockProtected ? '' : (localStorage.getItem('pi_api_key') || '').trim();
-let piAccount = (localStorage.getItem('pi_account') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
-let lastSyncedFileName = localStorage.getItem('pi_last_synced_file') || '';
+// 【v6.5.9 跨 App 獨立儲存鍵】：使用 ls_ 前綴隔離同步設定（初次開啟自動從舊 pi_* 向下相容遷移，不刪除舊鍵）
+const lsPiStore = (typeof window !== 'undefined' && window.WeberStorage && window.WeberStorage.createScopedStorage)
+    ? window.WeberStorage.createScopedStorage('ls_')
+    : {
+        get: (n, fb = '') => { try { const v = localStorage.getItem('ls_' + n); return v === null ? fb : v; } catch (e) { return fb; } },
+        set: (n, v) => { try { localStorage.setItem('ls_' + n, String(v)); return true; } catch (e) { return false; } },
+        remove: (n) => { try { localStorage.removeItem('ls_' + n); return true; } catch (e) { return false; } },
+        getWithLegacy: (n, legacy, fb = '') => {
+            try {
+                const cur = localStorage.getItem('ls_' + n);
+                if (cur !== null) return cur;
+                const list = Array.isArray(legacy) ? legacy : (legacy ? [legacy] : []);
+                for (const k of list) {
+                    const lv = localStorage.getItem(k);
+                    if (lv !== null && lv !== '') {
+                        localStorage.setItem('ls_' + n, lv);
+                        return lv;
+                    }
+                }
+            } catch (e) {}
+            return fb;
+        }
+    };
+let piServerUrl = lsPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '').trim();
+let piApiKey = _bootAppLockProtected ? '' : lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '').trim();
+let piAccount = lsPiStore.getWithLegacy('pi_account', 'pi_account', '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+let lastSyncedFileName = lsPiStore.getWithLegacy('pi_last_synced_file', 'pi_last_synced_file', '');
 let autoSaveTimer = null;
 // 【v5.3.18 開頁同步閘門】：頁面載入時預設為 false，在雲端雙軌檢查拉取完成前全域鎖定自動儲存，杜絕舊設備舊快取回寫覆蓋雲端！
 let isInitialSyncCompleted = false;

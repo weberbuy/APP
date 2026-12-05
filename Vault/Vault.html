@@ -10,6 +10,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Weber Vault" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <script src="../shared/scoped-storage.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script>
@@ -85,7 +86,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Weber Vault 私人加密雲端保險箱</h1>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60 font-bold" id="appVersionBadge">v1.2.2 · WBVLT1</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60 font-bold" id="appVersionBadge">v1.2.3 · WBVLT1</span>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               瀏覽器端 PBKDF2 (600,000 次) + AES-256-GCM 零知識加密 · 檔名與內容雙重隱匿 · 🍓 樹莓派 + ☁️ Google Drive 雙軌自癒備份
@@ -379,7 +380,7 @@
         <div>
           <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">帳號代號 (Account)</label>
           <input type="text" id="cfgAccount" placeholder="例如：weber" class="w-full px-3.5 py-2 font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl" />
-          <p class="text-[11px] text-slate-400 mt-1">與 LifeSchedule 共用 `pi_account`，用於區隔不同家庭成員的加密保險箱。</p>
+          <p class="text-[11px] text-slate-400 mt-1">Vault 獨立儲存於 `vt_pi_account`（初次開啟會自動帶入既有設定），用於區隔不同家庭成員的加密保險箱。</p>
         </div>
 
         <!-- 軌道 1：樹莓派 api-server -->
@@ -389,11 +390,11 @@
             <button type="button" onclick="testPiServer()" class="px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold hover:opacity-80">測試連線</button>
           </div>
           <div>
-            <label class="block text-[11px] text-slate-500 mb-1">伺服器網址 (`pi_server_url`)</label>
+            <label class="block text-[11px] text-slate-500 mb-1">伺服器網址 (`vt_pi_server_url`)</label>
             <input type="text" id="cfgPiUrl" placeholder="例如：https://pi.yourdomain.com 或 http://192.168.1.100:3000" class="w-full px-3 py-2 font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl" />
           </div>
           <div>
-            <label class="block text-[11px] text-slate-500 mb-1">API 金鑰 (`pi_api_key`)</label>
+            <label class="block text-[11px] text-slate-500 mb-1">API 金鑰 (`vt_pi_api_key`)</label>
             <input type="password" id="cfgPiKey" placeholder="對應樹莓派 .env 的 API_KEY" class="w-full px-3 py-2 font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl" />
           </div>
           <p id="piTestStatus" class="text-[11px] font-mono text-slate-500"></p>
@@ -436,7 +437,7 @@
           <label class="flex items-start gap-2 pt-2 border-t border-emerald-200/70 dark:border-emerald-800/60 cursor-pointer select-none">
             <input type="checkbox" id="cfgVaultAppLockCheckbox" onchange="toggleVaultAppLockSetting(this.checked)" class="mt-0.5 rounded border-emerald-400 text-emerald-600 focus:ring-emerald-500" />
             <span class="text-[11px] text-slate-700 dark:text-slate-300 leading-relaxed">
-              <strong class="text-emerald-900 dark:text-emerald-200">啟用最高防護 (App Lock + 本機金鑰加密)</strong>：開啟頁面必須先驗證指紋或主通行碼，且 <code class="font-mono">pi_api_key</code> / <code class="font-mono">gas_vault_key</code> 將加密封存於本機保險庫。
+              <strong class="text-emerald-900 dark:text-emerald-200">啟用最高防護 (App Lock + 本機金鑰加密)</strong>：開啟頁面必須先驗證指紋或主通行碼，且 <code class="font-mono">vt_pi_api_key</code> / <code class="font-mono">gas_vault_key</code> 將加密封存於本機保險庫。
             </span>
           </label>
         </div>
@@ -580,7 +581,7 @@
     // ============================================================
     // 🔐 Weber Vault 前端核心邏輯 (WBVLT1 與雙軌同步引擎)
     // ============================================================
-    window.APP_VERSION = 'v1.2.2 (2026-12-03)';
+    window.APP_VERSION = 'v1.2.3 (2026-12-05)';
     const VAULT_MAGIC_STR = 'WBVLT1';
     const VAULT_FORMAT_ID = 'weber_vault_v1';
     const VAULT_VERSION = 1;
@@ -776,16 +777,41 @@
       showToast(`🗑️ 已移除空資料夾「${target}」`, 'info');
     }
 
-    // 讀取連線設定（與 LifeSchedule 共用 pi_server_url / pi_api_key / pi_account；啟用最高防護時優先讀記憶體解密保險庫）
+    // 【v1.2.3 跨 App 獨立儲存鍵】：使用 vt_ 前綴隔離（初次開啟自動向下相容遷移舊 pi_* 鍵，不刪除舊鍵）
+    const vtPiStore = (typeof window !== 'undefined' && window.WeberStorage && window.WeberStorage.createScopedStorage)
+      ? window.WeberStorage.createScopedStorage('vt_')
+      : {
+          get: (n, fb = '') => safeLsGet('vt_' + n, fb),
+          set: (n, v) => safeLsSet('vt_' + n, v),
+          remove: (n) => safeLsRemove('vt_' + n),
+          getWithLegacy: (n, legacy, fb = '') => {
+            try {
+              const cur = localStorage.getItem('vt_' + n);
+              if (cur !== null) return cur;
+              const list = Array.isArray(legacy) ? legacy : (legacy ? [legacy] : []);
+              for (const k of list) {
+                const lv = localStorage.getItem(k);
+                if (lv !== null && lv !== '') {
+                  safeLsSet('vt_' + n, lv);
+                  return lv;
+                }
+              }
+            } catch (e) {}
+            return fb;
+          }
+        };
+
+    // 讀取連線設定（Vault 獨立儲存於 vt_pi_server_url / vt_pi_api_key / vt_pi_account；啟用最高防護時優先讀記憶體解密保險庫）
     function getConnConfig() {
-      let defaultPiUrl = safeLsGet('pi_server_url', '').trim().replace(/\/+$/, '');
+      let defaultPiUrl = vtPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '').trim().replace(/\/+$/, '');
       const loc = (typeof window !== 'undefined' && window.location) ? window.location : {};
       const proto = String(loc.protocol || '');
       if (!defaultPiUrl && proto.startsWith('http') && (loc.pathname === '/vault' || String(loc.port || '') === '3000')) {
         defaultPiUrl = loc.origin || '';
       }
-      const piKey = (_decryptedLocalVaultSecrets?.piKey ?? safeLsGet('pi_api_key', '')).trim();
-      const account = (safeLsGet('pi_account', 'weber') || 'weber').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'weber';
+      const appLockOn = (typeof isVaultAppLockEnabled === 'function' && isVaultAppLockEnabled());
+      const piKey = (_decryptedLocalVaultSecrets?.piKey ?? (appLockOn ? '' : vtPiStore.getWithLegacy('pi_api_key', 'pi_api_key', ''))).trim();
+      const account = (vtPiStore.getWithLegacy('pi_account', 'pi_account', 'weber') || 'weber').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'weber';
       const gasUrl = (safeLsGet('gas_vault_url', '') || safeLsGet('gas_sync_url', '')).trim();
       const gasKey = (_decryptedLocalVaultSecrets?.gasKey ?? (safeLsGet('gas_vault_key', '') || safeLsGet('gas_api_key', ''))).trim();
       return {
@@ -2301,14 +2327,14 @@
       const gasUrl = document.getElementById('cfgGasUrl').value.trim();
       const gasKey = document.getElementById('cfgGasKey').value.trim();
 
-      safeLsSet('pi_account', acc);
-      safeLsSet('pi_server_url', piUrl);
+      vtPiStore.set('pi_account', acc);
+      vtPiStore.set('pi_server_url', piUrl);
       safeLsSet('gas_vault_url', gasUrl);
 
       if (isVaultAppLockEnabled() && _memoryPassphrase) {
         await encryptAndSaveLocalSecrets(_memoryPassphrase, { piKey, gasKey });
       } else {
-        safeLsSet('pi_api_key', piKey);
+        vtPiStore.set('pi_api_key', piKey);
         safeLsSet('gas_vault_key', gasKey);
       }
 
@@ -2576,7 +2602,7 @@
       };
       safeLsSet(VT_ENC_LOCAL_VAULT_KEY, JSON.stringify(envelope));
       _decryptedLocalVaultSecrets = { piKey: String(secretsObj.piKey || ''), gasKey: String(secretsObj.gasKey || '') };
-      safeLsRemove('pi_api_key');
+      vtPiStore.remove('pi_api_key');
       safeLsRemove('gas_vault_key');
       return envelope;
     }
@@ -2764,7 +2790,7 @@
         const cfg = getConnConfig();
         safeLsRemove(VT_APPLOCK_ENABLED_KEY);
         safeLsRemove(VT_ENC_LOCAL_VAULT_KEY);
-        if (cfg.piKey) safeLsSet('pi_api_key', cfg.piKey);
+        if (cfg.piKey) vtPiStore.set('pi_api_key', cfg.piKey);
         if (cfg.gasKey) safeLsSet('gas_vault_key', cfg.gasKey);
         _decryptedLocalVaultSecrets = null;
         showToast('已關閉最高防護 App Lock', 'info');

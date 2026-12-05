@@ -1139,13 +1139,13 @@ function applyImportedData(backupData, fileName) {
         // 避免寫入中斷導致「檔名已是最新但本機保險箱仍為舊資料」。
         persistEncryptedLocalVault().then((ok) => {
             if (ok && fileName) {
-                try { localStorage.setItem('pi_last_synced_file', fileName); } catch (e) {}
+                try { lsPiStore.set('pi_last_synced_file', fileName); } catch (e) {}
             }
         });
     } else {
         localStorage.setItem('my_thoughts_local', JSON.stringify(thoughts));
         if (fileName) {
-            localStorage.setItem('pi_last_synced_file', fileName);
+            lsPiStore.set('pi_last_synced_file', fileName);
         }
     }
     // 【v5.3.18 記錄最新已知總步驟數】：作為防縮水熔斷基準
@@ -1165,9 +1165,9 @@ function handlePiBadgeClick() {
         openE2eePassphraseModal('setup');
         return;
     }
-    piServerUrl = (localStorage.getItem('pi_server_url') || '').trim();
-    piApiKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (localStorage.getItem('pi_api_key') || '').trim());
-    piAccount = (localStorage.getItem('pi_account') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+    piServerUrl = (lsPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '') || '').trim();
+    piApiKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '') || '').trim());
+    piAccount = (lsPiStore.getWithLegacy('pi_account', 'pi_account', '') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
     const gasUrl = (localStorage.getItem('gas_sync_url') || '').trim();
     const gasKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('gas_api_key') : (localStorage.getItem('gas_api_key') || '').trim());
     if ((!piServerUrl || !piApiKey) && (!gasUrl || !gasKey)) openPiSettingsModal();
@@ -1282,9 +1282,9 @@ function openPiSettingsModal() {
     const urlInput = document.getElementById('piServerUrlInput');
     const keyInput = document.getElementById('piApiKeyInput');
     const accInput = document.getElementById('piAccountInput');
-    if (urlInput) urlInput.value = localStorage.getItem('pi_server_url') || '';
-    if (keyInput) keyInput.value = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (localStorage.getItem('pi_api_key') || ''));
-    if (accInput) accInput.value = localStorage.getItem('pi_account') || '';
+    if (urlInput) urlInput.value = lsPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '') || '';
+    if (keyInput) keyInput.value = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '') || ''));
+    if (accInput) accInput.value = lsPiStore.getWithLegacy('pi_account', 'pi_account', '') || '';
     const gasUrlInput = document.getElementById('gasSyncUrlInput');
     const gasKeyInput = document.getElementById('gasApiKeyInput');
     if (gasUrlInput) gasUrlInput.value = localStorage.getItem('gas_sync_url') || '';
@@ -1332,9 +1332,9 @@ async function testPiConnection() {
     const statusEl = document.getElementById('piConnectionStatusText');
     const btn = document.getElementById('piTestBtn');
 
-    let rawUrl = (urlInput ? urlInput.value : localStorage.getItem('pi_server_url') || '').trim().replace(/\/+$/, '');
-    const key = (keyInput ? keyInput.value : localStorage.getItem('pi_api_key') || '').trim();
-    const acc = (accInput ? accInput.value : localStorage.getItem('pi_account') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+    let rawUrl = (urlInput ? urlInput.value : lsPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '') || '').trim().replace(/\/+$/, '');
+    const key = (keyInput ? keyInput.value : lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '') || '').trim();
+    const acc = (accInput ? accInput.value : lsPiStore.getWithLegacy('pi_account', 'pi_account', '') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
 
     if (!rawUrl) {
         if (statusEl) {
@@ -1473,7 +1473,7 @@ async function testGasConnection() {
 
     const url = (urlInput ? urlInput.value : localStorage.getItem('gas_sync_url') || '').trim();
     const key = (keyInput ? keyInput.value : localStorage.getItem('gas_api_key') || '').trim();
-    const acc = (accInput ? accInput.value : localStorage.getItem('pi_account') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'weber';
+    const acc = (accInput ? accInput.value : lsPiStore.getWithLegacy('pi_account', 'pi_account', '') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'weber';
 
     if (!url) {
         if (statusEl) {
@@ -1584,7 +1584,7 @@ if (typeof window !== 'undefined') {
 async function uploadPayloadToGas(fileName, payload) {
     const gasUrl = (localStorage.getItem('gas_sync_url') || '').trim();
     const gasKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('gas_api_key') : (localStorage.getItem('gas_api_key') || '').trim());
-    const acc = (localStorage.getItem('pi_account') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'weber';
+    const acc = (lsPiStore.getWithLegacy('pi_account', 'pi_account', '') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'weber';
     if (!gasUrl || !gasKey) return null;
     try {
         const res = await fetch(gasUrl, {
@@ -1668,7 +1668,7 @@ async function isUsableBackupCandidate(data) {
 async function fetchLatestBackupFromGas(targetAccount) {
     const gasUrl = (localStorage.getItem('gas_sync_url') || '').trim();
     const gasKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('gas_api_key') : (localStorage.getItem('gas_api_key') || '').trim());
-    const acc = (targetAccount || localStorage.getItem('pi_account') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'weber';
+    const acc = (targetAccount || lsPiStore.getWithLegacy('pi_account', 'pi_account', '') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'weber';
     if (!gasUrl || !gasKey) return null;
     try {
         const res = await fetch(gasUrl, {
@@ -1814,7 +1814,7 @@ async function savePiSettings() {
 
     const newKey = keyInput ? keyInput.value.trim() : '';
     const newAcc = accInput ? accInput.value.trim().replace(/[^a-zA-Z0-9_-]/g, '') : '';
-    const oldAcc = (localStorage.getItem('pi_account') || '').trim();
+    const oldAcc = (lsPiStore.getWithLegacy('pi_account', 'pi_account', '') || '').trim();
     piServerUrl = newUrl;
     piApiKey = newKey;
     piAccount = newAcc;
@@ -1824,9 +1824,9 @@ async function savePiSettings() {
     const newGasKey = gasKeyInput ? gasKeyInput.value.trim() : '';
 
 
-    localStorage.setItem('pi_server_url', piServerUrl);
-    if (typeof setVaultedApiKey === 'function') setVaultedApiKey('pi_api_key', piApiKey); else localStorage.setItem('pi_api_key', piApiKey);
-    localStorage.setItem('pi_account', piAccount);
+    lsPiStore.set('pi_server_url', piServerUrl);
+    if (typeof setVaultedApiKey === 'function') setVaultedApiKey('pi_api_key', piApiKey); else lsPiStore.set('pi_api_key', piApiKey);
+    lsPiStore.set('pi_account', piAccount);
     localStorage.setItem('gas_sync_url', newGasUrl);
     if (typeof setVaultedApiKey === 'function') setVaultedApiKey('gas_api_key', newGasKey); else localStorage.setItem('gas_api_key', newGasKey);
     const geminiKeyInput = document.getElementById('geminiApiKeyInput');
@@ -1834,7 +1834,7 @@ async function savePiSettings() {
     closePiSettingsModal();
     if (oldAcc !== newAcc) {
         lastSyncedFileName = '';
-        localStorage.removeItem('pi_last_synced_file');
+        lsPiStore.remove('pi_last_synced_file');
         _pendingEncryptedRemote = null;
         _latestRemoteEnvelope = null;
         thoughts = [];
@@ -1887,9 +1887,9 @@ async function savePiSettings() {
 
 
 function triggerAutoSaveToPi() {
-    piServerUrl = (localStorage.getItem('pi_server_url') || '').trim();
-    piApiKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (localStorage.getItem('pi_api_key') || '').trim());
-    piAccount = (localStorage.getItem('pi_account') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+    piServerUrl = (lsPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '') || '').trim();
+    piApiKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '') || '').trim());
+    piAccount = (lsPiStore.getWithLegacy('pi_account', 'pi_account', '') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
     const gasUrl = (localStorage.getItem('gas_sync_url') || '').trim();
     const gasKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('gas_api_key') : (localStorage.getItem('gas_api_key') || '').trim());
     const hasPi = Boolean(piServerUrl && piApiKey);
@@ -1934,9 +1934,9 @@ async function performSilentAutoSave() {
     if (!isInitialSyncCompleted) return;
 
 
-    piServerUrl = (localStorage.getItem('pi_server_url') || '').trim();
-    piApiKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (localStorage.getItem('pi_api_key') || '').trim());
-    piAccount = (localStorage.getItem('pi_account') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+    piServerUrl = (lsPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '') || '').trim();
+    piApiKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '') || '').trim());
+    piAccount = (lsPiStore.getWithLegacy('pi_account', 'pi_account', '') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
     const gasUrl = (localStorage.getItem('gas_sync_url') || '').trim();
     const gasKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('gas_api_key') : (localStorage.getItem('gas_api_key') || '').trim());
     const hasPi = Boolean(piServerUrl && piApiKey);
@@ -1982,19 +1982,19 @@ async function performSilentAutoSave() {
         if (piOk && gasOk) {
             _hasUnsavedCloudChanges = false;
             lastSyncedFileName = syncedName;
-            localStorage.setItem('pi_last_synced_file', syncedName);
+            lsPiStore.set('pi_last_synced_file', syncedName);
             localStorage.setItem('ls_last_known_steps_count', String(currentStepsCount));
             updatePiSyncBadge('🟢 雙軌已備份最新' + e2eeSuffix, 'bg-emerald-100 text-emerald-900 border-emerald-300');
         } else if (gasOk && !piOk) {
             _hasUnsavedCloudChanges = false;
             lastSyncedFileName = fileName;
-            localStorage.setItem('pi_last_synced_file', fileName);
+            lsPiStore.set('pi_last_synced_file', fileName);
             localStorage.setItem('ls_last_known_steps_count', String(currentStepsCount));
             updatePiSyncBadge('🟡 雲端已備份 (樹莓派離線待復原)' + e2eeSuffix, 'bg-amber-100 text-amber-900 border-amber-300');
         } else if (piOk && !gasOk) {
             _hasUnsavedCloudChanges = false;
             lastSyncedFileName = syncedName;
-            localStorage.setItem('pi_last_synced_file', syncedName);
+            lsPiStore.set('pi_last_synced_file', syncedName);
             localStorage.setItem('ls_last_known_steps_count', String(currentStepsCount));
             updatePiSyncBadge('🟡 樹莓派已備份 (雲端離線)' + e2eeSuffix, 'bg-amber-100 text-amber-900 border-amber-300');
         } else {
@@ -2038,9 +2038,9 @@ if (typeof window !== 'undefined') {
     window.addEventListener('pagehide', flushPendingAutoSave);
 }
 async function exportToPi() {
-    piServerUrl = (localStorage.getItem('pi_server_url') || '').trim();
-    piApiKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (localStorage.getItem('pi_api_key') || '').trim());
-    piAccount = (localStorage.getItem('pi_account') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+    piServerUrl = (lsPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '') || '').trim();
+    piApiKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '') || '').trim());
+    piAccount = (lsPiStore.getWithLegacy('pi_account', 'pi_account', '') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
     if (!piServerUrl || !piApiKey) {
         alert("請先點擊「⚙️ 伺服器設定」設定樹莓派伺服器網址與 API 金鑰！");
         openPiSettingsModal();
@@ -2065,7 +2065,7 @@ async function exportToPi() {
             const savedName = response.savedFileName || fileName;
             _hasUnsavedCloudChanges = false;
             lastSyncedFileName = savedName;
-            localStorage.setItem('pi_last_synced_file', savedName);
+            lsPiStore.set('pi_last_synced_file', savedName);
             const e2eeSuffix = isE2eeEnabled() ? ' 🔐' : '';
             updatePiSyncBadge('🟢 已同步最新' + e2eeSuffix, 'bg-emerald-100 text-emerald-900 border-emerald-300');
             alert(`🎉 成功上傳${isE2eeEnabled() ? '加密' : ''}備份至樹莓派！\n帳號：${piAccount || '未指定'}\n檔名：${savedName}`);
@@ -2080,9 +2080,9 @@ async function exportToPi() {
     }
 }
 async function importFromPi() {
-    piServerUrl = (localStorage.getItem('pi_server_url') || '').trim();
-    piApiKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (localStorage.getItem('pi_api_key') || '').trim());
-    piAccount = (localStorage.getItem('pi_account') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+    piServerUrl = (lsPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '') || '').trim();
+    piApiKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '') || '').trim());
+    piAccount = (lsPiStore.getWithLegacy('pi_account', 'pi_account', '') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
     if (!piServerUrl || !piApiKey) {
         alert("請先點擊「⚙️ 伺服器設定」設定樹莓派伺服器網址與 API 金鑰！");
         openPiSettingsModal();
@@ -2148,9 +2148,9 @@ async function checkAndAutoSyncFromPi() {
         return;
     }
     _isSyncCheckInFlight = true;
-    piServerUrl = (localStorage.getItem('pi_server_url') || '').trim();
-    piApiKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (localStorage.getItem('pi_api_key') || '').trim());
-    piAccount = (localStorage.getItem('pi_account') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+    piServerUrl = (lsPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '') || '').trim();
+    piApiKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '') || '').trim());
+    piAccount = (lsPiStore.getWithLegacy('pi_account', 'pi_account', '') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
     const gasUrl = (localStorage.getItem('gas_sync_url') || '').trim();
     const gasKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('gas_api_key') : (localStorage.getItem('gas_api_key') || '').trim());
     const hasPi = Boolean(piServerUrl && piApiKey);
@@ -2268,8 +2268,8 @@ window.addEventListener('weber-feedback:changed', (e) => {
     if (typeof isAppLockEnabled === 'function' && isAppLockEnabled() && typeof persistEncryptedLocalVault === 'function') {
         persistEncryptedLocalVault();
     }
-    const piUrl = (localStorage.getItem('pi_server_url') || '').trim();
-    const piKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (localStorage.getItem('pi_api_key') || '').trim());
+    const piUrl = (lsPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '') || '').trim();
+    const piKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '') || '').trim());
     const gasUrl = (localStorage.getItem('gas_sync_url') || '').trim();
     const gasKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('gas_api_key') : (localStorage.getItem('gas_api_key') || '').trim());
     if (!((piUrl && piKey) || (gasUrl && gasKey))) return;

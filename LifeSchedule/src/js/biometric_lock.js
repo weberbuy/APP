@@ -128,6 +128,9 @@ function getVaultedApiKey(keyName) {
         }
         return '';
     }
+    if (keyName === 'pi_api_key' && typeof lsPiStore !== 'undefined') {
+        return lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '').trim();
+    }
     try {
         return (localStorage.getItem(keyName) || '').trim();
     } catch (e) {
@@ -141,10 +144,18 @@ function setVaultedApiKey(keyName, value) {
         _unlockedApiKeys[keyName] = cleanVal;
     }
     if (isAppLockEnabled()) {
-        try { localStorage.removeItem(keyName); } catch (e) {}
+        if (keyName === 'pi_api_key' && typeof lsPiStore !== 'undefined') {
+            lsPiStore.remove('pi_api_key');
+        } else {
+            try { localStorage.removeItem(keyName); } catch (e) {}
+        }
         if (_e2eeSessionKey) {
             persistEncryptedLocalVault();
         }
+        return;
+    }
+    if (keyName === 'pi_api_key' && typeof lsPiStore !== 'undefined') {
+        lsPiStore.set('pi_api_key', cleanVal);
         return;
     }
     try {
@@ -520,7 +531,7 @@ function clearPlaintextLocalStorage() {
         'my_category_order',
         'my_ai_privacy_config',
         'my_ai_chat_drafts',
-        'pi_api_key',
+        'ls_pi_api_key',
         'gas_api_key',
         'gemini_api_key'
     ];
@@ -824,7 +835,7 @@ async function onToggleAppLockSetting(checked) {
         }
         // 將當前記憶體中的敏感資料立即加密存入 ls_encrypted_local_vault 並清除明文
         _unlockedApiKeys = {
-            pi_api_key: (localStorage.getItem('pi_api_key') || piApiKey || '').trim(),
+            pi_api_key: ((typeof lsPiStore !== 'undefined' ? lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '') : (localStorage.getItem('ls_pi_api_key') || '')) || piApiKey || '').trim(),
             gas_api_key: (localStorage.getItem('gas_api_key') || '').trim(),
             gemini_api_key: (localStorage.getItem('gemini_api_key') || '').trim()
         };
@@ -855,7 +866,11 @@ async function onToggleAppLockSetting(checked) {
                     if (typeof getAiChatDraftsForVault === 'function') {
                         localStorage.setItem('my_ai_chat_drafts', JSON.stringify(getAiChatDraftsForVault()));
                     }
-                    localStorage.setItem('pi_api_key', _unlockedApiKeys.pi_api_key || piApiKey || '');
+                    if (typeof lsPiStore !== 'undefined') {
+                        lsPiStore.set('pi_api_key', _unlockedApiKeys.pi_api_key || piApiKey || '');
+                    } else {
+                        localStorage.setItem('ls_pi_api_key', _unlockedApiKeys.pi_api_key || piApiKey || '');
+                    }
                     localStorage.setItem('gas_api_key', _unlockedApiKeys.gas_api_key || '');
                     localStorage.setItem('gemini_api_key', _unlockedApiKeys.gemini_api_key || '');
                     localStorage.removeItem(LOCAL_VAULT_KEY);
