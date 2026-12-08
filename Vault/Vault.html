@@ -86,7 +86,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Weber Vault 私人加密雲端保險箱</h1>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60 font-bold" id="appVersionBadge">v1.2.3 · WBVLT1</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60 font-bold" id="appVersionBadge">v1.2.4 · WBVLT1</span>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               瀏覽器端 PBKDF2 (600,000 次) + AES-256-GCM 零知識加密 · 檔名與內容雙重隱匿 · 🍓 樹莓派 + ☁️ Google Drive 雙軌自癒備份
@@ -390,7 +390,10 @@
             <button type="button" onclick="testPiServer()" class="px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold hover:opacity-80">測試連線</button>
           </div>
           <div>
-            <label class="block text-[11px] text-slate-500 mb-1">伺服器網址 (`vt_pi_server_url`)</label>
+            <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
+              <label class="block text-[11px] text-slate-500">伺服器網址 (`vt_pi_server_url`)</label>
+              <button type="button" id="vtFillKnownUrlBtn" onclick="fillKnownPiUrlToVt()" class="hidden text-[11px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 border border-indigo-200 dark:border-indigo-800 px-2.5 py-1 rounded-lg transition cursor-pointer">📋 帶入已設定網址</button>
+            </div>
             <input type="text" id="cfgPiUrl" placeholder="例如：https://pi.yourdomain.com 或 http://192.168.1.100:3000" class="w-full px-3 py-2 font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl" />
           </div>
           <div>
@@ -440,6 +443,17 @@
               <strong class="text-emerald-900 dark:text-emerald-200">啟用最高防護 (App Lock + 本機金鑰加密)</strong>：開啟頁面必須先驗證指紋或主通行碼，且 <code class="font-mono">vt_pi_api_key</code> / <code class="font-mono">gas_vault_key</code> 將加密封存於本機保險庫。
             </span>
           </label>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-700 dark:text-slate-300">🔁 跨裝置設定碼（快速搬移設定）</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="exportVtConfigCode()" class="w-full min-h-[36px] px-3 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold border border-slate-300 dark:border-slate-600 transition cursor-pointer">📤 複製設定碼</button>
+            <button type="button" onclick="importVtConfigCode()" class="w-full min-h-[36px] px-3 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold border border-slate-300 dark:border-slate-600 transition cursor-pointer">📥 貼上設定碼</button>
+          </div>
+          <p id="vtCfgCodeStatus" role="status" class="text-[11px] font-medium min-h-[1rem] opacity-0 transition-opacity duration-150"></p>
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
@@ -581,7 +595,7 @@
     // ============================================================
     // 🔐 Weber Vault 前端核心邏輯 (WBVLT1 與雙軌同步引擎)
     // ============================================================
-    window.APP_VERSION = 'v1.2.3 (2026-12-05)';
+    window.APP_VERSION = 'v1.2.4 (2026-12-07)';
     const VAULT_MAGIC_STR = 'WBVLT1';
     const VAULT_FORMAT_ID = 'weber_vault_v1';
     const VAULT_VERSION = 1;
@@ -2302,6 +2316,21 @@
       showToast('🔒 已清除記憶體金鑰並鎖定所有真實檔名與資料夾', 'info');
     }
 
+    const _vtCfgHelper = () => (window.WeberStorage && window.WeberStorage.createSyncConfigUIHelper)
+      ? window.WeberStorage.createSyncConfigUIHelper({
+          app: 'Vault',
+          prefix: 'vt_',
+          saveHint: '儲存設定並同步',
+          fillBtnId: 'vtFillKnownUrlBtn',
+          statusId: 'vtCfgCodeStatus',
+          fields: { piUrl: 'cfgPiUrl', account: 'cfgAccount', piKey: 'cfgPiKey', gasUrl: 'cfgGasUrl', gasKey: 'cfgGasKey' }
+        })
+      : null;
+    function refreshVtKnownUrlHint() { _vtCfgHelper()?.refreshKnownUrlHint(); }
+    function fillKnownPiUrlToVt() { _vtCfgHelper()?.fillKnownUrl(); }
+    function exportVtConfigCode() { return _vtCfgHelper()?.exportCode(); }
+    function importVtConfigCode() { return _vtCfgHelper()?.importCode(); }
+
     // 雙軌設定 Modal
     function openSettingsModal() {
       const cfg = getConnConfig();
@@ -2312,6 +2341,7 @@
       document.getElementById('cfgGasKey').value = cfg.gasKey;
       document.getElementById('piTestStatus').textContent = '';
       document.getElementById('gasTestStatus').textContent = '';
+      refreshVtKnownUrlHint();
       updateVaultBioSettingsUI();
       document.getElementById('settingsModal').classList.remove('hidden');
     }

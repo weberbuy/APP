@@ -1275,6 +1275,21 @@ function closeSettingsModal() {
 // 原生 <dialog closedby="any"> 已內建 Esc 與點外關閉（含 Safari pointer fallback），無需手動監聽 Escape
 
 
+const _lsCfgHelper = () => (window.WeberStorage && window.WeberStorage.createSyncConfigUIHelper)
+    ? window.WeberStorage.createSyncConfigUIHelper({
+        app: 'LifeSchedule',
+        prefix: 'ls_',
+        saveHint: '儲存設定',
+        fillBtnId: 'lsFillKnownUrlBtn',
+        statusId: 'lsCfgCodeStatus',
+        fields: { piUrl: 'piServerUrlInput', account: 'piAccountInput', piKey: 'piApiKeyInput', gasUrl: 'gasSyncUrlInput', gasKey: 'gasApiKeyInput' }
+      })
+    : null;
+function refreshLsKnownUrlHint() { _lsCfgHelper()?.refreshKnownUrlHint(); }
+function fillKnownPiUrlToLs() { _lsCfgHelper()?.fillKnownUrl(); }
+function exportLsConfigCode() { return _lsCfgHelper()?.exportCode(); }
+function importLsConfigCode() { return _lsCfgHelper()?.importCode(); }
+
 function openPiSettingsModal() {
 
 
@@ -1304,6 +1319,7 @@ function openPiSettingsModal() {
     if (piStatusEl) { piStatusEl.textContent = ''; piStatusEl.className = 'text-[11px] font-mono mt-1 hidden'; }
     const gasStatusEl = document.getElementById('gasConnectionStatusText');
     if (gasStatusEl) { gasStatusEl.textContent = ''; gasStatusEl.className = 'text-[11px] font-mono mt-1 hidden'; }
+    refreshLsKnownUrlHint();
     updateE2eeSettingsUI();
     if (modal) openNativeDialog(modal);
 }

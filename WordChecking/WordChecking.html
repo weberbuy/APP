@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WordChecking | 1200 單字小幫手 (v2.16.3)</title>
+  <title>WordChecking | 1200 單字小幫手 (v2.16.4)</title>
   <script src="../shared/scoped-storage.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -175,7 +175,7 @@
               <span>WordChecking</span>
               <span class="text-sm">🐾</span>
             </h1>
-            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800" id="versionTag">v2.16.3 (2026-12-05)</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800" id="versionTag">v2.16.4 (2026-12-07)</span>
           </div>
           <p class="text-xs text-slate-500 dark:text-slate-400">國中 1200 單字 🐾 喵喵學伴多主題背單字系統</p>
         </div>
@@ -1610,7 +1610,10 @@
           </div>
           <div class="space-y-2.5">
             <div>
-              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">樹莓派伺服器網址 (URL)：</label>
+              <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">樹莓派伺服器網址 (URL)：</label>
+                <button type="button" id="wcFillKnownUrlBtn" onclick="fillKnownPiUrlToWc()" class="hidden text-[11px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 border border-indigo-200 dark:border-indigo-800 px-2.5 py-1 rounded-lg transition cursor-pointer">📋 帶入已設定網址</button>
+              </div>
               <input type="text" id="piServerUrlInput" placeholder="例如: https://pi.domain.com 或 http://192.168.1.100:3000" class="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono bg-white dark:bg-slate-800 text-slate-900 dark:text-white">
               <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">🔒 提示：若網頁在 HTTPS 環境開啟，請填寫 HTTPS 網址（如 Cloudflare Tunnel）避免瀏覽器混合內容 (Mixed Content) 攔截。</p>
             </div>
@@ -1625,9 +1628,20 @@
               <input type="password" id="piApiKeyInput" placeholder="請輸入 API_KEY 密碼" class="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono bg-white dark:bg-slate-800 text-slate-900 dark:text-white">
             </div>
           </div>
-          <button onclick="savePiSettings()" class="w-full py-2 bg-slate-800 dark:bg-slate-600 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition shadow-sm">
+          <button type="button" onclick="savePiSettings()" class="w-full py-2.5 bg-slate-800 dark:bg-slate-600 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition shadow-sm">
             儲存連線設定 🐾
           </button>
+          <div class="pt-2 border-t border-slate-200/70 dark:border-slate-600/60 space-y-1.5">
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="exportWcConfigCode()" class="w-full min-h-[36px] text-xs bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 py-2 px-2.5 rounded-xl border border-slate-300 dark:border-slate-600 font-bold transition flex items-center justify-center gap-1 cursor-pointer">
+                <span>📤 複製設定碼</span>
+              </button>
+              <button type="button" onclick="importWcConfigCode()" class="w-full min-h-[36px] text-xs bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 py-2 px-2.5 rounded-xl border border-slate-300 dark:border-slate-600 font-bold transition flex items-center justify-center gap-1 cursor-pointer">
+                <span>📥 貼上設定碼</span>
+              </button>
+            </div>
+            <p id="wcCfgCodeStatus" role="status" class="text-[11px] font-medium min-h-[1rem] opacity-0 transition-opacity duration-150"></p>
+          </div>
         </div>
         <div class="bg-emerald-50/70 dark:bg-emerald-950/30 p-4 rounded-2xl border border-emerald-200 dark:border-emerald-800/40 space-y-2.5">
           <div class="flex items-center justify-between">
@@ -1731,7 +1745,7 @@
     </div>
   </div>
   <script>
-window.APP_VERSION = "v2.16.3 (2026-12-05)";
+window.APP_VERSION = "v2.16.4 (2026-12-07)";
 let sharedAudioCtx = null;
 function getSharedAudioContext() {
   try {
@@ -6021,11 +6035,26 @@ var WordCheckingAdventure = (typeof window !== 'undefined' && window.WordCheckin
         updatePiSyncBadge('樹莓派', 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700 hover:bg-emerald-100', '🟢');
       }
     }
+    const _wcCfgHelper = () => (window.WeberStorage && window.WeberStorage.createSyncConfigUIHelper)
+      ? window.WeberStorage.createSyncConfigUIHelper({
+          app: 'WordChecking',
+          prefix: 'wordchecking_',
+          saveHint: '儲存連線設定',
+          fillBtnId: 'wcFillKnownUrlBtn',
+          statusId: 'wcCfgCodeStatus',
+          fields: { piUrl: 'piServerUrlInput', account: 'piAccountInput', piKey: 'piApiKeyInput' }
+        })
+      : null;
+    function refreshWcKnownUrlHint() { _wcCfgHelper()?.refreshKnownUrlHint(); }
+    function fillKnownPiUrlToWc() { _wcCfgHelper()?.fillKnownUrl(); }
+    function exportWcConfigCode() { return _wcCfgHelper()?.exportCode(); }
+    function importWcConfigCode() { return _wcCfgHelper()?.importCode(); }
     function openPiSettingsModal() {
       const cfg = readWcPiConfig();
       document.getElementById('piServerUrlInput').value = cfg.url;
       document.getElementById('piAccountInput').value = cfg.acc;
       document.getElementById('piApiKeyInput').value = cfg.key;
+      refreshWcKnownUrlHint();
       document.getElementById('piSettingsModal').classList.remove('hidden');
     }
     function closePiSettingsModal() {
@@ -6181,7 +6210,7 @@ var WordCheckingAdventure = (typeof window !== 'undefined' && window.WordCheckin
     function getExportPayload() {
       return {
         app: "WordChecking",
-        version: window.APP_VERSION || "v2.16.3 (2026-12-05)",
+        version: window.APP_VERSION || "v2.16.4 (2026-12-07)",
         account: piAccount || "default",
         exportDate: new Date().toISOString(),
         fishCount: fishCount,
