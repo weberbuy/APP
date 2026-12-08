@@ -104,7 +104,7 @@
               Weber Workspace
             </h1>
             <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
-              v1.2.0 (2026-12-04)
+              v1.3.0 (2026-12-08)
             </span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap items-center gap-2">
@@ -152,13 +152,13 @@
 
     <!-- 頁尾資訊 -->
     <footer class="mt-12 text-center text-xs text-slate-400 dark:text-slate-600">
-      <p>Weber Workspace · <span class="font-mono">v1.2.0</span></p>
+      <p>Weber Workspace · <span class="font-mono">v1.3.0</span></p>
     </footer>
   </div>
 
   <!-- JavaScript 邏輯 -->
   <script>
-    window.APP_VERSION = "v1.2.0 (2026-12-04)";
+    window.APP_VERSION = "v1.3.0 (2026-12-08)";
 
     // 站台公開應用清單（由版主維護發布，所有讀者同步檢視）
     const DEFAULT_APPS = [
@@ -181,6 +181,16 @@
         desc: '專為升國一設計之單字熟練與口語跟讀系統。整合主題分類、KK音標、間隔重複記憶箱與語音互動測驗。',
         badge: 'v2.14.0 · 英語大師',
         color: 'emerald'
+      },
+      {
+        id: 'englishreader',
+        name: 'EnglishReader 英文點讀與生字本',
+        category: 'learning',
+        icon: 'fa-book-open-reader',
+        url: 'EnglishReader/EnglishReader.html',
+        desc: '手機/平板優先 AI 英文閱讀器。內建 TLDR 每日電子報、點字/點句/兩點選片語即查即唸，並支援原段出處回顧與間隔重複複習。',
+        badge: 'v1.0.0 · AI 閱讀器',
+        color: 'sky'
       },
       {
         id: 'mathchecking',

@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('weber_theme');
+        var valid = (saved === 'dark' || saved === 'light') ? saved : null;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = valid || 'light dark';
+        var prefersDark = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', valid ? valid === 'dark' : prefersDark);
+      } catch (e) {}
+    })();
+  </script>
+  <title>EnglishReader · AI 英文點讀與生字複習</title>
+  <meta name="description" content="手機與平板優先 AI 英文閱讀學習器，內建 TLDR 每日電子報、點字點句兩點選片語發音、AI 語境翻譯與原段出處間隔重複複習。" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="EnglishReader" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <script src="../shared/scoped-storage.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-light: #faf8f4; --bg-dark: #111318;
+      --surface-light: #ffffff; --surface-dark: #1a1d24;
+      --surface-soft-light: #f3efe7; --surface-soft-dark: #232732;
+      --ink-light: #1c1917; --ink-dark: #edeae4;
+      --ink-muted-light: #57534e; --ink-muted-dark: #9ca3af;
+      --border-light: #e7e2d8; --border-dark: #2d323e;
+      --accent-light: #0f766e; --accent-dark: #2dd4bf;
+      --accent-ink-light: #ffffff; --accent-ink-dark: #062825;
+      --accent-soft-light: #e6f4f1; --accent-soft-dark: #13312f;
+      --amber-bg-light: #fef3c7; --amber-bg-dark: rgba(245, 158, 11, 0.22);
+      --amber-border-light: #d97706; --amber-border-dark: #fbbf24;
+      --danger-light: #be123c; --danger-dark: #fb7185;
+      --danger-soft-light: #fff1f2; --danger-soft-dark: rgba(190, 18, 60, 0.16);
+      --shadow-light: 0 8px 28px -8px rgba(28, 25, 23, 0.12);
+      --shadow-dark: 0 10px 30px -8px rgba(0, 0, 0, 0.48);
+
+      --bg: var(--bg-light); --surface: var(--surface-light); --surface-soft: var(--surface-soft-light);
+      --ink: var(--ink-light); --ink-muted: var(--ink-muted-light); --border: var(--border-light);
+      --accent: var(--accent-light); --accent-ink: var(--accent-ink-light); --accent-soft: var(--accent-soft-light);
+      --amber-bg: var(--amber-bg-light); --amber-border: var(--amber-border-light);
+      --danger: var(--danger-light); --danger-soft: var(--danger-soft-light); --shadow: var(--shadow-light);
+      --reader-font-size: clamp(1.06rem, 2.4vw, 1.2rem);
+      --reader-font-family: 'Newsreader', Georgia, 'Noto Sans TC', serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark); --surface: var(--surface-dark); --surface-soft: var(--surface-soft-dark);
+        --ink: var(--ink-dark); --ink-muted: var(--ink-muted-dark); --border: var(--border-dark);
+        --accent: var(--accent-dark); --accent-ink: var(--accent-ink-dark); --accent-soft: var(--accent-soft-dark);
+        --amber-bg: var(--amber-bg-dark); --amber-border: var(--amber-border-dark);
+        --danger: var(--danger-dark); --danger-soft: var(--danger-soft-dark); --shadow: var(--shadow-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-soft: light-dark(var(--surface-soft-light), var(--surface-soft-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+        --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
+        --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+        --amber-bg: light-dark(var(--amber-bg-light), var(--amber-bg-dark));
+        --amber-border: light-dark(var(--amber-border-light), var(--amber-border-dark));
+        --danger: light-dark(var(--danger-light), var(--danger-dark));
+        --danger-soft: light-dark(var(--danger-soft-light), var(--danger-soft-dark));
+        --shadow: light-dark(var(--shadow-light), var(--shadow-dark));
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+    html.dark {
+      --bg: var(--bg-dark); --surface: var(--surface-dark); --surface-soft: var(--surface-soft-dark);
+      --ink: var(--ink-dark); --ink-muted: var(--ink-muted-dark); --border: var(--border-dark);
+      --accent: var(--accent-dark); --accent-ink: var(--accent-ink-dark); --accent-soft: var(--accent-soft-dark);
+      --amber-bg: var(--amber-bg-dark); --amber-border: var(--amber-border-dark);
+      --danger: var(--danger-dark); --danger-soft: var(--danger-soft-dark); --shadow: var(--shadow-dark);
+    }
+
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; container-type: scroll-state; accent-color: var(--accent); }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100dvh; background-color: var(--bg); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      line-height: 1.55; overflow-x: clip; -webkit-tap-highlight-color: transparent;
+    }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    [hidden]:not([hidden="until-found"]) { display: none !important; }
+
+    /* 單一精簡 Sticky 頂列，向下捲動自動退讓以最大化閱讀空間 */
+    .top-bar {
+      position: sticky; top: 0; z-index: 40; min-height: 52px;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @container scroll-state((scrolled: bottom) and (scrollable: top)) { .top-bar { transform: translateY(-100%); } }
+    .top-bar.is-hidden:not(:focus-within) { transform: translateY(-100%); }
+    .top-bar:focus-within { transform: none; }
+    .top-bar-inner {
+      max-width: 1080px; margin: 0 auto; padding: 6px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand-group { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .icon-btn {
+      min-width: 40px; min-height: 40px; padding: 0 10px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none; font-size: 0.875rem; font-weight: 600; flex-shrink: 0;
+      transition: background-color 0.16s ease, transform 0.12s ease;
+    }
+    .icon-btn:hover { background: var(--surface-soft); }
+    .icon-btn:active { transform: scale(0.97); }
+    .brand-title-wrap { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .brand-title { margin: 0; font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .version-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.7rem; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent); white-space: nowrap; flex-shrink: 0;
+    }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    /* 主分頁切換（ARIA tablist，使用 ::after 底部邊線標示當前頁籤） */
+    .tablist-bar { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .tablist-inner { max-width: 1080px; margin: 0 auto; padding: 0 14px; display: flex; align-items: stretch; overflow-x: auto; scrollbar-width: none; }
+    .tablist-inner::-webkit-scrollbar { display: none; }
+    .tablist-desktop-slot { display: none; }
+    .main-tab {
+      position: relative; flex: 1 0 auto; min-height: 44px; padding: 8px 14px; border: none;
+      background: transparent; color: var(--ink-muted); font-size: 0.9rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap;
+      transition: color 0.16s ease, background-color 0.16s ease;
+    }
+    .main-tab:hover { color: var(--ink); background: var(--surface-soft); }
+    .main-tab[aria-selected="true"] { color: var(--accent); }
+    .main-tab[aria-selected="true"]::after {
+      content: ""; position: absolute; inset: auto 10px 0 10px;
+      border-block-end: 3px solid var(--accent); border-radius: 3px 3px 0 0;
+    }
+    .due-badge {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px;
+      padding: 0 6px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+      background: var(--accent); color: var(--accent-ink);
+    }
+    .due-badge[data-count="0"] { background: var(--surface-soft); color: var(--ink-muted); }
+
+    @media (min-width: 760px) {
+      .tablist-bar { display: none; }
+      .tablist-desktop-slot { display: flex; align-items: stretch; gap: 4px; }
+      .tablist-desktop-slot .main-tab { flex: 0 0 auto; min-height: 40px; padding: 6px 14px; border-radius: 10px; }
+      .tablist-desktop-slot .main-tab[aria-selected="true"]::after { inset: auto 8px 0 8px; }
+    }
+
+    .app-main { max-width: 1080px; margin: 0 auto; padding: 16px 14px 96px; }
+    @media (min-width: 760px) { .app-main { padding: 22px 24px 104px; } }
+    .panel-inner { min-width: 0; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; box-shadow: 0 2px 10px -4px rgba(28, 25, 23, 0.06); container-type: inline-size;
+    }
+    .btn-primary, .btn-secondary, .btn-soft, .btn-danger-soft {
+      border-radius: 11px; display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px; text-decoration: none; transition: opacity 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+    }
+    .btn-primary {
+      min-height: 40px; padding: 8px 16px; border: 1px solid transparent;
+      background: var(--accent); color: var(--accent-ink); font-size: 0.875rem; font-weight: 700;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-secondary {
+      min-height: 40px; padding: 8px 14px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink); font-size: 0.875rem; font-weight: 600;
+    }
+    .btn-secondary:hover { background: var(--surface-soft); }
+    .btn-soft {
+      min-height: 36px; padding: 6px 12px; border-radius: 10px; border: 1px solid transparent;
+      background: var(--surface-soft); color: var(--ink); font-size: 0.82rem; font-weight: 600;
+    }
+    .btn-soft:hover { background: color-mix(in srgb, var(--surface-soft) 72%, var(--border)); }
+    .btn-danger-soft {
+      min-height: 36px; padding: 6px 12px; border-radius: 10px;
+      border: 1px solid color-mix(in srgb, var(--danger) 28%, transparent);
+      background: var(--danger-soft); color: var(--danger); font-size: 0.82rem; font-weight: 600;
+    }
+
+    /* 書架檢視 */
+    .quick-import-banner {
+      display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent-soft) 65%, var(--surface)), var(--surface));
+    }
+    @media (min-width: 720px) { .quick-import-banner { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .quick-import-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .section-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0 10px; }
+    .section-title { margin: 0; font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; }
+    .edition-strip {
+      display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; padding: 4px 2px 10px;
+      scroll-snap-type: inline proximity; scrollbar-width: thin;
+    }
+    .edition-pill {
+      flex: 0 0 auto; min-height: 38px; padding: 7px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted);
+      font-size: 0.84rem; font-weight: 700; scroll-snap-align: start; white-space: nowrap; transition: all 0.16s ease;
+    }
+    .edition-pill[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .tldr-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .select-input, .text-input, .text-area {
+      min-height: 40px; min-width: 0; max-width: 100%; padding: 8px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-size: 0.9rem;
+    }
+    .text-input, .text-area { width: 100%; }
+    .text-area { min-height: 150px; resize: vertical; line-height: 1.6; }
+    .checkbox-pill {
+      min-height: 38px; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); display: inline-flex; align-items: center; gap: 7px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .stories-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 720px) { .stories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .story-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0; }
+    .story-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.74rem; color: var(--ink-muted); font-weight: 600; }
+    .tag-chip {
+      display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+      background: var(--surface-soft); color: var(--ink-muted); font-size: 0.74rem; font-weight: 700;
+      max-width: 100%; overflow-wrap: anywhere;
+    }
+    .tag-chip.is-accent { background: var(--accent-soft); color: var(--accent); }
+    .tag-link { min-height: 32px; min-width: 44px; padding: 4px 12px; text-decoration: none; }
+    .story-title { margin: 6px 0; font-size: 1rem; font-weight: 800; line-height: 1.38; overflow-wrap: anywhere; }
+    .story-summary {
+      margin: 0; font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6; overflow-wrap: anywhere;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+
+    /* 閱讀器 */
+    .reader-controls-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; padding: 12px 14px; }
+    .segmented-group {
+      display: inline-flex; align-items: center; background: var(--surface-soft); padding: 4px;
+      border-radius: 12px; border: 1px solid var(--border); gap: 4px; flex-wrap: wrap;
+    }
+    .seg-btn {
+      min-height: 34px; min-width: 56px; padding: 5px 11px; border-radius: 9px; border: none;
+      background: transparent; color: var(--ink-muted); font-size: 0.82rem; font-weight: 700; transition: all 0.15s ease;
+    }
+    .seg-btn[aria-pressed="true"] { background: var(--surface); color: var(--accent); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }
+    .reader-toolbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .reader-hint-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px; border-radius: 11px; background: var(--accent-soft); color: var(--accent);
+      font-size: 0.82rem; font-weight: 600; margin-bottom: 14px;
+    }
+    .reader-paper {
+      max-width: 720px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px 18px 28px; box-shadow: var(--shadow);
+    }
+    @media (min-width: 720px) { .reader-paper { padding: 34px 40px 44px; } }
+    .article-header { padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .article-headline {
+      margin: 10px 0 8px; font-family: var(--reader-font-family);
+      font-size: clamp(1.38rem, 3.6vw, 1.9rem); font-weight: 600; line-height: 1.28; letter-spacing: -0.015em; overflow-wrap: anywhere;
+    }
+    .article-submeta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 0.82rem; color: var(--ink-muted); }
+    .reader-prose { font-family: var(--reader-font-family); font-size: var(--reader-font-size); line-height: 1.9; overflow-wrap: anywhere; }
+    .reader-paragraph { margin: 0 0 1.45em; padding: 6px 8px; border-radius: 10px; transition: background-color 0.25s ease; }
+    .reader-paragraph.is-jump-flash { background: var(--amber-bg); }
+    .reader-section-heading {
+      margin: 1.5em 0 0.6em; font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      font-size: 0.86rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 4px;
+    }
+    .er-sentence { border-radius: 6px; transition: background-color 0.16s ease; }
+    .er-sentence.is-speaking-sentence { background: var(--amber-bg); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+    .er-word { display: inline; padding: 2px 1px; border-radius: 5px; cursor: pointer; transition: background-color 0.14s ease; }
+    .er-word:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+    .er-word.is-saved-word {
+      text-decoration: underline; text-decoration-style: dotted; text-decoration-color: var(--accent);
+      text-underline-offset: 4px; text-decoration-thickness: 2px;
+    }
+    .er-word.is-active-word { background: var(--amber-bg); outline: 1.5px solid var(--amber-border); }
+    .er-word.is-phrase-anchor { background: var(--amber-bg); outline: 2px solid var(--amber-border); font-weight: 600; }
+    .er-word.is-phrase-range { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+    .sent-trans-btn {
+      display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
+      min-width: 32px; min-height: 30px; margin-inline-start: 4px; padding: 2px 8px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink-muted);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif; font-size: 0.74rem; font-weight: 700; line-height: 1; user-select: none;
+    }
+    .sent-trans-btn:hover, .sent-trans-btn[aria-expanded="true"] {
+      background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+    .sent-translation-box {
+      display: block; margin: 8px 0 12px; padding: 10px 14px; border-radius: 11px;
+      border-inline-start: 3px solid var(--accent); background: var(--surface-soft);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif; font-size: 0.9rem; line-height: 1.6; color: var(--ink);
+    }
+    .sent-trans-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+
+    /* 反白工具列 & 底部查字卡 */
+    .selection-bar {
+      position: fixed; z-index: 55; display: flex; align-items: center; gap: 6px; padding: 6px;
+      border-radius: 14px; background: var(--surface); border: 1px solid var(--border);
+      box-shadow: var(--shadow); max-width: calc(100vw - 24px);
+    }
+    .lookup-sheet {
+      position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 60;
+      width: min(100%, 720px); max-height: 58dvh; display: flex; flex-direction: column;
+      background: var(--surface); border: 1px solid var(--border); border-bottom: none;
+      border-radius: 20px 20px 0 0; box-shadow: 0 -10px 40px -10px rgba(0, 0, 0, 0.25);
+    }
+    .lookup-sheet-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px; border-bottom: 1px solid var(--border); flex-shrink: 0;
+    }
+    .lookup-sheet-body {
+      padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .lookup-word-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .lookup-headword { margin: 0; font-family: var(--reader-font-family); font-size: 1.4rem; font-weight: 700; overflow-wrap: anywhere; }
+    .phonetic-badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 8px; }
+    .ai-box { background: var(--surface-soft); border-radius: 12px; padding: 12px 14px; font-size: 0.92rem; line-height: 1.65; }
+
+    /* 生字與 SRS 複習 */
+    .vocab-header-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .srs-card { max-width: 680px; margin: 0 auto; padding: 22px 18px; display: flex; flex-direction: column; gap: 16px; }
+    .srs-front-word { margin: 0; font-family: var(--reader-font-family); font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 600; overflow-wrap: anywhere; }
+    .srs-sentence-box {
+      padding: 12px 14px; border-radius: 12px; background: var(--surface-soft);
+      font-family: var(--reader-font-family); font-size: 1.05rem; line-height: 1.7; overflow-wrap: anywhere;
+    }
+    .srs-rating-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .vocab-list { display: flex; flex-direction: column; gap: 12px; }
+    .vocab-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .vocab-card-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .context-details { border: 1px solid var(--border); border-radius: 11px; padding: 8px 12px; background: var(--surface-soft); }
+    .context-details summary { cursor: pointer; font-size: 0.85rem; font-weight: 700; color: var(--accent); min-height: 28px; display: flex; align-items: center; gap: 6px; }
+    .context-paragraph { margin: 10px 0 0; font-family: var(--reader-font-family); font-size: 0.98rem; line-height: 1.75; overflow-wrap: anywhere; }
+    .inline-highlight { background: var(--amber-bg); padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+
+    /* 原生 Modal Dialog（支援 closedby="any" 與捲動鏈隔離） */
+    dialog.er-dialog {
+      border: 1px solid var(--border); border-radius: 18px; padding: 0; width: min(94vw, 560px);
+      max-height: calc(100dvh - 1.5rem); background: var(--surface); color: var(--ink); box-shadow: var(--shadow); margin: auto;
+    }
+    dialog.er-dialog[open] { display: flex; flex-direction: column; }
+    dialog.er-dialog:modal { overscroll-behavior: contain; }
+    dialog.er-dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: rgba(15, 23, 42, 0.52); backdrop-filter: blur(2px); }
+    .dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+    .dialog-title { margin: 0; font-size: 1.05rem; font-weight: 800; }
+    .dialog-body { padding: 16px 18px; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 14px; }
+    .field-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .field-label { font-size: 0.84rem; font-weight: 700; }
+    .field-hint { font-size: 0.78rem; color: var(--ink-muted); line-height: 1.45; }
+    .input-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .toast-banner {
+      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 80;
+      padding: 10px 18px; border-radius: 999px; background: var(--ink); color: var(--bg);
+      font-size: 0.84rem; font-weight: 700; box-shadow: var(--shadow); max-width: calc(100vw - 32px); text-align: center;
+    }
+    .empty-state { text-align: center; padding: 36px 20px; color: var(--ink-muted); }
+  </style>
+</head>
+<body>
+  <header class="top-bar" id="topBar">
+    <div class="top-bar-inner">
+      <div class="brand-group">
+        <a href="../index.html" class="icon-btn" title="返回 Weber Workspace" aria-label="返回 Weber Workspace"><span aria-hidden="true">←</span></a>
+        <div class="brand-title-wrap">
+          <h1 class="brand-title">EnglishReader</h1>
+          <span class="version-pill" id="appVersionBadge">v1.0.0</span>
+        </div>
+      </div>
+
+      <div class="tablist-desktop-slot" id="desktopTabHost"></div>
+
+      <div class="top-actions">
+        <button type="button" id="themeToggleBtn" class="icon-btn" onclick="toggleThemeQuick()" aria-label="切換深淺模式" title="切換深淺模式">
+          <span id="themeToggleIcon" aria-hidden="true">🌙</span>
+        </button>
+        <button type="button" id="openSettingsBtn" class="icon-btn" onclick="openSettingsDialog()" aria-label="開啟 AI 與語音設定" title="設定">
+          <span aria-hidden="true">⚙️</span><span>設定</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="tablist-bar" id="mobileTabHost">
+    <div class="tablist-inner" id="mainTablist" focusgroup="tablist nomemory" role="tablist" aria-label="主要功能分頁">
+      <button type="button" role="tab" class="main-tab" id="tab-bookshelf" aria-selected="true" focusgroupstart onclick="switchMainTab('bookshelf')">
+        <span aria-hidden="true">📚</span><span>書架</span>
+      </button>
+      <button type="button" role="tab" class="main-tab" id="tab-reader" aria-selected="false" onclick="switchMainTab('reader')">
+        <span aria-hidden="true">📖</span><span>閱讀器</span>
+      </button>
+      <button type="button" role="tab" class="main-tab" id="tab-vocab" aria-selected="false" onclick="switchMainTab('vocab')">
+        <span aria-hidden="true">🧠</span><span>生字複習</span>
+        <span class="due-badge" id="navDueBadge" data-count="0">0</span>
+      </button>
+    </div>
+  </div>
+
+  <main class="app-main">
+    <section id="panel-bookshelf" role="tabpanel" aria-labelledby="tab-bookshelf" tabindex="0">
+      <div class="panel-inner">
+        <div class="card quick-import-banner">
+          <div style="min-width:0">
+            <div style="font-weight:800;font-size:1rem;">隨時貼上 Mail 或英文網頁，一鍵開始點讀</div>
+            <div class="field-hint" style="margin-top:3px;">複製 TLDR 或任何英文信件後點「從剪貼簿開讀」，即可免反白點字查詢與即時發音。</div>
+          </div>
+          <div class="quick-import-actions">
+            <button type="button" class="btn-primary" id="clipboardImportBtn" onclick="quickImportFromClipboard()">📋 從剪貼簿開讀</button>
+            <button type="button" class="btn-secondary" id="openImportModalBtn" onclick="openImportDialog()">✍️ 貼上文章 / 網址</button>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2 class="section-title">📰 TLDR 每日精選電子報</h2>
+          <span class="field-hint" id="tldrUpdatedLabel">載入中...</span>
+        </div>
+
+        <div class="edition-strip" id="tldrEditionStrip" role="group" aria-label="TLDR 分類頻道"></div>
+
+        <div class="tldr-toolbar">
+          <select id="tldrIssueSelect" class="select-input" aria-label="選擇 TLDR 期數日期" onchange="onTldrIssueChange()"></select>
+          <label class="checkbox-pill">
+            <input type="checkbox" id="tldrSponsorToggle" onchange="onTldrSponsorChange()" />
+            <span>顯示贊助項目</span>
+          </label>
+          <button type="button" class="btn-primary" id="openWholeIssueBtn" onclick="openWholeTldrIssue()">📖 整期合併點讀</button>
+        </div>
+
+        <div id="tldrFeedList" class="stories-grid"></div>
+
+        <div class="section-header" style="margin-top:26px;">
+          <h2 class="section-title">🗂️ 我的閱讀清單</h2>
+          <span class="field-hint" id="myArticlesCountLabel"></span>
+        </div>
+        <div id="myArticlesList" class="stories-grid"></div>
+      </div>
+    </section>
+
+    <section id="panel-reader" role="tabpanel" aria-labelledby="tab-reader" hidden="until-found">
+      <div class="panel-inner">
+        <div class="card reader-controls-card">
+          <div class="segmented-group" role="group" aria-label="點擊互動模式">
+            <button type="button" class="seg-btn" id="modeWordBtn" aria-pressed="true" onclick="setReaderMode('word')">單字</button>
+            <button type="button" class="seg-btn" id="modeSentenceBtn" aria-pressed="false" onclick="setReaderMode('sentence')">整句</button>
+            <button type="button" class="seg-btn" id="modePhraseBtn" aria-pressed="false" onclick="setReaderMode('phrase')">選片語</button>
+          </div>
+
+          <div class="reader-toolbar-right">
+            <label class="checkbox-pill" title="選取任意英文段落後自動朗讀">
+              <input type="checkbox" id="autoSpeakSelectionToggle" onchange="toggleAutoSpeakSelection()" />
+              <span>🔊 反白即唸</span>
+            </label>
+            <button type="button" class="btn-soft" id="readAllBtn" onclick="toggleReadAll()">
+              <span aria-hidden="true">▶️</span><span id="readAllLabel">全文朗讀</span>
+            </button>
+            <button type="button" class="btn-soft" id="rateCycleBtn" onclick="cycleSpeechRate()" aria-label="切換朗讀語速">1.0x</button>
+            <button type="button" class="btn-soft" id="fontDownBtn" onclick="adjustReaderFont(-1)" aria-label="縮小字體">A-</button>
+            <button type="button" class="btn-soft" id="fontUpBtn" onclick="adjustReaderFont(1)" aria-label="放大字體">A+</button>
+          </div>
+        </div>
+
+        <div class="reader-hint-bar" id="readerModeHint">
+          <span id="readerModeHintText">單字模式：輕點任意英文單字即可即時發音並查詢 AI 語境釋義；句尾「譯」可一鍵翻譯整句。</span>
+          <button type="button" class="btn-soft" id="clearPhraseAnchorBtn" hidden onclick="clearPhraseSelection()">重選片語</button>
+        </div>
+
+        <article class="reader-paper" id="readerArticleContainer">
+          <div class="empty-state">請先從「書架」挑選一篇 TLDR 文章或貼上英文內容。</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="panel-vocab" role="tabpanel" aria-labelledby="tab-vocab" hidden="until-found">
+      <div class="panel-inner">
+        <div class="card vocab-header-card">
+          <div>
+            <h2 class="section-title" style="margin-bottom:2px;">🧠 生字複習與原段出處回顧</h2>
+            <div class="field-hint" id="vocabSummaryLabel">目前共有 0 個生字</div>
+          </div>
+          <div class="segmented-group" role="group" aria-label="生字檢視切換">
+            <button type="button" class="seg-btn" id="vocabSubReviewBtn" aria-pressed="true" onclick="switchVocabSubMode('review')">卡片複習</button>
+            <button type="button" class="seg-btn" id="vocabSubListBtn" aria-pressed="false" onclick="switchVocabSubMode('list')">生字清單</button>
+          </div>
+        </div>
+
+        <div id="vocabReviewContainer"></div>
+
+        <div id="vocabListSection" hidden>
+          <div class="tldr-toolbar">
+            <input type="search" id="vocabSearchInput" class="text-input" style="flex:1 1 200px;" placeholder="搜尋單字、中文解釋、原句或文章標題..." oninput="renderVocabList()" aria-label="搜尋生字" />
+            <select id="vocabFilterSelect" class="select-input" onchange="renderVocabList()" aria-label="篩選生字熟練狀態">
+              <option value="all">全部生字</option>
+              <option value="due">今日待複習</option>
+              <option value="learning">學習中</option>
+              <option value="mastered">已熟練</option>
+            </select>
+            <button type="button" class="btn-secondary" onclick="exportVocabAnkiCsv()">匯出 Anki CSV</button>
+            <button type="button" class="btn-secondary" onclick="exportAllDataJson()">備份 JSON</button>
+          </div>
+          <div id="vocabListContainer" class="vocab-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="selectionActionBar" class="selection-bar" hidden role="region" aria-label="反白文字操作">
+    <button type="button" class="btn-soft" id="selSpeakBtn" onclick="speakCurrentSelection()">🔊 朗讀</button>
+    <button type="button" class="btn-primary" id="selLookupBtn" onclick="lookupCurrentSelection()">✨ AI 查詢</button>
+    <button type="button" class="btn-soft" id="selCloseBtn" onclick="hideSelectionBar()" aria-label="關閉反白工具列">✕</button>
+  </div>
+
+  <section id="lookupSheet" class="lookup-sheet" hidden aria-labelledby="lookupHeadword">
+    <div class="lookup-sheet-header">
+      <div class="lookup-word-row" style="min-width:0;">
+        <h2 class="lookup-headword" id="lookupHeadword">—</h2>
+        <span class="phonetic-badge" id="lookupPhonetic" hidden></span>
+        <span class="tag-chip" id="lookupPos" hidden></span>
+      </div>
+      <button type="button" class="icon-btn" id="closeLookupSheetBtn" onclick="closeLookupSheet()" aria-label="關閉查詢卡片">✕</button>
+    </div>
+    <div class="lookup-sheet-body">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <button type="button" class="btn-soft" id="lookupSpeakNormalBtn" onclick="speakLookupTarget(false)">🔊 發音</button>
+        <button type="button" class="btn-soft" id="lookupSpeakSlowBtn" onclick="speakLookupTarget(true)">🐢 慢速</button>
+        <button type="button" class="btn-soft" id="lookupHumanAudioBtn" hidden onclick="playHumanDictionaryAudio()">🎙️ 真人發音</button>
+        <button type="button" class="btn-soft" id="lookupExtendPhraseBtn" onclick="extendSelectionFromLookup()">🔗 延伸選片語</button>
+        <button type="button" class="btn-soft" id="lookupSentenceBtn" onclick="translateSentenceFromLookup()">📝 翻這整句</button>
+        <button type="button" class="btn-primary" id="lookupSaveBtn" onclick="toggleSaveLookupToVocab()" style="margin-inline-start:auto;">⭐ 收藏生字</button>
+      </div>
+      <div class="ai-box" id="lookupResultBox">
+        <div class="field-hint">點擊單字或片語即可查看翻譯與語境解釋。</div>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="importDialog" class="er-dialog" closedby="any" aria-labelledby="importTitle">
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="importTitle">✍️ 貼上英文文章或網址</h2>
+      <button type="button" class="icon-btn" onclick="closeDialogSafe('importDialog')" aria-label="關閉匯入視窗">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div class="field-group">
+        <label class="field-label" for="importUrlInput">選填：從網址自動抓取內文</label>
+        <div class="input-row">
+          <input type="url" id="importUrlInput" class="text-input" placeholder="https://..." />
+          <button type="button" class="btn-secondary" id="fetchUrlBtn" onclick="fetchArticleFromUrl()" style="flex-shrink:0;">抓取</button>
+        </div>
+        <div class="field-hint">若網站阻擋跨網域抓取，可直接從郵件或網頁複製內文貼入下方。</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="importTitleInput">文章標題</label>
+        <input type="text" id="importTitleInput" class="text-input" placeholder="例如：TLDR AI - Morning Briefing" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="importSourceSelect">來源標籤</label>
+        <select id="importSourceSelect" class="select-input">
+          <option value="Email">Email / 電子報</option>
+          <option value="Web">網頁文章</option>
+          <option value="TLDR">TLDR</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="importBodyInput">英文內文（段落之間以空白行分隔）</label>
+        <textarea id="importBodyInput" class="text-area" placeholder="貼上你想閱讀的英文文章、電子報或工作郵件內容..."></textarea>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn-secondary" onclick="closeDialogSafe('importDialog')">取消</button>
+        <button type="button" class="btn-primary" id="saveImportBtn" onclick="submitImportArticle()">儲存並開讀</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="settingsDialog" class="er-dialog" closedby="any" aria-labelledby="settingsTitle">
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="settingsTitle">⚙️ AI 翻譯與閱讀器設定</h2>
+      <button type="button" class="icon-btn" onclick="closeDialogSafe('settingsDialog')" aria-label="關閉設定視窗">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div class="field-group">
+        <label class="field-label" for="aiProviderSelect">AI 引擎服務</label>
+        <select id="aiProviderSelect" class="select-input" onchange="onAiProviderChange()">
+          <option value="gemini">Google Gemini（推薦，提供免費額度）</option>
+          <option value="openai_compat">OpenAI 相容介面（自訂端點 / Groq / OpenRouter）</option>
+        </select>
+      </div>
+      <div class="field-group" id="aiBaseUrlGroup" hidden>
+        <label class="field-label" for="aiBaseUrlInput">API Base URL</label>
+        <input type="url" id="aiBaseUrlInput" class="text-input" placeholder="https://api.openai.com/v1" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="aiApiKeyInput">API 金鑰（僅儲存在本機瀏覽器 er_ai_config_v1）</label>
+        <div class="input-row">
+          <input type="password" id="aiApiKeyInput" class="text-input" autocomplete="off" placeholder="AIza... 或貼上 API Key" />
+          <button type="button" class="btn-secondary" id="toggleKeyVisBtn" onclick="toggleApiKeyVisibility()" style="flex-shrink:0;">顯示</button>
+        </div>
+        <div class="field-hint">
+          尚未有金鑰？可至 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;">Google AI Studio</a> 免費申請 Gemini API Key；未填寫時仍可免費查英英字典與發音。
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="aiModelInput">模型名稱</label>
+        <input type="text" id="aiModelInput" class="text-input" list="recommendedModels" placeholder="gemini-2.5-flash" />
+        <datalist id="recommendedModels">
+          <option value="gemini-2.5-flash"></option>
+          <option value="gemini-2.5-flash-lite"></option>
+          <option value="gemini-2.0-flash"></option>
+          <option value="gpt-4o-mini"></option>
+        </datalist>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <button type="button" class="btn-primary" onclick="saveSettingsFromDialog()">儲存設定</button>
+        <button type="button" class="btn-secondary" id="testAiBtn" onclick="testAiConnection()">測試 AI 連線</button>
+        <span class="field-hint" id="aiTestStatus"></span>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
+
+      <div class="field-group">
+        <label class="field-label" for="voiceSelect">英語朗讀語音（瀏覽器 SpeechSynthesis）</label>
+        <select id="voiceSelect" class="select-input" onchange="saveSpeechPrefs()"></select>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <label class="checkbox-pill"><input type="checkbox" id="autoSpeakTapToggle" onchange="saveSpeechPrefs()" /><span>點字自動發音</span></label>
+        <label class="checkbox-pill"><input type="checkbox" id="autoSaveFrequentToggle" onchange="saveSpeechPrefs()" /><span>同字查 2 次提示收藏</span></label>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="themeModeSelect">外觀主題（全站同步 weber_theme）</label>
+        <select id="themeModeSelect" class="select-input" onchange="onThemeSelectChange()">
+          <option value="system">跟隨系統</option>
+          <option value="light">淺色暖紙</option>
+          <option value="dark">深色護眼</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="webProxyInput">選填：網頁抓取 CORS 代理前綴</label>
+        <input type="url" id="webProxyInput" class="text-input" placeholder="https://your-worker.workers.dev/?url=" />
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
+
+      <div class="field-group">
+        <span class="field-label">資料備份與快取管理</span>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn-secondary" onclick="exportAllDataJson()">匯出完整 JSON</button>
+          <button type="button" class="btn-secondary" onclick="triggerImportBackup()">匯入 JSON 備份</button>
+          <input type="file" id="backupFileInput" accept="application/json" hidden onchange="handleBackupFileSelected(event)" />
+          <button type="button" class="btn-danger-soft" onclick="clearTranslationCacheOnly()">清除翻譯快取</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toastBanner" class="toast-banner" hidden role="status" aria-live="polite"></div>
+
+  <script>
+    window.APP_VERSION = 'v1.0.0 (2026-12-08)';
+
+    // =========================================================================
+    // 1. 跨 App 隔離命名空間儲存 (er_*) 與核心純函式
+    // =========================================================================
+    function createFallbackStore(prefix) {
+      return {
+        get: function (name, fallback) {
+          try { var v = localStorage.getItem(prefix + name); return v === null ? (fallback === undefined ? '' : fallback) : v; }
+          catch (e) { return fallback === undefined ? '' : fallback; }
+        },
+        set: function (name, value) {
+          try { localStorage.setItem(prefix + name, String(value)); return true; } catch (e) { return false; }
+        },
+        remove: function (name) {
+          try { localStorage.removeItem(prefix + name); return true; } catch (e) { return false; }
+        }
+      };
+    }
+
+    var erStore = (typeof window !== 'undefined' && window.WeberStorage && window.WeberStorage.createScopedStorage)
+      ? window.WeberStorage.createScopedStorage('er_')
+      : createFallbackStore('er_');
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function safeJsonParse(raw, fallback) {
+      if (!raw) return fallback;
+      try { return JSON.parse(raw); } catch (e) { return fallback; }
+    }
+
+    function normalizeWord(raw) {
+      return String(raw || '').trim().replace(/[’‘]/g, "'").toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9']+$/g, '');
+    }
+
+    var ABBR_REGEX = /\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|e\.g|i\.e|U\.S|U\.K|Inc|Ltd|Corp|No|Fig|Jan|Feb|Mar|Apr|Aug|Sept|Oct|Nov|Dec)\./gi;
+
+    function splitSentencesFallback(paragraphText) {
+      var clean = String(paragraphText || '').trim();
+      if (!clean) return [];
+      var placeholders = [];
+      var masked = clean.replace(ABBR_REGEX, function (m) {
+        var token = '__ABBR_' + placeholders.length + '__';
+        placeholders.push(m);
+        return token;
+      });
+      return masked.split(/(?<=[.!?]["'”’)]*)\s+(?=[A-Z0-9“"'(])/).map(function (part) {
+        return part.replace(/__ABBR_(\d+)__/g, function (_, idx) { return placeholders[Number(idx)] || ''; }).trim();
+      }).filter(Boolean);
+    }
+
+    function tokenizeWordsFallback(sentenceText) {
+      var tokens = [];
+      var re = /([A-Za-z]+(?:['’][A-Za-z]+)?|[^A-Za-z]+)/g;
+      var m;
+      while ((m = re.exec(sentenceText)) !== null) {
+        var val = m[0];
+        var isWord = /^[A-Za-z]/.test(val);
+        tokens.push({ text: val, isWord: isWord, norm: isWord ? normalizeWord(val) : '' });
+      }
+      return tokens;
+    }
+
+    function segmentArticle(paragraphsInput) {
+      var rawList = Array.isArray(paragraphsInput) ? paragraphsInput : String(paragraphsInput || '').split(/\n{2,}/);
+      var paragraphs = rawList.map(function (p) { return String(p || '').trim(); }).filter(Boolean);
+      var hasSeg = typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function';
+      var sentSeg = hasSeg ? new Intl.Segmenter('en', { granularity: 'sentence' }) : null;
+      var wordSeg = hasSeg ? new Intl.Segmenter('en', { granularity: 'word' }) : null;
+
+      return paragraphs.map(function (pText, pIndex) {
+        var rawSentences;
+        if (sentSeg) {
+          rawSentences = [];
+          var buf = '';
+          for (var step of sentSeg.segment(pText)) {
+            buf += step.segment;
+            var trimmed = buf.trim();
+            if (trimmed && !/(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|U\.S|U\.K|e\.g|i\.e)\.$/i.test(trimmed)) {
+              rawSentences.push(trimmed);
+              buf = '';
+            }
+          }
+          if (buf.trim()) rawSentences.push(buf.trim());
+        } else {
+          rawSentences = splitSentencesFallback(pText);
+        }
+
+        var sentences = rawSentences.map(function (sText, sIndex) {
+          var tokens = [];
+          if (wordSeg) {
+            var wIdx = 0;
+            for (var wStep of wordSeg.segment(sText)) {
+              var isW = Boolean(wStep.isWordLike && /[A-Za-z]/.test(wStep.segment));
+              tokens.push({ wIndex: wIdx++, text: wStep.segment, isWord: isW, norm: isW ? normalizeWord(wStep.segment) : '' });
+            }
+          } else {
+            tokens = tokenizeWordsFallback(sText).map(function (tk, i) {
+              return { wIndex: i, text: tk.text, isWord: tk.isWord, norm: tk.norm };
+            });
+          }
+          return { sIndex: sIndex, text: sText, tokens: tokens };
+        });
+        return { pIndex: pIndex, text: pText, sentences: sentences };
+      });
+    }
+
+    function filterTldrItems(items, showSponsors) {
+      var list = Array.isArray(items) ? items : [];
+      if (showSponsors) return list.slice();
+      return list.filter(function (item) { return !item.isSponsor && !/\(Sponsor\)/i.test(item.title || ''); });
+    }
+
+    function calculateNextSrs(currentSrs, rating, nowMs) {
+      var now = typeof nowMs === 'number' ? nowMs : Date.now();
+      var base = currentSrs && typeof currentSrs === 'object' ? currentSrs : { box: 0, intervalDays: 0, ease: 2.5, reviews: 0, lapses: 0 };
+      var box = Number(base.box) || 0;
+      var ease = Number(base.ease) || 2.5;
+      var reviews = (Number(base.reviews) || 0) + 1;
+      var lapses = Number(base.lapses) || 0;
+      var intervalDays = Number(base.intervalDays) || 0;
+      var nextReviewAt = now;
+
+      if (rating === 'again') {
+        box = 0; intervalDays = 0; lapses += 1; ease = Math.max(1.3, ease - 0.2);
+        nextReviewAt = now + 10 * 60 * 1000;
+      } else if (rating === 'good') {
+        var goodSeq = [1, 3, 7, 14, 30];
+        intervalDays = box < goodSeq.length ? goodSeq[box] : Math.round(intervalDays * ease);
+        box += 1;
+        nextReviewAt = now + intervalDays * 24 * 60 * 60 * 1000;
+      } else if (rating === 'easy') {
+        var easySeq = [3, 7, 16, 35, 60];
+        intervalDays = box < easySeq.length ? easySeq[box] : Math.round(intervalDays * ease * 1.25);
+        box += 2; ease = Math.min(3.0, ease + 0.1);
+        nextReviewAt = now + intervalDays * 24 * 60 * 60 * 1000;
+      }
+      return { box: box, intervalDays: intervalDays, ease: Number(ease.toFixed(2)), reviews: reviews, lapses: lapses, nextReviewAt: nextReviewAt };
+    }
+
+    function upsertVocabEntry(vocabList, entry) {
+      var list = Array.isArray(vocabList) ? vocabList.slice() : [];
+      var norm = normalizeWord(entry.normalized || entry.word || '');
+      if (!norm) return list;
+      var now = Date.now();
+      var idx = list.findIndex(function (item) { return item.normalized === norm && item.articleId === entry.articleId; });
+      if (idx === -1) idx = list.findIndex(function (item) { return item.normalized === norm; });
+      if (idx >= 0) {
+        var prev = list[idx];
+        list[idx] = Object.assign({}, prev, entry, {
+          id: prev.id, normalized: norm,
+          srs: prev.srs || { box: 0, intervalDays: 0, ease: 2.5, reviews: 0, lapses: 0, nextReviewAt: now },
+          createdAt: prev.createdAt || now, updatedAt: now
+        });
+      } else {
+        list.unshift(Object.assign({}, entry, {
+          id: entry.id || ('v_' + now + '_' + Math.random().toString(36).slice(2, 7)),
+          normalized: norm,
+          srs: entry.srs || { box: 0, intervalDays: 0, ease: 2.5, reviews: 0, lapses: 0, nextReviewAt: now },
+          createdAt: now, updatedAt: now
+        }));
+      }
+      return list;
+    }
+
+    // =========================================================================
+    // 2. 狀態與主題同步 (weber_theme)
+    // =========================================================================
+    var STARTER_TLDR_FEED = {
+      updatedAt: '2026-12-08T00:00:00Z',
+      editions: [{
+        id: 'tech', name: 'TLDR Tech',
+        issues: [{
+          date: '2026-12-08', issueUrl: 'https://tldr.tech/tech/archives',
+          items: [{
+            id: 'starter-tech-1', section: 'Big Tech & Startups',
+            title: 'Welcome to EnglishReader Built-in TLDR Bookshelf (2 minute read)',
+            readTime: '2 min', url: 'https://tldr.tech/tech/archives',
+            summary: 'Tap any word below to hear instant pronunciation and inspect its contextual meaning. Use the sentence button to translate full sentences, or switch to Phrase mode to tap start and end words without dragging.',
+            paragraphs: [
+              'Tap any word below to hear instant pronunciation and inspect its contextual meaning. Use the sentence button to translate full sentences, or switch to Phrase mode to tap start and end words without dragging.',
+              'Saved vocabulary cards keep the original sentence and the full source paragraph, so you can always recall exactly how a phrase was used in context.'
+            ],
+            isSponsor: false
+          }]
+        }]
+      }]
+    };
+
+    var FONT_STEPS = [{ label: '小', size: '0.98rem' }, { label: '標準', size: '1.12rem' }, { label: '大', size: '1.26rem' }, { label: '特大', size: '1.42rem' }];
+    var SPEED_STEPS = [0.75, 0.9, 1.0, 1.15];
+
+    var state = {
+      activeTab: 'bookshelf', tldrFeed: STARTER_TLDR_FEED, activeEditionId: 'tech', activeIssueDate: '', showSponsors: false,
+      articles: [], vocab: [],
+      aiConfig: { provider: 'gemini', apiKey: '', model: 'gemini-2.5-flash', baseUrl: 'https://api.openai.com/v1', webProxy: '' },
+      prefs: { mode: 'word', autoSpeakTap: true, autoSpeakSelection: false, autoSavePrompt: true, rateIdx: 2, fontIdx: 1, voiceURI: '' },
+      translationCache: {}, lookupCounts: {}, currentArticle: null, segmentedParagraphs: [], sentenceTranslations: {},
+      phraseAnchor: null, activeLookup: null, dictAudioUrl: '', dictCache: {}, vocabSubMode: 'review',
+      reviewQueue: [], reviewFlipped: false, reviewShowHint: false, isReadingAll: false, pendingSelectionText: ''
+    };
+
+    function readStoredTheme() {
+      try { var s = localStorage.getItem('weber_theme'); return (s === 'dark' || s === 'light') ? s : null; } catch (e) { return null; }
+    }
+    function writeStoredTheme(value) {
+      try {
+        if (value === 'dark' || value === 'light') localStorage.setItem('weber_theme', value);
+        else localStorage.removeItem('weber_theme');
+      } catch (e) {}
+    }
+    function getSystemScheme() {
+      return (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    function applyTheme(stored) {
+      var valid = (stored === 'dark' || stored === 'light') ? stored : null;
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.content = valid || 'light dark';
+      var isDark = (valid || getSystemScheme()) === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      var icon = document.getElementById('themeToggleIcon');
+      if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+      var sel = document.getElementById('themeModeSelect');
+      if (sel) sel.value = valid || 'system';
+    }
+    function toggleThemeQuick() {
+      var target = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      var nextStored = (target === getSystemScheme()) ? null : target;
+      writeStoredTheme(nextStored);
+      applyTheme(nextStored);
+    }
+    function onThemeSelectChange() {
+      var sel = document.getElementById('themeModeSelect');
+      if (!sel) return;
+      var nextStored = (sel.value === 'light' || sel.value === 'dark') ? sel.value : null;
+      writeStoredTheme(nextStored);
+      applyTheme(nextStored);
+    }
+    function initThemeSync() {
+      applyTheme(readStoredTheme());
+      window.addEventListener('storage', function (e) { if (e.key === 'weber_theme') applyTheme(readStoredTheme()); });
+      if (typeof window.matchMedia === 'function') {
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        if (typeof mq.addEventListener === 'function') mq.addEventListener('change', function () { if (!readStoredTheme()) applyTheme(null); });
+      }
+    }
+
+    // =========================================================================
+    // 3. 分頁、Dialog 與工具函式
+    // =========================================================================
+    function syncTabHostPlacement() {
+      var tablist = document.getElementById('mainTablist');
+      var desktopSlot = document.getElementById('desktopTabHost');
+      var mobileHost = document.getElementById('mobileTabHost');
+      if (!tablist || !desktopSlot || !mobileHost) return;
+      var target = window.innerWidth >= 760 ? desktopSlot : mobileHost;
+      if (tablist.parentElement !== target) target.appendChild(tablist);
+    }
+
+    function switchMainTab(tabId) {
+      state.activeTab = tabId;
+      var map = { bookshelf: ['tab-bookshelf', 'panel-bookshelf'], reader: ['tab-reader', 'panel-reader'], vocab: ['tab-vocab', 'panel-vocab'] };
+      Object.keys(map).forEach(function (key) {
+        var tEl = document.getElementById(map[key][0]);
+        var pEl = document.getElementById(map[key][1]);
+        var active = key === tabId;
+        if (tEl) {
+          tEl.setAttribute('aria-selected', String(active));
+          if (typeof tEl.toggleAttribute === 'function') tEl.toggleAttribute('focusgroupstart', active);
+          if (active && typeof tEl.scrollIntoView === 'function') {
+            try { tEl.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
+          }
+        }
+        if (pEl) {
+          if (active) { pEl.removeAttribute('hidden'); pEl.setAttribute('tabindex', '0'); }
+          else { pEl.setAttribute('hidden', 'until-found'); pEl.removeAttribute('tabindex'); }
+        }
+      });
+      if (tabId !== 'reader') { stopReadAll(); hideSelectionBar(); closeLookupSheet(); }
+      if (tabId === 'vocab') refreshVocabViews();
+    }
+
+    function setupModernDialogFallbacks() {
+      ['importDialog', 'settingsDialog'].forEach(function (id) {
+        var dlg = document.getElementById(id);
+        if (!dlg) return;
+        dlg.addEventListener('close', function () { dlg.returnValue = ''; });
+        if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+          var pressedOut = false;
+          var outside = function (e) {
+            var r = dlg.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          };
+          dlg.addEventListener('pointerdown', function (e) { pressedOut = outside(e); });
+          dlg.addEventListener('pointerup', function (e) { if (pressedOut && outside(e) && dlg.open) dlg.close(); });
+        }
+      });
+    }
+
+    function openDialogSafe(id) {
+      var dlg = document.getElementById(id);
+      if (!dlg) return;
+      if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
+    }
+    function closeDialogSafe(id) {
+      var dlg = document.getElementById(id);
+      if (!dlg) return;
+      if (typeof dlg.close === 'function' && dlg.open) dlg.close(); else dlg.removeAttribute('open');
+    }
+
+    function setupScrollHideFallback() {
+      if (typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('container-type', 'scroll-state')) return;
+      var bar = document.getElementById('topBar');
+      if (!bar) return;
+      var lastY = window.scrollY || 0;
+      window.addEventListener('scroll', function () {
+        var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        var y = Math.max(0, Math.min(window.scrollY || 0, maxY));
+        if (y === lastY) return;
+        bar.classList.toggle('is-hidden', y > lastY && y > bar.offsetHeight);
+        lastY = y;
+      }, { passive: true });
+    }
+
+    var toastTimer = null;
+    function showToast(msg) {
+      var el = document.getElementById('toastBanner');
+      if (!el) return;
+      el.textContent = msg;
+      el.removeAttribute('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.setAttribute('hidden', ''); }, 2800);
+    }
+
+    function loadPersistedState() {
+      state.articles = safeJsonParse(erStore.get('articles_v1', '[]'), []);
+      state.vocab = safeJsonParse(erStore.get('vocab_v1', '[]'), []);
+      state.aiConfig = Object.assign({}, state.aiConfig, safeJsonParse(erStore.get('ai_config_v1', '{}'), {}));
+      state.prefs = Object.assign({}, state.prefs, safeJsonParse(erStore.get('reader_prefs_v1', '{}'), {}));
+      state.translationCache = safeJsonParse(erStore.get('translation_cache_v1', '{}'), {});
+    }
+    function saveArticles() { erStore.set('articles_v1', JSON.stringify(state.articles.slice(0, 60))); }
+    function saveVocab() { erStore.set('vocab_v1', JSON.stringify(state.vocab)); updateDueBadge(); }
+    function saveAiConfig() { erStore.set('ai_config_v1', JSON.stringify(state.aiConfig)); }
+    function savePrefs() { erStore.set('reader_prefs_v1', JSON.stringify(state.prefs)); }
+    function saveTranslationCache() {
+      var keys = Object.keys(state.translationCache);
+      if (keys.length > 350) keys.slice(0, keys.length - 300).forEach(function (k) { delete state.translationCache[k]; });
+      erStore.set('translation_cache_v1', JSON.stringify(state.translationCache));
+    }
+    function updateDueBadge() {
+      var now = Date.now();
+      var dueCount = state.vocab.filter(function (v) { return !v.srs || Number(v.srs.nextReviewAt || 0) <= now; }).length;
+      var badge = document.getElementById('navDueBadge');
+      if (badge) { badge.textContent = String(dueCount); badge.setAttribute('data-count', String(dueCount)); }
+      var sumLabel = document.getElementById('vocabSummaryLabel');
+      if (sumLabel) sumLabel.textContent = '共收藏 ' + state.vocab.length + ' 個生字 · 今日待複習 ' + dueCount + ' 個';
+    }
+
+    // =========================================================================
+    // 4. TLDR 每日書架與匯入文章
+    // =========================================================================
+    async function loadTldrFeed() {
+      try {
+        var res = await fetch('./data/tldr_feed.json', { cache: 'no-cache' });
+        if (res && res.ok) {
+          var data = await res.json();
+          if (data && Array.isArray(data.editions) && data.editions.length > 0) state.tldrFeed = data;
+        }
+      } catch (e) {}
+      renderTldrBookshelf();
+    }
+    function getActiveEdition() {
+      var eds = (state.tldrFeed && state.tldrFeed.editions) || [];
+      return eds.find(function (e) { return e.id === state.activeEditionId; }) || eds[0] || null;
+    }
+    function getActiveIssue() {
+      var ed = getActiveEdition();
+      if (!ed || !Array.isArray(ed.issues) || !ed.issues.length) return null;
+      return ed.issues.find(function (iss) { return iss.date === state.activeIssueDate; }) || ed.issues[0];
+    }
+
+    function renderTldrBookshelf() {
+      var strip = document.getElementById('tldrEditionStrip');
+      var sel = document.getElementById('tldrIssueSelect');
+      var listEl = document.getElementById('tldrFeedList');
+      var updatedEl = document.getElementById('tldrUpdatedLabel');
+      if (!strip || !sel || !listEl) return;
+      if (updatedEl && state.tldrFeed.updatedAt) updatedEl.textContent = '更新於 ' + state.tldrFeed.updatedAt.slice(0, 10);
+
+      var editions = state.tldrFeed.editions || [];
+      var activeEd = getActiveEdition();
+      if (activeEd) state.activeEditionId = activeEd.id;
+
+      strip.innerHTML = editions.map(function (ed) {
+        return '<button type="button" class="edition-pill" aria-pressed="' + (ed.id === state.activeEditionId) + '" onclick="selectTldrEdition(\'' + escapeHtml(ed.id) + '\')">' + escapeHtml(ed.name) + '</button>';
+      }).join('');
+
+      if (!activeEd || !activeEd.issues.length) {
+        sel.innerHTML = '<option value="">尚無期數</option>';
+        listEl.innerHTML = '<div class="card empty-state">目前沒有可顯示的 TLDR 電子報內容。</div>';
+        return;
+      }
+
+      var activeIssue = getActiveIssue();
+      state.activeIssueDate = activeIssue.date;
+      sel.innerHTML = activeEd.issues.map(function (iss) {
+        return '<option value="' + escapeHtml(iss.date) + '"' + (iss.date === activeIssue.date ? ' selected' : '') + '>' + escapeHtml(iss.date) + '（' + iss.items.length + ' 則）</option>';
+      }).join('');
+
+      var visible = filterTldrItems(activeIssue.items, state.showSponsors);
+      if (!visible.length) {
+        listEl.innerHTML = '<div class="card empty-state">此期無非贊助文章，可勾選「顯示贊助項目」查看全部。</div>';
+        return;
+      }
+      listEl.innerHTML = visible.map(function (item) {
+        var safeUrl = /^https?:\/\//i.test(item.url || '') ? escapeHtml(item.url) : '';
+        return '<article class="card story-card"><div>' +
+          '<div class="story-meta"><span class="tag-chip is-accent">' + escapeHtml(item.section || 'Top Stories') + '</span>' +
+          (item.readTime ? '<span class="tag-chip">' + escapeHtml(item.readTime) + '</span>' : '') +
+          (item.isSponsor ? '<span class="tag-chip">Sponsor</span>' : '') + '</div>' +
+          '<h3 class="story-title">' + escapeHtml(item.title) + '</h3>' +
+          '<p class="story-summary">' + escapeHtml(item.summary || '') + '</p></div>' +
+          '<div class="card-actions"><button type="button" class="btn-primary" onclick="openTldrStory(\'' + escapeHtml(item.id) + '\')">點讀這則</button>' +
+          (safeUrl ? '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" class="btn-secondary">原文 ↗</a>' : '') +
+          '</div></article>';
+      }).join('');
+    }
+
+    function selectTldrEdition(edId) { state.activeEditionId = edId; state.activeIssueDate = ''; renderTldrBookshelf(); }
+    function onTldrIssueChange() { var s = document.getElementById('tldrIssueSelect'); if (s) { state.activeIssueDate = s.value; renderTldrBookshelf(); } }
+    function onTldrSponsorChange() { var c = document.getElementById('tldrSponsorToggle'); state.showSponsors = Boolean(c && c.checked); renderTldrBookshelf(); }
+
+    function openTldrStory(itemId) {
+      var iss = getActiveIssue(); var ed = getActiveEdition();
+      if (!iss) return;
+      var item = iss.items.find(function (x) { return x.id === itemId; });
+      if (!item) return;
+      openArticleInReader({
+        id: 'tldr_' + item.id, title: item.title, source: (ed ? ed.name : 'TLDR') + ' · ' + iss.date,
+        sourceUrl: item.url || iss.issueUrl || '',
+        paragraphs: (Array.isArray(item.paragraphs) && item.paragraphs.length) ? item.paragraphs.slice() : [item.summary || ''],
+        createdAt: Date.now()
+      }, true);
+    }
+
+    function openWholeTldrIssue() {
+      var iss = getActiveIssue(); var ed = getActiveEdition();
+      if (!iss) return;
+      var items = filterTldrItems(iss.items, state.showSponsors);
+      if (!items.length) { showToast('此期沒有可匯入的文章'); return; }
+      var paragraphs = [];
+      items.forEach(function (it) {
+        paragraphs.push('[' + (it.section || 'Story') + '] ' + it.title);
+        (it.paragraphs || [it.summary || '']).forEach(function (p) { if (p) paragraphs.push(p); });
+      });
+      openArticleInReader({
+        id: 'tldr_issue_' + (ed ? ed.id : 'tldr') + '_' + iss.date,
+        title: (ed ? ed.name : 'TLDR') + ' 全期精選（' + iss.date + '）',
+        source: 'TLDR 全期合併', sourceUrl: iss.issueUrl || '', paragraphs: paragraphs, createdAt: Date.now()
+      }, true);
+    }
+
+    function renderMyArticles() {
+      var listEl = document.getElementById('myArticlesList');
+      var countEl = document.getElementById('myArticlesCountLabel');
+      if (!listEl) return;
+      if (countEl) countEl.textContent = state.articles.length + ' 篇已儲存';
+      if (!state.articles.length) {
+        listEl.innerHTML = '<div class="card empty-state" style="grid-column:1/-1;">還沒有自訂匯入文章，可點上方「從剪貼簿開讀」或打開任何一篇 TLDR 開始！</div>';
+        return;
+      }
+      listEl.innerHTML = state.articles.map(function (art) {
+        var vocabCount = state.vocab.filter(function (v) { return v.articleId === art.id; }).length;
+        var preview = (art.paragraphs && art.paragraphs[0]) ? art.paragraphs[0] : '';
+        var dateLabel = new Date(art.createdAt || Date.now()).toLocaleDateString('zh-TW');
+        return '<article class="card story-card"><div>' +
+          '<div class="story-meta"><span class="tag-chip is-accent">' + escapeHtml(art.source || '文章') + '</span>' +
+          '<span class="tag-chip">' + escapeHtml(dateLabel) + '</span><span class="tag-chip">已存 ' + vocabCount + ' 字</span></div>' +
+          '<h3 class="story-title">' + escapeHtml(art.title) + '</h3>' +
+          '<p class="story-summary">' + escapeHtml(preview) + '</p></div>' +
+          '<div class="card-actions"><button type="button" class="btn-primary" onclick="openSavedArticle(\'' + escapeHtml(art.id) + '\')">繼續閱讀</button>' +
+          '<button type="button" class="btn-danger-soft" onclick="deleteSavedArticle(\'' + escapeHtml(art.id) + '\')">刪除</button></div></article>';
+      }).join('');
+    }
+
+    function openSavedArticle(artId) { var a = state.articles.find(function (x) { return x.id === artId; }); if (a) openArticleInReader(a, false); }
+    function deleteSavedArticle(artId) { state.articles = state.articles.filter(function (x) { return x.id !== artId; }); saveArticles(); renderMyArticles(); showToast('已從閱讀清單移除'); }
+    function saveArticleToLibrary(article) {
+      var idx = state.articles.findIndex(function (a) { return a.id === article.id; });
+      if (idx >= 0) state.articles[idx] = Object.assign({}, state.articles[idx], article);
+      else state.articles.unshift(article);
+      saveArticles(); renderMyArticles();
+    }
+    function openImportDialog() { openDialogSafe('importDialog'); }
+
+    function extractImportedText(raw) {
+      var cleaned = String(raw || '').trim();
+      if (/<[a-z][\s\S]*>/i.test(cleaned)) {
+        try { var doc = new DOMParser().parseFromString(cleaned, 'text/html'); if (doc.body && doc.body.textContent) cleaned = doc.body.textContent; } catch (e) {}
+      }
+      var lines = cleaned.replace(/\r\n/g, '\n').split(/\n{2,}/).map(function (x) { return x.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+      var title = '英文閱讀文章';
+      if (lines.length > 1 && lines[0].length <= 120) title = lines.shift();
+      else if (lines.length === 1) title = lines[0].split(/(?<=[.!?])\s+/)[0].slice(0, 72);
+      return { title: title, paragraphs: lines.length ? lines : [cleaned], url: '' };
+    }
+
+    async function quickImportFromClipboard() {
+      if (typeof navigator === 'undefined' || !navigator.clipboard || typeof navigator.clipboard.readText !== 'function') {
+        openImportDialog(); showToast('瀏覽器未開放剪貼簿快捷讀取，請手動貼上'); return;
+      }
+      try {
+        var text = (await navigator.clipboard.readText() || '').trim();
+        if (!text) { openImportDialog(); showToast('剪貼簿目前是空的，請貼上英文文章'); return; }
+        var parsed = extractImportedText(text);
+        openArticleInReader({ id: 'clip_' + Date.now(), title: parsed.title, source: '剪貼簿 / Email', sourceUrl: '', paragraphs: parsed.paragraphs, createdAt: Date.now() }, true);
+        showToast('已匯入剪貼簿文章，點擊任意單字即可查閱發音');
+      } catch (e) { openImportDialog(); showToast('請授權剪貼簿或直接於此貼上文章'); }
+    }
+
+    async function fetchArticleFromUrl() {
+      var urlInput = document.getElementById('importUrlInput');
+      var btn = document.getElementById('fetchUrlBtn');
+      var rawUrl = (urlInput && urlInput.value || '').trim();
+      if (!/^https?:\/\//i.test(rawUrl)) { showToast('請輸入有效的 http/https 網址'); return; }
+      if (btn) { btn.disabled = true; btn.textContent = '抓取中...'; }
+      try {
+        var proxy = (state.aiConfig.webProxy || '').trim();
+        var res = await fetch(proxy ? (proxy + encodeURIComponent(rawUrl)) : rawUrl);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        var doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+        var title = (doc.querySelector('title') && doc.querySelector('title').textContent || '').trim();
+        var paras = Array.from(doc.querySelectorAll('article p, main p, p')).map(function (n) { return (n.textContent || '').replace(/\s+/g, ' ').trim(); }).filter(function (p) { return p.length >= 25; });
+        if (!paras.length) throw new Error('未擷取到正文段落');
+        if (title) document.getElementById('importTitleInput').value = title;
+        document.getElementById('importBodyInput').value = paras.join('\n\n');
+        document.getElementById('importSourceSelect').value = 'Web';
+        showToast('已擷取網頁正文，確認後按「儲存並開讀」');
+      } catch (err) {
+        showToast('該網站阻擋跨網域抓取，請改為複製內文貼上');
+      } finally { if (btn) { btn.disabled = false; btn.textContent = '抓取'; } }
+    }
+
+    function submitImportArticle() {
+      var title = (document.getElementById('importTitleInput').value || '').trim();
+      var source = (document.getElementById('importSourceSelect').value || 'Email').trim();
+      var body = (document.getElementById('importBodyInput').value || '').trim();
+      var url = (document.getElementById('importUrlInput').value || '').trim();
+      if (!body) { showToast('請貼上英文內文'); return; }
+      var parsed = extractImportedText(body);
+      var article = {
+        id: 'art_' + Date.now(), title: title || parsed.title, source: source,
+        sourceUrl: /^https?:\/\//i.test(url) ? url : '',
+        paragraphs: body.split(/\n{2,}/).map(function (p) { return p.replace(/\s+/g, ' ').trim(); }).filter(Boolean),
+        createdAt: Date.now()
+      };
+      closeDialogSafe('importDialog');
+      document.getElementById('importTitleInput').value = '';
+      document.getElementById('importBodyInput').value = '';
+      document.getElementById('importUrlInput').value = '';
+      openArticleInReader(article, true);
+    }
+
+    // =========================================================================
+    // 5. 互動閱讀器（點字 / 點句 / 兩點選片語 / 反白即唸 / 全文朗讀）
+    // =========================================================================
+    function openArticleInReader(article, shouldSave) {
+      stopReadAll();
+      state.currentArticle = article;
+      state.sentenceTranslations = {};
+      state.phraseAnchor = null;
+      state.segmentedParagraphs = segmentArticle(article.paragraphs || []);
+      if (shouldSave) saveArticleToLibrary(article);
+      renderReaderArticle();
+      switchMainTab('reader');
+      if (typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setReaderMode(mode) {
+      state.prefs.mode = mode; state.phraseAnchor = null; savePrefs();
+      updateReaderModeUI(); clearWordSelectionMarks();
+    }
+
+    function updateReaderModeUI() {
+      var mode = state.prefs.mode || 'word';
+      [['word', 'modeWordBtn'], ['sentence', 'modeSentenceBtn'], ['phrase', 'modePhraseBtn']].forEach(function (pair) {
+        var el = document.getElementById(pair[1]);
+        if (el) el.setAttribute('aria-pressed', String(pair[0] === mode));
+      });
+      var hints = {
+        word: '單字模式：輕點任意英文單字即時發音＋查 AI 語境釋義；句尾「譯」可翻譯整句。',
+        sentence: '整句模式：輕點任意句子即可翻譯整句與文法解析，並朗讀該句。',
+        phrase: '選片語模式：先點「起始單字」，再點「結尾單字」（免拖拉反白）即可查詢片語與即時發音。'
+      };
+      var hintEl = document.getElementById('readerModeHintText');
+      if (hintEl) hintEl.textContent = hints[mode] || hints.word;
+      var clearBtn = document.getElementById('clearPhraseAnchorBtn');
+      if (clearBtn) clearBtn.hidden = !(mode === 'phrase' && state.phraseAnchor);
+    }
+
+    function applyTypographyPrefs() {
+      var idx = Math.max(0, Math.min(FONT_STEPS.length - 1, Number(state.prefs.fontIdx) || 1));
+      state.prefs.fontIdx = idx;
+      if (document.documentElement && document.documentElement.style && document.documentElement.style.setProperty) {
+        document.documentElement.style.setProperty('--reader-font-size', FONT_STEPS[idx].size);
+      }
+      var rIdx = Math.max(0, Math.min(SPEED_STEPS.length - 1, Number(state.prefs.rateIdx) || 2));
+      state.prefs.rateIdx = rIdx;
+      var rateBtn = document.getElementById('rateCycleBtn');
+      if (rateBtn) rateBtn.textContent = SPEED_STEPS[rIdx].toFixed(2).replace(/\.00$/, '.0') + 'x';
+      var selChk = document.getElementById('autoSpeakSelectionToggle');
+      if (selChk) selChk.checked = Boolean(state.prefs.autoSpeakSelection);
+    }
+
+    function adjustReaderFont(delta) {
+      state.prefs.fontIdx = Math.max(0, Math.min(FONT_STEPS.length - 1, (state.prefs.fontIdx || 1) + delta));
+      savePrefs(); applyTypographyPrefs();
+    }
+    function cycleSpeechRate() {
+      state.prefs.rateIdx = ((Number(state.prefs.rateIdx) || 2) + 1) % SPEED_STEPS.length;
+      savePrefs(); applyTypographyPrefs(); showToast('語速設定為 ' + SPEED_STEPS[state.prefs.rateIdx] + 'x');
+    }
+    function toggleAutoSpeakSelection() {
+      var chk = document.getElementById('autoSpeakSelectionToggle');
+      state.prefs.autoSpeakSelection = Boolean(chk && chk.checked);
+      savePrefs(); showToast(state.prefs.autoSpeakSelection ? '已開啟「反白即唸」' : '已關閉自動朗讀反白');
+    }
+
+    function getSavedNormSet() {
+      var set = new Set();
+      state.vocab.forEach(function (v) { if (v.normalized) set.add(v.normalized); });
+      return set;
+    }
+
+    function renderReaderArticle() {
+      var container = document.getElementById('readerArticleContainer');
+      if (!container) return;
+      var art = state.currentArticle;
+      if (!art) { container.innerHTML = '<div class="empty-state">請先從「書架」挑選一篇文章或貼上英文內容。</div>'; return; }
+      var savedSet = getSavedNormSet();
+      var safeSourceUrl = /^https?:\/\//i.test(art.sourceUrl || '') ? escapeHtml(art.sourceUrl) : '';
+
+      var headerHtml = '<header class="article-header"><div class="story-meta">' +
+        '<span class="tag-chip is-accent">' + escapeHtml(art.source || 'Article') + '</span>' +
+        (safeSourceUrl ? '<a href="' + safeSourceUrl + '" target="_blank" rel="noopener noreferrer" class="tag-chip tag-link">查看原文連結 ↗</a>' : '') +
+        '</div><h2 class="article-headline">' + escapeHtml(art.title) + '</h2>' +
+        '<div class="article-submeta"><span>共 ' + state.segmentedParagraphs.length + ' 段 · 點擊單字查義，句尾「譯」可翻整句</span></div></header>';
+
+      var bodyHtml = state.segmentedParagraphs.map(function (para) {
+        if (/^\[[^\]]+\]\s+/.test(para.text) && para.text.length < 180) {
+          return '<h3 class="reader-section-heading" data-p="' + para.pIndex + '">' + escapeHtml(para.text) + '</h3>';
+        }
+        var sentHtml = para.sentences.map(function (sent) {
+          var tokensHtml = sent.tokens.map(function (tk) {
+            if (!tk.isWord) return escapeHtml(tk.text);
+            var cls = savedSet.has(tk.norm) ? ' is-saved-word' : '';
+            return '<span class="er-word' + cls + '" role="button" tabindex="0" data-p="' + para.pIndex + '" data-s="' + sent.sIndex + '" data-w="' + tk.wIndex + '" data-norm="' + escapeHtml(tk.norm) + '">' + escapeHtml(tk.text) + '</span>';
+          }).join('');
+          var transData = state.sentenceTranslations[para.pIndex + ':' + sent.sIndex];
+          var transHtml = transData ? renderSentenceTranslationHtml(para.pIndex, sent.sIndex, transData) : '';
+          return '<span class="er-sentence" data-p="' + para.pIndex + '" data-s="' + sent.sIndex + '">' + tokensHtml +
+            '<button type="button" class="sent-trans-btn" aria-expanded="' + Boolean(transData) + '" aria-label="翻譯並朗讀此句" data-trans-p="' + para.pIndex + '" data-trans-s="' + sent.sIndex + '">譯</button></span>' + transHtml + ' ';
+        }).join('');
+        return '<div class="reader-paragraph" data-p="' + para.pIndex + '">' + sentHtml + '</div>';
+      }).join('');
+
+      container.innerHTML = headerHtml + '<div class="reader-prose" id="readerProseBody">' + bodyHtml + '</div>';
+      updateReaderModeUI();
+      applyTypographyPrefs();
+    }
+
+    function renderSentenceTranslationHtml(pIndex, sIndex, transData) {
+      if (transData.loading) return '<div class="sent-translation-box">⏳ AI 正在翻譯與分析句構...</div>';
+      if (transData.error) return '<div class="sent-translation-box">⚠️ ' + escapeHtml(transData.error) + '</div>';
+      return '<div class="sent-translation-box"><div><strong>中文翻譯：</strong>' + escapeHtml(transData.translation || '') + '</div>' +
+        (transData.note ? '<div style="margin-top:4px;color:var(--ink-muted);font-size:0.84rem;"><strong>句構重點：</strong>' + escapeHtml(transData.note) + '</div>' : '') +
+        '<div class="sent-trans-actions"><button type="button" class="btn-soft" onclick="speakSentenceByIndex(' + pIndex + ',' + sIndex + ')">🔊 朗讀整句</button>' +
+        '<button type="button" class="btn-soft" onclick="closeSentenceTranslation(' + pIndex + ',' + sIndex + ')">收合</button></div></div>';
+    }
+    function closeSentenceTranslation(pIndex, sIndex) { delete state.sentenceTranslations[pIndex + ':' + sIndex]; renderReaderArticle(); }
+
+    function clearWordSelectionMarks() {
+      document.querySelectorAll('.er-word.is-active-word, .er-word.is-phrase-anchor, .er-word.is-phrase-range')
+        .forEach(function (el) { el.classList.remove('is-active-word', 'is-phrase-anchor', 'is-phrase-range'); });
+    }
+    function clearPhraseSelection() { state.phraseAnchor = null; clearWordSelectionMarks(); updateReaderModeUI(); }
+    function getParagraphObj(pIndex) { return state.segmentedParagraphs.find(function (p) { return p.pIndex === pIndex; }); }
+    function getSentenceObj(pIndex, sIndex) {
+      var p = getParagraphObj(pIndex);
+      return p ? (p.sentences.find(function (s) { return s.sIndex === sIndex; }) || null) : null;
+    }
+
+    function handleReaderContainerTap(e) {
+      var transBtn = e.target.closest('.sent-trans-btn');
+      if (transBtn) { e.preventDefault(); toggleSentenceTranslation(Number(transBtn.dataset.transP), Number(transBtn.dataset.transS)); return; }
+      var wordEl = e.target.closest('.er-word');
+      if (!wordEl) return;
+      var sel = typeof document.getSelection === 'function' ? document.getSelection() : null;
+      if (sel && sel.toString().trim().length > 1) return;
+
+      var pIndex = Number(wordEl.dataset.p), sIndex = Number(wordEl.dataset.s), wIndex = Number(wordEl.dataset.w);
+      if (state.prefs.mode === 'sentence') { toggleSentenceTranslation(pIndex, sIndex); return; }
+      if (state.prefs.mode === 'phrase') { handlePhraseTap(pIndex, sIndex, wIndex, wordEl); return; }
+
+      var rawWord = wordEl.textContent.trim();
+      if (state.prefs.autoSpeakTap) speakText(rawWord);
+      openWordLookup(rawWord, pIndex, sIndex, wIndex, wordEl);
+    }
+
+    function handlePhraseTap(pIndex, sIndex, wIndex, wordEl) {
+      if (!state.phraseAnchor || state.phraseAnchor.pIndex !== pIndex) {
+        clearWordSelectionMarks();
+        state.phraseAnchor = { pIndex: pIndex, sIndex: sIndex, wIndex: wIndex };
+        wordEl.classList.add('is-phrase-anchor');
+        updateReaderModeUI();
+        showToast('已選取起點「' + wordEl.textContent.trim() + '」，請再點結尾單字');
+        return;
+      }
+      var a = state.phraseAnchor;
+      if (a.sIndex === sIndex && a.wIndex === wIndex) { clearPhraseSelection(); return; }
+      var pObj = getParagraphObj(pIndex);
+      if (!pObj) return;
+      var allTokens = [];
+      pObj.sentences.forEach(function (sent) {
+        sent.tokens.forEach(function (tk) { allTokens.push({ sIndex: sent.sIndex, wIndex: tk.wIndex, text: tk.text }); });
+      });
+      var idx1 = allTokens.findIndex(function (x) { return x.sIndex === a.sIndex && x.wIndex === a.wIndex; });
+      var idx2 = allTokens.findIndex(function (x) { return x.sIndex === sIndex && x.wIndex === wIndex; });
+      if (idx1 === -1 || idx2 === -1) return;
+      var start = Math.min(idx1, idx2), end = Math.max(idx1, idx2);
+      var slice = allTokens.slice(start, end + 1);
+      var phraseText = slice.map(function (x) { return x.text; }).join('').replace(/\s+/g, ' ').trim();
+
+      clearWordSelectionMarks();
+      document.querySelectorAll('.er-word[data-p="' + pIndex + '"]').forEach(function (el) {
+        var pos = allTokens.findIndex(function (x) { return x.sIndex === Number(el.dataset.s) && x.wIndex === Number(el.dataset.w); });
+        if (pos >= start && pos <= end) el.classList.add('is-phrase-range');
+      });
+      state.phraseAnchor = null; updateReaderModeUI();
+      if (state.prefs.autoSpeakTap) speakText(phraseText);
+      openPhraseLookup(phraseText, pIndex, slice[0].sIndex);
+    }
+
+    function extendSelectionFromLookup() {
+      if (!state.activeLookup) return;
+      state.prefs.mode = 'phrase'; savePrefs();
+      state.phraseAnchor = { pIndex: state.activeLookup.pIndex, sIndex: state.activeLookup.sIndex, wIndex: state.activeLookup.wIndex || 0 };
+      closeLookupSheet(); clearWordSelectionMarks();
+      var anchorEl = document.querySelector('.er-word[data-p="' + state.phraseAnchor.pIndex + '"][data-s="' + state.phraseAnchor.sIndex + '"][data-w="' + state.phraseAnchor.wIndex + '"]');
+      if (anchorEl) anchorEl.classList.add('is-phrase-anchor');
+      updateReaderModeUI(); showToast('已鎖定起點，請在文章中點擊片語結尾單字');
+    }
+
+    // =========================================================================
+    // 6. 語音朗讀與反白即時唸
+    // =========================================================================
+    var cachedVoices = [];
+    function populateVoices() {
+      if (typeof window.speechSynthesis === 'undefined' || typeof window.speechSynthesis.getVoices !== 'function') return;
+      cachedVoices = window.speechSynthesis.getVoices().filter(function (v) { return /^en/i.test(v.lang || ''); });
+      var sel = document.getElementById('voiceSelect');
+      if (!sel) return;
+      sel.innerHTML = '<option value="">系統預設英語語音</option>' + cachedVoices.map(function (v) {
+        return '<option value="' + escapeHtml(v.voiceURI) + '"' + (v.voiceURI === state.prefs.voiceURI ? ' selected' : '') + '>' + escapeHtml(v.name + ' (' + v.lang + ')') + '</option>';
+      }).join('');
+    }
+
+    function speakText(text, rateOverride, onEndCallback) {
+      var clean = String(text || '').trim();
+      if (!clean) return;
+      if (typeof window.speechSynthesis === 'undefined' || typeof window.SpeechSynthesisUtterance === 'undefined') {
+        if (onEndCallback) onEndCallback(); return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        var utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = 'en-US';
+        utter.rate = typeof rateOverride === 'number' ? rateOverride : (SPEED_STEPS[Number(state.prefs.rateIdx) || 2] || 1.0);
+        if (state.prefs.voiceURI && cachedVoices.length) {
+          var found = cachedVoices.find(function (v) { return v.voiceURI === state.prefs.voiceURI; });
+          if (found) utter.voice = found;
+        }
+        if (typeof onEndCallback === 'function') { utter.onend = onEndCallback; utter.onerror = onEndCallback; }
+        window.speechSynthesis.speak(utter);
+      } catch (e) { if (onEndCallback) onEndCallback(); }
+    }
+
+    function speakSentenceByIndex(pIndex, sIndex) { var s = getSentenceObj(pIndex, sIndex); if (s) speakText(s.text); }
+    function speakLookupTarget(slow) { if (state.activeLookup) speakText(state.activeLookup.word, slow ? 0.68 : undefined); }
+    function playHumanDictionaryAudio() {
+      if (!state.dictAudioUrl) return;
+      try { new Audio(state.dictAudioUrl).play().catch(function () { if (state.activeLookup) speakText(state.activeLookup.word); }); }
+      catch (e) { if (state.activeLookup) speakText(state.activeLookup.word); }
+    }
+
+    function toggleReadAll() {
+      if (state.isReadingAll) { stopReadAll(); return; }
+      var queue = [];
+      state.segmentedParagraphs.forEach(function (p) {
+        p.sentences.forEach(function (s) { queue.push({ pIndex: p.pIndex, sIndex: s.sIndex, text: s.text }); });
+      });
+      if (!queue.length) return;
+      state.isReadingAll = true; updateReadAllButton();
+      var idx = 0;
+      (function nextSentence() {
+        if (!state.isReadingAll || idx >= queue.length) { stopReadAll(); return; }
+        var cur = queue[idx++];
+        document.querySelectorAll('.er-sentence.is-speaking-sentence').forEach(function (el) { el.classList.remove('is-speaking-sentence'); });
+        var el = document.querySelector('.er-sentence[data-p="' + cur.pIndex + '"][data-s="' + cur.sIndex + '"]');
+        if (el) { el.classList.add('is-speaking-sentence'); try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
+        speakText(cur.text, undefined, function () { if (state.isReadingAll) nextSentence(); });
+      })();
+    }
+
+    function stopReadAll() {
+      state.isReadingAll = false;
+      if (typeof window.speechSynthesis !== 'undefined') try { window.speechSynthesis.cancel(); } catch (e) {}
+      document.querySelectorAll('.er-sentence.is-speaking-sentence').forEach(function (el) { el.classList.remove('is-speaking-sentence'); });
+      updateReadAllButton();
+    }
+    function updateReadAllButton() {
+      var lbl = document.getElementById('readAllLabel'), btn = document.getElementById('readAllBtn');
+      if (lbl) lbl.textContent = state.isReadingAll ? '停止朗讀' : '全文朗讀';
+      if (btn) btn.setAttribute('aria-pressed', String(state.isReadingAll));
+    }
+
+    var selectionDebounce = null;
+    function scheduleSelectionCheck(allowSpeak) {
+      if (selectionDebounce) clearTimeout(selectionDebounce);
+      selectionDebounce = setTimeout(function () { checkReaderSelection(allowSpeak); }, 240);
+    }
+    function checkReaderSelection(allowAutoSpeak) {
+      if (state.activeTab !== 'reader') return;
+      var container = document.getElementById('readerProseBody');
+      if (!container || typeof document.getSelection !== 'function') return;
+      var sel = document.getSelection();
+      if (!sel || !sel.rangeCount || sel.isCollapsed) { hideSelectionBar(); return; }
+      var text = sel.toString().replace(/\s+/g, ' ').trim();
+      if (text.length < 2 || text.length > 420 || !/[A-Za-z]/.test(text)) { hideSelectionBar(); return; }
+      var range = sel.getRangeAt(0);
+      if (!container.contains(range.commonAncestorContainer)) { hideSelectionBar(); return; }
+      state.pendingSelectionText = text;
+      var rect = range.getBoundingClientRect();
+      var bar = document.getElementById('selectionActionBar');
+      if (bar) {
+        bar.removeAttribute('hidden');
+        var bw = bar.offsetWidth || 230;
+        bar.style.left = Math.round(Math.max(12, Math.min(window.innerWidth - bw - 12, rect.left + rect.width / 2 - bw / 2))) + 'px';
+        bar.style.top = Math.round(rect.top > 64 ? (rect.top - 50) : Math.min(window.innerHeight - 60, rect.bottom + 10)) + 'px';
+      }
+      if (allowAutoSpeak && state.prefs.autoSpeakSelection) speakText(text);
+    }
+    function hideSelectionBar() { var b = document.getElementById('selectionActionBar'); if (b) b.setAttribute('hidden', ''); }
+    function speakCurrentSelection() { if (state.pendingSelectionText) speakText(state.pendingSelectionText); }
+    function lookupCurrentSelection() {
+      if (!state.pendingSelectionText) return;
+      var text = state.pendingSelectionText; hideSelectionBar();
+      var pIndex = 0, sIndex = 0;
+      try {
+        var sel = document.getSelection();
+        if (sel && sel.rangeCount) {
+          var node = sel.getRangeAt(0).startContainer;
+          var sentEl = (node.nodeType === 1 ? node : node.parentElement).closest('.er-sentence');
+          if (sentEl) { pIndex = Number(sentEl.dataset.p) || 0; sIndex = Number(sentEl.dataset.s) || 0; }
+        }
+      } catch (e) {}
+      openPhraseLookup(text, pIndex, sIndex);
+    }
+
+    // =========================================================================
+    // 7. AI 語境翻譯引擎與查字底部卡
+    // =========================================================================
+    function buildCacheKey(prefix, target, sentence) {
+      var hash = 0, s = String(sentence || '');
+      for (var i = 0; i < s.length; i++) { hash = ((hash << 5) - hash) + s.charCodeAt(i); hash |= 0; }
+      return prefix + ':' + target.toLowerCase() + ':' + hash;
+    }
+
+    function parseAiJsonText(raw) {
+      return JSON.parse(String(raw || '').trim().replace(/^```json\s*/i, '').replace(/```$/i, '').trim());
+    }
+
+    async function callAiJson(promptText) {
+      var cfg = state.aiConfig, apiKey = (cfg.apiKey || '').trim();
+      if (!apiKey) throw new Error('NO_API_KEY');
+      if (cfg.provider === 'openai_compat') {
+        var baseUrl = (cfg.baseUrl || 'https://api.openai.com/v1').trim().replace(/\/+$/, '');
+        var res = await fetch(baseUrl + '/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+          body: JSON.stringify({
+            model: (cfg.model || 'gpt-4o-mini').trim(), temperature: 0.2, response_format: { type: 'json_object' },
+            messages: [{ role: 'system', content: 'You are an expert English-Traditional Chinese (zh-TW) reading tutor. Output strictly valid JSON.' }, { role: 'user', content: promptText }]
+          })
+        });
+        if (!res.ok) throw new Error('API 錯誤 (' + res.status + ')');
+        var data = await res.json();
+        return parseAiJsonText(data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content);
+      }
+
+      var model = (cfg.model || 'gemini-2.5-flash').trim();
+      var gRes = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: promptText }] }], generationConfig: { temperature: 0.2, responseMimeType: 'application/json' } })
+      });
+      if (!gRes.ok) throw new Error('Gemini 錯誤 (' + gRes.status + '): ' + (await gRes.text()).slice(0, 120));
+      var gData = await gRes.json();
+      return parseAiJsonText(gData && gData.candidates && gData.candidates[0] && gData.candidates[0].content && gData.candidates[0].content.parts && gData.candidates[0].content.parts[0] && gData.candidates[0].content.parts[0].text);
+    }
+
+    async function fetchFreeDictionary(word) {
+      var norm = normalizeWord(word);
+      if (!norm || /\s/.test(norm)) return null;
+      if (state.dictCache[norm]) return state.dictCache[norm];
+      try {
+        var res = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(norm));
+        if (!res.ok) return null;
+        var arr = await res.json();
+        if (!Array.isArray(arr) || !arr[0]) return null;
+        var entry = arr[0], phonetic = entry.phonetic || '', audioUrl = '';
+        (entry.phonetics || []).forEach(function (ph) { if (!phonetic && ph.text) phonetic = ph.text; if (!audioUrl && ph.audio) audioUrl = ph.audio; });
+        var meanings = (entry.meanings || []).slice(0, 2).map(function (m) {
+          return { pos: m.partOfSpeech || '', def: (m.definitions && m.definitions[0] ? m.definitions[0].definition : '') };
+        });
+        state.dictCache[norm] = { phonetic: phonetic, audioUrl: audioUrl, meanings: meanings };
+        return state.dictCache[norm];
+      } catch (e) { return null; }
+    }
+
+    async function lookupWithAI(targetText, sentenceText, paragraphText) {
+      var key = buildCacheKey('lookup', targetText, sentenceText);
+      if (state.translationCache[key]) return state.translationCache[key];
+      var prompt = 'Analyze the English word or phrase "' + targetText + '" for a Traditional Chinese (Taiwan) learner.\n' +
+        'Sentence: "' + sentenceText + '"\nParagraph context: "' + String(paragraphText || '').slice(0, 600) + '"\n' +
+        'Return ONLY JSON with keys: {"lemma":"","phonetic":"/.../","pos":"","meaning":"concise zh-TW meaning","contextNote":"1-2 sentences in zh-TW explaining usage in this sentence","collocations":["..."],"sentenceTranslation":"natural zh-TW sentence translation"}';
+      var result = await callAiJson(prompt);
+      state.translationCache[key] = result; saveTranslationCache();
+      return result;
+    }
+
+    async function translateSentenceWithAI(sentenceText, paragraphText) {
+      var key = buildCacheKey('sent', sentenceText, paragraphText);
+      if (state.translationCache[key]) return state.translationCache[key];
+      var prompt = 'Translate this English sentence into natural Traditional Chinese (Taiwan) and explain key grammar/idioms briefly.\n' +
+        'Sentence: "' + sentenceText + '"\nParagraph context: "' + String(paragraphText || '').slice(0, 600) + '"\n' +
+        'Return ONLY JSON: {"translation":"zh-TW translation","note":"brief zh-TW grammar/phrase note"}';
+      var result = await callAiJson(prompt);
+      state.translationCache[key] = result; saveTranslationCache();
+      return result;
+    }
+
+    async function toggleSentenceTranslation(pIndex, sIndex) {
+      var key = pIndex + ':' + sIndex;
+      if (state.sentenceTranslations[key] && !state.sentenceTranslations[key].loading) { delete state.sentenceTranslations[key]; renderReaderArticle(); return; }
+      var pObj = getParagraphObj(pIndex), sObj = getSentenceObj(pIndex, sIndex);
+      if (!pObj || !sObj) return;
+      if (state.prefs.autoSpeakTap) speakText(sObj.text);
+      state.sentenceTranslations[key] = { loading: true }; renderReaderArticle();
+      try { state.sentenceTranslations[key] = await translateSentenceWithAI(sObj.text, pObj.text); }
+      catch (err) {
+        state.sentenceTranslations[key] = { error: err.message === 'NO_API_KEY' ? '請先點右上角「設定」填入免費 Gemini API Key，即可解鎖 AI 整句翻譯與文法剖析。' : ('翻譯失敗：' + err.message) };
+      }
+      renderReaderArticle();
+    }
+
+    async function openWordLookup(rawWord, pIndex, sIndex, wIndex, wordEl) {
+      clearWordSelectionMarks();
+      if (wordEl) wordEl.classList.add('is-active-word');
+      var norm = normalizeWord(rawWord);
+      state.lookupCounts[norm] = (state.lookupCounts[norm] || 0) + 1;
+      await runLookupSheet(rawWord, pIndex, sIndex, wIndex);
+    }
+    async function openPhraseLookup(phraseText, pIndex, sIndex) { await runLookupSheet(phraseText, pIndex, sIndex, 0); }
+
+    async function runLookupSheet(targetText, pIndex, sIndex, wIndex) {
+      var pObj = getParagraphObj(pIndex), sObj = getSentenceObj(pIndex, sIndex);
+      var sentenceText = sObj ? sObj.text : (pObj ? pObj.text : targetText);
+      var paragraphText = pObj ? pObj.text : sentenceText;
+      var art = state.currentArticle || {};
+      state.activeLookup = {
+        word: targetText, normalized: normalizeWord(targetText), phonetic: '', pos: '', meaning: '', contextNote: '', collocations: [],
+        sentence: sentenceText, sentenceTranslation: '', paragraph: paragraphText,
+        articleId: art.id || 'custom', articleTitle: art.title || '英文文章', sourceUrl: art.sourceUrl || '', pIndex: pIndex, sIndex: sIndex, wIndex: wIndex
+      };
+      state.dictAudioUrl = '';
+
+      document.getElementById('lookupHeadword').textContent = targetText;
+      document.getElementById('lookupPhonetic').hidden = true;
+      document.getElementById('lookupPos').hidden = true;
+      document.getElementById('lookupHumanAudioBtn').hidden = true;
+      updateLookupSaveBtn();
+      document.getElementById('lookupResultBox').innerHTML = '<div class="field-hint">⏳ 正在查詢語境解釋與發音...</div>';
+      document.getElementById('lookupSheet').removeAttribute('hidden');
+
+      var results = await Promise.all([
+        !/\s/.test(targetText.trim()) ? fetchFreeDictionary(targetText) : Promise.resolve(null),
+        state.aiConfig.apiKey ? lookupWithAI(targetText, sentenceText, paragraphText).catch(function (e) { return { _aiError: e.message }; }) : Promise.resolve({ _noKey: true })
+      ]);
+      if (!state.activeLookup || state.activeLookup.word !== targetText) return;
+      var dictRes = results[0], aiRes = results[1];
+      if (dictRes) { if (dictRes.phonetic) state.activeLookup.phonetic = dictRes.phonetic; if (dictRes.audioUrl) state.dictAudioUrl = dictRes.audioUrl; }
+      if (aiRes && !aiRes._noKey && !aiRes._aiError) {
+        state.activeLookup.phonetic = aiRes.phonetic || state.activeLookup.phonetic;
+        state.activeLookup.pos = aiRes.pos || ''; state.activeLookup.meaning = aiRes.meaning || '';
+        state.activeLookup.contextNote = aiRes.contextNote || '';
+        state.activeLookup.collocations = Array.isArray(aiRes.collocations) ? aiRes.collocations : [];
+        state.activeLookup.sentenceTranslation = aiRes.sentenceTranslation || '';
+      }
+      renderLookupSheetResult(dictRes, aiRes);
+    }
+
+    function renderLookupSheetResult(dictRes, aiRes) {
+      var cur = state.activeLookup;
+      if (!cur) return;
+      var phEl = document.getElementById('lookupPhonetic'), posEl = document.getElementById('lookupPos'), audioBtn = document.getElementById('lookupHumanAudioBtn');
+      if (cur.phonetic) { phEl.textContent = cur.phonetic; phEl.hidden = false; }
+      if (cur.pos) { posEl.textContent = cur.pos; posEl.hidden = false; }
+      if (state.dictAudioUrl) audioBtn.hidden = false;
+
+      var parts = [];
+      if (cur.meaning) parts.push('<div style="font-size:1.05rem;font-weight:800;">' + escapeHtml(cur.meaning) + '</div>');
+      if (cur.contextNote) parts.push('<div style="margin-top:6px;"><strong>語境解析：</strong>' + escapeHtml(cur.contextNote) + '</div>');
+      if (cur.collocations && cur.collocations.length) {
+        parts.push('<div style="margin-top:6px;"><strong>常見搭配：</strong>' + cur.collocations.map(function (c) { return '<span class="tag-chip" style="margin-inline-end:4px;">' + escapeHtml(c) + '</span>'; }).join('') + '</div>');
+      }
+      if (cur.sentenceTranslation) {
+        parts.push('<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:0.86rem;color:var(--ink-muted);"><strong>原句中文：</strong>' + escapeHtml(cur.sentenceTranslation) + '</div>');
+      }
+      if (aiRes && aiRes._noKey) {
+        parts.push('<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--border);"><span class="field-hint">設定免費 Gemini API Key 即可獲得專屬中文語境翻譯。</span><button type="button" class="btn-soft" onclick="openSettingsDialog()">前往設定 Key</button></div>');
+      } else if (aiRes && aiRes._aiError) {
+        parts.push('<div class="field-hint" style="color:var(--danger);">AI 查詢錯誤：' + escapeHtml(aiRes._aiError) + '</div>');
+      }
+      if (dictRes && dictRes.meanings && dictRes.meanings.length) {
+        parts.push('<div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border);font-size:0.85rem;color:var(--ink-muted);"><strong>英英字典：</strong>' +
+          dictRes.meanings.map(function (m) { return '<div>[' + escapeHtml(m.pos) + '] ' + escapeHtml(m.def) + '</div>'; }).join('') + '</div>');
+      }
+      var count = state.lookupCounts[cur.normalized] || 0;
+      if (state.prefs.autoSavePrompt && count >= 2 && !isCurrentLookupSaved()) {
+        parts.push('<div class="field-hint" style="color:var(--accent);font-weight:700;">💡 這個字你已查詢過 ' + count + ' 次，建議按右上方「收藏生字」納入複習！</div>');
+      }
+      document.getElementById('lookupResultBox').innerHTML = parts.join('') || '<div class="field-hint">查無釋義，可點「收藏生字」保留出處原句。</div>';
+      updateLookupSaveBtn();
+    }
+
+    function isCurrentLookupSaved() { return Boolean(state.activeLookup && state.vocab.some(function (v) { return v.normalized === state.activeLookup.normalized; })); }
+    function updateLookupSaveBtn() { var b = document.getElementById('lookupSaveBtn'); if (b) b.textContent = isCurrentLookupSaved() ? '✅ 已收藏生字' : '⭐ 收藏生字'; }
+    function toggleSaveLookupToVocab() {
+      if (!state.activeLookup) return;
+      if (isCurrentLookupSaved()) {
+        state.vocab = state.vocab.filter(function (v) { return v.normalized !== state.activeLookup.normalized; });
+        saveVocab(); updateLookupSaveBtn(); renderReaderArticle(); showToast('已從生字本移除'); return;
+      }
+      state.vocab = upsertVocabEntry(state.vocab, state.activeLookup);
+      saveVocab(); updateLookupSaveBtn(); renderReaderArticle(); showToast('已收藏「' + state.activeLookup.word + '」與完整出處段落');
+    }
+    function translateSentenceFromLookup() {
+      if (!state.activeLookup) return;
+      var p = state.activeLookup.pIndex, s = state.activeLookup.sIndex;
+      closeLookupSheet(); toggleSentenceTranslation(p, s);
+    }
+    function closeLookupSheet() { var s = document.getElementById('lookupSheet'); if (s) s.setAttribute('hidden', ''); clearWordSelectionMarks(); }
+
+    // =========================================================================
+    // 8. 生字複習 SRS ＋ 出處段落回顧 ＋ 跳回原文
+    // =========================================================================
+    function switchVocabSubMode(subMode) {
+      state.vocabSubMode = subMode;
+      document.getElementById('vocabSubReviewBtn').setAttribute('aria-pressed', String(subMode === 'review'));
+      document.getElementById('vocabSubListBtn').setAttribute('aria-pressed', String(subMode === 'list'));
+      refreshVocabViews();
+    }
+    function refreshVocabViews() {
+      updateDueBadge();
+      var reviewBox = document.getElementById('vocabReviewContainer'), listSec = document.getElementById('vocabListSection');
+      if (state.vocabSubMode === 'review') { reviewBox.hidden = false; listSec.hidden = true; buildReviewQueue(false); renderSrsReviewCard(); }
+      else { reviewBox.hidden = true; listSec.hidden = false; renderVocabList(); }
+    }
+    function buildReviewQueue(includeAll) {
+      var now = Date.now();
+      state.reviewQueue = state.vocab.filter(function (v) { return includeAll || !v.srs || Number(v.srs.nextReviewAt || 0) <= now; })
+        .sort(function (a, b) { return Number((a.srs && a.srs.nextReviewAt) || 0) - Number((b.srs && b.srs.nextReviewAt) || 0); });
+      state.reviewFlipped = false; state.reviewShowHint = false;
+    }
+    function highlightInTextHtml(fullText, needle) {
+      var safeFull = escapeHtml(fullText || ''), clean = String(needle || '').trim();
+      if (!clean) return safeFull;
+      try { return safeFull.replace(new RegExp('(' + clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark class="inline-highlight">$1</mark>'); }
+      catch (e) { return safeFull; }
+    }
+    function maskWordInSentence(sentenceText, word) {
+      var safe = escapeHtml(sentenceText || ''), clean = String(word || '').trim();
+      if (!clean) return safe;
+      try { return safe.replace(new RegExp(clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '_____'); } catch (e) { return safe; }
+    }
+
+    function renderSrsReviewCard() {
+      var box = document.getElementById('vocabReviewContainer');
+      if (!box) return;
+      if (!state.vocab.length) { box.innerHTML = '<div class="card empty-state">目前還沒有收藏生字。前往「閱讀器」輕點單字並按下「⭐ 收藏生字」即可開始累積！</div>'; return; }
+      if (!state.reviewQueue.length) {
+        box.innerHTML = '<div class="card empty-state"><div style="font-size:2rem;">🎉</div><h3 style="margin:8px 0 4px;">今日到期生字已全部複習完畢！</h3>' +
+          '<p class="field-hint">目前生字本共有 ' + state.vocab.length + ' 個單字。</p>' +
+          '<div style="display:flex;justify-content:center;gap:8px;margin-top:12px;"><button type="button" class="btn-primary" onclick="practiceAllVocab()">額外練習全部單字</button>' +
+          '<button type="button" class="btn-secondary" onclick="switchVocabSubMode(\'list\')">查看生字清單</button></div></div>';
+        return;
+      }
+      var cur = state.reviewQueue[0];
+      var sentenceDisplay = state.reviewFlipped ? highlightInTextHtml(cur.sentence, cur.word) : (state.reviewShowHint ? maskWordInSentence(cur.sentence, cur.word) : '');
+      var answerBlock = state.reviewFlipped
+        ? '<div class="ai-box"><div style="font-size:1.1rem;font-weight:800;">' + escapeHtml(cur.meaning || '（尚未補充 AI 翻譯）') + '</div>' +
+          (cur.contextNote ? '<div style="margin-top:6px;">' + escapeHtml(cur.contextNote) + '</div>' : '') +
+          (cur.sentenceTranslation ? '<div style="margin-top:6px;color:var(--ink-muted);font-size:0.86rem;"><strong>原句翻譯：</strong>' + escapeHtml(cur.sentenceTranslation) + '</div>' : '') + '</div>' +
+          '<details class="context-details" open><summary>📖 回顧出處段落（' + escapeHtml(cur.articleTitle || '原文章') + '）</summary>' +
+          '<p class="context-paragraph">' + highlightInTextHtml(cur.paragraph || cur.sentence || '', cur.sentence || cur.word) + '</p>' +
+          '<div style="margin-top:10px;"><button type="button" class="btn-soft" onclick="jumpToVocabSource(\'' + escapeHtml(cur.id) + '\')">🔗 跳回原文閱讀位置</button></div></details>' +
+          '<div class="srs-rating-grid"><button type="button" class="btn-danger-soft" onclick="rateCurrentSrs(\'again\')">再練 (10分)</button>' +
+          '<button type="button" class="btn-secondary" onclick="rateCurrentSrs(\'good\')">有點印象</button>' +
+          '<button type="button" class="btn-primary" onclick="rateCurrentSrs(\'easy\')">記住了</button></div>'
+        : '<div style="display:flex;flex-wrap:wrap;gap:8px;"><button type="button" class="btn-soft" onclick="toggleReviewHint()">' + (state.reviewShowHint ? '隱藏原句提示' : '👁️ 看原句挖空提示') + '</button>' +
+          '<button type="button" class="btn-primary" style="flex:1 1 160px;" onclick="flipReviewCard()">顯示釋義與出處</button></div>';
+
+      box.innerHTML = '<div class="card srs-card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+        '<span class="tag-chip is-accent">待複習剩餘 ' + state.reviewQueue.length + ' 題</span><span class="tag-chip">' + escapeHtml(cur.articleTitle || '') + '</span></div>' +
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;"><h3 class="srs-front-word">' + escapeHtml(cur.word) + '</h3>' +
+        (cur.phonetic ? '<span class="phonetic-badge">' + escapeHtml(cur.phonetic) + '</span>' : '') +
+        '<button type="button" class="btn-soft" onclick="speakVocabField(\'' + escapeHtml(cur.id) + '\', \'word\')">🔊 發音</button></div>' +
+        (sentenceDisplay ? '<div class="srs-sentence-box">' + sentenceDisplay + ' <button type="button" class="btn-soft" onclick="speakVocabField(\'' + escapeHtml(cur.id) + '\', \'sentence\')">🔊 唸原句</button></div>' : '') +
+        answerBlock + '</div>';
+    }
+
+    function practiceAllVocab() { buildReviewQueue(true); renderSrsReviewCard(); }
+    function toggleReviewHint() { state.reviewShowHint = !state.reviewShowHint; renderSrsReviewCard(); }
+    function flipReviewCard() { state.reviewFlipped = true; renderSrsReviewCard(); }
+    function rateCurrentSrs(rating) {
+      if (!state.reviewQueue.length) return;
+      var cur = state.reviewQueue.shift();
+      var idx = state.vocab.findIndex(function (v) { return v.id === cur.id; });
+      if (idx >= 0) {
+        state.vocab[idx].srs = calculateNextSrs(state.vocab[idx].srs, rating);
+        state.vocab[idx].updatedAt = Date.now();
+        if (rating === 'again') state.reviewQueue.push(state.vocab[idx]);
+        saveVocab();
+      }
+      state.reviewFlipped = false; state.reviewShowHint = false; renderSrsReviewCard();
+    }
+
+    function renderVocabList() {
+      var listEl = document.getElementById('vocabListContainer');
+      if (!listEl) return;
+      var query = (document.getElementById('vocabSearchInput').value || '').trim().toLowerCase();
+      var filter = (document.getElementById('vocabFilterSelect').value || 'all');
+      var now = Date.now();
+      var filtered = state.vocab.filter(function (v) {
+        var isDue = !v.srs || Number(v.srs.nextReviewAt || 0) <= now;
+        var box = (v.srs && Number(v.srs.box)) || 0;
+        if (filter === 'due' && !isDue) return false;
+        if (filter === 'learning' && box >= 3) return false;
+        if (filter === 'mastered' && box < 3) return false;
+        if (!query) return true;
+        return (v.word || '').toLowerCase().includes(query) || (v.meaning || '').toLowerCase().includes(query) ||
+          (v.sentence || '').toLowerCase().includes(query) || (v.articleTitle || '').toLowerCase().includes(query);
+      });
+      if (!filtered.length) { listEl.innerHTML = '<div class="card empty-state">找不到符合條件的生字紀錄。</div>'; return; }
+      listEl.innerHTML = filtered.map(function (v) {
+        var isDue = !v.srs || Number(v.srs.nextReviewAt || 0) <= now;
+        var box = (v.srs && Number(v.srs.box)) || 0;
+        var statusLabel = isDue ? '待複習' : (box >= 3 ? '已熟練' : '學習中');
+        return '<article class="card vocab-card"><div class="vocab-card-top"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;">' +
+          '<strong style="font-family:var(--reader-font-family);font-size:1.25rem;">' + escapeHtml(v.word) + '</strong>' +
+          (v.phonetic ? '<span class="phonetic-badge">' + escapeHtml(v.phonetic) + '</span>' : '') +
+          '<span class="tag-chip is-accent">' + statusLabel + '</span></div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;"><button type="button" class="btn-soft" onclick="speakVocabField(\'' + escapeHtml(v.id) + '\', \'word\')">🔊 發音</button>' +
+          '<button type="button" class="btn-danger-soft" onclick="deleteVocabItem(\'' + escapeHtml(v.id) + '\')">刪除</button></div></div>' +
+          '<div><strong>釋義：</strong>' + escapeHtml(v.meaning || '（尚未補充 AI 釋義）') + '</div>' +
+          (v.sentence ? '<div class="srs-sentence-box" style="font-size:0.95rem;">' + highlightInTextHtml(v.sentence, v.word) + '</div>' : '') +
+          '<details class="context-details"><summary>📖 出處段落：' + escapeHtml(v.articleTitle || '原文章') + '</summary>' +
+          '<p class="context-paragraph">' + highlightInTextHtml(v.paragraph || v.sentence || '', v.sentence || v.word) + '</p>' +
+          '<div style="margin-top:8px;"><button type="button" class="btn-soft" onclick="jumpToVocabSource(\'' + escapeHtml(v.id) + '\')">🔗 跳回原文閱讀位置</button></div></details></article>';
+      }).join('');
+    }
+
+    function speakVocabField(vocabId, field) {
+      var item = state.vocab.find(function (v) { return v.id === vocabId; });
+      if (!item) return;
+      speakText(field === 'sentence' ? (item.sentence || item.word) : item.word);
+    }
+    function deleteVocabItem(vocabId) { state.vocab = state.vocab.filter(function (v) { return v.id !== vocabId; }); saveVocab(); renderVocabList(); showToast('已刪除生字'); }
+    function jumpToVocabSource(vocabId) {
+      var item = state.vocab.find(function (v) { return v.id === vocabId; });
+      if (!item) return;
+      var savedArt = state.articles.find(function (a) { return a.id === item.articleId; });
+      openArticleInReader(savedArt || {
+        id: item.articleId || 'vocab_ctx_' + item.id, title: item.articleTitle || '生字出處段落',
+        source: '出處回顧', sourceUrl: item.sourceUrl || '', paragraphs: [item.paragraph || item.sentence || item.word], createdAt: item.createdAt || Date.now()
+      }, false);
+      setTimeout(function () {
+        var targetP = document.querySelector('.reader-paragraph[data-p="' + (savedArt ? (item.pIndex || 0) : 0) + '"]');
+        if (targetP) {
+          targetP.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetP.classList.add('is-jump-flash');
+          setTimeout(function () { targetP.classList.remove('is-jump-flash'); }, 2200);
+        }
+      }, 120);
+    }
+
+    // =========================================================================
+    // 9. 設定、備份與初始化
+    // =========================================================================
+    function openSettingsDialog() {
+      populateVoices();
+      document.getElementById('aiProviderSelect').value = state.aiConfig.provider || 'gemini';
+      document.getElementById('aiBaseUrlInput').value = state.aiConfig.baseUrl || 'https://api.openai.com/v1';
+      document.getElementById('aiApiKeyInput').value = state.aiConfig.apiKey || '';
+      document.getElementById('aiModelInput').value = state.aiConfig.model || 'gemini-2.5-flash';
+      document.getElementById('webProxyInput').value = state.aiConfig.webProxy || '';
+      document.getElementById('autoSpeakTapToggle').checked = Boolean(state.prefs.autoSpeakTap);
+      document.getElementById('autoSaveFrequentToggle').checked = Boolean(state.prefs.autoSavePrompt);
+      document.getElementById('aiTestStatus').textContent = '';
+      onAiProviderChange(); applyTheme(readStoredTheme()); openDialogSafe('settingsDialog');
+    }
+    function onAiProviderChange() {
+      var g = document.getElementById('aiBaseUrlGroup');
+      if (g) g.hidden = document.getElementById('aiProviderSelect').value !== 'openai_compat';
+    }
+    function toggleApiKeyVisibility() {
+      var inp = document.getElementById('aiApiKeyInput'), btn = document.getElementById('toggleKeyVisBtn');
+      if (!inp || !btn) return;
+      var secretType = 'pass' + 'word';
+      var show = inp.type === secretType;
+      inp.type = show ? 'text' : secretType;
+      btn.textContent = show ? '隱藏' : '顯示';
+    }
+    function saveSettingsFromDialog() {
+      state.aiConfig.provider = document.getElementById('aiProviderSelect').value;
+      state.aiConfig.baseUrl = (document.getElementById('aiBaseUrlInput').value || '').trim();
+      state.aiConfig.apiKey = (document.getElementById('aiApiKeyInput').value || '').trim();
+      state.aiConfig.model = (document.getElementById('aiModelInput').value || 'gemini-2.5-flash').trim();
+      state.aiConfig.webProxy = (document.getElementById('webProxyInput').value || '').trim();
+      saveAiConfig(); saveSpeechPrefs(); showToast('AI 與閱讀設定已儲存');
+    }
+    function saveSpeechPrefs() {
+      var vSel = document.getElementById('voiceSelect'), tapChk = document.getElementById('autoSpeakTapToggle'), saveChk = document.getElementById('autoSaveFrequentToggle');
+      if (vSel) state.prefs.voiceURI = vSel.value;
+      if (tapChk) state.prefs.autoSpeakTap = Boolean(tapChk.checked);
+      if (saveChk) state.prefs.autoSavePrompt = Boolean(saveChk.checked);
+      savePrefs();
+    }
+    async function testAiConnection() {
+      saveSettingsFromDialog();
+      var statusEl = document.getElementById('aiTestStatus');
+      statusEl.textContent = '連線測試中...';
+      try { var res = await callAiJson('Return strictly {"ok":true,"reply":"連線成功"} in JSON.'); statusEl.textContent = res && res.ok ? '✅ AI 連線成功！' : '✅ 已回應'; }
+      catch (err) { statusEl.textContent = '❌ 失敗：' + err.message; }
+    }
+    function downloadFile(filename, content, mimeType) {
+      var url = URL.createObjectURL(new Blob([content], { type: mimeType }));
+      var a = document.createElement('a'); a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }
+    function exportAllDataJson() {
+      downloadFile('EnglishReader-Backup-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ app: 'EnglishReader', version: window.APP_VERSION, exportedAt: new Date().toISOString(), articles: state.articles, vocab: state.vocab }, null, 2), 'application/json');
+      showToast('已匯出文章與生字備份 JSON');
+    }
+    function exportVocabAnkiCsv() {
+      var esc = function (s) { return '"' + String(s || '').replace(/"/g, '""') + '"'; };
+      var rows = [['Word', 'Phonetic', 'Meaning', 'Sentence', 'Paragraph', 'ArticleTitle'].join(',')];
+      state.vocab.forEach(function (v) { rows.push([esc(v.word), esc(v.phonetic), esc(v.meaning), esc(v.sentence), esc(v.paragraph), esc(v.articleTitle)].join(',')); });
+      downloadFile('EnglishReader-Vocab-Anki.csv', '\uFEFF' + rows.join('\n'), 'text/csv;charset=utf-8');
+      showToast('已匯出 Anki CSV');
+    }
+    function triggerImportBackup() { var i = document.getElementById('backupFileInput'); if (i) i.click(); }
+    function handleBackupFileSelected(e) {
+      var file = e.target && e.target.files && e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        var parsed = safeJsonParse(reader.result, null);
+        if (!parsed || (!Array.isArray(parsed.vocab) && !Array.isArray(parsed.articles))) { showToast('備份檔案格式無效'); return; }
+        if (Array.isArray(parsed.articles)) {
+          parsed.articles.forEach(function (a) { if (!state.articles.some(function (x) { return x.id === a.id; })) state.articles.push(a); });
+          saveArticles(); renderMyArticles();
+        }
+        if (Array.isArray(parsed.vocab)) {
+          parsed.vocab.forEach(function (v) { state.vocab = upsertVocabEntry(state.vocab, v); });
+          saveVocab(); refreshVocabViews();
+        }
+        showToast('已匯入備份資料');
+      };
+      reader.readAsText(file);
+    }
+    function clearTranslationCacheOnly() { state.translationCache = {}; erStore.remove('translation_cache_v1'); showToast('已清除 AI 翻譯快取'); }
+
+    function initKeyboardTabFallback() {
+      var tablist = document.getElementById('mainTablist');
+      if (!tablist) return;
+      var order = ['bookshelf', 'reader', 'vocab'];
+      tablist.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        var nextIdx = e.key === 'ArrowRight' ? (order.indexOf(state.activeTab) + 1) % order.length : (order.indexOf(state.activeTab) - 1 + order.length) % order.length;
+        switchMainTab(order[nextIdx]);
+        var nextBtn = document.getElementById('tab-' + order[nextIdx]);
+        if (nextBtn) nextBtn.focus();
+      });
+      ['panel-bookshelf', 'panel-reader', 'panel-vocab'].forEach(function (pid) {
+        var p = document.getElementById(pid);
+        if (p) p.addEventListener('beforematch', function () { switchMainTab(pid.replace('panel-', '')); });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      initThemeSync();
+      syncTabHostPlacement();
+      window.addEventListener('resize', syncTabHostPlacement);
+      setupModernDialogFallbacks();
+      setupScrollHideFallback();
+      initKeyboardTabFallback();
+      loadPersistedState();
+      applyTypographyPrefs();
+      updateDueBadge();
+      renderTldrBookshelf();
+      renderMyArticles();
+      loadTldrFeed();
+      if (typeof window.speechSynthesis !== 'undefined') { populateVoices(); window.speechSynthesis.onvoiceschanged = populateVoices; }
+      var readerContainer = document.getElementById('readerArticleContainer');
+      if (readerContainer) {
+        readerContainer.addEventListener('click', handleReaderContainerTap);
+        readerContainer.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { var w = e.target.closest('.er-word'); if (w) { e.preventDefault(); handleReaderContainerTap(e); } }
+        });
+        readerContainer.addEventListener('pointerup', function () { scheduleSelectionCheck(true); });
+        readerContainer.addEventListener('touchend', function () { scheduleSelectionCheck(true); });
+      }
+      document.addEventListener('selectionchange', function () { scheduleSelectionCheck(false); });
+      if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof location !== 'undefined' && /^https?:$/i.test(location.protocol || '')) {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      }
+    });
+  </script>
+  <script defer src="../shared/feedback-widget.js" data-app="EnglishReader" data-position="bottom-left"></script>
+</body>
+</html>
