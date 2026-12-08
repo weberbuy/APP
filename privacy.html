@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('weber_theme');
+        var valid = (saved === 'dark' || saved === 'light') ? saved : null;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = valid || 'light dark';
+        var prefersDark = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = valid ? valid === 'dark' : prefersDark;
+        document.documentElement.classList.toggle('dark', isDark);
+      } catch (e) {}
+    })();
+  </script>
+  <title>隱私權政策 · Weber Workspace</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    :root {
+      color-scheme: light dark;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      overflow-x: clip;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+    }
+    .dark .glass-card {
+      background: rgba(30, 41, 59, 0.88);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 min-h-screen text-slate-800 dark:text-slate-100 transition-colors duration-300">
+  <div class="max-w-4xl mx-auto px-4 py-8 sm:py-12">
+
+    <header class="glass-card p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-200/80 dark:border-slate-800 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white text-xl shadow-lg shadow-indigo-500/30" aria-hidden="true">
+          <i class="fa-solid fa-user-shield"></i>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Weber Workspace 隱私權政策
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+            適用網域：<span class="font-mono">https://app.100525.xyz</span> · 最後更新日期：<time datetime="2026-12-08">2026-12-08</time>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2.5 self-end sm:self-center">
+        <a href="./index.html" class="min-w-11 min-h-11 px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors inline-flex items-center justify-center gap-2 shadow-sm">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span>返回應用中心</span>
+        </a>
+        <button id="themeToggleBtn" type="button" onclick="toggleDarkMode()" class="min-w-11 min-h-11 px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-sm transition-all inline-flex items-center justify-center gap-2" title="切換深淺模式" aria-label="切換深淺模式">
+          <i id="themeIcon" class="fa-solid fa-moon" aria-hidden="true"></i>
+          <span id="themeLabel" class="text-xs font-semibold">深色模式</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="space-y-6">
+      <section class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+          <i class="fa-solid fa-circle-info text-indigo-500" aria-hidden="true"></i>
+          <span>1. 服務簡介與資料最小化原則</span>
+        </h2>
+        <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          Weber Workspace（包含 LifeSchedule、WordChecking、MathChecking 與 Weber Vault，服務網址 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">https://app.100525.xyz</code>）採用「本機優先（Local-First）」設計。您無須登入即可於瀏覽器離線使用所有核心功能；僅當您主動選擇開啟跨裝置雲端同步時，本服務才會透過您授權的方式處理登入與備份資料。
+        </p>
+      </section>
+
+      <section class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+          <i class="fa-brands fa-google text-indigo-500" aria-hidden="true"></i>
+          <span>2. Google 帳號與 Google Drive 最小權限（drive.file）</span>
+        </h2>
+        <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          當您選擇「使用 Google 繼續」登入時，我們僅請求以下最小必要授權範圍：
+        </p>
+        <ul class="list-disc pl-5 space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <li><strong>基本個人資料（<code class="font-mono text-xs">openid</code>、<code class="font-mono text-xs">email</code>、<code class="font-mono text-xs">profile</code>）</strong>：僅用於在介面顯示您的名稱、頭像與區分同步帳號識別，不會用於廣告追蹤或建立第三方檔案。</li>
+          <li><strong>Google 雲端硬碟受限權限（<code class="font-mono text-xs">https://www.googleapis.com/auth/drive.file</code>）</strong>：僅允許本應用程式存取及管理「由本應用程式親自建立」之備份檔案與專屬資料夾。我們<strong>無法讀取、修改或刪除</strong>您 Google 雲端硬碟中的其他既有文件或照片。</li>
+        </ul>
+      </section>
+
+      <section class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+          <i class="fa-solid fa-lock text-indigo-500" aria-hidden="true"></i>
+          <span>3. 無狀態 Cookie 驗證與前端零知識加密（E2EE）</span>
+        </h2>
+        <ul class="list-disc pl-5 space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <li><strong>無伺服器資料庫留存</strong>：同網域驗證服務（<code class="font-mono text-xs">/api/auth/*</code>）為無狀態架構，不會在第三方資料庫保存您的 Google Refresh Token 或個人資料；授權憑證皆以 AES-256-GCM 加密後封存於您自己瀏覽器的 <code class="font-mono text-xs">HttpOnly; Secure; SameSite=Lax</code> Cookie 中。</li>
+          <li><strong>零知識端對端加密</strong>：高敏感度應用（如 Weber Vault 與 LifeSchedule 雲端加密備份）會先在您的瀏覽器端使用 PBKDF2 與 AES-256-GCM 完成加密後才上傳。您的「主通行碼」與解密金鑰永遠不會傳送至任何伺服器或驗證閘道。</li>
+          <li><strong>私人伺服器雙入口</strong>：若您選擇使用家庭／私人伺服器帳號登入，您的帳號與雜湊驗證資訊僅存於您自行維護的私人伺服器主機中。</li>
+        </ul>
+      </section>
+
+      <section class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+          <i class="fa-solid fa-scale-balanced text-indigo-500" aria-hidden="true"></i>
+          <span>4. Google API 資料使用規範承諾（Limited Use）</span>
+        </h2>
+        <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          Weber Workspace 對從 Google API 取得之資訊的使用與傳輸，完全遵守《Google API Services User Data Policy》（包含 Limited Use 限制使用條款）。我們不會將您的 Google 使用者資料出售、出租、分享給任何資料仲介或廣告平台，亦不會提供予無關的第三方服務進行模型訓練。
+        </p>
+      </section>
+
+      <section class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+          <i class="fa-solid fa-trash-can text-indigo-500" aria-hidden="true"></i>
+          <span>5. 撤銷授權、資料刪除與聯絡方式</span>
+        </h2>
+        <ul class="list-disc pl-5 space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <li><strong>立即登出與清除工作階段</strong>：您可隨時點擊全站頁首帳號按鈕選擇「登出」，系統將立即清除您瀏覽器內的加密驗證 Cookie。</li>
+          <li><strong>撤銷 Google 存取權</strong>：您可隨時前往 <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 font-bold underline underline-offset-2">Google 帳戶第三方存取權管理頁面</a> 移除對 Weber Workspace 的授權，並可直接在您的 Google 雲端硬碟刪除本應用建立的備份資料夾。</li>
+          <li><strong>問題回報與聯絡</strong>：若對本隱私權政策有任何疑問，請點擊網站左下角的「問題回饋」按鈕直接與開發者聯繫。</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="mt-12 text-center text-xs text-slate-400 dark:text-slate-600">
+      <p>Weber Workspace · <a href="./index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 underline-offset-2 hover:underline">返回應用中心</a></p>
+    </footer>
+  </div>
+
+  <script>
+    window.APP_VERSION = "v1.4.0 (2026-12-08)";
+
+    function readStoredTheme() {
+      try {
+        const saved = localStorage.getItem('weber_theme');
+        return (saved === 'dark' || saved === 'light') ? saved : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function writeStoredTheme(value) {
+      try {
+        if (value === 'dark' || value === 'light') {
+          localStorage.setItem('weber_theme', value);
+        } else {
+          localStorage.removeItem('weber_theme');
+        }
+      } catch (e) {}
+    }
+
+    function getSystemScheme() {
+      return (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        ? 'dark'
+        : 'light';
+    }
+
+    function applyTheme(storedScheme) {
+      const valid = (storedScheme === 'dark' || storedScheme === 'light') ? storedScheme : null;
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.content = valid || 'light dark';
+
+      const isDark = (valid || getSystemScheme()) === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+
+      const icon = document.getElementById('themeIcon');
+      const label = document.getElementById('themeLabel');
+      const btn = document.getElementById('themeToggleBtn');
+      if (icon) icon.className = isDark ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon';
+      if (label) label.textContent = isDark ? '淺色模式' : '深色模式';
+      if (btn) {
+        const actionText = isDark ? '切換為淺色模式' : '切換為深色模式';
+        btn.title = actionText;
+        btn.setAttribute('aria-label', actionText);
+      }
+    }
+
+    function toggleDarkMode() {
+      const currentlyDark = document.documentElement.classList.contains('dark');
+      const target = currentlyDark ? 'light' : 'dark';
+      const nextStored = (target === getSystemScheme()) ? null : target;
+      writeStoredTheme(nextStored);
+      applyTheme(nextStored);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyTheme(readStoredTheme());
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'weber_theme') applyTheme(readStoredTheme());
+      });
+    });
+  </script>
+  <script defer src="./shared/feedback-widget.js" data-app="Privacy" data-position="bottom-left"></script>
+</body>
+</html>

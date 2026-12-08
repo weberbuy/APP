@@ -104,7 +104,7 @@
               Weber Workspace
             </h1>
             <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
-              v1.3.0 (2026-12-08)
+              v1.4.0 (2026-12-08)
             </span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap items-center gap-2">
@@ -115,8 +115,9 @@
         </div>
       </div>
 
-      <!-- 主題切換 -->
-      <div class="flex items-center gap-3 self-end sm:self-center">
+      <!-- 統一登入狀態與主題切換 -->
+      <div class="flex items-center flex-wrap gap-2.5 self-end sm:self-center">
+        <div id="weberAuthMount" class="flex items-center"></div>
         <button id="themeToggleBtn" type="button" onclick="toggleDarkMode()" class="min-w-11 min-h-11 px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-sm transition-all flex items-center justify-center gap-2" title="切換深淺模式" aria-label="切換深淺模式">
           <i id="themeIcon" class="fa-solid fa-moon" aria-hidden="true"></i>
           <span id="themeLabel" class="text-xs font-semibold">深色模式</span>
@@ -152,13 +153,17 @@
 
     <!-- 頁尾資訊 -->
     <footer class="mt-12 text-center text-xs text-slate-400 dark:text-slate-600">
-      <p>Weber Workspace · <span class="font-mono">v1.3.0</span></p>
+      <p>
+        Weber Workspace · <span class="font-mono">v1.4.0</span>
+        <span aria-hidden="true"> · </span>
+        <a href="./privacy.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 underline-offset-2 hover:underline transition-colors">隱私權政策</a>
+      </p>
     </footer>
   </div>
 
   <!-- JavaScript 邏輯 -->
   <script>
-    window.APP_VERSION = "v1.3.0 (2026-12-08)";
+    window.APP_VERSION = "v1.4.0 (2026-12-08)";
 
     // 站台公開應用清單（由版主維護發布，所有讀者同步檢視）
     const DEFAULT_APPS = [
@@ -458,6 +463,8 @@
       renderApps();
     });
   </script>
+  <!-- 跨 App 統一登入條與身份模組 -->
+  <script defer src="./shared/auth.js" data-mount="#weberAuthMount" data-privacy-url="./privacy.html"></script>
   <!-- 跨 App 通用匿名回饋元件 -->
   <script defer src="./shared/feedback-widget.js" data-app="Homepage" data-position="bottom-left"></script>
 </body>
