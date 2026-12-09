@@ -387,7 +387,7 @@
         <a href="../index.html" class="icon-btn" title="返回 Weber Workspace" aria-label="返回 Weber Workspace"><span aria-hidden="true">←</span></a>
         <div class="brand-title-wrap">
           <h1 class="brand-title">EnglishReader</h1>
-          <span class="version-pill" id="appVersionBadge">v1.0.0</span>
+          <span class="version-pill" id="appVersionBadge">v1.1.0</span>
         </div>
       </div>
 
@@ -620,20 +620,34 @@
           尚未有金鑰？可至 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;">Google AI Studio</a> 免費申請 Gemini API Key；未填寫時仍可免費查英英字典與發音。
         </div>
       </div>
+      <div class="field-group" id="geminiModelBlock">
+        <label class="field-label" for="geminiModelSelect">Gemini 可用模型（點擊下方檢測將自動匹配最佳版）</label>
+        <select id="geminiModelSelect" class="select-input" onchange="onGeminiModelSelectChange()">
+          <option value="gemini-2.5-flash">gemini-2.5-flash (預設)</option>
+        </select>
+        <details id="geminiDetectedModelsDetails" class="context-details" hidden>
+          <summary>📋 查看與複製已偵測可用模型清單</summary>
+          <textarea id="geminiDetectedModelsText" class="text-area" style="min-height:90px;margin-top:8px;font-family:monospace;font-size:0.8rem;" readonly></textarea>
+          <div style="margin-top:8px;">
+            <button type="button" class="btn-soft" onclick="copyGeminiDetectedModels()">📋 複製模型清單</button>
+          </div>
+        </details>
+      </div>
       <div class="field-group">
-        <label class="field-label" for="aiModelInput">模型名稱</label>
+        <label class="field-label" for="aiModelInput">自訂模型名稱（可手動覆寫或供 OpenAI 相容端點使用）</label>
         <input type="text" id="aiModelInput" class="text-input" list="recommendedModels" placeholder="gemini-2.5-flash" />
         <datalist id="recommendedModels">
+          <option value="gemini-3.5-flash"></option>
           <option value="gemini-2.5-flash"></option>
+          <option value="gemini-2.5-pro"></option>
           <option value="gemini-2.5-flash-lite"></option>
-          <option value="gemini-2.0-flash"></option>
           <option value="gpt-4o-mini"></option>
         </datalist>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
         <button type="button" class="btn-primary" onclick="saveSettingsFromDialog()">儲存設定</button>
-        <button type="button" class="btn-secondary" id="testAiBtn" onclick="testAiConnection()">測試 AI 連線</button>
-        <span class="field-hint" id="aiTestStatus"></span>
+        <button type="button" class="btn-secondary" id="testAiBtn" onclick="testAiConnection()">⚡ 檢測金鑰與可用模型</button>
+        <span class="field-hint" id="aiTestStatus" style="flex:1 1 200px;"></span>
       </div>
 
       <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
@@ -676,7 +690,7 @@
   <div id="toastBanner" class="toast-banner" hidden role="status" aria-live="polite"></div>
 
   <script>
-    window.APP_VERSION = 'v1.0.0 (2026-12-08)';
+    window.APP_VERSION = 'v1.1.0 (2026-12-08)';
 
     // =========================================================================
     // 1. 跨 App 隔離命名空間儲存 (er_*) 與核心純函式
@@ -874,7 +888,7 @@
     var state = {
       activeTab: 'bookshelf', tldrFeed: STARTER_TLDR_FEED, activeEditionId: 'tech', activeIssueDate: '', showSponsors: false,
       articles: [], vocab: [],
-      aiConfig: { provider: 'gemini', apiKey: '', model: 'gemini-2.5-flash', baseUrl: 'https://api.openai.com/v1', webProxy: '' },
+      aiConfig: { provider: 'gemini', apiKey: '', model: 'gemini-2.5-flash', apiVersion: 'v1beta', cachedModels: [], baseUrl: 'https://api.openai.com/v1', webProxy: '' },
       prefs: { mode: 'word', autoSpeakTap: true, autoSpeakSelection: false, autoSavePrompt: true, rateIdx: 2, fontIdx: 1, voiceURI: '' },
       translationCache: {}, lookupCounts: {}, currentArticle: null, segmentedParagraphs: [], sentenceTranslations: {},
       phraseAnchor: null, activeLookup: null, dictAudioUrl: '', dictCache: {}, vocabSubMode: 'review',
@@ -1352,9 +1366,22 @@
     }
 
     function renderSentenceTranslationHtml(pIndex, sIndex, transData) {
-      if (transData.loading) return '<div class="sent-translation-box">⏳ AI 正在翻譯與分析句構...</div>';
-      if (transData.error) return '<div class="sent-translation-box">⚠️ ' + escapeHtml(transData.error) + '</div>';
-      return '<div class="sent-translation-box"><div><strong>中文翻譯：</strong>' + escapeHtml(transData.translation || '') + '</div>' +
+      var boxAttr = 'data-trans-box="' + pIndex + ':' + sIndex + '"';
+      if (transData.loading) {
+        return '<div class="sent-translation-box" ' + boxAttr + '>' + escapeHtml(transData.statusText || '⏳ AI 正在翻譯與分析句構...') + '</div>';
+      }
+      if (transData.error) {
+        return '<div class="sent-translation-box" ' + boxAttr + '>' +
+          '<div style="color:var(--danger);font-weight:700;">⚠️ ' + escapeHtml(transData.error) + '</div>' +
+          '<div class="sent-trans-actions">' +
+            '<button type="button" class="btn-soft" onclick="toggleSentenceTranslation(' + pIndex + ',' + sIndex + ',true)">🔄 立即重試</button>' +
+            '<button type="button" class="btn-soft" onclick="openSettingsDialog()">⚙️ 檢測模型 / 設定</button>' +
+            '<button type="button" class="btn-soft" onclick="closeSentenceTranslation(' + pIndex + ',' + sIndex + ')">收合</button>' +
+          '</div></div>';
+      }
+      return '<div class="sent-translation-box" ' + boxAttr + '>' +
+        (transData._fallbackNotice ? '<div class="field-hint" style="color:var(--accent);font-weight:700;margin-bottom:4px;">' + escapeHtml(transData._fallbackNotice) + '</div>' : '') +
+        '<div><strong>中文翻譯：</strong>' + escapeHtml(transData.translation || '') + '</div>' +
         (transData.note ? '<div style="margin-top:4px;color:var(--ink-muted);font-size:0.84rem;"><strong>句構重點：</strong>' + escapeHtml(transData.note) + '</div>' : '') +
         '<div class="sent-trans-actions"><button type="button" class="btn-soft" onclick="speakSentenceByIndex(' + pIndex + ',' + sIndex + ')">🔊 朗讀整句</button>' +
         '<button type="button" class="btn-soft" onclick="closeSentenceTranslation(' + pIndex + ',' + sIndex + ')">收合</button></div></div>';
@@ -1558,11 +1585,217 @@
       return prefix + ':' + target.toLowerCase() + ':' + hash;
     }
 
-    function parseAiJsonText(raw) {
-      return JSON.parse(String(raw || '').trim().replace(/^```json\s*/i, '').replace(/```$/i, '').trim());
+    function sleepMs(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+
+    function isTextChatGeminiModel(modelName) {
+      if (!modelName) return false;
+      var m = String(modelName).toLowerCase();
+      if (!m.includes('gemini')) return false;
+      var excluded = ['embedding', 'aqa', 'imagen', 'veo', 'tts', 'audio', 'image', 'robotics', 'computer-use', 'deep-research', 'transcribe', 'live', 'vision'];
+      return !excluded.some(function (k) { return m.includes(k); });
     }
 
-    async function callAiJson(promptText) {
+    function isTransientGeminiError(status, errMsg) {
+      if ([429, 500, 502, 503, 504].includes(Number(status))) return true;
+      var msg = String(errMsg || '').toLowerCase();
+      return msg.includes('high demand') || msg.includes('overloaded') || msg.includes('unavailable') ||
+        msg.includes('try again later') || msg.includes('resource exhausted') || msg.includes('rate limit') || msg.includes('quota exceeded');
+    }
+
+    function scoreGeminiFallbackModel(modelName) {
+      var m = String(modelName || '').toLowerCase();
+      var isLite = m.includes('lite');
+      var isLatestAlias = m.endsWith('-latest');
+      var isPreview = /preview|exp/i.test(m);
+      var verMatch = m.match(/gemini-(\d+(?:\.\d+)?)/);
+      var verNum = verMatch ? parseFloat(verMatch[1]) : 2.5;
+      var score = verNum * 20;
+      if (m.includes('flash') && !isLite) score += 16;
+      else if (m.includes('pro')) score += 13;
+      else if (isLite) score -= 28;
+      if (!isPreview && !isLatestAlias) score += 8;
+      if (isPreview) score -= 6;
+      if (isLatestAlias) score -= (isLite ? 18 : 8);
+      if (verNum <= 2.0) score -= 60;
+      return score;
+    }
+
+    function pickBestGeminiModel(models) {
+      if (!Array.isArray(models) || !models.length) return null;
+      var chatModels = models.filter(isTextChatGeminiModel);
+      var pool = chatModels.length ? chatModels : models;
+      var ranked = pool.slice().sort(function (a, b) { return scoreGeminiFallbackModel(b) - scoreGeminiFallbackModel(a); });
+      return ranked[0] || pool[0];
+    }
+
+    function buildOrderedFallbackModels(primaryModel, cachedModels) {
+      var validCached = Array.isArray(cachedModels) ? cachedModels.filter(isTextChatGeminiModel) : [];
+      var poolSet = new Set(validCached);
+      if (poolSet.size === 0) {
+        ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-flash-latest'].forEach(function (m) { poolSet.add(m); });
+      }
+      if (primaryModel) poolSet.delete(primaryModel);
+      var rankedBackups = Array.from(poolSet).sort(function (a, b) { return scoreGeminiFallbackModel(b) - scoreGeminiFallbackModel(a); });
+      return primaryModel ? [primaryModel].concat(rankedBackups) : rankedBackups;
+    }
+
+    async function detectAvailableGeminiModel(apiKey) {
+      if (!apiKey) return null;
+      var key = String(apiKey).trim();
+      var versions = ['v1beta', 'v1'];
+      for (var v = 0; v < versions.length; v++) {
+        var ver = versions[v];
+        try {
+          var res = await fetch('https://generativelanguage.googleapis.com/' + ver + '/models', {
+            headers: { 'x-goog-api-key': key }
+          });
+          if (res.ok) {
+            var data = await res.json();
+            if (data && Array.isArray(data.models)) {
+              var allGen = data.models
+                .filter(function (m) { return m.supportedGenerationMethods && m.supportedGenerationMethods.includes('generateContent'); })
+                .map(function (m) { return String(m.name || '').replace(/^models\//, ''); });
+              var chatOnly = allGen.filter(isTextChatGeminiModel);
+              var usable = chatOnly.length ? chatOnly : allGen;
+              if (usable.length) {
+                return { model: pickBestGeminiModel(usable), version: ver, allUsable: usable };
+              }
+            }
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    function parseAiJsonText(raw) {
+      var cleaned = String(raw || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
+      try { return JSON.parse(cleaned); } catch (e) {}
+      var start = cleaned.indexOf('{');
+      if (start !== -1) {
+        var depth = 0, inStr = false, esc = false;
+        for (var i = start; i < cleaned.length; i++) {
+          var ch = cleaned[i];
+          if (esc) { esc = false; continue; }
+          if (ch === '\\' && inStr) { esc = true; continue; }
+          if (ch === '"') { inStr = !inStr; continue; }
+          if (!inStr) {
+            if (ch === '{') depth++;
+            else if (ch === '}' && --depth === 0) {
+              return JSON.parse(cleaned.slice(start, i + 1));
+            }
+          }
+        }
+      }
+      throw new Error('AI 回傳格式無法解析為 JSON');
+    }
+
+    async function requestGeminiGenerateContent(promptText, requestJsonMime, onStatusUpdate) {
+      var apiKey = (state.aiConfig.apiKey || '').trim();
+      if (!apiKey) throw new Error('NO_API_KEY');
+
+      var cachedModels = Array.isArray(state.aiConfig.cachedModels) ? state.aiConfig.cachedModels.slice() : [];
+      if (!cachedModels.length) {
+        if (typeof onStatusUpdate === 'function') onStatusUpdate('🔍 首次連線自動探測可用 Gemini 模型...');
+        var detected = await detectAvailableGeminiModel(apiKey);
+        if (detected) {
+          if (!state.aiConfig.model) state.aiConfig.model = detected.model;
+          state.aiConfig.apiVersion = detected.version;
+          cachedModels = detected.allUsable;
+          state.aiConfig.cachedModels = detected.allUsable;
+          saveAiConfig();
+        }
+      }
+
+      var primaryModel = (state.aiConfig.model || cachedModels[0] || 'gemini-2.5-flash').trim();
+      var allCandidates = buildOrderedFallbackModels(primaryModel, cachedModels);
+      var uniqueVersions = Array.from(new Set([state.aiConfig.apiVersion, 'v1beta', 'v1'].filter(Boolean)));
+      var contentsPayload = [{ role: 'user', parts: [{ text: promptText }] }];
+      var lastErrorMsg = '', hadTransientSpike = false, transientTriedCount = 0, MAX_TRANSIENT_MODELS = 6;
+
+      for (var mIdx = 0; mIdx < allCandidates.length; mIdx++) {
+        if (transientTriedCount >= MAX_TRANSIENT_MODELS) break;
+        var model = allCandidates[mIdx], isPrimary = (mIdx === 0);
+        if (!isPrimary && typeof onStatusUpdate === 'function') {
+          onStatusUpdate('⚡ 自動切換備援模型 (' + model + ') 查詢中...');
+        }
+        for (var vIdx = 0; vIdx < uniqueVersions.length; vIdx++) {
+          var ver = uniqueVersions[vIdx];
+          var maxAttempts = isPrimary ? 2 : 1, shouldSwitchModel = false;
+          for (var attempt = 1; attempt <= maxAttempts; attempt++) {
+            try {
+              var u = 'https://generativelanguage.googleapis.com/' + ver + '/models/' + encodeURIComponent(model) + ':generateContent';
+              var genConfig = { temperature: 0.2 };
+              if (requestJsonMime && ver === 'v1beta') genConfig.responseMimeType = 'application/json';
+              var response = await fetch(u, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+                body: JSON.stringify({ contents: contentsPayload, generationConfig: genConfig })
+              });
+              if (response.ok) {
+                var data = await response.json();
+                var aiText = data && data.candidates && data.candidates[0] && data.candidates[0].content &&
+                  data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text || '';
+                if (isPrimary || !state.aiConfig.model) {
+                  state.aiConfig.model = model;
+                  state.aiConfig.apiVersion = ver;
+                  saveAiConfig();
+                }
+                return { ok: true, text: aiText, usedModel: model, usedFallback: !isPrimary, primaryModel: primaryModel };
+              }
+              var errBody = await response.json().catch(function () { return {}; });
+              lastErrorMsg = (errBody.error && errBody.error.message) || ('HTTP ' + response.status);
+              var lowerErr = lastErrorMsg.toLowerCase();
+
+              if (response.status === 404 || response.status === 410 || lowerErr.includes('not found') ||
+                  lowerErr.includes('no longer available') || lowerErr.includes('deprecated')) {
+                if (lowerErr.includes('no longer available')) shouldSwitchModel = true;
+                break;
+              }
+              if (response.status === 400) {
+                var fbRes = await fetch(u, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+                  body: JSON.stringify({ contents: contentsPayload })
+                });
+                if (fbRes.ok) {
+                  var fbData = await fbRes.json();
+                  var fbText = fbData && fbData.candidates && fbData.candidates[0] && fbData.candidates[0].content &&
+                    fbData.candidates[0].content.parts && fbData.candidates[0].content.parts[0] && fbData.candidates[0].content.parts[0].text || '';
+                  return { ok: true, text: fbText, usedModel: model, usedFallback: !isPrimary, primaryModel: primaryModel };
+                }
+              }
+              if (isTransientGeminiError(response.status, lastErrorMsg)) {
+                hadTransientSpike = true;
+                if (attempt < maxAttempts) {
+                  if (typeof onStatusUpdate === 'function') onStatusUpdate('⏳ ' + model + ' 尖峰壅塞，1 秒後自動重試...');
+                  await sleepMs(1200);
+                  continue;
+                }
+                transientTriedCount++;
+                shouldSwitchModel = true;
+                break;
+              }
+              var authHint = (response.status === 401 || response.status === 403) ? '（請確認金鑰來自 Google AI Studio 或已啟用 Generative Language API）' : '';
+              return { ok: false, error: lastErrorMsg + authHint };
+            } catch (err) {
+              lastErrorMsg = '網路連線異常';
+              shouldSwitchModel = true;
+              break;
+            }
+          }
+          if (shouldSwitchModel) break;
+        }
+      }
+      if (hadTransientSpike) {
+        return {
+          ok: false,
+          error: 'Google 伺服器多組模型目前尖峰壅塞（已重試並切換 ' + transientTriedCount + ' 組可用模型仍滿載：' + lastErrorMsg + '）。請點「立即重試」或至設定重新檢測可用模型。'
+        };
+      }
+      return { ok: false, error: '無法存取所選 Gemini 模型（' + (lastErrorMsg || '404 Not Found') + '），建議至設定點擊「⚡ 檢測金鑰與可用模型」。' };
+    }
+
+    async function callAiJson(promptText, onStatusUpdate) {
       var cfg = state.aiConfig, apiKey = (cfg.apiKey || '').trim();
       if (!apiKey) throw new Error('NO_API_KEY');
       if (cfg.provider === 'openai_compat') {
@@ -1577,18 +1810,17 @@
         });
         if (!res.ok) throw new Error('API 錯誤 (' + res.status + ')');
         var data = await res.json();
-        return parseAiJsonText(data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content);
+        return {
+          data: parseAiJsonText(data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content),
+          usedModel: cfg.model || 'gpt-4o-mini', usedFallback: false, primaryModel: cfg.model || 'gpt-4o-mini'
+        };
       }
-
-      var model = (cfg.model || 'gemini-2.5-flash').trim();
-      var gRes = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: promptText }] }], generationConfig: { temperature: 0.2, responseMimeType: 'application/json' } })
-      });
-      if (!gRes.ok) throw new Error('Gemini 錯誤 (' + gRes.status + '): ' + (await gRes.text()).slice(0, 120));
-      var gData = await gRes.json();
-      return parseAiJsonText(gData && gData.candidates && gData.candidates[0] && gData.candidates[0].content && gData.candidates[0].content.parts && gData.candidates[0].content.parts[0] && gData.candidates[0].content.parts[0].text);
+      var gRes = await requestGeminiGenerateContent(promptText, true, onStatusUpdate);
+      if (!gRes.ok) throw new Error(gRes.error || 'Gemini 呼叫失敗');
+      return {
+        data: parseAiJsonText(gRes.text),
+        usedModel: gRes.usedModel, usedFallback: gRes.usedFallback, primaryModel: gRes.primaryModel
+      };
     }
 
     async function fetchFreeDictionary(word) {
@@ -1610,38 +1842,59 @@
       } catch (e) { return null; }
     }
 
-    async function lookupWithAI(targetText, sentenceText, paragraphText) {
+    async function lookupWithAI(targetText, sentenceText, paragraphText, onStatusUpdate) {
       var key = buildCacheKey('lookup', targetText, sentenceText);
-      if (state.translationCache[key]) return state.translationCache[key];
+      if (state.translationCache[key]) return Object.assign({}, state.translationCache[key]);
       var prompt = 'Analyze the English word or phrase "' + targetText + '" for a Traditional Chinese (Taiwan) learner.\n' +
         'Sentence: "' + sentenceText + '"\nParagraph context: "' + String(paragraphText || '').slice(0, 600) + '"\n' +
         'Return ONLY JSON with keys: {"lemma":"","phonetic":"/.../","pos":"","meaning":"concise zh-TW meaning","contextNote":"1-2 sentences in zh-TW explaining usage in this sentence","collocations":["..."],"sentenceTranslation":"natural zh-TW sentence translation"}';
-      var result = await callAiJson(prompt);
-      state.translationCache[key] = result; saveTranslationCache();
-      return result;
+      var res = await callAiJson(prompt, onStatusUpdate);
+      state.translationCache[key] = res.data; saveTranslationCache();
+      var out = Object.assign({}, res.data);
+      if (res.usedFallback && res.usedModel) {
+        out._fallbackNotice = '⚡ 主模型 (' + res.primaryModel + ') 尖峰壅塞，已自動切換 ' + res.usedModel + ' 完成查詢';
+      }
+      return out;
     }
 
-    async function translateSentenceWithAI(sentenceText, paragraphText) {
+    async function translateSentenceWithAI(sentenceText, paragraphText, onStatusUpdate) {
       var key = buildCacheKey('sent', sentenceText, paragraphText);
-      if (state.translationCache[key]) return state.translationCache[key];
+      if (state.translationCache[key]) return Object.assign({}, state.translationCache[key]);
       var prompt = 'Translate this English sentence into natural Traditional Chinese (Taiwan) and explain key grammar/idioms briefly.\n' +
         'Sentence: "' + sentenceText + '"\nParagraph context: "' + String(paragraphText || '').slice(0, 600) + '"\n' +
         'Return ONLY JSON: {"translation":"zh-TW translation","note":"brief zh-TW grammar/phrase note"}';
-      var result = await callAiJson(prompt);
-      state.translationCache[key] = result; saveTranslationCache();
-      return result;
+      var res = await callAiJson(prompt, onStatusUpdate);
+      state.translationCache[key] = res.data; saveTranslationCache();
+      var out = Object.assign({}, res.data);
+      if (res.usedFallback && res.usedModel) {
+        out._fallbackNotice = '⚡ 主模型 (' + res.primaryModel + ') 尖峰壅塞，已自動切換 ' + res.usedModel + ' 完成翻譯';
+      }
+      return out;
     }
 
-    async function toggleSentenceTranslation(pIndex, sIndex) {
+    async function toggleSentenceTranslation(pIndex, sIndex, forceRetry) {
       var key = pIndex + ':' + sIndex;
-      if (state.sentenceTranslations[key] && !state.sentenceTranslations[key].loading) { delete state.sentenceTranslations[key]; renderReaderArticle(); return; }
+      if (!forceRetry && state.sentenceTranslations[key] && !state.sentenceTranslations[key].loading) {
+        delete state.sentenceTranslations[key]; renderReaderArticle(); return;
+      }
       var pObj = getParagraphObj(pIndex), sObj = getSentenceObj(pIndex, sIndex);
       if (!pObj || !sObj) return;
       if (state.prefs.autoSpeakTap) speakText(sObj.text);
-      state.sentenceTranslations[key] = { loading: true }; renderReaderArticle();
-      try { state.sentenceTranslations[key] = await translateSentenceWithAI(sObj.text, pObj.text); }
-      catch (err) {
-        state.sentenceTranslations[key] = { error: err.message === 'NO_API_KEY' ? '請先點右上角「設定」填入免費 Gemini API Key，即可解鎖 AI 整句翻譯與文法剖析。' : ('翻譯失敗：' + err.message) };
+      state.sentenceTranslations[key] = { loading: true, statusText: '⏳ AI 正在翻譯與分析句構...' }; renderReaderArticle();
+      try {
+        state.sentenceTranslations[key] = await translateSentenceWithAI(sObj.text, pObj.text, function (msg) {
+          if (state.sentenceTranslations[key] && state.sentenceTranslations[key].loading) {
+            state.sentenceTranslations[key].statusText = msg;
+            var box = document.querySelector('.sent-translation-box[data-trans-box="' + key + '"]');
+            if (box) box.textContent = msg;
+          }
+        });
+      } catch (err) {
+        state.sentenceTranslations[key] = {
+          error: err.message === 'NO_API_KEY'
+            ? '請先點右上角「設定」填入免費 Gemini API Key，即可解鎖 AI 整句翻譯與文法剖析。'
+            : ('翻譯失敗：' + err.message)
+        };
       }
       renderReaderArticle();
     }
@@ -1655,6 +1908,11 @@
     }
     async function openPhraseLookup(phraseText, pIndex, sIndex) { await runLookupSheet(phraseText, pIndex, sIndex, 0); }
 
+    async function retryActiveLookup() {
+      if (!state.activeLookup) return;
+      await runLookupSheet(state.activeLookup.word, state.activeLookup.pIndex, state.activeLookup.sIndex, state.activeLookup.wIndex || 0);
+    }
+
     async function runLookupSheet(targetText, pIndex, sIndex, wIndex) {
       var pObj = getParagraphObj(pIndex), sObj = getSentenceObj(pIndex, sIndex);
       var sentenceText = sObj ? sObj.text : (pObj ? pObj.text : targetText);
@@ -1662,7 +1920,7 @@
       var art = state.currentArticle || {};
       state.activeLookup = {
         word: targetText, normalized: normalizeWord(targetText), phonetic: '', pos: '', meaning: '', contextNote: '', collocations: [],
-        sentence: sentenceText, sentenceTranslation: '', paragraph: paragraphText,
+        sentence: sentenceText, sentenceTranslation: '', paragraph: paragraphText, _fallbackNotice: '',
         articleId: art.id || 'custom', articleTitle: art.title || '英文文章', sourceUrl: art.sourceUrl || '', pIndex: pIndex, sIndex: sIndex, wIndex: wIndex
       };
       state.dictAudioUrl = '';
@@ -1675,9 +1933,15 @@
       document.getElementById('lookupResultBox').innerHTML = '<div class="field-hint">⏳ 正在查詢語境解釋與發音...</div>';
       document.getElementById('lookupSheet').removeAttribute('hidden');
 
+      var onProgress = function (msg) {
+        if (state.activeLookup && state.activeLookup.word === targetText) {
+          document.getElementById('lookupResultBox').innerHTML = '<div class="field-hint">' + escapeHtml(msg) + '</div>';
+        }
+      };
+
       var results = await Promise.all([
         !/\s/.test(targetText.trim()) ? fetchFreeDictionary(targetText) : Promise.resolve(null),
-        state.aiConfig.apiKey ? lookupWithAI(targetText, sentenceText, paragraphText).catch(function (e) { return { _aiError: e.message }; }) : Promise.resolve({ _noKey: true })
+        state.aiConfig.apiKey ? lookupWithAI(targetText, sentenceText, paragraphText, onProgress).catch(function (e) { return { _aiError: e.message }; }) : Promise.resolve({ _noKey: true })
       ]);
       if (!state.activeLookup || state.activeLookup.word !== targetText) return;
       var dictRes = results[0], aiRes = results[1];
@@ -1688,6 +1952,7 @@
         state.activeLookup.contextNote = aiRes.contextNote || '';
         state.activeLookup.collocations = Array.isArray(aiRes.collocations) ? aiRes.collocations : [];
         state.activeLookup.sentenceTranslation = aiRes.sentenceTranslation || '';
+        state.activeLookup._fallbackNotice = aiRes._fallbackNotice || '';
       }
       renderLookupSheetResult(dictRes, aiRes);
     }
@@ -1701,6 +1966,7 @@
       if (state.dictAudioUrl) audioBtn.hidden = false;
 
       var parts = [];
+      if (cur._fallbackNotice) parts.push('<div class="field-hint" style="color:var(--accent);font-weight:700;margin-bottom:4px;">' + escapeHtml(cur._fallbackNotice) + '</div>');
       if (cur.meaning) parts.push('<div style="font-size:1.05rem;font-weight:800;">' + escapeHtml(cur.meaning) + '</div>');
       if (cur.contextNote) parts.push('<div style="margin-top:6px;"><strong>語境解析：</strong>' + escapeHtml(cur.contextNote) + '</div>');
       if (cur.collocations && cur.collocations.length) {
@@ -1712,7 +1978,7 @@
       if (aiRes && aiRes._noKey) {
         parts.push('<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--border);"><span class="field-hint">設定免費 Gemini API Key 即可獲得專屬中文語境翻譯。</span><button type="button" class="btn-soft" onclick="openSettingsDialog()">前往設定 Key</button></div>');
       } else if (aiRes && aiRes._aiError) {
-        parts.push('<div class="field-hint" style="color:var(--danger);">AI 查詢錯誤：' + escapeHtml(aiRes._aiError) + '</div>');
+        parts.push('<div style="padding:8px 10px;border-radius:10px;background:var(--danger-soft);border:1px solid color-mix(in srgb, var(--danger) 28%, transparent);"><div class="field-hint" style="color:var(--danger);font-weight:700;">⚠️ AI 查詢錯誤：' + escapeHtml(aiRes._aiError) + '</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;"><button type="button" class="btn-soft" onclick="retryActiveLookup()">🔄 立即重試</button><button type="button" class="btn-soft" onclick="openSettingsDialog()">⚙️ 檢測模型 / 設定</button></div></div>');
       }
       if (dictRes && dictRes.meanings && dictRes.meanings.length) {
         parts.push('<div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border);font-size:0.85rem;color:var(--ink-muted);"><strong>英英字典：</strong>' +
@@ -1890,6 +2156,52 @@
     // =========================================================================
     // 9. 設定、備份與初始化
     // =========================================================================
+    function updateGeminiModelUI(models, selectedModel) {
+      var selectEl = document.getElementById('geminiModelSelect');
+      var detailsEl = document.getElementById('geminiDetectedModelsDetails');
+      var textEl = document.getElementById('geminiDetectedModelsText');
+      var list = (Array.isArray(models) && models.length) ? models : [selectedModel || 'gemini-2.5-flash'];
+      if (selectedModel && list.indexOf(selectedModel) === -1) list = [selectedModel].concat(list);
+      if (selectEl) {
+        selectEl.replaceChildren();
+        list.forEach(function (m) {
+          var opt = document.createElement('option');
+          opt.value = m;
+          opt.textContent = m + (m === selectedModel ? ' (推薦/目前)' : '');
+          if (m === selectedModel) opt.selected = true;
+          selectEl.appendChild(opt);
+        });
+      }
+      if (detailsEl && textEl) {
+        if (Array.isArray(models) && models.length) {
+          textEl.value = models.join('\n');
+          detailsEl.hidden = false;
+        } else {
+          detailsEl.hidden = true;
+        }
+      }
+    }
+
+    function onGeminiModelSelectChange() {
+      var sel = document.getElementById('geminiModelSelect');
+      if (!sel || !sel.value) return;
+      state.aiConfig.model = sel.value;
+      var inp = document.getElementById('aiModelInput');
+      if (inp) inp.value = sel.value;
+      saveAiConfig();
+      var statusEl = document.getElementById('aiTestStatus');
+      if (statusEl) statusEl.textContent = '🎯 已選用模型：' + sel.value;
+      showToast('🎯 已套用模型：' + sel.value);
+    }
+
+    function copyGeminiDetectedModels() {
+      var textEl = document.getElementById('geminiDetectedModelsText');
+      if (!textEl || !textEl.value) { showToast('尚未偵測模型清單，請先點「⚡ 檢測金鑰與可用模型」'); return; }
+      if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textEl.value).then(function () { showToast('📋 已複製可用模型清單'); }).catch(function () { showToast('請手動全選複製清單'); });
+      }
+    }
+
     function openSettingsDialog() {
       populateVoices();
       document.getElementById('aiProviderSelect').value = state.aiConfig.provider || 'gemini';
@@ -1900,11 +2212,15 @@
       document.getElementById('autoSpeakTapToggle').checked = Boolean(state.prefs.autoSpeakTap);
       document.getElementById('autoSaveFrequentToggle').checked = Boolean(state.prefs.autoSavePrompt);
       document.getElementById('aiTestStatus').textContent = '';
+      updateGeminiModelUI(state.aiConfig.cachedModels, state.aiConfig.model || 'gemini-2.5-flash');
       onAiProviderChange(); applyTheme(readStoredTheme()); openDialogSafe('settingsDialog');
     }
     function onAiProviderChange() {
+      var prov = document.getElementById('aiProviderSelect').value;
       var g = document.getElementById('aiBaseUrlGroup');
-      if (g) g.hidden = document.getElementById('aiProviderSelect').value !== 'openai_compat';
+      var gm = document.getElementById('geminiModelBlock');
+      if (g) g.hidden = prov !== 'openai_compat';
+      if (gm) gm.hidden = prov !== 'gemini';
     }
     function toggleApiKeyVisibility() {
       var inp = document.getElementById('aiApiKeyInput'), btn = document.getElementById('toggleKeyVisBtn');
@@ -1920,7 +2236,9 @@
       state.aiConfig.apiKey = (document.getElementById('aiApiKeyInput').value || '').trim();
       state.aiConfig.model = (document.getElementById('aiModelInput').value || 'gemini-2.5-flash').trim();
       state.aiConfig.webProxy = (document.getElementById('webProxyInput').value || '').trim();
-      saveAiConfig(); saveSpeechPrefs(); showToast('AI 與閱讀設定已儲存');
+      saveAiConfig(); saveSpeechPrefs();
+      updateGeminiModelUI(state.aiConfig.cachedModels, state.aiConfig.model);
+      showToast('AI 與閱讀設定已儲存');
     }
     function saveSpeechPrefs() {
       var vSel = document.getElementById('voiceSelect'), tapChk = document.getElementById('autoSpeakTapToggle'), saveChk = document.getElementById('autoSaveFrequentToggle');
@@ -1932,9 +2250,39 @@
     async function testAiConnection() {
       saveSettingsFromDialog();
       var statusEl = document.getElementById('aiTestStatus');
-      statusEl.textContent = '連線測試中...';
-      try { var res = await callAiJson('Return strictly {"ok":true,"reply":"連線成功"} in JSON.'); statusEl.textContent = res && res.ok ? '✅ AI 連線成功！' : '✅ 已回應'; }
-      catch (err) { statusEl.textContent = '❌ 失敗：' + err.message; }
+      var key = (state.aiConfig.apiKey || '').trim();
+      if (!key) { statusEl.textContent = '請先填入 API 金鑰再檢測'; return; }
+
+      if (state.aiConfig.provider === 'gemini') {
+        statusEl.textContent = '⏳ 正在連線 Google 伺服器探測模型清單...';
+        try {
+          var detected = await detectAvailableGeminiModel(key);
+          if (detected) {
+            state.aiConfig.model = detected.model;
+            state.aiConfig.apiVersion = detected.version;
+            state.aiConfig.cachedModels = detected.allUsable;
+            saveAiConfig();
+            document.getElementById('aiModelInput').value = detected.model;
+            updateGeminiModelUI(detected.allUsable, detected.model);
+            statusEl.textContent = '✅ 連線成功！已匹配最佳模型：' + detected.model + ' (' + detected.version + ')，共 ' + detected.allUsable.length + ' 個可用模型';
+            showToast('🎉 已匹配可用模型：' + detected.model);
+          } else {
+            var errRes = await fetch('https://generativelanguage.googleapis.com/v1beta/models', { headers: { 'x-goog-api-key': key } });
+            var errData = await errRes.json().catch(function () { return {}; });
+            var errMsg = (errData.error && errData.error.message) || ('HTTP ' + errRes.status);
+            statusEl.textContent = '❌ 檢測失敗：' + errMsg + '（請確認金鑰來自 Google AI Studio 或已啟用 Generative Language API）';
+          }
+        } catch (err) {
+          statusEl.textContent = '❌ 網路連線異常：' + err.message;
+        }
+        return;
+      }
+
+      statusEl.textContent = '⏳ 連線測試中...';
+      try {
+        var res = await callAiJson('Return strictly {"ok":true,"reply":"連線成功"} in JSON.');
+        statusEl.textContent = res && res.data && res.data.ok ? '✅ AI 連線成功！' : '✅ 已回應';
+      } catch (err) { statusEl.textContent = '❌ 失敗：' + err.message; }
     }
     function downloadFile(filename, content, mimeType) {
       var url = URL.createObjectURL(new Blob([content], { type: mimeType }));
