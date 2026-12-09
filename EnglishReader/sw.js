@@ -1,7 +1,12 @@
-const CACHE_NAME = 'weber-englishreader-pwa-v1.2.1';
+const CACHE_NAME = 'weber-englishreader-pwa-v1.3.0';
 const PRECACHE_URLS = [
   './EnglishReader.html',
   './manifest.json',
+  './src/core.js',
+  './src/tts.js',
+  './src/ai.js',
+  './src/reader.js',
+  './src/vocab_app.js',
   './data/tldr_feed.json',
   './icons/icon-192.png',
   './icons/icon-512.png'
