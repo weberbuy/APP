@@ -1,5 +1,5 @@
 // LifeSchedule PWA Service Worker (Network-First for HTML, Cache-Fallback for Offline)
-const LS_CACHE_NAME = 'lifeschedule-pwa-v6.5.10';
+const LS_CACHE_NAME = 'lifeschedule-pwa-v6.6.0';
 const LS_CORE_ASSETS = [
   './LifeSchedule.html',
   './manifest.json',
@@ -31,6 +31,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   // 僅快取同源靜態資源；樹莓派/GAS/Gemini API 請求一律直接走網路
   if (url.origin !== self.location.origin) return;
+  // 全站統一認證與私人代理 API (/api/auth/*, /api/private/*) 嚴禁進入 Cache Storage
+  if (url.pathname.startsWith('/api/')) return;
 
   event.respondWith(
     fetch(req)

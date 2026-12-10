@@ -1,24 +1,171 @@
+function sanitizeLsAccount(raw) {
+    return String(raw || '').trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32);
+}
+
+let _weberAuthSyncBound = false;
+let _lastHandledWeberAuthSig = '';
+let _deferredAuthSyncState = null;
+let _hasInitialUnifiedCheckFired = false;
+let _lsSyncStatusTimer = null;
+
+function getUnifiedSyncContext(stateOverride) {
+    let st = null;
+    if (stateOverride !== undefined) {
+        st = stateOverride;
+    } else if (typeof window !== 'undefined' && window.WeberAuth && typeof window.WeberAuth.getState === 'function') {
+        try { st = window.WeberAuth.getState(); } catch (_) { st = null; }
+    }
+    const authenticated = Boolean(st && st.authenticated);
+    const loading = Boolean(st && st.loading);
+    const provider = (st && st.provider) || null;
+    const user = (st && st.user) || null;
+    const account = authenticated ? sanitizeLsAccount((user && (user.account || user.email)) || '') : '';
+    let tracks = [];
+    if (authenticated) {
+        if (stateOverride === undefined && typeof window !== 'undefined' && window.WeberCloudStorage && typeof window.WeberCloudStorage.getActiveTracks === 'function') {
+            try { tracks = window.WeberCloudStorage.getActiveTracks('lifeschedule') || []; } catch (_) { tracks = []; }
+        } else {
+            const scopes = Array.isArray(st && st.scopes) ? st.scopes : [];
+            const storages = Array.isArray(st && st.storages) ? st.storages : [];
+            if (scopes.includes('lifeschedule')) {
+                if (storages.includes('google_drive') && provider === 'google') tracks.push('google_drive');
+                if (storages.includes('oracle')) tracks.push('oracle');
+            }
+        }
+    }
+    return {
+        authenticated,
+        loading,
+        provider,
+        user,
+        account,
+        tracks,
+        isUnifiedActive: authenticated && tracks.length > 0,
+        noScope: authenticated && tracks.length === 0
+    };
+}
+
+function getEffectiveAccount() {
+    const ctx = getUnifiedSyncContext();
+    if (ctx.authenticated) return ctx.account;
+    const storedAcc = (typeof lsPiStore !== 'undefined' && lsPiStore && typeof lsPiStore.getWithLegacy === 'function')
+        ? lsPiStore.getWithLegacy('pi_account', 'pi_account', '')
+        : '';
+    return sanitizeLsAccount(storedAcc || (typeof piAccount !== 'undefined' ? piAccount : ''));
+}
+
+function formatTrackLabels(tracks) {
+    return (Array.isArray(tracks) ? tracks : [])
+        .map(t => t === 'google_drive' ? 'Google Drive' : (t === 'oracle' ? '私人伺服器' : String(t)))
+        .join(' + ');
+}
+
+function getTrackBadgePrefix(tracks) {
+    const list = Array.isArray(tracks) ? tracks : [];
+    if (list.length > 1) return '雙軌';
+    if (list[0] === 'google_drive') return 'Google Drive';
+    if (list[0] === 'oracle') return '私人伺服器';
+    return '雲端';
+}
+
 function isFileMatchingAccount(fileName, account) {
-    if (!fileName || !fileName.startsWith('BL-') || !fileName.endsWith('.json')) return false;
+    if (!fileName || typeof fileName !== 'string') return false;
+    const lower = fileName.toLowerCase();
+    if (!lower.startsWith('bl-') || !lower.endsWith('.json')) return false;
 
-
-    const acc = (account || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
-    if (acc) return fileName.endsWith('-' + acc + '.json');
-
+    const acc = sanitizeLsAccount(account).toLowerCase();
+    if (acc) {
+        return lower.endsWith('-' + acc + '.json') || lower.endsWith('-[' + acc + '].json');
+    }
 
     const nameWithoutExt = fileName.slice(0, -5);
     const parts = nameWithoutExt.split('-');
     return parts.length === 3;
 }
 
+function getLastSyncedKey(account) {
+    const acc = sanitizeLsAccount(account !== undefined ? account : getEffectiveAccount());
+    return acc ? ('pi_last_synced_file_' + acc) : 'pi_last_synced_file';
+}
 
-function generateBackupFileName(account = piAccount) {
+function getLastSyncedFile(account) {
+    const acc = sanitizeLsAccount(account !== undefined ? account : getEffectiveAccount());
+    if (typeof lsPiStore === 'undefined' || !lsPiStore) return '';
+    const cur = lsPiStore.get(getLastSyncedKey(acc), '');
+    if (cur) return cur;
+    const legacy = lsPiStore.getWithLegacy('pi_last_synced_file', 'pi_last_synced_file', '');
+    if (!legacy) return '';
+    if (!acc || isFileMatchingAccount(legacy, acc)) return legacy;
+    return '';
+}
 
+function setLastSyncedFile(fileName, account) {
+    const acc = sanitizeLsAccount(account !== undefined ? account : getEffectiveAccount());
+    const val = String(fileName || '');
+    lastSyncedFileName = val;
+    if (typeof lsPiStore !== 'undefined' && lsPiStore) {
+        try {
+            lsPiStore.set(getLastSyncedKey(acc), val);
+            lsPiStore.set('pi_last_synced_file', val);
+        } catch (_) {}
+    }
+}
 
+function getLastKnownStepsKey(account) {
+    const acc = sanitizeLsAccount(account !== undefined ? account : getEffectiveAccount());
+    return acc ? ('ls_last_known_steps_count_' + acc) : 'ls_last_known_steps_count';
+}
+
+function getLastKnownSteps(account) {
+    const acc = sanitizeLsAccount(account !== undefined ? account : getEffectiveAccount());
+    try {
+        const scopedVal = localStorage.getItem(getLastKnownStepsKey(acc));
+        if (scopedVal !== null && scopedVal !== '') return parseInt(scopedVal, 10) || 0;
+        const owner = sanitizeLsAccount(localStorage.getItem('ls_last_known_steps_owner') || '');
+        const activeAcc = (typeof lsPiStore !== 'undefined' && lsPiStore)
+            ? sanitizeLsAccount(lsPiStore.get('active_local_account', ''))
+            : '';
+        if (!acc || (owner ? owner === acc : (!activeAcc || activeAcc === acc))) {
+            return parseInt(localStorage.getItem('ls_last_known_steps_count') || '0', 10) || 0;
+        }
+    } catch (_) {}
+    return 0;
+}
+
+function setLastKnownSteps(count, account) {
+    const acc = sanitizeLsAccount(account !== undefined ? account : getEffectiveAccount());
+    const strVal = String(Math.max(0, Number(count) || 0));
+    try {
+        localStorage.setItem(getLastKnownStepsKey(acc), strVal);
+        localStorage.setItem('ls_last_known_steps_count', strVal);
+        if (acc) localStorage.setItem('ls_last_known_steps_owner', acc);
+        else localStorage.removeItem('ls_last_known_steps_owner');
+    } catch (_) {}
+}
+
+function extractBackupTs(fileName) {
+    if (typeof fileName !== 'string') return 0;
+    const m = fileName.match(/^BL-(\d{4})(\d{2})(\d{2})-?(\d{2})(\d{2})(\d{2})/i);
+    if (!m) return 0;
+    const dt = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]);
+    return Number.isNaN(dt.getTime()) ? 0 : dt.getTime();
+}
+
+function isNewerBackupFile(remoteFile, localFile) {
+    if (!remoteFile) return false;
+    if (!localFile) return true;
+    const rTs = extractBackupTs(remoteFile);
+    const lTs = extractBackupTs(localFile);
+    if (rTs > 0 && lTs > 0 && rTs !== lTs) return rTs > lTs;
+    return String(remoteFile) > String(localFile);
+}
+
+function generateBackupFileName(account) {
     const now = new Date();
     const pad = n => String(n).padStart(2, '0');
     const ts = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
-    const accSuffix = account ? `-${account}` : '';
+    const acc = sanitizeLsAccount(account !== undefined ? account : getEffectiveAccount());
+    const accSuffix = acc ? `-${acc}` : '';
     return `BL-${ts}${accSuffix}.json`;
 }
 
@@ -1010,7 +1157,7 @@ async function applyRemoteBackupOrQueueUnlock(rawBackupData, fileName, syncedBad
 function getExportPayload() {
     return {
         appVersion: window.APP_VERSION,
-        account: piAccount || '',
+        account: getEffectiveAccount() || '',
         thoughts,
         categoryOrder,
         blockedSlots,
@@ -1130,6 +1277,7 @@ function applyImportedData(backupData, fileName) {
 
 
     syncLinkedData();
+    const effectiveAcc = getEffectiveAccount();
     if (fileName) {
         _lastAppliedRemoteFileName = fileName;
         lastSyncedFileName = fileName;
@@ -1139,18 +1287,18 @@ function applyImportedData(backupData, fileName) {
         // 避免寫入中斷導致「檔名已是最新但本機保險箱仍為舊資料」。
         persistEncryptedLocalVault().then((ok) => {
             if (ok && fileName) {
-                try { lsPiStore.set('pi_last_synced_file', fileName); } catch (e) {}
+                setLastSyncedFile(fileName, effectiveAcc);
             }
         });
     } else {
         localStorage.setItem('my_thoughts_local', JSON.stringify(thoughts));
         if (fileName) {
-            lsPiStore.set('pi_last_synced_file', fileName);
+            setLastSyncedFile(fileName, effectiveAcc);
         }
     }
     // 【v5.3.18 記錄最新已知總步驟數】：作為防縮水熔斷基準
     const totalStepsInImported = (thoughts || []).reduce((acc, t) => acc + (Array.isArray(t.steps) ? t.steps.length : 0), 0);
-    localStorage.setItem('ls_last_known_steps_count', String(totalStepsInImported));
+    setLastKnownSteps(totalStepsInImported, effectiveAcc);
     render();
     return true;
 }
@@ -1165,6 +1313,15 @@ function handlePiBadgeClick() {
         openE2eePassphraseModal('setup');
         return;
     }
+    const ctx = getUnifiedSyncContext();
+    if (ctx.noScope) {
+        openPiSettingsModal();
+        return;
+    }
+    if (ctx.isUnifiedActive) {
+        checkAndAutoSyncFromPi();
+        return;
+    }
     piServerUrl = (lsPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '') || '').trim();
     piApiKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '') || '').trim());
     piAccount = (lsPiStore.getWithLegacy('pi_account', 'pi_account', '') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
@@ -1176,15 +1333,12 @@ function handlePiBadgeClick() {
 
 
 function updatePiSyncBadge(statusText, badgeClass) {
-
-
     const badge = document.getElementById('piSyncStatusBadge');
     if (badge) {
-
-
-        const accountPrefix = piAccount ? `[${piAccount}] ` : '';
-        badge.innerHTML = accountPrefix + statusText;
-        badge.className = `text-xs px-2.5 py-1.5 rounded-xl font-bold flex items-center gap-1 border cursor-pointer hover:opacity-80 transition-all ${badgeClass}`;
+        const effectiveAcc = getEffectiveAccount();
+        const accountPrefix = effectiveAcc ? `[${effectiveAcc}] ` : '';
+        badge.textContent = accountPrefix + String(statusText || '');
+        badge.className = `min-h-[36px] text-xs px-2.5 py-1.5 rounded-xl font-bold flex items-center gap-1 border cursor-pointer hover:opacity-80 transition-all ${badgeClass}`;
     }
 }
 
@@ -1290,9 +1444,138 @@ function fillKnownPiUrlToLs() { _lsCfgHelper()?.fillKnownUrl(); }
 function exportLsConfigCode() { return _lsCfgHelper()?.exportCode(); }
 function importLsConfigCode() { return _lsCfgHelper()?.importCode(); }
 
+function setSyncActionStatus(msg, type = 'info') {
+    if (typeof document === 'undefined') return;
+    const el = document.getElementById('lsSyncActionStatus');
+    if (!el) return;
+    if (_lsSyncStatusTimer) {
+        clearTimeout(_lsSyncStatusTimer);
+        _lsSyncStatusTimer = null;
+    }
+    if (!msg) {
+        el.textContent = '';
+        el.className = 'text-[11px] font-medium min-h-[1rem] opacity-0 transition-opacity duration-150';
+        return;
+    }
+    const colorCls = type === 'success'
+        ? 'text-emerald-700 dark:text-emerald-300'
+        : (type === 'error'
+            ? 'text-rose-700 dark:text-rose-300'
+            : (type === 'warning'
+                ? 'text-amber-700 dark:text-amber-300'
+                : 'text-indigo-700 dark:text-indigo-300'));
+    el.textContent = String(msg);
+    el.className = `text-[11px] font-bold min-h-[1rem] opacity-100 transition-opacity duration-150 ${colorCls}`;
+}
+
+function openUnifiedAuthFromSyncModal() {
+    closePiSettingsModal();
+    if (typeof window !== 'undefined' && window.WeberAuth && typeof window.WeberAuth.openModal === 'function') {
+        window.WeberAuth.openModal();
+    } else if (typeof showToast === 'function') {
+        showToast('⚠️ 全站統一登入元件尚未載入完成，請稍後再試。', 'warning');
+    }
+}
+
+function renderUnifiedSyncPanel(stateOverride) {
+    if (typeof document === 'undefined') return;
+    const card = document.getElementById('lsUnifiedAuthCard');
+    const modeBadge = document.getElementById('lsCloudSyncModeBadge');
+    const descEl = document.getElementById('lsCloudSyncDesc');
+    const legacyHint = document.getElementById('lsLegacyOverrideHint');
+    const ctx = getUnifiedSyncContext(stateOverride);
+    const esc = typeof escapeHtml === 'function' ? escapeHtml : (s => String(s || ''));
+
+    const hasLegacyPi = Boolean(
+        typeof lsPiStore !== 'undefined' &&
+        lsPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '') &&
+        (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', ''))
+    );
+    const hasLegacyGas = Boolean(
+        (typeof localStorage !== 'undefined' && (localStorage.getItem('gas_sync_url') || '').trim()) &&
+        (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('gas_api_key') : (localStorage.getItem('gas_api_key') || '').trim())
+    );
+
+    if (legacyHint) {
+        legacyHint.classList.toggle('hidden', !ctx.authenticated);
+    }
+
+    if (card) {
+        if (ctx.isUnifiedActive) {
+            const providerLabel = ctx.provider === 'google' ? 'Google 帳號' : '私人伺服器帳號';
+            const displayName = esc((ctx.user && (ctx.user.name || ctx.user.account || ctx.user.email)) || ctx.account || '已登入');
+            const accountMeta = ctx.account ? esc(ctx.account) : '';
+            const trackPills = ctx.tracks.map(t => {
+                if (t === 'google_drive') {
+                    return '<span class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800">📁 Google Drive</span>';
+                }
+                if (t === 'oracle') {
+                    return '<span class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-indigo-100 text-indigo-800 border border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800">🖥️ 私人伺服器</span>';
+                }
+                return '<span class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-slate-100 text-slate-700 border border-slate-200">' + esc(t) + '</span>';
+            }).join('');
+
+            card.innerHTML =
+                '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                    '<span class="text-xs font-bold text-indigo-950 dark:text-indigo-100 flex items-center gap-1.5">' +
+                        '<span>🌐 全站統一登入同步已啟用</span>' +
+                    '</span>' +
+                    '<span class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">' + esc(providerLabel) + '</span>' +
+                '</div>' +
+                '<div class="text-xs text-slate-700 dark:text-slate-200 space-y-1">' +
+                    '<div class="font-bold">👤 ' + displayName + (accountMeta ? ' <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">(' + accountMeta + ')</span>' : '') + '</div>' +
+                    '<div class="flex items-center gap-1.5 flex-wrap pt-0.5">' + trackPills + '</div>' +
+                '</div>' +
+                '<p class="text-[11px] text-indigo-900/80 dark:text-indigo-200/90 leading-relaxed">🔐 完整相容下方端對端零知識加密 (E2EE)；雙軌同時啟用時將自動比對並補齊落後軌道。</p>' +
+                '<button type="button" onclick="openUnifiedAuthFromSyncModal()" class="w-full min-h-[36px] text-xs bg-white hover:bg-indigo-50 text-indigo-700 py-2 px-3 rounded-xl border border-indigo-300 font-bold transition-all shadow-2xs cursor-pointer">👤 管理登入帳號 / 切換</button>';
+        } else if (ctx.noScope) {
+            const displayName = esc((ctx.user && (ctx.user.name || ctx.user.account || ctx.user.email)) || '已登入帳號');
+            card.innerHTML =
+                '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                    '<span class="text-xs font-bold text-amber-900 dark:text-amber-200 flex items-center gap-1.5">' +
+                        '<span>🔒 目前帳號無 LifeSchedule 同步權限</span>' +
+                    '</span>' +
+                    '<span class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-amber-100 text-amber-900 border border-amber-300">僅限本機</span>' +
+                '</div>' +
+                '<p class="text-[11px] text-amber-900/90 dark:text-amber-200 leading-relaxed">帳號「' + displayName + '」目前僅授權本機使用（無 <code>lifeschedule</code> 雲端同步權限），系統已封鎖雲端讀寫且不會套用舊版手動伺服器。</p>' +
+                '<button type="button" onclick="openUnifiedAuthFromSyncModal()" class="w-full min-h-[36px] text-xs bg-white hover:bg-amber-50 text-amber-900 py-2 px-3 rounded-xl border border-amber-300 font-bold transition-all shadow-2xs cursor-pointer">👤 管理登入帳號 / 切換</button>';
+        } else {
+            card.innerHTML =
+                '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                    '<span class="text-xs font-bold text-indigo-950 dark:text-indigo-100 flex items-center gap-1.5">' +
+                        '<span>🌐 全站統一登入與雙軌雲端同步</span>' +
+                    '</span>' +
+                    '<span class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-slate-200 text-slate-700">⚪ 尚未登入</span>' +
+                '</div>' +
+                '<p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">一次登入 Google 或私人伺服器帳號，即可自動同步至 Google Drive（<code>drive.file</code> 權限）與私人代理雙軌備份，免手動填寫網址與金鑰。</p>' +
+                '<div class="flex items-center justify-between gap-2 flex-wrap pt-0.5">' +
+                    '<button type="button" onclick="openUnifiedAuthFromSyncModal()" class="flex-1 min-h-[36px] text-xs bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-3 rounded-xl font-bold transition-all shadow-2xs cursor-pointer">🔐 登入全站帳號 (Google / 私人伺服器)</button>' +
+                    '<a href="../privacy.html" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 hover:underline px-1.5 py-1">隱私權政策</a>' +
+                '</div>';
+        }
+    }
+
+    if (modeBadge) {
+        if (ctx.isUnifiedActive) modeBadge.textContent = '統一引擎 · ' + formatTrackLabels(ctx.tracks);
+        else if (ctx.noScope) modeBadge.textContent = '僅本機模式 (無權限)';
+        else if (hasLegacyPi || hasLegacyGas) modeBadge.textContent = '舊版手動連線';
+        else modeBadge.textContent = '多裝置即時同步';
+    }
+
+    if (descEl) {
+        if (ctx.isUnifiedActive) {
+            descEl.textContent = '手動立即上傳最新資料至 ' + formatTrackLabels(ctx.tracks) + '，或從雲端拉取最新備份覆蓋（雙軌將自動補齊落後軌道）：';
+        } else if (ctx.noScope) {
+            descEl.textContent = '目前帳號未授權 LifeSchedule 雲端存取權限，無法上傳或拉取雲端備份：';
+        } else if (hasLegacyPi || hasLegacyGas) {
+            descEl.textContent = '手動上傳最新資料至已設定的手動伺服器 / GAS，或從雲端拉取最新備份覆蓋：';
+        } else {
+            descEl.textContent = '登入全站統一帳號或於下方進階設定手動伺服器後，即可進行手動上傳與拉取備份：';
+        }
+    }
+}
+
 function openPiSettingsModal() {
-
-
     const modal = document.getElementById('piSettingsModal');
     const urlInput = document.getElementById('piServerUrlInput');
     const keyInput = document.getElementById('piApiKeyInput');
@@ -1319,6 +1602,21 @@ function openPiSettingsModal() {
     if (piStatusEl) { piStatusEl.textContent = ''; piStatusEl.className = 'text-[11px] font-mono mt-1 hidden'; }
     const gasStatusEl = document.getElementById('gasConnectionStatusText');
     if (gasStatusEl) { gasStatusEl.textContent = ''; gasStatusEl.className = 'text-[11px] font-mono mt-1 hidden'; }
+    setSyncActionStatus('');
+    renderUnifiedSyncPanel();
+    const ctx = getUnifiedSyncContext();
+    const hasLegacyPi = Boolean(
+        lsPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '') &&
+        (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', ''))
+    );
+    const hasLegacyGas = Boolean(
+        (localStorage.getItem('gas_sync_url') || '').trim() &&
+        (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('gas_api_key') : (localStorage.getItem('gas_api_key') || '').trim())
+    );
+    const legacyDetails = document.getElementById('lsLegacySyncDetails');
+    if (legacyDetails) {
+        legacyDetails.open = Boolean(!ctx.authenticated && (hasLegacyPi || hasLegacyGas));
+    }
     refreshLsKnownUrlHint();
     updateE2eeSettingsUI();
     if (modal) openNativeDialog(modal);
@@ -1817,8 +2115,6 @@ async function fetchLatestBackupForAccount(targetAccount) {
     return { backupData: null, fileName: '', skippedCorrupt };
 }
 async function savePiSettings() {
-
-
     const urlInput = document.getElementById('piServerUrlInput');
     const keyInput = document.getElementById('piApiKeyInput');
     const accInput = document.getElementById('piAccountInput');
@@ -1827,10 +2123,9 @@ async function savePiSettings() {
         newUrl = 'http://' + newUrl;
     }
 
-
     const newKey = keyInput ? keyInput.value.trim() : '';
-    const newAcc = accInput ? accInput.value.trim().replace(/[^a-zA-Z0-9_-]/g, '') : '';
-    const oldAcc = (lsPiStore.getWithLegacy('pi_account', 'pi_account', '') || '').trim();
+    const newAcc = accInput ? sanitizeLsAccount(accInput.value) : '';
+    const oldAcc = sanitizeLsAccount(lsPiStore.getWithLegacy('pi_account', 'pi_account', ''));
     piServerUrl = newUrl;
     piApiKey = newKey;
     piAccount = newAcc;
@@ -1839,39 +2134,73 @@ async function savePiSettings() {
     const newGasUrl = gasUrlInput ? gasUrlInput.value.trim().replace(/\/+$/, '') : '';
     const newGasKey = gasKeyInput ? gasKeyInput.value.trim() : '';
 
-
     lsPiStore.set('pi_server_url', piServerUrl);
     if (typeof setVaultedApiKey === 'function') setVaultedApiKey('pi_api_key', piApiKey); else lsPiStore.set('pi_api_key', piApiKey);
     lsPiStore.set('pi_account', piAccount);
     localStorage.setItem('gas_sync_url', newGasUrl);
     if (typeof setVaultedApiKey === 'function') setVaultedApiKey('gas_api_key', newGasKey); else localStorage.setItem('gas_api_key', newGasKey);
     const geminiKeyInput = document.getElementById('geminiApiKeyInput');
-    if (geminiKeyInput) { if (typeof setVaultedApiKey === 'function') setVaultedApiKey('gemini_api_key', geminiKeyInput.value.trim()); else localStorage.setItem('gemini_api_key', geminiKeyInput.value.trim()); }
+    if (geminiKeyInput) {
+        if (typeof setVaultedApiKey === 'function') setVaultedApiKey('gemini_api_key', geminiKeyInput.value.trim());
+        else localStorage.setItem('gemini_api_key', geminiKeyInput.value.trim());
+    }
     closePiSettingsModal();
+
+    const ctx = getUnifiedSyncContext();
+    if (ctx.authenticated) {
+        if (typeof showToast === 'function') {
+            showToast('✅ 已儲存本機與備援連線設定（目前由全站統一登入接管雲端同步）', 'success');
+        }
+        checkAndAutoSyncFromPi();
+        return;
+    }
+
     if (oldAcc !== newAcc) {
+        clearTimeout(autoSaveTimer);
+        try {
+            const curLegacySteps = localStorage.getItem('ls_last_known_steps_count');
+            if (oldAcc && curLegacySteps && !localStorage.getItem('ls_last_known_steps_count_' + oldAcc)) {
+                localStorage.setItem('ls_last_known_steps_count_' + oldAcc, curLegacySteps);
+            }
+            const nextScopedSteps = localStorage.getItem(getLastKnownStepsKey(newAcc));
+            localStorage.setItem('ls_last_known_steps_count', nextScopedSteps || '0');
+            if (newAcc) localStorage.setItem('ls_last_known_steps_owner', newAcc);
+            else localStorage.removeItem('ls_last_known_steps_owner');
+        } catch (_) {}
         lastSyncedFileName = '';
+        _lastAppliedRemoteFileName = '';
+        _hasUnsavedCloudChanges = false;
         lsPiStore.remove('pi_last_synced_file');
         _pendingEncryptedRemote = null;
         _latestRemoteEnvelope = null;
         thoughts = [];
-        localStorage.removeItem('my_thoughts_local');
         blockedSlots = [];
-        localStorage.removeItem('my_blocked_slots');
         categoryOrder = [];
-        localStorage.removeItem('my_category_order');
+        monthlyFinancials = {};
+        try {
+            localStorage.removeItem('my_thoughts_local');
+            localStorage.removeItem('my_blocked_slots');
+            localStorage.removeItem('my_category_order');
+            localStorage.removeItem('my_monthly_financials');
+            localStorage.removeItem('my_financial_templates');
+            localStorage.removeItem('my_ai_chat_drafts');
+            localStorage.removeItem('my_ai_privacy_config');
+        } catch (_) {}
+        lsPiStore.set('active_local_account', newAcc);
         render();
         if ((!piServerUrl || !piApiKey) && (!newGasUrl || !newGasKey)) {
             isInitialSyncCompleted = true;
-            updatePiSyncBadge('⚪ 未設定伺服器 (點擊設定)', 'bg-slate-100 text-slate-600 border-slate-200');
-            alert(`已切換至帳號「${newAcc || '未指定'}」！畫面已初始化為全新空白卡片資料。`);
+            updatePiSyncBadge('⚪ 未登入同步 (點擊設定)', 'bg-slate-100 text-slate-600 border-slate-200');
+            if (typeof showToast === 'function') {
+                showToast(`已切換至帳號「${newAcc || '未指定'}」！畫面已初始化為全新空白卡片資料。`, 'info');
+            }
             return;
         }
         updatePiSyncBadge('🔍 檢查新帳號備份...', 'bg-indigo-50 text-indigo-700 border-indigo-200 animate-pulse');
 
-
         const { backupData, fileName } = (piServerUrl && piApiKey)
             ? await fetchLatestBackupForAccount(piAccount)
-            : await fetchLatestBackupFromGas(piAccount) || { backupData: null, fileName: '' };
+            : (await fetchLatestBackupFromGas(piAccount)) || { backupData: null, fileName: '' };
         if (backupData && fileName) {
             const syncOutcome = await applyRemoteBackupOrQueueUnlock(
                 backupData,
@@ -1881,10 +2210,14 @@ async function savePiSettings() {
                 true
             );
             if (syncOutcome.unlocked && syncOutcome.applied) {
-                alert(`🎉 已切換至帳號「${newAcc || '未指定'}」並載入該帳號之最新備份！\n檔名：${fileName}`);
+                if (typeof showToast === 'function') {
+                    showToast(`🎉 已切換至帳號「${newAcc || '未指定'}」並載入最新備份 (${fileName})`, 'success');
+                }
             } else if (!syncOutcome.unlocked) {
                 openE2eePassphraseModal('unlock', () => {
-                    alert(`🎉 已成功解鎖並載入帳號「${newAcc || '未指定'}」之加密備份！\n檔名：${fileName}`);
+                    if (typeof showToast === 'function') {
+                        showToast(`🎉 已解鎖並載入帳號「${newAcc || '未指定'}」之加密備份 (${fileName})`, 'success');
+                    }
                 });
             }
         } else {
@@ -1893,27 +2226,38 @@ async function savePiSettings() {
             isInitialSyncCompleted = true;
             render();
             updatePiSyncBadge('🟢 尚無雲端檔案', 'bg-slate-100 text-slate-700 border-slate-200');
-            alert(`已切換至帳號「${newAcc || '未指定'}」！\n伺服器上尚未找到此帳號之備份，畫面已初始化為全新空白卡片資料。`);
+            if (typeof showToast === 'function') {
+                showToast(`已切換至帳號「${newAcc || '未指定'}」（尚無雲端備份，已初始化空白卡片）`, 'info');
+            }
         }
         return;
     }
-    alert("已儲存雙軌同步連線設定！");
+    lsPiStore.set('active_local_account', newAcc);
+    if (typeof showToast === 'function') {
+        showToast('✅ 已儲存連線設定！', 'success');
+    }
     checkAndAutoSyncFromPi();
 }
 
 
 function triggerAutoSaveToPi() {
+    const ctx = getUnifiedSyncContext();
+    if (ctx.noScope) {
+        updatePiSyncBadge('🔒 僅本機 (無雲端同步權限)', 'bg-amber-50 text-amber-800 border-amber-300');
+        return;
+    }
+
     piServerUrl = (lsPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '') || '').trim();
     piApiKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '') || '').trim());
-    piAccount = (lsPiStore.getWithLegacy('pi_account', 'pi_account', '') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+    piAccount = sanitizeLsAccount(lsPiStore.getWithLegacy('pi_account', 'pi_account', ''));
     const gasUrl = (localStorage.getItem('gas_sync_url') || '').trim();
     const gasKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('gas_api_key') : (localStorage.getItem('gas_api_key') || '').trim());
     const hasPi = Boolean(piServerUrl && piApiKey);
     const hasGas = Boolean(gasUrl && gasKey);
+    const canSync = ctx.isUnifiedActive || (!ctx.authenticated && (hasPi || hasGas));
 
-    // 【v5.3.16 解除單軌死鎖】：支援純 Google 雲端硬碟 (GAS) 或純樹莓派或雙軌自動備份
-    if (!hasPi && !hasGas) {
-        updatePiSyncBadge('⚪ 未設定伺服器 (點擊設定)', 'bg-slate-100 text-slate-600 border-slate-200');
+    if (!canSync) {
+        updatePiSyncBadge('⚪ 未登入同步 (點擊設定)', 'bg-slate-100 text-slate-600 border-slate-200');
         return;
     }
 
@@ -1929,13 +2273,13 @@ function triggerAutoSaveToPi() {
                 hasE2eeRemoteOrSession() ? 'unlock' : 'setup',
                 null,
                 null,
-                '💡 您剛剛修改了內容！請輸入加密通行碼，系統將立即為您加密並同步備份至雲端與樹莓派。'
+                '💡 您剛剛修改了內容！請輸入加密通行碼，系統將立即為您加密並同步備份至雲端。'
             );
         }
         return;
     }
 
-    // 【v5.3.18 開頁同步閘門防禦】：若開頁之初尚未完成伺服器最新檔案檢查/拉取，暫緩發送 (待檢查完成後自動補發)
+    // 【v5.3.18 開頁同步閘門防禦】：若開頁之初尚未完成雲端最新檔案檢查/拉取，暫緩發送 (待檢查完成後自動補發)
     if (!isInitialSyncCompleted) {
         console.warn('[AutoSave Queued] 開頁雲端同步檢查尚未完成，已排入待同步佇列。');
         return;
@@ -1945,19 +2289,23 @@ function triggerAutoSaveToPi() {
     clearTimeout(autoSaveTimer);
     autoSaveTimer = setTimeout(performSilentAutoSave, 1500);
 }
+
 async function performSilentAutoSave() {
     // 【v5.3.18 開頁同步閘門防禦】
     if (!isInitialSyncCompleted) return;
 
+    const ctx = getUnifiedSyncContext();
+    if (ctx.noScope) return;
 
     piServerUrl = (lsPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '') || '').trim();
     piApiKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '') || '').trim());
-    piAccount = (lsPiStore.getWithLegacy('pi_account', 'pi_account', '') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+    piAccount = sanitizeLsAccount(lsPiStore.getWithLegacy('pi_account', 'pi_account', ''));
     const gasUrl = (localStorage.getItem('gas_sync_url') || '').trim();
     const gasKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('gas_api_key') : (localStorage.getItem('gas_api_key') || '').trim());
     const hasPi = Boolean(piServerUrl && piApiKey);
     const hasGas = Boolean(gasUrl && gasKey);
-    if (!hasPi && !hasGas) return;
+    const canSync = ctx.isUnifiedActive || (!ctx.authenticated && (hasPi || hasGas));
+    if (!canSync) return;
     if (thoughts.length === 0) return;
 
     // 【v6.0.0 零靜默降級防禦】：啟用加密時，若尚未解鎖金鑰，嚴禁退回明文上傳
@@ -1966,21 +2314,58 @@ async function performSilentAutoSave() {
         return;
     }
 
-
-    // 【v5.3.18 資料量防縮水熔斷機制】：防止載入不完整舊快取導致雲端資料庫遭截斷覆蓋
+    // 【v5.3.18 資料量防縮水熔斷機制】：按帳號分開紀錄基準，防止切帳號誤觸熔斷或舊快取蓋掉雲端資料庫
+    const effectiveAcc = getEffectiveAccount();
     const currentStepsCount = thoughts.reduce((acc, t) => acc + (Array.isArray(t.steps) ? t.steps.length : 0), 0);
-    const lastKnownSteps = parseInt(localStorage.getItem('ls_last_known_steps_count') || '0', 10);
+    const lastKnownSteps = getLastKnownSteps(effectiveAcc);
     if (lastKnownSteps > 20 && currentStepsCount < lastKnownSteps * 0.7) {
         console.warn(`[AutoSave Aborted] 偵測到資料異常大幅縮水：目前總步驟數 (${currentStepsCount}) 遠低於上次已知步驟數 (${lastKnownSteps}) 之 70%，已熔斷自動儲存！`);
         updatePiSyncBadge('⚠️ 偵測到資料大幅縮水 (已暫停自動儲存)', 'bg-rose-100 text-rose-800 border-rose-300');
         return;
     }
 
+    if (ctx.isUnifiedActive) {
+        if (typeof window === 'undefined' || !window.WeberCloudStorage || typeof window.WeberCloudStorage.syncSaveJson !== 'function') {
+            updatePiSyncBadge('⚠️ 雲端儲存引擎尚未載入', 'bg-rose-50 text-rose-700 border-rose-200');
+            return;
+        }
+        updatePiSyncBadge('⏳ ' + getTrackBadgePrefix(ctx.tracks) + '備份中...', 'bg-indigo-50 text-indigo-800 border-indigo-200 animate-pulse');
+        const fileName = generateBackupFileName(ctx.account);
+        const plainPayload = getExportPayload();
+        try {
+            const outboundPayload = await prepareOutboundPayload(plainPayload);
+            const e2eeSuffix = isE2eeEnabled() ? ' 🔐' : '';
+            const res = await window.WeberCloudStorage.syncSaveJson('lifeschedule', outboundPayload, {
+                account: ctx.account,
+                fileName,
+                bracketAccount: false
+            });
+            if (res && res.ok) {
+                const syncedName = res.fileName || fileName;
+                _hasUnsavedCloudChanges = false;
+                setLastSyncedFile(syncedName, ctx.account);
+                setLastKnownSteps(currentStepsCount, ctx.account);
+                if (res.partial) {
+                    updatePiSyncBadge('🟡 部分軌道已備份最新' + e2eeSuffix, 'bg-amber-100 text-amber-900 border-amber-300');
+                } else {
+                    updatePiSyncBadge('🟢 ' + getTrackBadgePrefix(ctx.tracks) + '已備份最新' + e2eeSuffix, 'bg-emerald-100 text-emerald-900 border-emerald-300');
+                }
+            } else {
+                updatePiSyncBadge('⚠️ 雲端備份失敗', 'bg-rose-100 text-rose-800 border-rose-200');
+            }
+        } catch (e) {
+            if (e && e.message === 'E2EE_KEY_LOCKED') {
+                updatePiSyncBadge('🚨 本機修改尚未上傳雲端 (點擊輸入通行碼)', 'bg-rose-100 text-rose-900 border-rose-400 animate-pulse');
+            } else {
+                updatePiSyncBadge('⚠️ 離線/儲存失敗', 'bg-rose-50 text-rose-700 border-rose-200');
+            }
+        }
+        return;
+    }
 
     updatePiSyncBadge('⏳ 雙軌備份中...', 'bg-indigo-50 text-indigo-800 border-indigo-200 animate-pulse');
-    const fileName = generateBackupFileName();
+    const fileName = generateBackupFileName(piAccount);
     const plainPayload = getExportPayload();
-
 
     try {
         const outboundPayload = await prepareOutboundPayload(plainPayload);
@@ -1994,24 +2379,20 @@ async function performSilentAutoSave() {
         const gasOk = results[1].status === 'fulfilled' && results[1].value && results[1].value.success;
         const syncedName = (piOk && results[0].value.savedFileName) ? results[0].value.savedFileName : fileName;
 
-
         if (piOk && gasOk) {
             _hasUnsavedCloudChanges = false;
-            lastSyncedFileName = syncedName;
-            lsPiStore.set('pi_last_synced_file', syncedName);
-            localStorage.setItem('ls_last_known_steps_count', String(currentStepsCount));
+            setLastSyncedFile(syncedName, piAccount);
+            setLastKnownSteps(currentStepsCount, piAccount);
             updatePiSyncBadge('🟢 雙軌已備份最新' + e2eeSuffix, 'bg-emerald-100 text-emerald-900 border-emerald-300');
         } else if (gasOk && !piOk) {
             _hasUnsavedCloudChanges = false;
-            lastSyncedFileName = fileName;
-            lsPiStore.set('pi_last_synced_file', fileName);
-            localStorage.setItem('ls_last_known_steps_count', String(currentStepsCount));
+            setLastSyncedFile(fileName, piAccount);
+            setLastKnownSteps(currentStepsCount, piAccount);
             updatePiSyncBadge('🟡 雲端已備份 (樹莓派離線待復原)' + e2eeSuffix, 'bg-amber-100 text-amber-900 border-amber-300');
         } else if (piOk && !gasOk) {
             _hasUnsavedCloudChanges = false;
-            lastSyncedFileName = syncedName;
-            lsPiStore.set('pi_last_synced_file', syncedName);
-            localStorage.setItem('ls_last_known_steps_count', String(currentStepsCount));
+            setLastSyncedFile(syncedName, piAccount);
+            setLastKnownSteps(currentStepsCount, piAccount);
             updatePiSyncBadge('🟡 樹莓派已備份 (雲端離線)' + e2eeSuffix, 'bg-amber-100 text-amber-900 border-amber-300');
         } else {
             updatePiSyncBadge('⚠️ 雙軌備份失敗', 'bg-rose-100 text-rose-800 border-rose-200');
@@ -2040,7 +2421,6 @@ function flushPendingAutoSave(e) {
     if (!isInitialSyncCompleted) return;
     if (isE2eeEnabled() && !_e2eeSessionKey) return;
 
-
     if (autoSaveTimer) {
         clearTimeout(autoSaveTimer);
         autoSaveTimer = null;
@@ -2053,16 +2433,20 @@ if (typeof window !== 'undefined') {
     window.addEventListener('beforeunload', flushPendingAutoSave);
     window.addEventListener('pagehide', flushPendingAutoSave);
 }
+
 async function exportToPi() {
-    piServerUrl = (lsPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '') || '').trim();
-    piApiKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '') || '').trim());
-    piAccount = (lsPiStore.getWithLegacy('pi_account', 'pi_account', '') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
-    if (!piServerUrl || !piApiKey) {
-        alert("請先點擊「⚙️ 伺服器設定」設定樹莓派伺服器網址與 API 金鑰！");
-        openPiSettingsModal();
+    const ctx = getUnifiedSyncContext();
+    if (ctx.noScope) {
+        setSyncActionStatus('🔒 目前帳號無 LifeSchedule 雲端同步權限（僅限本機儲存）', 'warning');
+        if (typeof showToast === 'function') showToast('🔒 目前帳號無 LifeSchedule 雲端同步權限（僅限本機）', 'info');
         return;
     }
-    if (thoughts.length === 0) return alert("目前沒有可備份的資料！");
+
+    if (thoughts.length === 0) {
+        setSyncActionStatus('⚠️ 目前沒有可備份的資料！', 'warning');
+        if (typeof showToast === 'function') showToast('⚠️ 目前沒有可備份的資料！', 'info');
+        return;
+    }
     if (!isInitialSyncCompleted && _pendingEncryptedRemote) {
         openE2eePassphraseModal('unlock', () => exportToPi(), null, '⚠️ 雲端尚有加密備份待驗證！請輸入通行碼完成驗證後自動上傳。');
         return;
@@ -2072,40 +2456,211 @@ async function exportToPi() {
         return;
     }
 
-
-    const fileName = generateBackupFileName();
-    try {
-        const outboundPayload = await prepareOutboundPayload(getExportPayload());
-        const response = await uploadPayloadToPi(fileName, outboundPayload);
-        if (response && response.ok) {
-            const savedName = response.savedFileName || fileName;
-            _hasUnsavedCloudChanges = false;
-            lastSyncedFileName = savedName;
-            lsPiStore.set('pi_last_synced_file', savedName);
-            const e2eeSuffix = isE2eeEnabled() ? ' 🔐' : '';
-            updatePiSyncBadge('🟢 已同步最新' + e2eeSuffix, 'bg-emerald-100 text-emerald-900 border-emerald-300');
-            alert(`🎉 成功上傳${isE2eeEnabled() ? '加密' : ''}備份至樹莓派！\n帳號：${piAccount || '未指定'}\n檔名：${savedName}`);
-        } else {
-
-
-            const errData = await response.json().catch(() => ({}));
-            alert(`❌ 上傳失敗 (${response ? response.status : '網路異常'})：${errData.error || errData.message || '請檢查金鑰與連線'}`);
+    if (ctx.isUnifiedActive) {
+        if (typeof window === 'undefined' || !window.WeberCloudStorage || typeof window.WeberCloudStorage.syncSaveJson !== 'function') {
+            setSyncActionStatus('❌ 雲端儲存引擎尚未載入完成', 'error');
+            return;
         }
-    } catch (e) {
-        alert(`❌ 連線或加密上傳失敗！\n錯誤：${e.message}`);
+        const fileName = generateBackupFileName(ctx.account);
+        setSyncActionStatus('⏳ 正在上傳' + (isE2eeEnabled() ? '加密' : '') + '備份至 ' + formatTrackLabels(ctx.tracks) + '...', 'info');
+        try {
+            const outboundPayload = await prepareOutboundPayload(getExportPayload());
+            const res = await window.WeberCloudStorage.syncSaveJson('lifeschedule', outboundPayload, {
+                account: ctx.account,
+                fileName,
+                bracketAccount: false
+            });
+            if (res && res.ok) {
+                const savedName = res.fileName || fileName;
+                const currentStepsCount = thoughts.reduce((acc, t) => acc + (Array.isArray(t.steps) ? t.steps.length : 0), 0);
+                _hasUnsavedCloudChanges = false;
+                setLastSyncedFile(savedName, ctx.account);
+                setLastKnownSteps(currentStepsCount, ctx.account);
+                const e2eeSuffix = isE2eeEnabled() ? ' 🔐' : '';
+                if (res.partial) {
+                    updatePiSyncBadge('🟡 部分軌道已備份最新' + e2eeSuffix, 'bg-amber-100 text-amber-900 border-amber-300');
+                } else {
+                    updatePiSyncBadge('🟢 ' + getTrackBadgePrefix(ctx.tracks) + '已備份最新' + e2eeSuffix, 'bg-emerald-100 text-emerald-900 border-emerald-300');
+                }
+                const okMsg = `🎉 已上傳${isE2eeEnabled() ? '加密' : ''}備份至 ${formatTrackLabels(ctx.tracks)} (${savedName})`;
+                setSyncActionStatus(okMsg, 'success');
+                if (typeof showToast === 'function') showToast(okMsg, 'success');
+            } else {
+                const errMsg = '❌ 雲端上傳失敗：' + ((res && res.error) || '請稍後再試');
+                setSyncActionStatus(errMsg, 'error');
+                if (typeof showToast === 'function') showToast(errMsg, 'error');
+            }
+        } catch (e) {
+            const errMsg = `❌ 雲端或加密上傳失敗：${e && e.message ? e.message : e}`;
+            setSyncActionStatus(errMsg, 'error');
+            if (typeof showToast === 'function') showToast(errMsg, 'error');
+        }
+        return;
     }
-}
-async function importFromPi() {
+
     piServerUrl = (lsPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '') || '').trim();
     piApiKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '') || '').trim());
-    piAccount = (lsPiStore.getWithLegacy('pi_account', 'pi_account', '') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
-    if (!piServerUrl || !piApiKey) {
-        alert("請先點擊「⚙️ 伺服器設定」設定樹莓派伺服器網址與 API 金鑰！");
+    piAccount = sanitizeLsAccount(lsPiStore.getWithLegacy('pi_account', 'pi_account', ''));
+    const gasUrl = (localStorage.getItem('gas_sync_url') || '').trim();
+    const gasKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('gas_api_key') : (localStorage.getItem('gas_api_key') || '').trim());
+    const hasPi = Boolean(piServerUrl && piApiKey);
+    const hasGas = Boolean(gasUrl && gasKey);
+
+    if (!hasPi && !hasGas) {
+        setSyncActionStatus('⚠️ 請先登入全站統一帳號，或在下方展開進階連線設定手動伺服器。', 'warning');
+        if (typeof showToast === 'function') showToast('請先登入全站帳號或設定手動連線參數！', 'info');
+        const legacyDetails = document.getElementById('lsLegacySyncDetails');
+        if (legacyDetails) legacyDetails.open = true;
         openPiSettingsModal();
         return;
     }
+
+    const fileName = generateBackupFileName(piAccount);
+    setSyncActionStatus('⏳ 正在上傳手動連線備份...', 'info');
     try {
-        const { backupData, fileName } = await fetchLatestBackupForAccount(piAccount);
+        const outboundPayload = await prepareOutboundPayload(getExportPayload());
+        const currentStepsCount = thoughts.reduce((acc, t) => acc + (Array.isArray(t.steps) ? t.steps.length : 0), 0);
+        const results = await Promise.allSettled([
+            hasPi ? uploadPayloadToPi(fileName, outboundPayload) : Promise.resolve(null),
+            hasGas ? uploadPayloadToGas(fileName, outboundPayload) : Promise.resolve(null)
+        ]);
+        const piRes = results[0].status === 'fulfilled' ? results[0].value : null;
+        const gasRes = results[1].status === 'fulfilled' ? results[1].value : null;
+        const piOk = Boolean(piRes && piRes.ok);
+        const gasOk = Boolean(gasRes && gasRes.success);
+        if (piOk || gasOk) {
+            const savedName = (piOk && piRes.savedFileName) ? piRes.savedFileName : fileName;
+            _hasUnsavedCloudChanges = false;
+            setLastSyncedFile(savedName, piAccount);
+            setLastKnownSteps(currentStepsCount, piAccount);
+            const e2eeSuffix = isE2eeEnabled() ? ' 🔐' : '';
+            updatePiSyncBadge('🟢 已同步最新' + e2eeSuffix, 'bg-emerald-100 text-emerald-900 border-emerald-300');
+            const msg = `🎉 成功上傳${isE2eeEnabled() ? '加密' : ''}備份！檔名：${savedName}`;
+            setSyncActionStatus(msg, 'success');
+            if (typeof showToast === 'function') showToast(msg, 'success');
+        } else {
+            const errData = piRes && typeof piRes.json === 'function' ? await piRes.json().catch(() => ({})) : {};
+            const errMsg = `❌ 上傳失敗 (${piRes ? piRes.status : '網路異常'})：${errData.error || errData.message || '請檢查金鑰與連線'}`;
+            setSyncActionStatus(errMsg, 'error');
+            if (typeof showToast === 'function') showToast(errMsg, 'error');
+        }
+    } catch (e) {
+        const errMsg = `❌ 連線或加密上傳失敗：${e && e.message ? e.message : e}`;
+        setSyncActionStatus(errMsg, 'error');
+        if (typeof showToast === 'function') showToast(errMsg, 'error');
+    }
+}
+
+async function importFromPi() {
+    const ctx = getUnifiedSyncContext();
+    if (ctx.noScope) {
+        setSyncActionStatus('🔒 目前帳號無 LifeSchedule 雲端同步權限（僅限本機儲存）', 'warning');
+        if (typeof showToast === 'function') showToast('🔒 目前帳號無 LifeSchedule 雲端同步權限（僅限本機）', 'info');
+        return;
+    }
+
+    if (ctx.isUnifiedActive) {
+        if (typeof window === 'undefined' || !window.WeberCloudStorage || typeof window.WeberCloudStorage.syncLoadLatestJson !== 'function') {
+            setSyncActionStatus('❌ 雲端儲存引擎尚未載入完成', 'error');
+            return;
+        }
+        setSyncActionStatus('🔍 正在檢查 ' + formatTrackLabels(ctx.tracks) + ' 最新備份...', 'info');
+        try {
+            const res = await window.WeberCloudStorage.syncLoadLatestJson('lifeschedule', {
+                account: ctx.account,
+                autoHeal: true
+            });
+            if (res && res.ok && res.data && res.fileName) {
+                const accLabel = ctx.account ? ` [帳號: ${ctx.account}]` : '';
+                if (isEncryptedEnvelope(res.data)) {
+                    _latestRemoteEnvelope = res.data;
+                    localStorage.setItem('ls_e2ee_enabled', 'true');
+                    updateE2eeSettingsUI();
+                    if (canSessionDecryptEnvelope(res.data)) {
+                        try {
+                            const plainData = await decryptBackupWithKey(res.data, _e2eeSessionKey);
+                            if (confirm(`確定從雲端載入最新加密備份？${accLabel}\n來源：${formatTrackLabels(ctx.tracks)}\n備份檔名：${res.fileName}`)) {
+                                if (applyImportedData(plainData, res.fileName)) {
+                                    isInitialSyncCompleted = true;
+                                    _pendingEncryptedRemote = null;
+                                    _hasUnsavedCloudChanges = false;
+                                    updatePiSyncBadge('🟢 已同步最新 🔐', 'bg-emerald-100 text-emerald-900 border-emerald-300');
+                                    const okMsg = `🎉 成功解密並載入最新雲端備份 (${res.fileName})`;
+                                    setSyncActionStatus(okMsg, 'success');
+                                    if (typeof showToast === 'function') showToast(okMsg, 'success');
+                                }
+                            } else {
+                                setSyncActionStatus('已取消載入雲端備份', 'info');
+                            }
+                            return;
+                        } catch (e) {}
+                    }
+                    openE2eePassphraseModal('unlock', (plainData) => {
+                        if (confirm(`確定載入已解密的雲端備份？${accLabel}\n備份檔名：${res.fileName}`)) {
+                            if (applyImportedData(plainData, res.fileName)) {
+                                isInitialSyncCompleted = true;
+                                _pendingEncryptedRemote = null;
+                                _hasUnsavedCloudChanges = false;
+                                updatePiSyncBadge('🟢 已同步最新 🔐', 'bg-emerald-100 text-emerald-900 border-emerald-300');
+                                const okMsg = `🎉 成功解密並載入最新雲端備份 (${res.fileName})`;
+                                setSyncActionStatus(okMsg, 'success');
+                                if (typeof showToast === 'function') showToast(okMsg, 'success');
+                            }
+                        }
+                    }, res.data);
+                    return;
+                }
+                if (confirm(`確定從雲端載入最新備份？${accLabel}\n來源：${formatTrackLabels(ctx.tracks)}\n備份檔名：${res.fileName}`)) {
+                    if (applyImportedData(res.data, res.fileName)) {
+                        isInitialSyncCompleted = true;
+                        _hasUnsavedCloudChanges = false;
+                        updatePiSyncBadge('🟢 已同步最新', 'bg-emerald-100 text-emerald-900 border-emerald-300');
+                        const okMsg = `🎉 成功從雲端同步最新備份 (${res.fileName})`;
+                        setSyncActionStatus(okMsg, 'success');
+                        if (typeof showToast === 'function') showToast(okMsg, 'success');
+                    }
+                } else {
+                    setSyncActionStatus('已取消載入雲端備份', 'info');
+                }
+            } else if (res && res.notFound) {
+                const emptyMsg = `雲端尚未找到帳號「${ctx.account || '預設'}」的任何備份檔案`;
+                setSyncActionStatus(emptyMsg, 'info');
+                if (typeof showToast === 'function') showToast(emptyMsg, 'info');
+            } else {
+                const errMsg = '❌ 雲端拉取失敗：' + ((res && res.error) || '請稍後再試');
+                setSyncActionStatus(errMsg, 'error');
+                if (typeof showToast === 'function') showToast(errMsg, 'error');
+            }
+        } catch (e) {
+            const errMsg = `❌ 連線雲端失敗：${e && e.message ? e.message : e}`;
+            setSyncActionStatus(errMsg, 'error');
+            if (typeof showToast === 'function') showToast(errMsg, 'error');
+        }
+        return;
+    }
+
+    piServerUrl = (lsPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '') || '').trim();
+    piApiKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '') || '').trim());
+    piAccount = sanitizeLsAccount(lsPiStore.getWithLegacy('pi_account', 'pi_account', ''));
+    const gasUrl = (localStorage.getItem('gas_sync_url') || '').trim();
+    const gasKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('gas_api_key') : (localStorage.getItem('gas_api_key') || '').trim());
+    const hasPi = Boolean(piServerUrl && piApiKey);
+    const hasGas = Boolean(gasUrl && gasKey);
+
+    if (!hasPi && !hasGas) {
+        setSyncActionStatus('⚠️ 請先登入全站統一帳號，或在下方展開進階連線設定手動伺服器。', 'warning');
+        if (typeof showToast === 'function') showToast('請先登入全站帳號或設定手動連線參數！', 'info');
+        const legacyDetails = document.getElementById('lsLegacySyncDetails');
+        if (legacyDetails) legacyDetails.open = true;
+        openPiSettingsModal();
+        return;
+    }
+    setSyncActionStatus('🔍 正在從手動伺服器檢查最新備份...', 'info');
+    try {
+        const fetched = hasPi
+            ? await fetchLatestBackupForAccount(piAccount)
+            : ((await fetchLatestBackupFromGas(piAccount)) || { backupData: null, fileName: '' });
+        const { backupData, fileName } = fetched || { backupData: null, fileName: '' };
         if (backupData && fileName) {
             const accLabel = piAccount ? ` [帳號: ${piAccount}]` : '';
             if (isEncryptedEnvelope(backupData)) {
@@ -2115,47 +2670,70 @@ async function importFromPi() {
                 if (canSessionDecryptEnvelope(backupData)) {
                     try {
                         const plainData = await decryptBackupWithKey(backupData, _e2eeSessionKey);
-                        if (confirm(`確定從樹莓派載入最新加密備份？${accLabel}\n備份檔名：${fileName}`)) {
+                        if (confirm(`確定從伺服器載入最新加密備份？${accLabel}\n備份檔名：${fileName}`)) {
                             if (applyImportedData(plainData, fileName)) {
                                 isInitialSyncCompleted = true;
                                 _pendingEncryptedRemote = null;
+                                _hasUnsavedCloudChanges = false;
                                 updatePiSyncBadge('🟢 已同步最新 🔐', 'bg-emerald-100 text-emerald-900 border-emerald-300');
-                                alert(`🎉 成功從樹莓派解密並同步最新備份！${accLabel}`);
+                                const okMsg = `🎉 成功解密並同步最新備份 (${fileName})`;
+                                setSyncActionStatus(okMsg, 'success');
+                                if (typeof showToast === 'function') showToast(okMsg, 'success');
                             }
+                        } else {
+                            setSyncActionStatus('已取消載入備份', 'info');
                         }
                         return;
                     } catch (e) {}
                 }
                 openE2eePassphraseModal('unlock', (plainData) => {
-                    if (confirm(`確定載入已解密的樹莓派備份？${accLabel}\n備份檔名：${fileName}`)) {
+                    if (confirm(`確定載入已解密的伺服器備份？${accLabel}\n備份檔名：${fileName}`)) {
                         if (applyImportedData(plainData, fileName)) {
                             isInitialSyncCompleted = true;
                             _pendingEncryptedRemote = null;
+                            _hasUnsavedCloudChanges = false;
                             updatePiSyncBadge('🟢 已同步最新 🔐', 'bg-emerald-100 text-emerald-900 border-emerald-300');
-                            alert(`🎉 成功從樹莓派解密並同步最新備份！${accLabel}`);
+                            const okMsg = `🎉 成功解密並同步最新備份 (${fileName})`;
+                            setSyncActionStatus(okMsg, 'success');
+                            if (typeof showToast === 'function') showToast(okMsg, 'success');
                         }
                     }
                 }, backupData);
                 return;
             }
-            if (confirm(`確定從樹莓派載入最新備份？${accLabel}\n備份檔名：${fileName}`)) {
+            if (confirm(`確定從伺服器載入最新備份？${accLabel}\n備份檔名：${fileName}`)) {
                 if (applyImportedData(backupData, fileName)) {
                     isInitialSyncCompleted = true;
+                    _hasUnsavedCloudChanges = false;
                     updatePiSyncBadge('🟢 已同步最新', 'bg-emerald-100 text-emerald-900 border-emerald-300');
-                    alert(`🎉 成功從樹莓派同步最新備份！${accLabel}`);
+                    const okMsg = `🎉 成功同步最新備份 (${fileName})`;
+                    setSyncActionStatus(okMsg, 'success');
+                    if (typeof showToast === 'function') showToast(okMsg, 'success');
                 }
+            } else {
+                setSyncActionStatus('已取消載入備份', 'info');
             }
         } else {
-            alert(`❌ 樹莓派上尚未找到帳號「${piAccount || '未指定'}」的任何備份檔案，請先執行「☁️ 上傳樹莓派」！`);
+            const emptyMsg = `伺服器上尚未找到帳號「${piAccount || '未指定'}」的任何備份檔案`;
+            setSyncActionStatus(emptyMsg, 'info');
+            if (typeof showToast === 'function') showToast(emptyMsg, 'info');
         }
     } catch (e) {
-        alert(`❌ 連線樹莓派失敗：${e.message}`);
+        const errMsg = `❌ 連線伺服器失敗：${e && e.message ? e.message : e}`;
+        setSyncActionStatus(errMsg, 'error');
+        if (typeof showToast === 'function') showToast(errMsg, 'error');
     }
 }
+
 let _isSyncCheckInFlight = false;
 let _pendingSyncRecheck = false;
 
 async function checkAndAutoSyncFromPi() {
+    if (_deferredAuthSyncState && !(typeof isAppLockActiveAndLocked === 'function' && isAppLockActiveAndLocked())) {
+        const deferred = _deferredAuthSyncState;
+        _deferredAuthSyncState = null;
+        handleWeberAuthChange(deferred, { skipAutoSync: true, force: true });
+    }
     if (typeof refreshTodayDate === 'function' && refreshTodayDate()) {
         if (typeof render === 'function') render();
     }
@@ -2164,57 +2742,103 @@ async function checkAndAutoSyncFromPi() {
         return;
     }
     _isSyncCheckInFlight = true;
-    piServerUrl = (lsPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '') || '').trim();
-    piApiKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '') || '').trim());
-    piAccount = (lsPiStore.getWithLegacy('pi_account', 'pi_account', '') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
-    const gasUrl = (localStorage.getItem('gas_sync_url') || '').trim();
-    const gasKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('gas_api_key') : (localStorage.getItem('gas_api_key') || '').trim());
-    const hasPi = Boolean(piServerUrl && piApiKey);
-    const hasGas = Boolean(gasUrl && gasKey);
-
-
-    if (!hasPi && !hasGas) {
-        updatePiSyncBadge('⚪ 未設定伺服器 (點擊設定)', 'bg-slate-100 text-slate-600 border-slate-200');
-        isInitialSyncCompleted = true; // 無設定伺服器，解鎖本機自動儲存
-        _isSyncCheckInFlight = false;
-        return;
-    }
-    updatePiSyncBadge('🔍 雙軌檢查同步中...', 'bg-indigo-50 text-indigo-700 border-indigo-200 animate-pulse');
-
+    _hasInitialUnifiedCheckFired = true;
 
     try {
+        const ctx = getUnifiedSyncContext();
+        if (ctx.noScope) {
+            updatePiSyncBadge('🔒 僅本機 (無雲端同步權限)', 'bg-amber-50 text-amber-800 border-amber-300');
+            isInitialSyncCompleted = true;
+            return;
+        }
+
+        if (ctx.isUnifiedActive) {
+            if (typeof window === 'undefined' || !window.WeberCloudStorage || typeof window.WeberCloudStorage.syncLoadLatestJson !== 'function') {
+                updatePiSyncBadge('⚠️ 雲端儲存引擎尚未載入', 'bg-rose-50 text-rose-700 border-rose-200');
+                if (!_pendingEncryptedRemote) isInitialSyncCompleted = true;
+                return;
+            }
+            const localLastFile = getLastSyncedFile(ctx.account);
+            lastSyncedFileName = localLastFile;
+            updatePiSyncBadge('🔍 ' + getTrackBadgePrefix(ctx.tracks) + '檢查同步中...', 'bg-indigo-50 text-indigo-700 border-indigo-200 animate-pulse');
+
+            const res = await window.WeberCloudStorage.syncLoadLatestJson('lifeschedule', {
+                account: ctx.account,
+                autoHeal: true
+            });
+            if (res && res.ok && res.data && res.fileName) {
+                const shouldApply = isNewerBackupFile(res.fileName, localLastFile) || thoughts.length === 0;
+                let label = '';
+                if (Array.isArray(res.autoHealedTracks) && res.autoHealedTracks.length > 0) {
+                    label = '🟢 已同步最新 (自動補齊 ' + formatTrackLabels(res.autoHealedTracks) + ')';
+                } else if (ctx.tracks.length > 1) {
+                    label = '🟢 雙軌已是最新狀態';
+                } else {
+                    label = '🟢 ' + getTrackBadgePrefix(ctx.tracks) + '已同步最新';
+                }
+                const badgeCls = ctx.tracks.length > 1 && !(res.autoHealedTracks && res.autoHealedTracks.length > 0)
+                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                    : 'bg-emerald-100 text-emerald-900 border-emerald-300';
+                await applyRemoteBackupOrQueueUnlock(res.data, res.fileName, label, badgeCls, shouldApply);
+                return;
+            }
+            if (res && res.notFound) {
+                updatePiSyncBadge('🟢 尚無雲端檔案', 'bg-slate-100 text-slate-700 border-slate-200');
+                isInitialSyncCompleted = true;
+                return;
+            }
+            updatePiSyncBadge('⚠️ 雲端連線失敗 (點擊重試)', 'bg-rose-50 text-rose-700 border-rose-200');
+            if (!_pendingEncryptedRemote) isInitialSyncCompleted = true;
+            return;
+        }
+
+        piServerUrl = (lsPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '') || '').trim();
+        piApiKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '') || '').trim());
+        piAccount = sanitizeLsAccount(lsPiStore.getWithLegacy('pi_account', 'pi_account', ''));
+        const gasUrl = (localStorage.getItem('gas_sync_url') || '').trim();
+        const gasKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('gas_api_key') : (localStorage.getItem('gas_api_key') || '').trim());
+        const hasPi = Boolean(piServerUrl && piApiKey);
+        const hasGas = Boolean(gasUrl && gasKey);
+
+        if (!hasPi && !hasGas) {
+            updatePiSyncBadge('⚪ 未登入同步 (點擊設定)', 'bg-slate-100 text-slate-600 border-slate-200');
+            isInitialSyncCompleted = true; // 無設定伺服器，解鎖本機自動儲存
+            return;
+        }
+        const localLastFile = getLastSyncedFile(piAccount);
+        lastSyncedFileName = localLastFile;
+        updatePiSyncBadge('🔍 雙軌檢查同步中...', 'bg-indigo-50 text-indigo-700 border-indigo-200 animate-pulse');
+
         const results = await Promise.allSettled([
             hasPi ? fetchLatestBackupForAccount(piAccount) : Promise.resolve({ backupData: null, fileName: null }),
             hasGas ? fetchLatestBackupFromGas(piAccount) : Promise.resolve({ backupData: null, fileName: null })
         ]);
-
 
         const piRes = (results[0].status === 'fulfilled' && results[0].value) ? results[0].value : { backupData: null, fileName: null };
         const gasRes = (results[1].status === 'fulfilled' && results[1].value) ? results[1].value : { backupData: null, fileName: null };
         const piFile = piRes.fileName;
         const gasFile = gasRes.fileName;
 
-
         // 雙軌自癒回線對齊 (Self-Healing Re-sync)：直接原封轉發原始封套 (無須重加密)
         if (piFile && gasFile) {
-            if (gasFile > piFile) {
+            if (isNewerBackupFile(gasFile, piFile)) {
                 if (hasPi) uploadPayloadToPi(gasFile, gasRes.backupData).catch(() => {});
                 await applyRemoteBackupOrQueueUnlock(
                     gasRes.backupData,
                     gasFile,
                     '🟢 已自雲端同步最新 (已補齊樹莓派)',
                     'bg-emerald-100 text-emerald-900 border-emerald-300',
-                    gasFile > lastSyncedFileName || thoughts.length === 0
+                    isNewerBackupFile(gasFile, localLastFile) || thoughts.length === 0
                 );
                 return;
-            } else if (piFile > gasFile) {
+            } else if (isNewerBackupFile(piFile, gasFile)) {
                 if (hasGas) uploadPayloadToGas(piFile, piRes.backupData).catch(() => {});
                 await applyRemoteBackupOrQueueUnlock(
                     piRes.backupData,
                     piFile,
                     '🟢 已自樹莓派同步最新 (已補齊雲端)',
                     'bg-emerald-100 text-emerald-900 border-emerald-300',
-                    piFile > lastSyncedFileName || thoughts.length === 0
+                    isNewerBackupFile(piFile, localLastFile) || thoughts.length === 0
                 );
                 return;
             } else {
@@ -2223,7 +2847,7 @@ async function checkAndAutoSyncFromPi() {
                     piFile,
                     '🟢 雙軌已是最新狀態',
                     'bg-emerald-50 text-emerald-800 border-emerald-200',
-                    piFile > lastSyncedFileName || thoughts.length === 0
+                    isNewerBackupFile(piFile, localLastFile) || thoughts.length === 0
                 );
                 return;
             }
@@ -2238,7 +2862,7 @@ async function checkAndAutoSyncFromPi() {
                 gasFile,
                 label,
                 badgeCls,
-                gasFile > lastSyncedFileName || thoughts.length === 0
+                isNewerBackupFile(gasFile, localLastFile) || thoughts.length === 0
             );
             return;
         } else if (piFile && !gasFile) {
@@ -2252,7 +2876,7 @@ async function checkAndAutoSyncFromPi() {
                 piFile,
                 label,
                 badgeCls,
-                piFile > lastSyncedFileName || thoughts.length === 0
+                isNewerBackupFile(piFile, localLastFile) || thoughts.length === 0
             );
             return;
         } else {
@@ -2276,21 +2900,180 @@ async function checkAndAutoSyncFromPi() {
     }
 }
 
-// 【v6.5.8 跨裝置回饋同步自動上傳】：使用者送出回饋、收到開發者回覆或已讀時，
-// 在已解鎖且完成初次同步的前提下自動觸發雙軌雲端備份，不額外彈出通行碼視窗打擾。
-window.addEventListener('weber-feedback:changed', (e) => {
-    const reason = e && e.detail && e.detail.reason;
-    if (reason !== 'submit' && reason !== 'refresh' && reason !== 'read') return;
-    if (typeof isAppLockEnabled === 'function' && isAppLockEnabled() && typeof persistEncryptedLocalVault === 'function') {
-        persistEncryptedLocalVault();
+function reconcileActiveUnifiedAccount(nextState) {
+    if (typeof isAppLockActiveAndLocked === 'function' && isAppLockActiveAndLocked()) {
+        _deferredAuthSyncState = nextState;
+        return { deferred: true };
     }
-    const piUrl = (lsPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '') || '').trim();
-    const piKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '') || '').trim());
-    const gasUrl = (localStorage.getItem('gas_sync_url') || '').trim();
-    const gasKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('gas_api_key') : (localStorage.getItem('gas_api_key') || '').trim());
-    if (!((piUrl && piKey) || (gasUrl && gasKey))) return;
-    if (!Array.isArray(thoughts) || thoughts.length === 0) return;
-    if (isE2eeEnabled() && !_e2eeSessionKey) return;
-    if (!isInitialSyncCompleted) return;
-    triggerAutoSaveToPi();
-});
+    if (!nextState || !nextState.authenticated || typeof lsPiStore === 'undefined') {
+        return { switched: false };
+    }
+
+    const nextAcc = sanitizeLsAccount((nextState.user && (nextState.user.account || nextState.user.email)) || '');
+    if (!nextAcc) return { switched: false };
+    const prevAcc = sanitizeLsAccount(lsPiStore.get('active_local_account', '') || lsPiStore.getWithLegacy('pi_account', 'pi_account', ''));
+
+    if (prevAcc && prevAcc !== nextAcc) {
+        clearTimeout(autoSaveTimer);
+        const isSensitiveProtected = isE2eeEnabled() || (typeof isAppLockEnabled === 'function' && isAppLockEnabled());
+        if (!isSensitiveProtected) {
+            if (Array.isArray(thoughts) && thoughts.length > 0) {
+                try {
+                    lsPiStore.set('acc_snapshot_' + prevAcc, JSON.stringify(getExportPayload()));
+                } catch (_) {}
+            }
+            let restored = false;
+            try {
+                const rawSnap = lsPiStore.get('acc_snapshot_' + nextAcc, '');
+                if (rawSnap) {
+                    const parsed = JSON.parse(rawSnap);
+                    if (parsed && Array.isArray(parsed.thoughts)) {
+                        restored = applyImportedData(parsed, '');
+                    }
+                }
+            } catch (_) {
+                restored = false;
+            }
+            if (!restored) {
+                thoughts = [];
+                blockedSlots = [];
+                categoryOrder = [];
+                monthlyFinancials = {};
+                try {
+                    localStorage.removeItem('my_thoughts_local');
+                    localStorage.removeItem('my_blocked_slots');
+                    localStorage.removeItem('my_category_order');
+                    localStorage.removeItem('my_monthly_financials');
+                    localStorage.removeItem('my_financial_templates');
+                    localStorage.removeItem('my_ai_chat_drafts');
+                    localStorage.removeItem('my_ai_privacy_config');
+                } catch (_) {}
+            }
+        } else {
+            // 啟用 E2EE 或最高防護時嚴禁將明文快照落盤至 localStorage
+            _e2eeSessionKey = null;
+            _e2eeSessionSaltB64 = '';
+            _e2eeSessionKeySlots = null;
+            _e2eeSessionVaultId = '';
+            _latestRemoteEnvelope = null;
+            _pendingEncryptedRemote = null;
+            thoughts = [];
+            blockedSlots = [];
+            categoryOrder = [];
+            monthlyFinancials = {};
+            try {
+                localStorage.removeItem('my_thoughts_local');
+                localStorage.removeItem('my_blocked_slots');
+                localStorage.removeItem('my_category_order');
+                localStorage.removeItem('my_monthly_financials');
+                localStorage.removeItem('my_financial_templates');
+                localStorage.removeItem('my_ai_chat_drafts');
+                localStorage.removeItem('my_ai_privacy_config');
+            } catch (_) {}
+            if (typeof updateE2eeSettingsUI === 'function') updateE2eeSettingsUI();
+            if (typeof updateHeaderLockButtonUI === 'function') updateHeaderLockButtonUI();
+        }
+        try {
+            const curLegacySteps = localStorage.getItem('ls_last_known_steps_count');
+            if (prevAcc && curLegacySteps && !localStorage.getItem('ls_last_known_steps_count_' + prevAcc)) {
+                localStorage.setItem('ls_last_known_steps_count_' + prevAcc, curLegacySteps);
+            }
+            const nextScopedSteps = localStorage.getItem(getLastKnownStepsKey(nextAcc));
+            localStorage.setItem('ls_last_known_steps_count', nextScopedSteps || '0');
+            localStorage.setItem('ls_last_known_steps_owner', nextAcc);
+        } catch (_) {}
+        _hasUnsavedCloudChanges = false;
+        _lastAppliedRemoteFileName = '';
+        isInitialSyncCompleted = false;
+        lsPiStore.set('active_local_account', nextAcc);
+        lastSyncedFileName = getLastSyncedFile(nextAcc);
+        if (typeof render === 'function') render();
+        return { switched: true };
+    }
+
+    // 初次認領（先前為未具名本機資料）：保留既有本機內容並寫入認領歸屬
+    lsPiStore.set('active_local_account', nextAcc);
+    lastSyncedFileName = getLastSyncedFile(nextAcc);
+    return { switched: false };
+}
+
+function handleWeberAuthChange(nextState, opts = {}) {
+    if (!nextState || nextState.loading) {
+        renderUnifiedSyncPanel(nextState);
+        return;
+    }
+    const sig = [
+        nextState.authenticated ? '1' : '0',
+        nextState.provider || '',
+        (nextState.user && nextState.user.id) || '',
+        (nextState.user && nextState.user.account) || '',
+        Array.isArray(nextState.scopes) ? nextState.scopes.join(',') : '',
+        Array.isArray(nextState.storages) ? nextState.storages.join(',') : ''
+    ].join('|');
+
+    renderUnifiedSyncPanel(nextState);
+
+    if (typeof isAppLockActiveAndLocked === 'function' && isAppLockActiveAndLocked()) {
+        _deferredAuthSyncState = nextState;
+        const lockedCtx = getUnifiedSyncContext(nextState);
+        if (lockedCtx.noScope) {
+            updatePiSyncBadge('🔒 僅本機 (無雲端同步權限)', 'bg-amber-50 text-amber-800 border-amber-300');
+        }
+        return;
+    }
+
+    if (sig === _lastHandledWeberAuthSig && !opts.force) return;
+    _lastHandledWeberAuthSig = sig;
+    reconcileActiveUnifiedAccount(nextState);
+
+    if (!opts.skipAutoSync) {
+        _hasInitialUnifiedCheckFired = true;
+        checkAndAutoSyncFromPi();
+    }
+}
+
+function bindWeberAuthSync(opts = {}) {
+    if (_weberAuthSyncBound) return;
+    if (typeof window === 'undefined' || !window.WeberAuth || typeof window.WeberAuth.onChange !== 'function') return;
+    _weberAuthSyncBound = true;
+    window.WeberAuth.onChange((st) => handleWeberAuthChange(st));
+
+    const cur = typeof window.WeberAuth.getState === 'function' ? window.WeberAuth.getState() : null;
+    if (cur && !cur.loading) {
+        const isLocked = typeof isAppLockActiveAndLocked === 'function' && isAppLockActiveAndLocked();
+        if (isLocked || !opts.skipImmediateSync) {
+            handleWeberAuthChange(cur);
+        }
+    } else {
+        setTimeout(() => {
+            if (!_hasInitialUnifiedCheckFired && !(typeof isAppLockActiveAndLocked === 'function' && isAppLockActiveAndLocked())) {
+                checkAndAutoSyncFromPi();
+            }
+        }, 3500);
+    }
+}
+
+// 【v6.5.8 跨裝置回饋同步自動上傳】：使用者送出回饋、收到開發者回覆或已讀時，
+// 在已解鎖且完成初次同步的前提下自動觸發雲端備份，不額外彈出通行碼視窗打擾。
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('weber-feedback:changed', (e) => {
+        const reason = e && e.detail && e.detail.reason;
+        if (reason !== 'submit' && reason !== 'refresh' && reason !== 'read') return;
+        if (typeof isAppLockEnabled === 'function' && isAppLockEnabled() && typeof persistEncryptedLocalVault === 'function') {
+            persistEncryptedLocalVault();
+        }
+        const ctx = getUnifiedSyncContext();
+        if (ctx.noScope) return;
+        const piUrl = (lsPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '') || '').trim();
+        const piKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('pi_api_key') : (lsPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '') || '').trim());
+        const gasUrl = (localStorage.getItem('gas_sync_url') || '').trim();
+        const gasKey = (typeof getVaultedApiKey === 'function' ? getVaultedApiKey('gas_api_key') : (localStorage.getItem('gas_api_key') || '').trim());
+        const canSync = ctx.isUnifiedActive || (!ctx.authenticated && ((piUrl && piKey) || (gasUrl && gasKey)));
+        if (!canSync) return;
+        if (!Array.isArray(thoughts) || thoughts.length === 0) return;
+        if (isE2eeEnabled() && !_e2eeSessionKey) return;
+        if (!isInitialSyncCompleted) return;
+        triggerAutoSaveToPi();
+    });
+}
+
