@@ -13,7 +13,7 @@
 (function (globalScope) {
   'use strict';
 
-  var STORAGE_ENGINE_VERSION = 'v1.0.0 (2026-12-10)';
+  var STORAGE_ENGINE_VERSION = 'v1.0.1 (2026-12-10)';
   var ROOT_FOLDER_NAME = 'WeberWorkspace';
   var DRIVE_FILES_API = 'https://www.googleapis.com/drive/v3/files';
   var DRIVE_UPLOAD_API = 'https://www.googleapis.com/upload/drive/v3/files';
@@ -22,11 +22,11 @@
   var MAX_BACKUP_FILES_TO_TRY = 10;
 
   var APP_CONFIG = Object.freeze({
-    wordchecking: Object.freeze({ prefix: 'WC', folderName: 'WordChecking', scope: 'wordchecking', label: 'WordChecking' }),
-    mathchecking: Object.freeze({ prefix: 'MC', folderName: 'MathChecking', scope: 'mathchecking', label: 'MathChecking' }),
-    lifeschedule: Object.freeze({ prefix: 'BL', folderName: 'LifeSchedule', scope: 'lifeschedule', label: 'LifeSchedule' }),
-    englishreader: Object.freeze({ prefix: 'ER', folderName: 'EnglishReader', scope: 'englishreader', label: 'EnglishReader' }),
-    vault: Object.freeze({ prefix: 'VLT', folderName: 'Vault', scope: 'vault', label: 'Vault' })
+    wordchecking: Object.freeze({ prefix: 'WC', folderName: 'WordChecking', scope: 'wordchecking', oracleRoute: 'wordchecking', label: 'WordChecking' }),
+    mathchecking: Object.freeze({ prefix: 'MC', folderName: 'MathChecking', scope: 'mathchecking', oracleRoute: 'mathchecking', label: 'MathChecking' }),
+    lifeschedule: Object.freeze({ prefix: 'BL', folderName: 'LifeSchedule', scope: 'lifeschedule', oracleRoute: 'liveschedule', label: 'LifeSchedule' }),
+    englishreader: Object.freeze({ prefix: 'ER', folderName: 'EnglishReader', scope: 'englishreader', oracleRoute: 'englishreader', label: 'EnglishReader' }),
+    vault: Object.freeze({ prefix: 'VLT', folderName: 'Vault', scope: 'vault', oracleRoute: 'vault', label: 'Vault' })
   });
 
   var tokenCache = {
@@ -651,8 +651,10 @@
     },
 
     saveJson: async function (appId, fileName, data) {
-      if (!APP_CONFIG[appId] || appId === 'vault') throw new Error('Unsupported Oracle backup appId: ' + appId);
-      var res = await fetch('/api/private/' + encodeURIComponent(appId) + '/backup', {
+      var cfg = APP_CONFIG[appId];
+      if (!cfg || appId === 'vault') throw new Error('Unsupported Oracle backup appId: ' + appId);
+      var route = cfg.oracleRoute || appId;
+      var res = await fetch('/api/private/' + encodeURIComponent(route) + '/backup', {
         method: 'POST',
         credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
@@ -671,14 +673,20 @@
     },
 
     loadLatestJson: async function (appId) {
-      if (!APP_CONFIG[appId] || appId === 'vault') throw new Error('Unsupported Oracle load appId: ' + appId);
-      var res = await fetch('/api/private/' + encodeURIComponent(appId) + '/latest', {
+      var cfg = APP_CONFIG[appId];
+      if (!cfg || appId === 'vault') throw new Error('Unsupported Oracle load appId: ' + appId);
+      var route = cfg.oracleRoute || appId;
+      var res = await fetch('/api/private/' + encodeURIComponent(route) + '/latest', {
         method: 'GET',
         credentials: 'same-origin'
       });
       var body = await res.json().catch(function () { return null; });
       if (res.status === 404) {
-        return { ok: false, track: 'oracle', notFound: true, error: (body && body.error) || 'no_backup_found' };
+        var errText = String((body && body.error) || '').trim();
+        if (!body || errText === 'Not Found') {
+          return { ok: false, track: 'oracle', notFound: false, error: errText || 'oracle_route_not_found' };
+        }
+        return { ok: false, track: 'oracle', notFound: true, error: errText || 'no_backup_found' };
       }
       if (!res.ok || !body || body.data === undefined) {
         return { ok: false, track: 'oracle', error: (body && body.error) || ('Oracle load failed (' + res.status + ')') };
@@ -879,6 +887,10 @@
       });
     }
 
+    var failedTracks = results.filter(function (r) {
+      return r && !r.ok && !r.notFound;
+    }).map(function (r) { return r.track; });
+
     var healingPromise = Promise.resolve([]);
     if (healTargets.length > 0) {
       healingPromise = Promise.all(healTargets.map(function (targetTrack) {
@@ -899,7 +911,9 @@
       modifiedTime: winner.modifiedTime || null,
       data: winner.data,
       tracks: trackMap,
+      failedTracks: failedTracks,
       autoHealedTracks: healTargets,
+      autoHealPendingTracks: healTargets,
       healingPromise: healingPromise
     };
   }

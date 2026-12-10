@@ -1094,7 +1094,8 @@ async function applyRemoteBackupOrQueueUnlock(rawBackupData, fileName, syncedBad
         if (isRemoteNewer && _hasUnsavedCloudChanges) {
             updatePiSyncBadge('⚠️ 雲端有新版 (本機尚有未上傳修改)', 'bg-amber-100 text-amber-900 border-amber-400');
         } else {
-            const finalText = (applied && contentDiff && !isRemoteNewer) ? '🟢 已自動自癒同步最新' : syncedBadgeText;
+            const keepExplicitBadge = typeof syncedBadgeText === 'string' && (syncedBadgeText.startsWith('🟡') || syncedBadgeText.includes('補齊') || syncedBadgeText.includes('異常'));
+            const finalText = (applied && contentDiff && !isRemoteNewer && !keepExplicitBadge) ? '🟢 已自動自癒同步最新' : syncedBadgeText;
             updatePiSyncBadge(finalText, syncedBadgeClass);
         }
         return { unlocked: true, applied };
@@ -1117,7 +1118,8 @@ async function applyRemoteBackupOrQueueUnlock(rawBackupData, fileName, syncedBad
             if (isRemoteNewer && _hasUnsavedCloudChanges) {
                 updatePiSyncBadge('⚠️ 雲端有新版 (本機尚有未上傳修改) 🔐', 'bg-amber-100 text-amber-900 border-amber-400');
             } else {
-                const finalText = (applied && contentDiff && !isRemoteNewer) ? '🟢 已自動自癒同步最新' : syncedBadgeText;
+                const keepExplicitBadge = typeof syncedBadgeText === 'string' && (syncedBadgeText.startsWith('🟡') || syncedBadgeText.includes('補齊') || syncedBadgeText.includes('異常'));
+                const finalText = (applied && contentDiff && !isRemoteNewer && !keepExplicitBadge) ? '🟢 已自動自癒同步最新' : syncedBadgeText;
                 updatePiSyncBadge(finalText + ' 🔐', syncedBadgeClass);
             }
             updateE2eeSettingsUI();
@@ -2768,18 +2770,60 @@ async function checkAndAutoSyncFromPi() {
             });
             if (res && res.ok && res.data && res.fileName) {
                 const shouldApply = isNewerBackupFile(res.fileName, localLastFile) || thoughts.length === 0;
+                const failedReadTracks = ctx.tracks.filter(t => res.tracks && res.tracks[t] && !res.tracks[t].ok && !res.tracks[t].notFound);
+                const pendingHealTracks = Array.isArray(res.autoHealedTracks) ? res.autoHealedTracks : [];
                 let label = '';
-                if (Array.isArray(res.autoHealedTracks) && res.autoHealedTracks.length > 0) {
-                    label = '🟢 已同步最新 (自動補齊 ' + formatTrackLabels(res.autoHealedTracks) + ')';
+                let badgeCls = 'bg-emerald-100 text-emerald-900 border-emerald-300';
+                if (pendingHealTracks.length > 0) {
+                    label = '🟢 已同步最新 (補齊 ' + formatTrackLabels(pendingHealTracks) + '中...)';
+                } else if (failedReadTracks.length > 0) {
+                    label = '🟡 已自 ' + formatTrackLabels([res.track]) + ' 同步 (' + formatTrackLabels(failedReadTracks) + ' 異常)';
+                    badgeCls = 'bg-amber-100 text-amber-900 border-amber-300';
                 } else if (ctx.tracks.length > 1) {
                     label = '🟢 雙軌已是最新狀態';
+                    badgeCls = 'bg-emerald-50 text-emerald-800 border-emerald-200';
                 } else {
                     label = '🟢 ' + getTrackBadgePrefix(ctx.tracks) + '已同步最新';
                 }
-                const badgeCls = ctx.tracks.length > 1 && !(res.autoHealedTracks && res.autoHealedTracks.length > 0)
-                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                    : 'bg-emerald-100 text-emerald-900 border-emerald-300';
                 await applyRemoteBackupOrQueueUnlock(res.data, res.fileName, label, badgeCls, shouldApply);
+                if (pendingHealTracks.length > 0 && res.healingPromise && typeof res.healingPromise.then === 'function') {
+                    res.healingPromise.then((healResults) => {
+                        const list = Array.isArray(healResults) ? healResults : [];
+                        const succeeded = list.filter(x => x && x.ok).map(x => x.track);
+                        const failed = list.filter(x => !x || !x.ok).map(x => x && x.track).filter(Boolean);
+                        let finalBase = '';
+                        let finalCls = 'bg-emerald-100 text-emerald-900 border-emerald-300';
+                        if (failed.length > 0) {
+                            console.warn('[AutoHeal Failed]', list);
+                            finalBase = '🟡 已同步最新 (' + formatTrackLabels(failed) + ' 補齊失敗)';
+                            finalCls = 'bg-amber-100 text-amber-900 border-amber-300';
+                        } else if (failedReadTracks.length > 0) {
+                            finalBase = '🟡 已自 ' + formatTrackLabels([res.track]) + ' 同步 (' + formatTrackLabels(failedReadTracks) + ' 異常)';
+                            finalCls = 'bg-amber-100 text-amber-900 border-amber-300';
+                        } else if (succeeded.length > 0) {
+                            finalBase = '🟢 已同步最新 (已補齊 ' + formatTrackLabels(succeeded) + ')';
+                        }
+                        if (!finalBase) return;
+                        if (_pendingEncryptedRemote && _pendingEncryptedRemote.fileName === res.fileName) {
+                            _pendingEncryptedRemote.syncedBadgeText = finalBase;
+                            _pendingEncryptedRemote.syncedBadgeClass = finalCls;
+                        } else if (!_pendingEncryptedRemote && !_hasUnsavedCloudChanges) {
+                            const e2eeSuffix = isE2eeEnabled() ? ' 🔐' : '';
+                            updatePiSyncBadge(finalBase + e2eeSuffix, finalCls);
+                        }
+                    }).catch((healErr) => {
+                        console.warn('[AutoHeal Error]', healErr);
+                        const finalBase = '🟡 已同步最新 (' + formatTrackLabels(pendingHealTracks) + ' 補齊失敗)';
+                        const finalCls = 'bg-amber-100 text-amber-900 border-amber-300';
+                        if (_pendingEncryptedRemote && _pendingEncryptedRemote.fileName === res.fileName) {
+                            _pendingEncryptedRemote.syncedBadgeText = finalBase;
+                            _pendingEncryptedRemote.syncedBadgeClass = finalCls;
+                        } else if (!_pendingEncryptedRemote && !_hasUnsavedCloudChanges) {
+                            const e2eeSuffix = isE2eeEnabled() ? ' 🔐' : '';
+                            updatePiSyncBadge(finalBase + e2eeSuffix, finalCls);
+                        }
+                    });
+                }
                 return;
             }
             if (res && res.notFound) {
