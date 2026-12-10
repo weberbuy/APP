@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WordChecking | 1200 單字小幫手 (v2.16.4)</title>
+  <title>WordChecking | 1200 單字小幫手 (v2.17.0)</title>
   <script src="../shared/scoped-storage.js"></script>
+  <script src="../shared/cloud-storage.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -152,45 +153,101 @@
       background-color: #e11d48;
       color: #ffffff;
     }
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    body {
+      overflow-x: clip;
+    }
+    #weberAuthMount .wb-auth-trigger {
+      min-height: 36px;
+      padding: 0.35rem 0.7rem;
+      border-radius: 0.75rem;
+      font-size: 0.75rem;
+    }
+    details.wc-legacy-details > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+    details.wc-legacy-details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details.wc-legacy-details > summary::before {
+      content: "";
+      inline-size: 1em;
+      block-size: 1em;
+      flex-shrink: 0;
+      background-color: currentColor;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='black'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E") no-repeat center / contain;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='black'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E") no-repeat center / contain;
+      rotate: -90deg;
+    }
+    details.wc-legacy-details[open] > summary::before {
+      rotate: 0deg;
+    }
+    details.wc-legacy-details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+    details.wc-legacy-details:not([open])::details-content {
+      block-size: 0;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      details.wc-legacy-details > summary::before {
+        transition: rotate 0.2s ease;
+      }
+      details.wc-legacy-details::details-content {
+        transition: block-size, content-visibility, display;
+        transition-duration: 0.28s;
+        transition-timing-function: ease-in-out;
+        transition-behavior: allow-discrete;
+      }
+    }
 </style>
 </head>
 <body class="bg-amber-50/40 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
   <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-800/85 backdrop-blur border-b border-amber-200/70 dark:border-slate-700 shadow-sm">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center space-x-3">
-        <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-400 via-rose-400 to-pink-500 flex items-center justify-center text-white shadow-md shadow-rose-400/20 cat-ear-wiggle">
-          <i class="fa-solid fa-cat text-2xl"></i>
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
+        <div class="relative w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-2xl bg-gradient-to-tr from-amber-400 via-rose-400 to-pink-500 flex items-center justify-center text-white shadow-md shadow-rose-400/20 cat-ear-wiggle">
+          <i class="fa-solid fa-cat text-xl sm:text-2xl"></i>
           <span class="absolute -bottom-1 -right-1 w-4 h-4 bg-white dark:bg-slate-800 rounded-full flex items-center justify-center text-[10px] text-rose-500 shadow">🐾</span>
         </div>
-        <div>
-          <div class="flex items-center space-x-2">
-            <h1 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-1.5">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <h1 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-1.5">
               <span>WordChecking</span>
               <span class="text-sm">🐾</span>
             </h1>
-            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800" id="versionTag">v2.16.0 (2026-11-25)</span>
+            <span class="text-[11px] sm:text-xs font-semibold px-2 sm:px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800 whitespace-nowrap" id="versionTag">v2.17.0 (2026-12-10)</span>
           </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">國中 1200 單字 🐾 喵喵學伴多主題背單字系統</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">國中 1200 單字 🐾 喵喵學伴多主題背單字系統</p>
         </div>
       </div>
-      <div class="flex items-center space-x-2">
-        <button onclick="openPiSettingsModal()" id="piSyncBadge" class="text-xs px-2.5 py-1.5 rounded-xl font-bold flex items-center gap-1.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 hover:bg-slate-200 dark:hover:bg-slate-600 transition shadow-2xs cursor-pointer" title="點擊設定樹莓派伺服器與多使用者同步">
+      <div class="flex items-center flex-wrap gap-1.5 sm:gap-2 shrink-0">
+        <div id="weberAuthMount" class="flex items-center shrink-0"></div>
+        <button onclick="openPiSettingsModal()" id="piSyncBadge" class="min-h-[36px] text-xs px-2.5 py-1.5 rounded-xl font-bold flex items-center gap-1.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 hover:bg-slate-200 dark:hover:bg-slate-600 transition shadow-2xs cursor-pointer whitespace-nowrap" title="點擊管理雲端雙軌同步與本機備份">
           <span id="piSyncIcon">☁️</span>
-          <span id="piSyncText" class="hidden sm:inline">未設定同步</span>
+          <span id="piSyncText" class="hidden sm:inline">未登入同步</span>
         </button>
-        <div class="flex items-center space-x-1.5 px-3 py-1.5 bg-amber-100/80 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800/60 rounded-xl text-amber-800 dark:text-amber-300 text-xs font-bold shadow-sm" title="已獲得的小魚乾獎勵">
+        <div class="min-h-[36px] flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 bg-amber-100/80 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800/60 rounded-xl text-amber-800 dark:text-amber-300 text-xs font-bold shadow-sm whitespace-nowrap" title="已獲得的小魚乾獎勵">
           <span class="text-base">🐟</span>
           <span id="fishCount">0</span>
           <span class="text-[10px] text-amber-600 dark:text-amber-400 font-normal">魚乾</span>
         </div>
-        <button id="catSoundToggle" onclick="toggleCatSound()" class="p-2 rounded-xl text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-slate-700 transition" title="開關貓咪叫聲提示音">
+        <button id="catSoundToggle" onclick="toggleCatSound()" class="min-w-[36px] min-h-[36px] p-2 rounded-xl text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-slate-700 transition inline-flex items-center justify-center" title="開關貓咪叫聲提示音">
           <i class="fa-solid fa-bell text-base" id="soundIcon"></i>
         </button>
-        <button id="themeToggle" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition" title="切換深色/淺色">
+        <button id="themeToggle" class="min-w-[36px] min-h-[36px] p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition inline-flex items-center justify-center" title="切換深色/淺色">
           <i class="fa-solid fa-moon dark:hidden text-lg"></i>
           <i class="fa-solid fa-sun hidden dark:inline text-lg text-amber-400"></i>
         </button>
-        <button onclick="window.history.length > 1 ? window.history.back() : window.location.href='index.html'" class="px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-lg transition flex items-center space-x-1">
+        <button onclick="window.history.length > 1 ? window.history.back() : window.location.href='../index.html'" class="min-w-[36px] min-h-[36px] px-2.5 sm:px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-lg transition inline-flex items-center justify-center space-x-1">
           <i class="fa-solid fa-house text-xs"></i>
           <span class="hidden sm:inline">首頁</span>
         </button>
@@ -1580,98 +1637,106 @@
         </button>
       </div>
     </div>
-    <div id="piSettingsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden z-50 transition-opacity duration-200" onclick="handleModalBackdropClick(event)">
-      <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-5 max-h-[92vh] overflow-y-auto" onclick="event.stopPropagation()">
-        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-3">
-          <div class="flex items-center gap-2">
-            <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg">
-              ⚙️
+    <div id="piSettingsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 hidden z-50 transition-opacity duration-200" onclick="handleModalBackdropClick(event)">
+      <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4 max-h-[calc(100dvh-1.5rem)] overflow-y-auto" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-700 pb-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 shrink-0 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg">
+              ☁️
             </div>
-            <div>
-              <h3 class="text-base font-black text-slate-900 dark:text-white leading-tight">樹莓派同步與多使用者管理</h3>
-              <p class="text-[11px] text-slate-400">支援多裝置即時同步與多帳號隔離儲存 🐾</p>
+            <div class="min-w-0">
+              <h3 class="text-base font-black text-slate-900 dark:text-white leading-tight">雲端同步與帳號備份中心</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">一次登入全站通用，支援 Google Drive ＋ 私人伺服器雙軌同步 🐾</p>
             </div>
           </div>
-          <button onclick="closePiSettingsModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-lg font-bold w-8 h-8 flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition">✕</button>
+          <button onclick="closePiSettingsModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-lg font-bold min-w-[36px] min-h-[36px] shrink-0 flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer" aria-label="關閉視窗">✕</button>
         </div>
-        <div class="space-y-3 bg-slate-50 dark:bg-slate-700/40 p-4 rounded-2xl border border-slate-200 dark:border-slate-600">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-              <span>🔌 伺服器連線參數</span>
-            </span>
-            <span class="text-[10px] text-slate-400">多裝置通用</span>
-          </div>
-          <div class="space-y-2.5">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">樹莓派伺服器網址 (URL)：</label>
-                <button type="button" id="wcFillKnownUrlBtn" onclick="fillKnownPiUrlToWc()" class="hidden text-[11px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 border border-indigo-200 dark:border-indigo-800 px-2.5 py-1 rounded-lg transition cursor-pointer">📋 帶入已設定網址</button>
-              </div>
-              <input type="text" id="piServerUrlInput" placeholder="例如: https://pi.domain.com 或 http://192.168.1.100:3000" class="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono bg-white dark:bg-slate-800 text-slate-900 dark:text-white">
-              <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">🔒 提示：若網頁在 HTTPS 環境開啟，請填寫 HTTPS 網址（如 Cloudflare Tunnel）避免瀏覽器混合內容 (Mixed Content) 攔截。</p>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">使用者帳號 (Account)：</label>
-              <input type="text" id="piAccountInput" placeholder="例如: star, weber (英數不含空格)" class="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono bg-white dark:bg-slate-800 text-slate-900 dark:text-white">
-              <p class="text-[10px] text-slate-400 mt-1">💡 備份檔將命名為 <code class="font-mono text-amber-600 dark:text-amber-400">WC-...-[帳號].json</code>，實現多帳號隔離儲存</p>
-              <p class="text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5">✨ 支援切換帳號防污染：更換帳號時自動拉取該帳號最新備份，全新帳號自動初始化為 0 進度。</p>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">API 金鑰 (x-api-key)：</label>
-              <input type="password" id="piApiKeyInput" placeholder="請輸入 API_KEY 密碼" class="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono bg-white dark:bg-slate-800 text-slate-900 dark:text-white">
-            </div>
-          </div>
-          <button type="button" onclick="savePiSettings()" class="w-full py-2.5 bg-slate-800 dark:bg-slate-600 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition shadow-sm">
-            儲存連線設定 🐾
-          </button>
-          <div class="pt-2 border-t border-slate-200/70 dark:border-slate-600/60 space-y-1.5">
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="exportWcConfigCode()" class="w-full min-h-[36px] text-xs bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 py-2 px-2.5 rounded-xl border border-slate-300 dark:border-slate-600 font-bold transition flex items-center justify-center gap-1 cursor-pointer">
-                <span>📤 複製設定碼</span>
-              </button>
-              <button type="button" onclick="importWcConfigCode()" class="w-full min-h-[36px] text-xs bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 py-2 px-2.5 rounded-xl border border-slate-300 dark:border-slate-600 font-bold transition flex items-center justify-center gap-1 cursor-pointer">
-                <span>📥 貼上設定碼</span>
-              </button>
-            </div>
-            <p id="wcCfgCodeStatus" role="status" class="text-[11px] font-medium min-h-[1rem] opacity-0 transition-opacity duration-150"></p>
-          </div>
-        </div>
+
+        <div id="wcUnifiedAuthCard" class="p-4 rounded-2xl border border-indigo-200 dark:border-indigo-800/60 bg-indigo-50/60 dark:bg-indigo-950/30 space-y-2.5"></div>
+
         <div class="bg-emerald-50/70 dark:bg-emerald-950/30 p-4 rounded-2xl border border-emerald-200 dark:border-emerald-800/40 space-y-2.5">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-emerald-900 dark:text-emerald-200 flex items-center gap-1.5">
-              <span>☁️ 樹莓派雲端同步（已啟用自動同步）</span>
+              <span>🔄 立即同步操作</span>
             </span>
-            <span class="text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">全自動雙向同步</span>
+            <span class="text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">自動雙向同步</span>
           </div>
-          <p class="text-[11px] text-emerald-800 dark:text-emerald-300 leading-relaxed">
-            💡 系統已啟用<b>全自動雙向同步</b>：做完練習或獲得小魚乾 2 秒後自動靜默備份至樹莓派；重新開啟網頁或切換回分頁時自動同步最新進度。您亦可隨時使用下方按鈕手動強制同步：
+          <p id="wcCloudSyncDesc" class="text-[11px] text-emerald-800 dark:text-emerald-300 leading-relaxed">
+            💡 練習作答或獲得小魚乾後將自動靜默備份，重新開啟或切換分頁時自動同步最新進度；開啟雙軌時會自動選擇較新版本並補齊落後軌道。
           </p>
           <div class="grid grid-cols-2 gap-2 pt-1">
-            <button onclick="exportToPi()" class="w-full text-xs bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 px-3 rounded-xl font-bold transition shadow-sm flex items-center justify-center gap-1.5">
-              <span>☁️ 手動上傳備份</span>
+            <button onclick="exportToPi()" class="w-full min-h-[40px] text-xs bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 px-3 rounded-xl font-bold transition shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
+              <span>☁️ 立即上傳雲端備份</span>
             </button>
-            <button onclick="importFromPi()" class="w-full text-xs bg-teal-600 hover:bg-teal-700 text-white py-2.5 px-3 rounded-xl font-bold transition shadow-sm flex items-center justify-center gap-1.5">
-              <span>🔄 手動從樹莓派拉取</span>
+            <button onclick="importFromPi()" class="w-full min-h-[40px] text-xs bg-teal-600 hover:bg-teal-700 text-white py-2.5 px-3 rounded-xl font-bold transition shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
+              <span>🔄 立即從雲端拉取</span>
             </button>
           </div>
+          <p id="wcSyncActionStatus" role="status" class="text-[11px] font-medium min-h-[1rem] text-slate-600 dark:text-slate-300"></p>
         </div>
+
+        <details id="wcLegacyPiDetails" class="wc-legacy-details bg-slate-50 dark:bg-slate-700/40 p-4 rounded-2xl border border-slate-200 dark:border-slate-600">
+          <summary class="text-xs font-bold text-slate-800 dark:text-slate-100 select-none">
+            <span>🔌 進階：舊版手動伺服器連線（向下相容）</span>
+          </summary>
+          <div class="space-y-3 pt-3 mt-3 border-t border-slate-200/70 dark:border-slate-600/60">
+            <p id="wcLegacyOverrideHint" class="hidden text-[11px] text-indigo-700 dark:text-indigo-300 bg-indigo-50/80 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 rounded-xl px-3 py-2 leading-relaxed">
+              ℹ️ 目前已啟用全站帳號同步，系統會優先採用全站身份與雙軌設定；此處僅保留供未登入或獨立自架伺服器使用。
+            </p>
+            <div class="space-y-2.5">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">伺服器網址 (URL)：</label>
+                  <button type="button" id="wcFillKnownUrlBtn" onclick="fillKnownPiUrlToWc()" class="hidden text-[11px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 border border-indigo-200 dark:border-indigo-800 px-2.5 py-1 rounded-lg transition cursor-pointer">📋 帶入已設定網址</button>
+                </div>
+                <input type="text" id="piServerUrlInput" placeholder="例如: https://pi.domain.com 或 http://192.168.1.100:3000" class="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono bg-white dark:bg-slate-800 text-slate-900 dark:text-white">
+                <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">🔒 提示：若網頁在 HTTPS 環境開啟，請填寫 HTTPS 網址（如 Cloudflare Tunnel）避免瀏覽器混合內容 (Mixed Content) 攔截。</p>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">使用者帳號 (Account)：</label>
+                <input type="text" id="piAccountInput" placeholder="例如: star, weber (英數不含空格)" class="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono bg-white dark:bg-slate-800 text-slate-900 dark:text-white">
+                <p class="text-[10px] text-slate-400 mt-1">💡 備份檔將命名為 <code class="font-mono text-amber-600 dark:text-amber-400">WC-...-[帳號].json</code>，實現多帳號隔離儲存</p>
+                <p class="text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5">✨ 支援切換帳號防污染：更換帳號時自動拉取該帳號最新備份，全新帳號自動初始化為 0 進度。</p>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">API 金鑰 (x-api-key)：</label>
+                <input type="password" id="piApiKeyInput" placeholder="請輸入 API_KEY 金鑰" class="w-full px-3 py-2 text-xs border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono bg-white dark:bg-slate-800 text-slate-900 dark:text-white">
+              </div>
+            </div>
+            <button type="button" onclick="savePiSettings()" class="w-full min-h-[38px] py-2.5 bg-slate-800 dark:bg-slate-600 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition shadow-sm cursor-pointer">
+              儲存手動連線設定 🐾
+            </button>
+            <div class="pt-2 border-t border-slate-200/70 dark:border-slate-600/60 space-y-1.5">
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="exportWcConfigCode()" class="w-full min-h-[36px] text-xs bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 py-2 px-2.5 rounded-xl border border-slate-300 dark:border-slate-600 font-bold transition flex items-center justify-center gap-1 cursor-pointer">
+                  <span>📤 複製設定碼</span>
+                </button>
+                <button type="button" onclick="importWcConfigCode()" class="w-full min-h-[36px] text-xs bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 py-2 px-2.5 rounded-xl border border-slate-300 dark:border-slate-600 font-bold transition flex items-center justify-center gap-1 cursor-pointer">
+                  <span>📥 貼上設定碼</span>
+                </button>
+              </div>
+              <p id="wcCfgCodeStatus" role="status" class="text-[11px] font-medium min-h-[1rem] opacity-0 transition-opacity duration-150"></p>
+            </div>
+          </div>
+        </details>
+
         <div class="bg-slate-50 dark:bg-slate-700/30 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-slate-800 dark:text-slate-200">📁 本機離線備份與匯入</span>
             <span class="text-[10px] text-slate-400">免伺服器</span>
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <button onclick="exportLocalJson()" class="w-full text-xs bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 py-2 px-3 rounded-xl border border-slate-300 dark:border-slate-600 font-bold transition flex items-center justify-center gap-1 shadow-2xs">
+            <button onclick="exportLocalJson()" class="w-full min-h-[38px] text-xs bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 py-2 px-3 rounded-xl border border-slate-300 dark:border-slate-600 font-bold transition flex items-center justify-center gap-1 shadow-2xs cursor-pointer">
               <span>📥 匯出 JSON</span>
             </button>
-            <label class="w-full text-xs bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 py-2 px-3 rounded-xl border border-slate-300 dark:border-slate-600 font-bold transition flex items-center justify-center gap-1 shadow-2xs cursor-pointer text-center">
+            <label class="w-full min-h-[38px] text-xs bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 py-2 px-3 rounded-xl border border-slate-300 dark:border-slate-600 font-bold transition flex items-center justify-center gap-1 shadow-2xs cursor-pointer text-center">
               <span>📤 匯入 JSON</span>
               <input type="file" id="localImportFile" accept=".json" onchange="importLocalJson(event)" class="hidden">
             </label>
           </div>
         </div>
         <div class="flex justify-end pt-1">
-          <button onclick="closePiSettingsModal()" class="px-5 py-2 text-xs bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 rounded-xl font-bold transition">
+          <button onclick="closePiSettingsModal()" class="min-h-[38px] px-5 py-2 text-xs bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 rounded-xl font-bold transition cursor-pointer">
             關閉視窗
           </button>
         </div>
@@ -1738,7 +1803,7 @@
     </div>
   </div>
   <script>
-window.APP_VERSION = "v2.16.0 (2026-11-25)";
+window.APP_VERSION = "v2.17.0 (2026-12-10)";
 let sharedAudioCtx = null;
 function getSharedAudioContext() {
   try {
@@ -3875,11 +3940,14 @@ if (typeof window !== 'undefined') {
             return fb;
           }
         };
+    function sanitizeWcAccount(raw) {
+      return String(raw || '').trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32);
+    }
     function readWcPiConfig() {
       return {
         url: wcPiStore.getWithLegacy('pi_server_url', 'pi_server_url', '').trim(),
         key: wcPiStore.getWithLegacy('pi_api_key', 'pi_api_key', '').trim(),
-        acc: wcPiStore.getWithLegacy('pi_account', 'pi_account', '').trim().replace(/[^a-zA-Z0-9_-]/g, '')
+        acc: sanitizeWcAccount(wcPiStore.getWithLegacy('pi_account', 'pi_account', ''))
       };
     }
     const _initWcPiCfg = readWcPiConfig();
@@ -3892,22 +3960,235 @@ if (typeof window !== 'undefined') {
     let lastAutoSaveTime = 0;
     let hasPendingChangesToSync = false;
     let pendingActionCount = 0;
+    let lastAuthSyncSignature = '';
+    let lastObservedAuthAcc = '';
+    let isAuthSubscribed = false;
     const AUTO_SAVE_THROTTLE_MS = 30000; // 節流保護：背景自動同步最短間隔 30 秒
     const AUTO_SAVE_DEBOUNCE_MS = 4000;  // 答題與操作常態防抖 4 秒
     const AUTO_SAVE_BATCH_THRESHOLD = 8; // 連續累積 8 次操作強制觸發一次排程
+
+    function getUnifiedSyncContext() {
+      const cfg = readWcPiConfig();
+      const hasLegacy = Boolean(cfg.url && cfg.key);
+      const authApi = (typeof window !== 'undefined' && window.WeberAuth && typeof window.WeberAuth.getState === 'function')
+        ? window.WeberAuth
+        : null;
+      const storageApi = (typeof window !== 'undefined' && window.WeberCloudStorage && typeof window.WeberCloudStorage.getActiveTracks === 'function')
+        ? window.WeberCloudStorage
+        : null;
+      let authState = null;
+      try {
+        authState = authApi ? authApi.getState() : null;
+      } catch (_) {
+        authState = null;
+      }
+      const authenticated = Boolean(authState && authState.authenticated);
+      const serviceAvailable = Boolean(authState && authState.serviceAvailable);
+      const tracks = authenticated && storageApi ? storageApi.getActiveTracks('wordchecking') : [];
+      const account = authenticated && authState && authState.user
+        ? sanitizeWcAccount(authState.user.account || authState.user.email || '')
+        : '';
+      return {
+        authState,
+        authenticated,
+        serviceAvailable,
+        tracks,
+        isUnifiedActive: authenticated && tracks.length > 0,
+        noScope: authenticated && tracks.length === 0,
+        account,
+        hasLegacy,
+        legacyCfg: cfg
+      };
+    }
+    function getEffectiveAccount(ctxOpt) {
+      const ctx = ctxOpt || getUnifiedSyncContext();
+      if (ctx.isUnifiedActive || ctx.noScope) {
+        return ctx.account || '';
+      }
+      return ctx.legacyCfg ? ctx.legacyCfg.acc : piAccount;
+    }
+    function getTrackBadgePrefix(tracks) {
+      if (!Array.isArray(tracks) || tracks.length === 0) return '⚪';
+      const hasDrive = tracks.indexOf('google_drive') !== -1;
+      const hasOracle = tracks.indexOf('oracle') !== -1;
+      if (hasDrive && hasOracle) return '☁️🍓';
+      if (hasDrive) return '☁️';
+      if (hasOracle) return '🍓';
+      return '☁️';
+    }
+    function formatTrackLabels(tracks) {
+      if (!Array.isArray(tracks) || tracks.length === 0) return '';
+      return tracks.map(t => (t === 'google_drive' ? 'Google Drive' : (t === 'oracle' ? 'Oracle 私人伺服器' : t))).join(' ＋ ');
+    }
+    function getLastSyncedKey(acc) {
+      const clean = sanitizeWcAccount(acc) || 'default';
+      return 'last_synced_file_' + clean;
+    }
+    function getLastSyncedFile(acc) {
+      const key = getLastSyncedKey(acc);
+      const scopedVal = wcPiStore.get(key, '');
+      if (scopedVal) return scopedVal;
+      const legacyLast = wcPiStore.get('pi_last_synced_file', '');
+      if (legacyLast && (!acc || isFileMatchingAccount(legacyLast, acc))) {
+        return legacyLast;
+      }
+      return '';
+    }
+    function setLastSyncedFile(acc, fileName) {
+      const val = String(fileName || '').trim();
+      if (!val) {
+        wcPiStore.remove(getLastSyncedKey(acc));
+        return;
+      }
+      wcPiStore.set(getLastSyncedKey(acc), val);
+      wcPiStore.set('pi_last_synced_file', val);
+    }
+    function extractBackupTs(fileName) {
+      if (typeof fileName !== 'string') return '';
+      const m = fileName.match(/^(?:WC|BL|MC|ER)-(\d{8})-?(\d{6})/i);
+      return m ? (m[1] + '-' + m[2]) : '';
+    }
+    function isNewerBackupFile(candidateName, lastSyncedName) {
+      if (!candidateName) return false;
+      if (!lastSyncedName) return true;
+      const candTs = extractBackupTs(candidateName);
+      const lastTs = extractBackupTs(lastSyncedName);
+      if (candTs && lastTs && candTs !== lastTs) {
+        return candTs > lastTs;
+      }
+      return String(candidateName) > String(lastSyncedName);
+    }
+    function setSyncActionStatus(msg, tone = '') {
+      if (typeof document === 'undefined') return;
+      const el = document.getElementById('wcSyncActionStatus');
+      if (!el) return;
+      el.textContent = msg || '';
+      if (tone === 'error') {
+        el.className = 'text-[11px] font-bold min-h-[1rem] text-rose-600 dark:text-rose-400';
+      } else if (tone === 'success') {
+        el.className = 'text-[11px] font-bold min-h-[1rem] text-emerald-700 dark:text-emerald-400';
+      } else if (tone === 'warn') {
+        el.className = 'text-[11px] font-bold min-h-[1rem] text-amber-700 dark:text-amber-400';
+      } else {
+        el.className = 'text-[11px] font-medium min-h-[1rem] text-slate-600 dark:text-slate-300';
+      }
+    }
+    function renderUnifiedSyncPanel(ctxOpt) {
+      if (typeof document === 'undefined') return;
+      const card = document.getElementById('wcUnifiedAuthCard');
+      if (!card) return;
+      const ctx = ctxOpt || getUnifiedSyncContext();
+      const overrideHint = document.getElementById('wcLegacyOverrideHint');
+      if (overrideHint) {
+        overrideHint.classList.toggle('hidden', !(ctx.isUnifiedActive || ctx.noScope));
+      }
+      const descEl = document.getElementById('wcCloudSyncDesc');
+      if (descEl) {
+        if (ctx.isUnifiedActive) {
+          const trackText = formatTrackLabels(ctx.tracks);
+          descEl.textContent = `💡 目前已啟用【${trackText}】自動同步：練習作答後靜默備份，開頁與切回分頁時自動比對最新進度並維持雙軌一致。`;
+        } else if (ctx.noScope) {
+          descEl.textContent = '🔒 目前登入的全站帳號未開放 WordChecking 雲端寫入權限，學習進度將安全保留於本機。';
+        } else if (ctx.hasLegacy) {
+          descEl.textContent = '💡 目前使用舊版手動伺服器連線進行自動雙向同步；推薦登入全站帳號以享 Google Drive 免費免架站同步。';
+        } else {
+          descEl.textContent = '💡 登入全站帳號（Google 或私人帳號）或設定舊版手動伺服器，即可開啟跨裝置自動備份與還原。';
+        }
+      }
+
+      if (ctx.isUnifiedActive) {
+        const user = (ctx.authState && ctx.authState.user) || {};
+        const providerLabel = ctx.authState && ctx.authState.provider === 'google' ? 'Google 帳號' : 'Oracle 私人帳號';
+        const displayName = escapeHtml(user.name || ctx.account || '已登入');
+        const safeAcc = escapeHtml(ctx.account || 'default');
+        const lastFile = getLastSyncedFile(ctx.account);
+        const pills = ctx.tracks.map(t => (
+          t === 'google_drive'
+            ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300 border border-sky-200 dark:border-sky-800">☁️ Google Drive</span>'
+            : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200 dark:border-rose-800">🍓 Oracle 私人伺服器</span>'
+        ));
+        if (ctx.tracks.length > 1) {
+          pills.push('<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800">⚡ 雙軌自動療癒</span>');
+        }
+        card.className = 'p-4 rounded-2xl border border-indigo-200 dark:border-indigo-800/60 bg-indigo-50/70 dark:bg-indigo-950/30 space-y-2.5';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2 flex-wrap">
+            <div class="min-w-0">
+              <div class="text-xs font-black text-indigo-950 dark:text-indigo-100 flex items-center gap-1.5 flex-wrap">
+                <span>${ctx.authState && ctx.authState.provider === 'google' ? '☁️' : '🍓'}</span>
+                <span>${displayName}</span>
+                <span class="font-mono text-[11px] font-semibold text-indigo-700 dark:text-indigo-300">@${safeAcc}</span>
+              </div>
+              <p class="text-[11px] text-indigo-700/90 dark:text-indigo-300/90 mt-0.5">${escapeHtml(providerLabel)} · 全站通行同步中</p>
+            </div>
+            <button type="button" onclick="openUnifiedAuthFromSyncModal()" class="min-h-[36px] px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-slate-700 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-700 text-xs font-bold transition cursor-pointer shrink-0">
+              管理 / 切換全站帳號
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-1.5">${pills.join('')}</div>
+          ${lastFile ? `<p class="text-[10px] font-mono text-slate-600 dark:text-slate-300 truncate" title="${escapeHtml(lastFile)}">📌 最後同步：${escapeHtml(lastFile)}</p>` : '<p class="text-[10px] text-slate-500 dark:text-slate-400">尚未產生雲端備份，完成題目或點下方「立即上傳」即可建立</p>'}
+        `;
+        return;
+      }
+
+      if (ctx.noScope) {
+        const user = (ctx.authState && ctx.authState.user) || {};
+        const displayName = escapeHtml(user.name || ctx.account || '已登入帳號');
+        const safeAcc = escapeHtml(ctx.account || 'restricted');
+        card.className = 'p-4 rounded-2xl border border-amber-300 dark:border-amber-700/70 bg-amber-50/80 dark:bg-amber-950/30 space-y-2.5';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2 flex-wrap">
+            <div class="min-w-0">
+              <div class="text-xs font-black text-amber-900 dark:text-amber-100">🔒 ${displayName} (@${safeAcc}) 無 WordChecking 雲端權限</div>
+              <p class="text-[11px] text-amber-800 dark:text-amber-300 mt-1 leading-relaxed">此帳號目前無 <code class="font-mono">wordchecking</code> 同步範圍，進度僅安全保存在本機瀏覽器。</p>
+            </div>
+            <button type="button" onclick="openUnifiedAuthFromSyncModal()" class="min-h-[36px] px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition cursor-pointer shrink-0">
+              切換帳號
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const offlineHint = ctx.serviceAvailable === false
+        ? '<p class="text-[10px] text-amber-700 dark:text-amber-300">ℹ️ 目前為離線或尚未偵測到同網域登入服務，仍可使用舊版手動伺服器或本機 JSON 備份。</p>'
+        : '';
+      card.className = 'p-4 rounded-2xl border border-indigo-200 dark:border-indigo-800/60 bg-indigo-50/60 dark:bg-indigo-950/30 space-y-2.5';
+      card.innerHTML = `
+        <div class="space-y-1">
+          <div class="text-xs font-black text-indigo-950 dark:text-indigo-100 flex items-center gap-1.5">
+            <span>🔐 全站統一登入（推薦）</span>
+          </div>
+          <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+            支援 Google 帳號免架站同步至個人雲端硬碟，以及白名單 / 私人帳號雙軌同步，跨裝置自動還原最新進度。
+          </p>
+        </div>
+        <button type="button" onclick="openUnifiedAuthFromSyncModal()" class="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+          <span>🔐 登入全站帳號（Google / 私人帳號）</span>
+        </button>
+        ${offlineHint}
+      `;
+    }
+    function openUnifiedAuthFromSyncModal() {
+      closePiSettingsModal();
+      if (typeof window !== 'undefined' && window.WeberAuth && typeof window.WeberAuth.openModal === 'function') {
+        window.WeberAuth.openModal();
+      }
+    }
     function updatePiSyncBadge(statusText, badgeClass, icon = null) {
       const badgeText = document.getElementById('piSyncText');
       const badgeIcon = document.getElementById('piSyncIcon');
       const badge = document.getElementById('piSyncBadge');
+      const activeAcc = getEffectiveAccount();
       if (badgeText) {
-        const accPrefix = piAccount ? `[${piAccount}] ` : '';
+        const accPrefix = activeAcc ? `[${activeAcc}] ` : '';
         badgeText.innerText = accPrefix + statusText;
       }
       if (icon && badgeIcon) {
         badgeIcon.innerText = icon;
       }
       if (badge && badgeClass) {
-        badge.className = `text-xs px-2.5 py-1.5 rounded-xl font-bold flex items-center gap-1.5 border transition shadow-2xs cursor-pointer ${badgeClass}`;
+        badge.className = `min-h-[36px] text-xs px-2.5 py-1.5 rounded-xl font-bold flex items-center gap-1.5 border transition shadow-2xs cursor-pointer whitespace-nowrap ${badgeClass}`;
       }
     }
     function initPiSyncUI() {
@@ -3915,17 +4196,42 @@ if (typeof window !== 'undefined') {
       piServerUrl = cfg.url;
       piApiKey = cfg.key;
       piAccount = cfg.acc;
-      if (!piServerUrl || !piApiKey) {
-        updatePiSyncBadge('未設定同步', 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600 hover:bg-slate-200', '⚪');
+      const ctx = getUnifiedSyncContext();
+      if (ctx.isUnifiedActive) {
+        const label = ctx.tracks.length > 1
+          ? '雙軌同步'
+          : (ctx.tracks[0] === 'google_drive' ? 'Google 雲端' : '私人雲端');
+        updatePiSyncBadge(
+          label,
+          'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700 hover:bg-emerald-100',
+          getTrackBadgePrefix(ctx.tracks)
+        );
+      } else if (ctx.noScope) {
+        updatePiSyncBadge(
+          '僅本機(無權限)',
+          'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-700 hover:bg-amber-100',
+          '🔒'
+        );
+      } else if (ctx.hasLegacy) {
+        updatePiSyncBadge(
+          '手動伺服器',
+          'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700 hover:bg-emerald-100',
+          '🟢'
+        );
       } else {
-        updatePiSyncBadge('樹莓派', 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700 hover:bg-emerald-100', '🟢');
+        updatePiSyncBadge(
+          '未登入同步',
+          'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600 hover:bg-slate-200',
+          '⚪'
+        );
       }
+      renderUnifiedSyncPanel(ctx);
     }
-    const _wcCfgHelper = () => (window.WeberStorage && window.WeberStorage.createSyncConfigUIHelper)
+    const _wcCfgHelper = () => (typeof window !== 'undefined' && window.WeberStorage && window.WeberStorage.createSyncConfigUIHelper)
       ? window.WeberStorage.createSyncConfigUIHelper({
           app: 'WordChecking',
           prefix: 'wordchecking_',
-          saveHint: '儲存連線設定',
+          saveHint: '儲存手動連線設定',
           fillBtnId: 'wcFillKnownUrlBtn',
           statusId: 'wcCfgCodeStatus',
           fields: { piUrl: 'piServerUrlInput', account: 'piAccountInput', piKey: 'piApiKeyInput' }
@@ -3937,23 +4243,36 @@ if (typeof window !== 'undefined') {
     function importWcConfigCode() { return _wcCfgHelper()?.importCode(); }
     function openPiSettingsModal() {
       const cfg = readWcPiConfig();
-      document.getElementById('piServerUrlInput').value = cfg.url;
-      document.getElementById('piAccountInput').value = cfg.acc;
-      document.getElementById('piApiKeyInput').value = cfg.key;
+      const ctx = getUnifiedSyncContext();
+      const urlEl = document.getElementById('piServerUrlInput');
+      const accEl = document.getElementById('piAccountInput');
+      const keyEl = document.getElementById('piApiKeyInput');
+      if (urlEl) urlEl.value = cfg.url;
+      if (accEl) accEl.value = cfg.acc;
+      if (keyEl) keyEl.value = cfg.key;
       refreshWcKnownUrlHint();
-      document.getElementById('piSettingsModal').classList.remove('hidden');
+      renderUnifiedSyncPanel(ctx);
+      const legacyDetails = document.getElementById('wcLegacyPiDetails');
+      if (legacyDetails) {
+        legacyDetails.open = Boolean(!ctx.authenticated && ctx.hasLegacy);
+      }
+      setSyncActionStatus('');
+      const modal = document.getElementById('piSettingsModal');
+      if (modal) modal.classList.remove('hidden');
     }
     function closePiSettingsModal() {
-      document.getElementById('piSettingsModal').classList.add('hidden');
+      const modal = document.getElementById('piSettingsModal');
+      if (modal) modal.classList.add('hidden');
     }
     function handleModalBackdropClick(e) {
       closePiSettingsModal();
     }
     function savePiSettings() {
-      const url = document.getElementById('piServerUrlInput').value.trim();
-      const acc = document.getElementById('piAccountInput').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
-      const key = document.getElementById('piApiKeyInput').value.trim();
+      const url = (document.getElementById('piServerUrlInput')?.value || '').trim();
+      const acc = sanitizeWcAccount(document.getElementById('piAccountInput')?.value || '');
+      const key = (document.getElementById('piApiKeyInput')?.value || '').trim();
       const oldAcc = readWcPiConfig().acc;
+      const ctx = getUnifiedSyncContext();
       wcPiStore.set('pi_server_url', url);
       wcPiStore.set('pi_account', acc);
       wcPiStore.set('pi_api_key', key);
@@ -3961,6 +4280,12 @@ if (typeof window !== 'undefined') {
       piAccount = acc;
       piApiKey = key;
       initPiSyncUI();
+      if (ctx.authenticated) {
+        closePiSettingsModal();
+        sayCatSpeech('已更新舊版備用連線設定，目前仍優先使用全站帳號雙軌同步喵～🐾', '備用設定已存');
+        return;
+      }
+      wcPiStore.set('active_local_account', acc || '');
       closePiSettingsModal();
       if (oldAcc !== acc) {
         wcPiStore.remove('pi_last_synced_file');
@@ -3968,13 +4293,13 @@ if (typeof window !== 'undefined') {
         handleAccountSwitch(oldAcc, acc);
         return;
       }
-      alert(`已儲存連線設定！\n帳號：${acc || '未指定'}\n伺服器：${url || '未設定'}`);
+      sayCatSpeech(`已儲存手動伺服器連線設定（${acc || '預設帳號'}）🐾`, '連線已設定');
       checkAndAutoSyncFromPi(false);
     }
     function saveAccountLocalSnapshot(acc) {
       if (!acc) return;
       try {
-        const payload = getExportPayload();
+        const payload = getExportPayload(acc);
         payload.account = acc;
         payload.snapshotTime = new Date().toISOString();
         localStorage.setItem(`wordchecking_account_snapshot_${acc}_v1`, JSON.stringify(payload));
@@ -4009,47 +4334,42 @@ if (typeof window !== 'undefined') {
         if (hasLocalSnapshot) {
           playCatMeowSound();
           sayCatSpeech(`歡迎回來【${newAcc}】！已載入您在本機的進度喵～🐾`, "本機載入");
-          alert(`已切換至帳號「${newAcc}」！\n已為您載入該帳號之本機歷史進度（離線安全模式）。`);
         } else {
           sayCatSpeech(`已建立新帳號【${newAcc || '未指定'}】！全新 0 進度喵～🐾`, "全新開始");
-          alert(`已切換至新帳號「${newAcc || '未指定'}」！\n畫面已初始化為全新 0 進度。`);
         }
         return;
       }
       try {
         const { backupData, fileName } = await fetchLatestBackupForAccount(newAcc);
         if (backupData && fileName && applyImportedData(backupData, fileName, true)) {
-          wcPiStore.set('pi_last_synced_file', fileName);
+          setLastSyncedFile(newAcc, fileName);
           saveAccountLocalSnapshot(newAcc);
           updatePiSyncBadge('已同步最新', 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700', '🟢');
           playCatMeowSound();
-          sayCatSpeech(`歡迎回來【${newAcc}】！已從樹莓派載入最新進度喵～🐟`, "切換帳號");
-          alert(`🎉 已切換至帳號「${newAcc}」並自動同步該帳號在樹莓派上的最新備份！\n備份檔名：${fileName}\n小魚乾：${fishCount} 條`);
+          sayCatSpeech(`歡迎回來【${newAcc}】！已載入雲端最新進度（${fishCount} 條魚乾）喵～🐟`, "切換帳號");
         } else {
           if (hasLocalSnapshot) {
             updatePiSyncBadge('已載入本機進度', 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-700', '💾');
-            sayCatSpeech(`歡迎回來【${newAcc}】！已為您載入本機進度，伺服器尚無新備份喵～🐾`, "本機保護");
-            alert(`已切換至帳號「${newAcc}」！\n樹莓派伺服器上尚未有此帳號備份，已為您安全載入本機進度。`);
+            sayCatSpeech(`歡迎回來【${newAcc}】！已載入本機進度，伺服器尚無新備份喵～🐾`, "本機保護");
           } else {
             updatePiSyncBadge('尚無雲端備份', 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600', '⚪');
             sayCatSpeech(`已切換至新帳號【${newAcc || '未指定'}】！全新 0 進度，一起加油背單字喵～🐾`, "全新開始");
-            alert(`已切換至帳號「${newAcc || '未指定'}」！\n樹莓派與本機均無歷史紀錄，已為您建立全新 0 進度。`);
           }
         }
       } catch (err) {
         updatePiSyncBadge('離線保護模式', 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600', '⚪');
         if (hasLocalSnapshot) {
-          sayCatSpeech(`伺服器連線離線，已安全載入【${newAcc}】的本機離線進度喵～🐾`, "離線保護");
-          alert(`切換至帳號「${newAcc}」完成！\n（注意：伺服器連線離線或異常，但已安全載入本機離線進度，資料絕不遺失！）`);
+          sayCatSpeech(`伺服器離線，已安全載入【${newAcc}】的本機離線進度喵～🐾`, "離線保護");
         } else {
-          alert(`切換至帳號「${newAcc}」完成！\n（注意：伺服器離線，已建立本機全新初始 0 進度）`);
+          sayCatSpeech(`已切換至【${newAcc || '未指定'}】（伺服器離線，以全新 0 進度開始）🐾`, "離線開始");
         }
       }
     }
     function resetLocalProgressToZero() {
       fishCount = 0;
       localStorage.setItem(FISH_STORAGE_KEY, '0');
-      document.getElementById('fishCount').innerText = '0';
+      const fcEl = document.getElementById('fishCount');
+      if (fcEl) fcEl.innerText = '0';
       Object.keys(THEME_REGISTRY).forEach(tKey => {
         const t = THEME_REGISTRY[tKey];
         if (t && t.storageKey) {
@@ -4071,9 +4391,9 @@ if (typeof window !== 'undefined') {
       localStorage.setItem(WARDROBE_STORAGE_KEY, JSON.stringify(catWardrobe));
       renderCatAccessories();
       localStorage.removeItem('wordchecking_adventure_v1');
-      if (window.WordCheckingAdventure && typeof window.WordCheckingAdventure.resetAdventureProgress === 'function') {
+      if (typeof window !== 'undefined' && window.WordCheckingAdventure && typeof window.WordCheckingAdventure.resetAdventureProgress === 'function') {
         window.WordCheckingAdventure.resetAdventureProgress();
-      } else if (window.WordCheckingAdventure && typeof window.WordCheckingAdventure.loadAdventureSaveData === 'function') {
+      } else if (typeof window !== 'undefined' && window.WordCheckingAdventure && typeof window.WordCheckingAdventure.loadAdventureSaveData === 'function') {
         window.WordCheckingAdventure.loadAdventureSaveData({ unlockedStage: 1, stageStars: {}, totalStars: 0, currentWorldId: 1 });
       }
       userProgress = {};
@@ -4082,7 +4402,7 @@ if (typeof window !== 'undefined') {
       renderCurrentCard();
       if (getActiveMode() === 'list') renderWordTable();
     }
-    function generateBackupFileName() {
+    function generateBackupFileName(accountOverride) {
       const now = new Date();
       const y = now.getFullYear();
       const m = String(now.getMonth() + 1).padStart(2, '0');
@@ -4090,14 +4410,15 @@ if (typeof window !== 'undefined') {
       const hh = String(now.getHours()).padStart(2, '0');
       const mm = String(now.getMinutes()).padStart(2, '0');
       const ss = String(now.getSeconds()).padStart(2, '0');
-      const accTag = piAccount ? `[${piAccount}]` : '[default]';
-      return `WC-${y}${m}${d}-${hh}${mm}${ss}-${accTag}.json`;
+      const acc = sanitizeWcAccount(accountOverride || getEffectiveAccount()) || 'default';
+      return `WC-${y}${m}${d}-${hh}${mm}${ss}-[${acc}].json`;
     }
-    function getExportPayload() {
+    function getExportPayload(accountOverride) {
+      const acc = sanitizeWcAccount(accountOverride || getEffectiveAccount()) || 'default';
       return {
         app: "WordChecking",
-        version: window.APP_VERSION || "v2.16.0 (2026-11-25)",
-        account: piAccount || "default",
+        version: (typeof window !== 'undefined' && window.APP_VERSION) || "v2.17.0 (2026-12-10)",
+        account: acc,
         exportDate: new Date().toISOString(),
         fishCount: fishCount,
         catGamification: {
@@ -4112,17 +4433,19 @@ if (typeof window !== 'undefined') {
           numbers: JSON.parse(localStorage.getItem('wordchecking_progress_numbers_v1') || '{}'),
           family: JSON.parse(localStorage.getItem('wordchecking_progress_family_v1') || '{}')
         },
-        adventure: (window.WordCheckingAdventure && typeof window.WordCheckingAdventure.getAdventureSaveData === 'function')
+        adventure: (typeof window !== 'undefined' && window.WordCheckingAdventure && typeof window.WordCheckingAdventure.getAdventureSaveData === 'function')
           ? window.WordCheckingAdventure.getAdventureSaveData()
           : JSON.parse(localStorage.getItem('wordchecking_adventure_v1') || 'null')
       };
     }
     function triggerAutoSaveToPi(forceImmediate = false) {
-      const cfg = readWcPiConfig();
-      piServerUrl = cfg.url;
-      piApiKey = cfg.key;
-      piAccount = cfg.acc;
-      if (!piServerUrl || !piApiKey) {
+      const ctx = getUnifiedSyncContext();
+      piServerUrl = ctx.legacyCfg.url;
+      piApiKey = ctx.legacyCfg.key;
+      piAccount = ctx.legacyCfg.acc;
+      const canUnifiedSave = ctx.isUnifiedActive;
+      const canLegacySave = !ctx.authenticated && ctx.hasLegacy;
+      if (!canUnifiedSave && !canLegacySave) {
         return;
       }
       hasPendingChangesToSync = true;
@@ -4147,11 +4470,13 @@ if (typeof window !== 'undefined') {
       autoSaveTimer = setTimeout(performSilentAutoSave, delay);
     }
     async function performSilentAutoSave() {
-      const cfg = readWcPiConfig();
-      piServerUrl = cfg.url;
-      piApiKey = cfg.key;
-      piAccount = cfg.acc;
-      if (!piServerUrl || !piApiKey) return;
+      const ctx = getUnifiedSyncContext();
+      piServerUrl = ctx.legacyCfg.url;
+      piApiKey = ctx.legacyCfg.key;
+      piAccount = ctx.legacyCfg.acc;
+      const canUnifiedSave = ctx.isUnifiedActive;
+      const canLegacySave = !ctx.authenticated && ctx.hasLegacy;
+      if (!canUnifiedSave && !canLegacySave) return;
       if (isAutoSaving) return;
       if (autoSaveTimer) {
         clearTimeout(autoSaveTimer);
@@ -4159,24 +4484,49 @@ if (typeof window !== 'undefined') {
       }
       isAutoSaving = true;
       updatePiSyncBadge('儲存中...', 'bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800 animate-pulse', '⏳');
-      const fileName = generateBackupFileName();
-      const payload = getExportPayload();
+      const targetAcc = getEffectiveAccount(ctx);
+      const fileName = generateBackupFileName(targetAcc);
+      const payload = getExportPayload(targetAcc);
       try {
-        const response = await uploadPayloadToPi(fileName, payload);
-        lastAutoSaveTime = Date.now();
-        if (response && response.ok) {
-          wcPiStore.set('pi_last_synced_file', fileName);
-          hasPendingChangesToSync = false;
-          pendingActionCount = 0;
-          updatePiSyncBadge('已自動儲存', 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700', '💾');
-          setTimeout(() => {
-            initPiSyncUI();
-          }, 3000);
-        } else if (response && response.status === 429) {
-          lastAutoSaveTime = Date.now() + 30000;
-          updatePiSyncBadge('限流保護 (429)', 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-700', '⏳');
+        if (canUnifiedSave) {
+          const res = await window.WeberCloudStorage.syncSaveJson('wordchecking', payload, {
+            account: targetAcc,
+            bracketAccount: true,
+            fileName
+          });
+          lastAutoSaveTime = Date.now();
+          if (res && res.ok) {
+            const savedName = res.fileName || fileName;
+            setLastSyncedFile(targetAcc, savedName);
+            saveAccountLocalSnapshot(targetAcc);
+            hasPendingChangesToSync = false;
+            pendingActionCount = 0;
+            if (res.partial) {
+              updatePiSyncBadge('單軌已存 ⚠️', 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-700', '⚠️');
+            } else {
+              updatePiSyncBadge('已自動儲存', 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700', '💾');
+            }
+            renderUnifiedSyncPanel(ctx);
+            setTimeout(() => { initPiSyncUI(); }, 3000);
+          } else {
+            updatePiSyncBadge('自動儲存失敗', 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-300 dark:border-rose-700', '⚠️');
+          }
         } else {
-          updatePiSyncBadge('自動儲存失敗', 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-300 dark:border-rose-700', '⚠️');
+          const response = await uploadPayloadToPi(fileName, payload);
+          lastAutoSaveTime = Date.now();
+          if (response && response.ok) {
+            setLastSyncedFile(targetAcc, fileName);
+            saveAccountLocalSnapshot(targetAcc);
+            hasPendingChangesToSync = false;
+            pendingActionCount = 0;
+            updatePiSyncBadge('已自動儲存', 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700', '💾');
+            setTimeout(() => { initPiSyncUI(); }, 3000);
+          } else if (response && response.status === 429) {
+            lastAutoSaveTime = Date.now() + 30000;
+            updatePiSyncBadge('限流保護 (429)', 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-700', '⏳');
+          } else {
+            updatePiSyncBadge('自動儲存失敗', 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-300 dark:border-rose-700', '⚠️');
+          }
         }
       } catch (e) {
         updatePiSyncBadge('離線暫存', 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600', '⚪');
@@ -4189,44 +4539,72 @@ if (typeof window !== 'undefined') {
         triggerAutoSaveToPi(true);
       }
     }
-    if (typeof window !== 'undefined') {
-      window.triggerAutoSaveToPi = triggerAutoSaveToPi;
-      window.flushPendingSyncToPi = flushPendingSyncToPi;
-    }
     async function checkAndAutoSyncFromPi(silent = true) {
-      const cfg = readWcPiConfig();
-      piServerUrl = cfg.url;
-      piApiKey = cfg.key;
-      piAccount = cfg.acc;
-      if (!piServerUrl || !piApiKey) {
+      const ctx = getUnifiedSyncContext();
+      piServerUrl = ctx.legacyCfg.url;
+      piApiKey = ctx.legacyCfg.key;
+      piAccount = ctx.legacyCfg.acc;
+      const canUnifiedSync = ctx.isUnifiedActive;
+      const canLegacySync = !ctx.authenticated && ctx.hasLegacy;
+      if (!canUnifiedSync && !canLegacySync) {
         initPiSyncUI();
         return;
       }
       if (isAutoSyncing) return;
       isAutoSyncing = true;
       updatePiSyncBadge('檢查同步中...', 'bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800 animate-pulse', '🔍');
+      const targetAcc = getEffectiveAccount(ctx);
       try {
-        const syncRes = await fetchLatestBackupForAccount(piAccount);
-        const backupData = syncRes.backupData;
-        const fileName = syncRes.fileName;
-        const lastSyncedFileName = wcPiStore.get('pi_last_synced_file', '');
-        if (backupData && fileName) {
-          if (!lastSyncedFileName || fileName > lastSyncedFileName) {
-            if (applyImportedData(backupData, fileName, silent)) {
-              wcPiStore.set('pi_last_synced_file', fileName);
-              updatePiSyncBadge('已同步最新', 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700', '🟢');
-              if (!silent) {
-                sayCatSpeech(`已自動從樹莓派同步最新進度喵～🐾`, "同步成功");
+        if (canUnifiedSync) {
+          const syncRes = await window.WeberCloudStorage.syncLoadLatestJson('wordchecking', {
+            account: targetAcc,
+            autoHeal: true
+          });
+          if (syncRes && syncRes.ok && syncRes.data && syncRes.fileName) {
+            const lastSyncedFileName = getLastSyncedFile(targetAcc);
+            if (!lastSyncedFileName || isNewerBackupFile(syncRes.fileName, lastSyncedFileName)) {
+              if (applyImportedData(syncRes.data, syncRes.fileName, silent)) {
+                setLastSyncedFile(targetAcc, syncRes.fileName);
+                saveAccountLocalSnapshot(targetAcc);
+                updatePiSyncBadge('已同步最新', 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700', getTrackBadgePrefix(ctx.tracks));
+                renderUnifiedSyncPanel(ctx);
+                if (!silent) {
+                  const healedNote = (syncRes.autoHealedTracks && syncRes.autoHealedTracks.length > 0) ? '（已自動補齊雙軌備份）' : '';
+                  sayCatSpeech(`已從雲端同步【${targetAcc || '預設'}】最新進度喵～🐾${healedNote}`, "同步成功");
+                }
+                return;
               }
-              isAutoSyncing = false;
-              return;
             }
+            updatePiSyncBadge('已是最新狀態', 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700', getTrackBadgePrefix(ctx.tracks));
+            renderUnifiedSyncPanel(ctx);
+          } else if (syncRes && syncRes.notFound) {
+            updatePiSyncBadge('尚無雲端備份', 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600', getTrackBadgePrefix(ctx.tracks));
+          } else {
+            updatePiSyncBadge('離線模式', 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600', '⚪');
           }
-          updatePiSyncBadge('已是最新狀態', 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700', '🟢');
-        } else if (syncRes.status === 429) {
-          updatePiSyncBadge('限流保護 (429)', 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-700', '⏳');
         } else {
-          updatePiSyncBadge('尚無雲端備份', 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600', '⚪');
+          const syncRes = await fetchLatestBackupForAccount(targetAcc);
+          const backupData = syncRes.backupData;
+          const fileName = syncRes.fileName;
+          const lastSyncedFileName = getLastSyncedFile(targetAcc);
+          if (backupData && fileName) {
+            if (!lastSyncedFileName || isNewerBackupFile(fileName, lastSyncedFileName)) {
+              if (applyImportedData(backupData, fileName, silent)) {
+                setLastSyncedFile(targetAcc, fileName);
+                saveAccountLocalSnapshot(targetAcc);
+                updatePiSyncBadge('已同步最新', 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700', '🟢');
+                if (!silent) {
+                  sayCatSpeech(`已自動從伺服器同步最新進度喵～🐾`, "同步成功");
+                }
+                return;
+              }
+            }
+            updatePiSyncBadge('已是最新狀態', 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700', '🟢');
+          } else if (syncRes.status === 429) {
+            updatePiSyncBadge('限流保護 (429)', 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-700', '⏳');
+          } else {
+            updatePiSyncBadge('尚無雲端備份', 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600', '⚪');
+          }
         }
       } catch (err) {
         updatePiSyncBadge('離線模式', 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600', '⚪');
@@ -4266,14 +4644,15 @@ if (typeof window !== 'undefined') {
     }
     function isFileMatchingAccount(fileName, targetAccount) {
       if (!fileName || !fileName.endsWith('.json')) return false;
-      const acc = (targetAccount || '').trim();
-      if (!acc) return true; // match all if account not specified
+      const acc = (targetAccount || '').trim().toLowerCase();
+      if (!acc) return true;
+      const lower = fileName.toLowerCase();
       const expectedTag = `-[${acc}].json`;
       const expectedOldTag = `-${acc}.json`;
-      return fileName.includes(expectedTag) || fileName.includes(expectedOldTag);
+      return lower.includes(expectedTag) || lower.endsWith(expectedOldTag);
     }
     async function fetchLatestBackupForAccount(targetAccount) {
-      const acc = (targetAccount || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      const acc = sanitizeWcAccount(targetAccount);
       try {
         let response = await fetch(`${piServerUrl}/api/wordchecking/latest?account=${encodeURIComponent(acc)}`, {
           method: 'GET',
@@ -4318,63 +4697,251 @@ if (typeof window !== 'undefined') {
       return { backupData: null, fileName: null, status: 0 };
     }
     async function exportToPi() {
-      const cfg = readWcPiConfig();
-      piServerUrl = cfg.url;
-      piApiKey = cfg.key;
-      piAccount = cfg.acc;
-      if (!piServerUrl || !piApiKey) {
-        alert("請先填寫樹莓派伺服器網址 (URL) 與 API 金鑰！");
+      const ctx = getUnifiedSyncContext();
+      piServerUrl = ctx.legacyCfg.url;
+      piApiKey = ctx.legacyCfg.key;
+      piAccount = ctx.legacyCfg.acc;
+      if (ctx.noScope) {
         openPiSettingsModal();
+        setSyncActionStatus('此全站帳號無 WordChecking 雲端權限，無法上傳。', 'error');
         return;
       }
-      const fileName = generateBackupFileName();
-      const payload = getExportPayload();
-      sayCatSpeech(`喵～正在上傳備份至樹莓派【${piAccount || '預設'}】...🐾`, "連線中");
+      if (ctx.isUnifiedActive) {
+        const targetAcc = getEffectiveAccount(ctx);
+        const fileName = generateBackupFileName(targetAcc);
+        const payload = getExportPayload(targetAcc);
+        setSyncActionStatus(`⏳ 正在上傳至 ${formatTrackLabels(ctx.tracks)}...`, '');
+        sayCatSpeech(`喵～正在備份【${targetAcc || '預設'}】至雲端...🐾`, "連線中");
+        try {
+          const res = await window.WeberCloudStorage.syncSaveJson('wordchecking', payload, {
+            account: targetAcc,
+            bracketAccount: true,
+            fileName
+          });
+          if (res && res.ok) {
+            const savedName = res.fileName || fileName;
+            setLastSyncedFile(targetAcc, savedName);
+            saveAccountLocalSnapshot(targetAcc);
+            initPiSyncUI();
+            playCatMeowSound();
+            const trackSummary = (res.results || []).map(r => `${r.track === 'google_drive' ? 'Google Drive' : 'Oracle'} ${r.ok ? '✓' : '✗'}`).join(' · ');
+            if (res.partial) {
+              setSyncActionStatus(`⚠️ 部分軌道備份成功（${trackSummary}）：${savedName}`, 'warn');
+              sayCatSpeech(`已完成單軌備份喵～（${trackSummary}）⚠️`, "部分完成");
+            } else {
+              setSyncActionStatus(`✅ 已備份完成（${trackSummary}）：${savedName}`, 'success');
+              sayCatSpeech(`太棒了！已將小魚乾與單字進度雙向備份完成喵～🐟`, "上傳成功");
+            }
+          } else {
+            const errMsg = (res && res.error) || '請確認網路或登入狀態後重試';
+            setSyncActionStatus(`❌ 雲端上傳失敗：${errMsg}`, 'error');
+          }
+        } catch (err) {
+          setSyncActionStatus(`❌ 雲端上傳失敗：${err.message}`, 'error');
+        }
+        return;
+      }
+      if (!ctx.hasLegacy) {
+        openPiSettingsModal();
+        setSyncActionStatus('請先登入全站帳號，或展開進階設定填寫手動伺服器參數。', 'warn');
+        return;
+      }
+      const fileName = generateBackupFileName(piAccount);
+      const payload = getExportPayload(piAccount);
+      setSyncActionStatus('⏳ 正在上傳備份至手動伺服器...', '');
+      sayCatSpeech(`喵～正在上傳備份至伺服器【${piAccount || '預設'}】...🐾`, "連線中");
       try {
         const response = await uploadPayloadToPi(fileName, payload);
         if (response && response.ok) {
-          wcPiStore.set('pi_last_synced_file', fileName);
+          setLastSyncedFile(piAccount, fileName);
+          saveAccountLocalSnapshot(piAccount);
           initPiSyncUI();
           playCatMeowSound();
-          alert(`🎉 成功上傳備份至樹莓派！\n帳號：${piAccount || '未指定'}\n檔名：${fileName}`);
-          sayCatSpeech(`太棒了！已將小魚乾與單字進度備份至樹莓派喵～🐟`, "上傳成功");
+          setSyncActionStatus(`✅ 上傳成功：${fileName}`, 'success');
+          sayCatSpeech(`太棒了！已將小魚乾與單字進度備份至伺服器喵～🐟`, "上傳成功");
         } else {
-          const errData = await response.json().catch(() => ({}));
-          alert(`❌ 上傳失敗 (${response ? response.status : '網路異常'})：${errData.error || errData.message || '請檢查 API 金鑰與連線'}`);
+          const errData = response ? await response.json().catch(() => ({})) : {};
+          setSyncActionStatus(`❌ 上傳失敗 (${response ? response.status : '網路異常'})：${errData.error || errData.message || '請檢查金鑰與連線'}`, 'error');
         }
       } catch (err) {
-        alert(`❌ 連線樹莓派失敗！請檢查伺服器網址與網路連線。\n錯誤：${err.message}`);
+        setSyncActionStatus(`❌ 連線伺服器失敗：${err.message}`, 'error');
       }
     }
     async function importFromPi() {
-      const cfg = readWcPiConfig();
-      piServerUrl = cfg.url;
-      piApiKey = cfg.key;
-      piAccount = cfg.acc;
-      if (!piServerUrl || !piApiKey) {
-        alert("請先設定樹莓派伺服器網址與 API 金鑰！");
+      const ctx = getUnifiedSyncContext();
+      piServerUrl = ctx.legacyCfg.url;
+      piApiKey = ctx.legacyCfg.key;
+      piAccount = ctx.legacyCfg.acc;
+      if (ctx.noScope) {
         openPiSettingsModal();
+        setSyncActionStatus('此全站帳號無 WordChecking 雲端權限，無法讀取。', 'error');
         return;
       }
-      sayCatSpeech(`喵～正在查詢樹莓派上【${piAccount || '預設'}】的最新進度...🐾`, "連線中");
+      if (ctx.isUnifiedActive) {
+        const targetAcc = getEffectiveAccount(ctx);
+        setSyncActionStatus(`🔍 正在查詢【${targetAcc || '預設'}】雲端最新備份...`, '');
+        sayCatSpeech(`喵～正在查詢【${targetAcc || '預設'}】的雲端最新進度...🐾`, "連線中");
+        try {
+          const res = await window.WeberCloudStorage.syncLoadLatestJson('wordchecking', {
+            account: targetAcc,
+            autoHeal: true
+          });
+          if (res && res.ok && res.data && res.fileName) {
+            const sourceLabel = res.track === 'google_drive' ? 'Google Drive' : 'Oracle 私人伺服器';
+            if (confirm(`確定從「${sourceLabel}」載入最新進度並覆蓋目前本機進度？\n帳號：${targetAcc || '預設'}\n備份檔名：${res.fileName}`)) {
+              if (applyImportedData(res.data, res.fileName, false)) {
+                setLastSyncedFile(targetAcc, res.fileName);
+                saveAccountLocalSnapshot(targetAcc);
+                initPiSyncUI();
+                playCatMeowSound();
+                setSyncActionStatus(`✅ 已從 ${sourceLabel} 載入最新進度：${res.fileName}`, 'success');
+              }
+            } else {
+              setSyncActionStatus('已取消載入，保留目前本機進度。', '');
+            }
+          } else {
+            setSyncActionStatus(`ℹ️ 雲端尚未找到帳號「${targetAcc || '預設'}」的備份檔，請先點擊「立即上傳雲端備份」。`, 'warn');
+          }
+        } catch (err) {
+          setSyncActionStatus(`❌ 雲端拉取失敗：${err.message}`, 'error');
+        }
+        return;
+      }
+      if (!ctx.hasLegacy) {
+        openPiSettingsModal();
+        setSyncActionStatus('請先登入全站帳號，或展開進階設定填寫手動伺服器參數。', 'warn');
+        return;
+      }
+      setSyncActionStatus(`🔍 正在查詢伺服器上【${piAccount || '預設'}】的最新進度...`, '');
+      sayCatSpeech(`喵～正在查詢伺服器上【${piAccount || '預設'}】的最新進度...🐾`, "連線中");
       try {
         const { backupData, fileName } = await fetchLatestBackupForAccount(piAccount);
         if (backupData && fileName) {
           const accLabel = piAccount ? ` [帳號: ${piAccount}]` : '';
-          if (confirm(`確定從樹莓派載入最新進度？${accLabel}\n備份檔名：${fileName}`)) {
+          if (confirm(`確定從伺服器載入最新進度並覆蓋目前本機進度？${accLabel}\n備份檔名：${fileName}`)) {
             if (applyImportedData(backupData, fileName, false)) {
-              wcPiStore.set('pi_last_synced_file', fileName);
+              setLastSyncedFile(piAccount, fileName);
+              saveAccountLocalSnapshot(piAccount);
               initPiSyncUI();
               playCatMeowSound();
-              alert(`🎉 成功從樹莓派同步最新進度！${accLabel}`);
+              setSyncActionStatus(`✅ 已同步最新進度：${fileName}`, 'success');
             }
+          } else {
+            setSyncActionStatus('已取消載入，保留目前本機進度。', '');
           }
         } else {
-          alert(`❌ 樹莓派上尚未找到帳號「${piAccount || '未指定'}」的任何備份檔案，請先點擊「手動上傳備份」！`);
+          setSyncActionStatus(`ℹ️ 伺服器尚未找到帳號「${piAccount || '未指定'}」的備份檔，請先點擊「立即上傳雲端備份」。`, 'warn');
         }
       } catch (err) {
-        alert(`❌ 連線樹莓派失敗：${err.message}`);
+        setSyncActionStatus(`❌ 連線伺服器失敗：${err.message}`, 'error');
       }
+    }
+    function handleWeberAuthChange(nextState) {
+      if (!nextState || !nextState.initialized) return;
+      const sig = [
+        Boolean(nextState.authenticated),
+        nextState.provider || '',
+        (nextState.user && nextState.user.account) || '',
+        Array.isArray(nextState.storages) ? nextState.storages.join(',') : '',
+        Array.isArray(nextState.scopes) ? nextState.scopes.join(',') : ''
+      ].join('|');
+      if (sig === lastAuthSyncSignature) return;
+      const prevAcc = lastObservedAuthAcc;
+      lastAuthSyncSignature = sig;
+      initPiSyncUI();
+
+      if (!nextState.authenticated) {
+        if (autoSaveTimer) {
+          clearTimeout(autoSaveTimer);
+          autoSaveTimer = null;
+        }
+        if (prevAcc) {
+          saveAccountLocalSnapshot(prevAcc);
+        }
+        lastObservedAuthAcc = '';
+        const cfg = readWcPiConfig();
+        if (cfg.url && cfg.key) {
+          checkAndAutoSyncFromPi(true);
+        }
+        return;
+      }
+
+      const newAcc = sanitizeWcAccount((nextState.user && (nextState.user.account || nextState.user.email)) || '');
+      lastObservedAuthAcc = newAcc;
+      const activeLocalAcc = wcPiStore.get('active_local_account', '');
+      const legacyAcc = readWcPiConfig().acc;
+      const ownerAcc = activeLocalAcc || legacyAcc || '';
+      const ctxNow = getUnifiedSyncContext();
+
+      if (newAcc && ownerAcc && ownerAcc !== newAcc) {
+        if (autoSaveTimer) {
+          clearTimeout(autoSaveTimer);
+          autoSaveTimer = null;
+        }
+        hasPendingChangesToSync = false;
+        pendingActionCount = 0;
+        saveAccountLocalSnapshot(ownerAcc);
+        wcPiStore.set('active_local_account', newAcc);
+        const hasLocalSnapshot = loadAccountLocalSnapshot(newAcc);
+        if (!hasLocalSnapshot) {
+          resetLocalProgressToZero();
+        }
+        sayCatSpeech(
+          `已切換至帳號【${newAcc}】${ctxNow.tracks.length > 0 ? '，正在檢查雲端最新進度喵～🐾' : '（本機獨立進度）'}`,
+          '切換帳號'
+        );
+        if (ctxNow.tracks.length > 0) {
+          checkAndAutoSyncFromPi(true);
+        }
+      } else {
+        if (newAcc && activeLocalAcc !== newAcc) {
+          wcPiStore.set('active_local_account', newAcc);
+          saveAccountLocalSnapshot(newAcc);
+        }
+        if (ctxNow.tracks.length > 0) {
+          checkAndAutoSyncFromPi(true);
+        }
+      }
+    }
+    function bindWeberAuthSync() {
+      const authApi = (typeof window !== 'undefined' && window.WeberAuth) ? window.WeberAuth : null;
+      if (!authApi || typeof authApi.getState !== 'function') {
+        checkAndAutoSyncFromPi(true);
+        return;
+      }
+      if (!isAuthSubscribed && typeof authApi.onChange === 'function') {
+        isAuthSubscribed = true;
+        authApi.onChange(handleWeberAuthChange);
+      }
+      const curState = authApi.getState();
+      if (curState && curState.initialized) {
+        handleWeberAuthChange(curState);
+      } else {
+        setTimeout(() => {
+          const st = authApi.getState ? authApi.getState() : null;
+          if (st && st.initialized) {
+            handleWeberAuthChange(st);
+          } else if (!st || !st.authenticated) {
+            const cfg = readWcPiConfig();
+            if (cfg.url && cfg.key) checkAndAutoSyncFromPi(true);
+          }
+        }, 2500);
+      }
+    }
+    if (typeof window !== 'undefined') {
+      window.triggerAutoSaveToPi = triggerAutoSaveToPi;
+      window.flushPendingSyncToPi = flushPendingSyncToPi;
+      window.getUnifiedSyncContext = getUnifiedSyncContext;
+      window.openUnifiedAuthFromSyncModal = openUnifiedAuthFromSyncModal;
+      window.initPiSyncUI = initPiSyncUI;
+      window.openPiSettingsModal = openPiSettingsModal;
+      window.closePiSettingsModal = closePiSettingsModal;
+      window.savePiSettings = savePiSettings;
+      window.exportToPi = exportToPi;
+      window.importFromPi = importFromPi;
+      window.checkAndAutoSyncFromPi = checkAndAutoSyncFromPi;
+      window.handleWeberAuthChange = handleWeberAuthChange;
+      window.bindWeberAuthSync = bindWeberAuthSync;
     }
     function applyImportedData(payload, fileName, silent = false) {
       if (!payload || !payload.progress) {
@@ -4384,7 +4951,8 @@ if (typeof window !== 'undefined') {
       if (payload.fishCount !== undefined) {
         fishCount = parseInt(payload.fishCount, 10) || 0;
         localStorage.setItem(FISH_STORAGE_KEY, fishCount);
-        document.getElementById('fishCount').innerText = fishCount;
+        const fcEl = document.getElementById('fishCount');
+        if (fcEl) fcEl.innerText = fishCount;
       }
       if (payload.catGamification) {
         catAffection = parseInt(payload.catGamification.affection, 10) || 20;
@@ -4417,14 +4985,14 @@ if (typeof window !== 'undefined') {
       }
       if (payload.adventure) {
         localStorage.setItem('wordchecking_adventure_v1', JSON.stringify(payload.adventure));
-        if (window.WordCheckingAdventure && typeof window.WordCheckingAdventure.loadAdventureSaveData === 'function') {
+        if (typeof window !== 'undefined' && window.WordCheckingAdventure && typeof window.WordCheckingAdventure.loadAdventureSaveData === 'function') {
           window.WordCheckingAdventure.loadAdventureSaveData(payload.adventure);
         }
       } else {
         localStorage.removeItem('wordchecking_adventure_v1');
-        if (window.WordCheckingAdventure && typeof window.WordCheckingAdventure.resetAdventureProgress === 'function') {
+        if (typeof window !== 'undefined' && window.WordCheckingAdventure && typeof window.WordCheckingAdventure.resetAdventureProgress === 'function') {
           window.WordCheckingAdventure.resetAdventureProgress();
-        } else if (window.WordCheckingAdventure && typeof window.WordCheckingAdventure.loadAdventureSaveData === 'function') {
+        } else if (typeof window !== 'undefined' && window.WordCheckingAdventure && typeof window.WordCheckingAdventure.loadAdventureSaveData === 'function') {
           window.WordCheckingAdventure.loadAdventureSaveData({ unlockedStage: 1, stageStars: {}, totalStars: 0, currentWorldId: 1 });
         }
       }
@@ -4434,7 +5002,7 @@ if (typeof window !== 'undefined') {
       renderCurrentCard();
       if (getActiveMode() === 'list') renderWordTable();
       if (!silent) {
-        sayCatSpeech(`成功載入【${piAccount || '預設'}】的最新進度！小魚乾有 ${fishCount} 條喵～🐟`, "同步成功");
+        sayCatSpeech(`成功載入【${getEffectiveAccount() || '預設'}】的最新進度！小魚乾有 ${fishCount} 條喵～🐟`, "同步成功");
       }
       return true;
     }
@@ -4522,7 +5090,7 @@ if (typeof window !== 'undefined') {
         console.warn('initAdventureMap error:', e);
       }
       loadThemeData(currentThemeKey);
-      try { checkAndAutoSyncFromPi(true); } catch (e) {}
+      try { bindWeberAuthSync(); } catch (e) { try { checkAndAutoSyncFromPi(true); } catch (_) {} }
       if (typeof isMimiHungry === 'function' && isMimiHungry()) {
         const hungrySpeech = HUNGRY_CAT_SPEECHES[Math.floor(Math.random() * HUNGRY_CAT_SPEECHES.length)];
         sayCatSpeech(hungrySpeech, "肚子扁扁想妳中 🐾");
@@ -5136,5 +5704,7 @@ if (typeof window !== 'undefined') {
       checkAndAutoSyncFromPi(true);
     });
   </script>
+  <!-- 跨 App 統一登入條與身份模組 -->
+  <script defer src="../shared/auth.js" data-mount="#weberAuthMount" data-privacy-url="../privacy.html"></script>
 </body>
 </html>
