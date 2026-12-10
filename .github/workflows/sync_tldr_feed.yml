@@ -2,8 +2,9 @@ name: Sync TLDR Daily Feed
 
 on:
   schedule:
-    # Mon-Sat 01:00 UTC (09:00 Asia/Taipei)
-    - cron: '0 1 * * 1-6'
+    # Mon-Fri 14:23 UTC (22:23 Asia/Taipei) & Tue-Sat 00:17 UTC (08:17 Asia/Taipei)
+    - cron: '23 14 * * 1-5'
+    - cron: '17 0 * * 2-6'
   workflow_dispatch:
 
 permissions:
@@ -32,7 +33,7 @@ jobs:
           git add EnglishReader/data/tldr_feed.json
 
           if ! git diff --staged --quiet; then
-            git commit -m "chore(EnglishReader): auto-sync TLDR daily feed [skip ci]"
+            git commit -m "chore(EnglishReader): auto-sync TLDR daily feed"
             git push origin main
           else
             echo "No TLDR feed updates to commit."
