@@ -1,7 +1,7 @@
     // ============================================================
     // 🔐 Weber Vault 前端核心邏輯 (WBVLT1 與雙軌同步引擎)
     // ============================================================
-    window.APP_VERSION = 'v1.3.0 (2026-12-11)';
+    window.APP_VERSION = 'v1.3.1 (2026-12-11)';
     const VAULT_MAGIC_STR = 'WBVLT1';
     const VAULT_FORMAT_ID = 'weber_vault_v1';
     const VAULT_VERSION = 1;
@@ -929,9 +929,9 @@
         if (item.onPi && !item.onGas) {
           showToast(`⏳ 正在從 🍓 私人伺服器提取密文並補傳至 ☁️ Google Drive...`, 'info');
           if (flags.unified && window.WeberCloudStorage) {
-            const dl = await window.WeberCloudStorage.oracleAdapter.vaultDownload(fileName);
+            const dl = await window.WeberCloudStorage.oracle.vaultDownload(fileName);
             if (!dl || !dl.ok || !dl.bytes) throw new Error((dl && dl.error) || '私人伺服器讀取失敗');
-            const up = await window.WeberCloudStorage.gdriveAdapter.vaultUpload(fileName, dl.bytes);
+            const up = await window.WeberCloudStorage.gdrive.vaultUpload(fileName, dl.bytes);
             item.driveFileId = (up && up.fileId) || item.driveFileId;
           } else {
             const bytes = await downloadWbvltFromPi(fileName);
@@ -944,9 +944,9 @@
         } else if (item.onGas && !item.onPi) {
           showToast(`⏳ 正在從 ☁️ Google Drive 提取密文並補傳至 🍓 私人伺服器...`, 'info');
           if (flags.unified && window.WeberCloudStorage) {
-            const dl = await window.WeberCloudStorage.gdriveAdapter.vaultDownload(item.driveFileId || fileName);
+            const dl = await window.WeberCloudStorage.gdrive.vaultDownload(item.driveFileId || fileName);
             if (!dl || !dl.ok || !dl.bytes) throw new Error((dl && dl.error) || 'Google Drive 讀取失敗');
-            await window.WeberCloudStorage.oracleAdapter.vaultUpload(fileName, dl.bytes);
+            await window.WeberCloudStorage.oracle.vaultUpload(fileName, dl.bytes);
           } else {
             const bytes = await downloadWbvltFromGas(fileName);
             await uploadWbvltToPi(fileName, bytes);
@@ -1518,12 +1518,12 @@
         // 先刪除舊容器再寫入同名容器（或雙軌更新）
         if (unified && window.WeberCloudStorage) {
           if (hasPi && item.onPi) {
-            await window.WeberCloudStorage.oracleAdapter.vaultDelete(fileName);
-            await window.WeberCloudStorage.oracleAdapter.vaultUpload(fileName, newContainer);
+            await window.WeberCloudStorage.oracle.vaultDelete(fileName);
+            await window.WeberCloudStorage.oracle.vaultUpload(fileName, newContainer);
           }
           if (hasGas && item.onGas) {
-            await window.WeberCloudStorage.gdriveAdapter.vaultDelete(item.driveFileId || fileName);
-            await window.WeberCloudStorage.gdriveAdapter.vaultUpload(fileName, newContainer);
+            await window.WeberCloudStorage.gdrive.vaultDelete(item.driveFileId || fileName);
+            await window.WeberCloudStorage.gdrive.vaultUpload(fileName, newContainer);
           }
         } else {
           if (hasPi && item.onPi) {

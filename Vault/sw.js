@@ -1,4 +1,4 @@
-const CACHE_NAME = 'weber-vault-pwa-v1.3.0';
+const CACHE_NAME = 'weber-vault-pwa-v1.3.1';
 const PRECACHE_URLS = [
   './Vault.html',
   './manifest.json',
