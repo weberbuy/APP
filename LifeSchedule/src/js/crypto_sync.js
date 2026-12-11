@@ -1738,11 +1738,18 @@ async function testPiConnection() {
                 statusEl.textContent = `⚠️ 觸發伺服器頻繁請求保護 (HTTP 429 Too Many Requests)，請稍後再試。`;
             }
         } else if (res.status === 404) {
-            // 退回測試 /api/liveschedule/latest 路由
-            const backupRes = await fetch(`${rawUrl}/api/liveschedule/latest?account=${encodeURIComponent(acc || 'test')}`, {
+            // 退回測試 /api/lifeschedule/latest（與舊版 /api/liveschedule/latest 相容別名）路由
+            let backupRes = await fetch(`${rawUrl}/api/lifeschedule/latest?account=${encodeURIComponent(acc || 'test')}`, {
                 method: 'GET',
                 headers: { 'x-api-key': key }
             }).catch(() => null);
+            const backupCt = (backupRes && backupRes.headers && backupRes.headers.get('content-type') || '').toLowerCase();
+            if (backupRes && backupRes.status === 404 && !backupCt.includes('application/json')) {
+                backupRes = await fetch(`${rawUrl}/api/liveschedule/latest?account=${encodeURIComponent(acc || 'test')}`, {
+                    method: 'GET',
+                    headers: { 'x-api-key': key }
+                }).catch(() => null);
+            }
             if (backupRes && (backupRes.ok || backupRes.status === 404)) {
                 if (statusEl) {
                     statusEl.className = 'text-[11px] font-mono mt-1 text-emerald-600 dark:text-emerald-400 font-bold';
@@ -2013,25 +2020,26 @@ async function fetchLatestBackupFromGas(targetAccount) {
 
 
 async function uploadPayloadToPi(fileName, payload) {
-
-
-    let response = await fetch(`${piServerUrl}/api/liveschedule/backup`, {
+    const postToRoute = (route) => fetch(`${piServerUrl}/api/${route}/backup`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-api-key': piApiKey, 'x-account': encodeURIComponent(piAccount) },
         body: JSON.stringify({ fileName, account: piAccount, data: payload })
     }).catch(() => null);
+
+    let response = await postToRoute('lifeschedule');
+    if (response && response.status === 404 && !(response.headers.get('content-type') || '').toLowerCase().includes('application/json')) {
+        response = await postToRoute('liveschedule');
+    }
     if (response && (response.status === 401 || response.status === 403 || response.status === 429)) {
         return response;
     }
     if (!response || !response.ok) {
-
-
         const formData = new FormData();
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         formData.append('photo', blob, fileName);
         response = await fetch(`${piServerUrl}/upload`, {
             method: 'POST',
-            headers: { 'x-api-key': piApiKey, 'x-original-name': encodeURIComponent(fileName), 'x-target-path': encodeURIComponent('LiveSchedule') },
+            headers: { 'x-api-key': piApiKey, 'x-original-name': encodeURIComponent(fileName), 'x-target-path': encodeURIComponent('LifeSchedule') },
             body: formData
         });
     }
@@ -2046,22 +2054,22 @@ async function uploadPayloadToPi(fileName, payload) {
     return response;
 }
 async function fetchLatestBackupForAccount(targetAccount) {
-
-
     const acc = (targetAccount || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
     const skippedCorrupt = [];
+    const fetchLatestRoute = (route) => fetch(`${piServerUrl}/api/${route}/latest?account=${encodeURIComponent(acc)}`, {
+        method: 'GET',
+        cache: 'no-store',
+        headers: { 'x-api-key': piApiKey, 'x-account': encodeURIComponent(acc) }
+    });
     try {
-        let response = await fetch(`${piServerUrl}/api/liveschedule/latest?account=${encodeURIComponent(acc)}`, {
-            method: 'GET',
-            cache: 'no-store',
-            headers: { 'x-api-key': piApiKey, 'x-account': encodeURIComponent(acc) }
-        });
+        let response = await fetchLatestRoute('lifeschedule');
+        if (response.status === 404 && !(response.headers.get('content-type') || '').toLowerCase().includes('application/json')) {
+            response = await fetchLatestRoute('liveschedule');
+        }
         if (response.status === 401 || response.status === 403 || response.status === 429) {
             return { backupData: null, fileName: '', skippedCorrupt };
         }
         if (response.ok) {
-
-
             const result = await response.json();
             if (result && Array.isArray(result.skippedCorrupt)) {
                 result.skippedCorrupt.forEach(f => {
@@ -2077,43 +2085,43 @@ async function fetchLatestBackupForAccount(targetAccount) {
             }
         }
     } catch (e) {}
-    try {
-        const filesRes = await fetch(`${piServerUrl}/files?path=LiveSchedule`, { cache: 'no-store', headers: { 'x-api-key': piApiKey } });
-        if (filesRes.status === 401 || filesRes.status === 403 || filesRes.status === 429) {
-            return { backupData: null, fileName: '', skippedCorrupt };
-        }
-        if (filesRes.ok) {
-
-
-            const filesData = await filesRes.json();
-            const jsonFiles = (filesData.files || [])
-                .filter(f => !f.isDirectory && isFileMatchingAccount(f.name, acc) && !skippedCorrupt.includes(f.name))
-                .map(f => f.name).sort().reverse()
-                .slice(0, MAX_BACKUP_FALLBACK_SCAN);
-            for (const fileName of jsonFiles) {
-                try {
-                    const downRes = await fetch(`${piServerUrl}/download/LiveSchedule%2F${encodeURIComponent(fileName)}`, { cache: 'no-store', headers: { 'x-api-key': piApiKey } });
-                    if (downRes.status === 401 || downRes.status === 403 || downRes.status === 429) break;
-                    if (!downRes.ok) {
-                        skippedCorrupt.push(fileName);
-                        continue;
-                    }
-                    const data = await downRes.json();
-                    if (await isUsableBackupCandidate(data)) {
-                        if (skippedCorrupt.length > 0) {
-                            console.warn(`[Backup Fallback] 已略過 ${skippedCorrupt.length} 份異常備份，成功退回載入完好備份: ${fileName}`);
+    for (const folderName of ['LifeSchedule', 'LiveSchedule']) {
+        try {
+            const filesRes = await fetch(`${piServerUrl}/files?path=${encodeURIComponent(folderName)}`, { cache: 'no-store', headers: { 'x-api-key': piApiKey } });
+            if (filesRes.status === 401 || filesRes.status === 403 || filesRes.status === 429) {
+                return { backupData: null, fileName: '', skippedCorrupt };
+            }
+            if (filesRes.ok) {
+                const filesData = await filesRes.json();
+                const jsonFiles = (filesData.files || [])
+                    .filter(f => !f.isDirectory && isFileMatchingAccount(f.name, acc) && !skippedCorrupt.includes(f.name))
+                    .map(f => f.name).sort().reverse()
+                    .slice(0, MAX_BACKUP_FALLBACK_SCAN);
+                for (const fileName of jsonFiles) {
+                    try {
+                        const downRes = await fetch(`${piServerUrl}/download/${encodeURIComponent(folderName)}%2F${encodeURIComponent(fileName)}`, { cache: 'no-store', headers: { 'x-api-key': piApiKey } });
+                        if (downRes.status === 401 || downRes.status === 403 || downRes.status === 429) break;
+                        if (!downRes.ok) {
+                            skippedCorrupt.push(fileName);
+                            continue;
                         }
-                        return { backupData: data, fileName, skippedCorrupt };
+                        const data = await downRes.json();
+                        if (await isUsableBackupCandidate(data)) {
+                            if (skippedCorrupt.length > 0) {
+                                console.warn(`[Backup Fallback] 已略過 ${skippedCorrupt.length} 份異常備份，成功退回載入完好備份: ${fileName}`);
+                            }
+                            return { backupData: data, fileName, skippedCorrupt };
+                        }
+                        console.warn(`[Backup Fallback] 備份檔 ${fileName} 內容驗證未通過，繼續嘗試上一份...`);
+                        skippedCorrupt.push(fileName);
+                    } catch (innerErr) {
+                        console.warn(`[Backup Fallback] 備份檔 ${fileName} JSON 解析失敗，繼續嘗試上一份...`);
+                        skippedCorrupt.push(fileName);
                     }
-                    console.warn(`[Backup Fallback] 備份檔 ${fileName} 內容驗證未通過，繼續嘗試上一份...`);
-                    skippedCorrupt.push(fileName);
-                } catch (innerErr) {
-                    console.warn(`[Backup Fallback] 備份檔 ${fileName} JSON 解析失敗，繼續嘗試上一份...`);
-                    skippedCorrupt.push(fileName);
                 }
             }
-        }
-    } catch (e) {}
+        } catch (e) {}
+    }
     return { backupData: null, fileName: '', skippedCorrupt };
 }
 async function savePiSettings() {
