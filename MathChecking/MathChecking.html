@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <title>MathChecking 題庫系統 v1.2.0 (2026-12-11)</title>
+    <title>MathChecking 題庫系統 v1.2.1 (2026-12-11)</title>
     <script>
         (function () {
             try {
@@ -296,7 +296,7 @@
             <a href="../index.html" class="mc-back-btn" title="返回 Weber Workspace" aria-label="返回 Weber Workspace">←</a>
             <h1 class="mc-title">
                 <span>MathChecking 數學題庫系統</span>
-                <span id="app-version" class="mc-version-badge">v1.2.0 (2026-12-11)</span>
+                <span id="app-version" class="mc-version-badge">v1.2.1 (2026-12-11)</span>
             </h1>
         </div>
         <div class="mc-header-actions">
@@ -326,7 +326,7 @@
     <!-- 支援直接以 file:// 雙擊開啟（避開瀏覽器本機 CORS 限制） -->
     <script src="data/exam_data.js"></script>
     <script>
-        window.APP_VERSION = "v1.2.0 (2026-12-11)";
+        window.APP_VERSION = "v1.2.1 (2026-12-11)";
 
         const mcStore = (typeof window !== 'undefined' && window.WeberStorage && window.WeberStorage.createScopedStorage)
             ? window.WeberStorage.createScopedStorage('mc_')
@@ -522,9 +522,24 @@
                 });
                 if (res && res.ok && res.data) {
                     const remoteProg = (res.data.progress && typeof res.data.progress === 'object') ? res.data.progress : {};
+                    let localHadNewerData = false;
                     _mcApplyingRemote = true;
                     try {
-                        mcProgress = opts.replaceLocal ? Object.assign({}, remoteProg) : mergeMcProgress(mcProgress, remoteProg);
+                        if (opts.replaceLocal) {
+                            mcProgress = Object.assign({}, remoteProg);
+                        } else {
+                            const mergedProg = mergeMcProgress(mcProgress, remoteProg);
+                            for (const qid of Object.keys(mergedProg)) {
+                                const mv = mergedProg[qid];
+                                const rv = remoteProg[qid];
+                                if (!rv) { localHadNewerData = true; break; }
+                                if (Boolean(mv.mastered) !== Boolean(rv.mastered) || Number(mv.reviewCount || 0) > Number(rv.reviewCount || 0) || Number(mv.updatedAt || 0) > Number(rv.updatedAt || 0)) {
+                                    localHadNewerData = true;
+                                    break;
+                                }
+                            }
+                            mcProgress = mergedProg;
+                        }
                         saveLocalMcProgress(true);
                     } finally {
                         _mcApplyingRemote = false;
@@ -552,7 +567,13 @@
                     } else {
                         updateMcSyncBadge('已同步', `已同步最新（${formatMcTrackNames(u.tracks)}）`, 'ok');
                     }
-                    if (!opts.silent) showMcToast('🟢 已從雲端同步最新錯題複習進度');
+                    if (!opts.replaceLocal && localHadNewerData) {
+                        // 本機合併後含有雲端尚未收錄的複習紀錄，立即自動回寫雲端確保雙裝置完全收斂
+                        _mcSyncInFlight = false;
+                        await pushMcToCloud({ silent: opts.silent });
+                    } else if (!opts.silent) {
+                        showMcToast('🟢 已從雲端同步最新錯題複習進度');
+                    }
                     return res;
                 }
 
