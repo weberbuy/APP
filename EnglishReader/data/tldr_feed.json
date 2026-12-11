@@ -1,10 +1,237 @@
 {
-  "updatedAt": "2026-12-11T07:11:37Z",
+  "updatedAt": "2026-12-11T13:24:58Z",
   "editions": [
     {
       "id": "tech",
       "name": "TLDR Tech",
       "issues": [
+        {
+          "date": "2026-12-11",
+          "issueUrl": "https://tldr.tech/tech/2026-12-11",
+          "items": [
+            {
+              "id": "tech-2026-12-11-0",
+              "section": "Top Stories",
+              "title": "Run, observe, curate, improve, and evaluate models and agents, all in one place. (Sponsor)",
+              "readTime": "",
+              "url": "https://www.coreweave.com/products/coreweave-forge?utm_source=tldr&utm_medium=cpc&utm_campaign=q4_namer_trust&utm_content=12-11-26&utm_term=newsletter",
+              "summary": "Most teams run the same basic cycle: serve a model or agent, watch what it does, turn that signal into data, improve the system, and evaluate the new version.\n\nThe problem? They're building with tools that were never built to work well together. Lots of copy-paste. Lots of “Hey, did you share that spreadsheet?” Lots of hoping it works.\n\nCoreWeave Forge connects the tools and workflows behind AI development, so every trace, evaluation, and iteration helps make the next version better.\n\nStart building with Forge",
+              "paragraphs": [
+                "Most teams run the same basic cycle: serve a model or agent, watch what it does, turn that signal into data, improve the system, and evaluate the new version.",
+                "The problem? They're building with tools that were never built to work well together. Lots of copy-paste. Lots of “Hey, did you share that spreadsheet?” Lots of hoping it works.",
+                "CoreWeave Forge connects the tools and workflows behind AI development, so every trace, evaluation, and iteration helps make the next version better.",
+                "Start building with Forge"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "tech-2026-12-11-1",
+              "section": "Big Tech & Startups",
+              "title": "Huang Is Turning Nvidia Into World's Gatekeeper of AI Computing (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-10/nvidia-says-it-will-control-where-chips-are-used-keep-ownership?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njk2ODcwNiwiZXhwIjoxNzk3NTczNTA2LCJhcnRpY2xlSWQiOiJUUFVEQklUM0JaTVkwMCIsImJjb25uZWN0SWQiOiI2NTc1NjkyN0UwMkM0N0MwQkQ0MDNEQTJGMEUyNzIyMyJ9.lzqDOOtyiRk_Nvbr-ePlAPnELBwmz9h7p4fsNFl2IRY&utm_source=tldrnewsletter",
+              "summary": "Nvidia CEO Jensen Huang has announced plans to change the way the company does business. The company will now retain ownership of computers supplied to overseas cloud providers. It plans to perform periodic physical inspections to ensure its systems are located in the right place. This will position Nvidia as a major owner, financier, and operator of an extensive network of AI infrastructure. The new rules will not apply to hyperscalers.",
+              "paragraphs": [
+                "Nvidia CEO Jensen Huang has announced plans to change the way the company does business. The company will now retain ownership of computers supplied to overseas cloud providers. It plans to perform periodic physical inspections to ensure its systems are located in the right place. This will position Nvidia as a major owner, financier, and operator of an extensive network of AI infrastructure. The new rules will not apply to hyperscalers."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-11-2",
+              "section": "Big Tech & Startups",
+              "title": "Amazon Plans ‘Slew' of Mobile Devices for Alexa Agent Starting in 2027 (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-10/amazon-plans-slew-of-mobile-devices-for-alexa-agent-starting-in-2027?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njk2ODcxNiwiZXhwIjoxNzk3NTczNTE2LCJhcnRpY2xlSWQiOiJUUFJJVDhOM04wQkwwMCIsImJjb25uZWN0SWQiOiI2NTc1NjkyN0UwMkM0N0MwQkQ0MDNEQTJGMEUyNzIyMyJ9.FbW_w0FJ-fUu7tgCGOMSvI_uRVERjoveLUB6U8FO-tQ&utm_source=tldrnewsletter",
+              "summary": "Amazon plans to take its more agent-like version of the Alexa assistant beyond the home and establish a new hardware ecosystem. The company's hardware unit is planning a whole slew of new devices over the coming years, including mobile AI gadgets. The tech industry is broadly pushing for hardware built around AI agents. OpenAI, Meta, and Apple also have agent-based products in development.",
+              "paragraphs": [
+                "Amazon plans to take its more agent-like version of the Alexa assistant beyond the home and establish a new hardware ecosystem. The company's hardware unit is planning a whole slew of new devices over the coming years, including mobile AI gadgets. The tech industry is broadly pushing for hardware built around AI agents. OpenAI, Meta, and Apple also have agent-based products in development."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-11-3",
+              "section": "Science & Futuristic Technology",
+              "title": "Brain Perception Decoder (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://aidemos.atmeta.com/brain-perception-decoder?utm_source=tldrnewsletter",
+              "summary": "The Brain Perception Decoder is a multimodal architecture that reconstructs continuous videos, sounds, and language from up to 30 seconds of functional magnetic resonance imaging records. While it is imperfect, it is able to reconstruct the gist of movie scenes. The model shows that generative decoding is a viable way to decipher brain signals. It could possibly be used to identify the extent to which coma patients represent their surroundings.",
+              "paragraphs": [
+                "The Brain Perception Decoder is a multimodal architecture that reconstructs continuous videos, sounds, and language from up to 30 seconds of functional magnetic resonance imaging records. While it is imperfect, it is able to reconstruct the gist of movie scenes. The model shows that generative decoding is a viable way to decipher brain signals. It could possibly be used to identify the extent to which coma patients represent their surroundings."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-11-4",
+              "section": "Science & Futuristic Technology",
+              "title": "Against “Against ‘Against Handover'” (33 minute read)",
+              "readTime": "33 min",
+              "url": "https://asteriskmag.com/issues/16/against-against-against-handover?utm_source=tldrnewsletter",
+              "summary": "Humans should not hand off all control to very capable AIs. At a minimum, this means that humans do not permanently or irrevocably delegate power over most or all important societal questions to AIs. The question is what level of power-sharing with AIs would be most optimal. Human-AI cooperation is the best way forward.",
+              "paragraphs": [
+                "Humans should not hand off all control to very capable AIs. At a minimum, this means that humans do not permanently or irrevocably delegate power over most or all important societal questions to AIs. The question is what level of power-sharing with AIs would be most optimal. Human-AI cooperation is the best way forward."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-11-5",
+              "section": "Programming, Design & Data Science",
+              "title": "Apply to join: Microsoft US Partner Launchpad (Sponsor)",
+              "readTime": "",
+              "url": "https://www.microsoft.com/en-us/partnerlaunchpad/?utm_source=TLDR&utm_medium=newsletter&utm_campaign=USPartnerApplications",
+              "summary": "For emerging and growth-stage AI software companies, this 12-week engagement delivers hands-on guidance from Microsoft and NVIDIA, go-to-market and co-sell support, and more.\n\nLearn more about the Launchpad journey, what's required, and how it works. Applications close December 31. Find out whether your organization qualifies and apply now.\n\nApply now",
+              "paragraphs": [
+                "For emerging and growth-stage AI software companies, this 12-week engagement delivers hands-on guidance from Microsoft and NVIDIA, go-to-market and co-sell support, and more.",
+                "Learn more about the Launchpad journey, what's required, and how it works. Applications close December 31. Find out whether your organization qualifies and apply now.",
+                "Apply now"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "tech-2026-12-11-6",
+              "section": "Programming, Design & Data Science",
+              "title": "Software factories should have a low output volume (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://www.seangoedecke.com/software-factories-should-have-a-low-output-volume/?utm_source=tldrnewsletter",
+              "summary": "Software factories are agentic systems that automate the entire software engineering loop. Proponents of this idea believe that software engineers will become the maintainers of these factories rather than doing any of the actual coding or bug fixing. The goal of these software factories should not be to produce billions of lines of code every month. The ideal software factory should produce a low number of high-quality PRs.",
+              "paragraphs": [
+                "Software factories are agentic systems that automate the entire software engineering loop. Proponents of this idea believe that software engineers will become the maintainers of these factories rather than doing any of the actual coding or bug fixing. The goal of these software factories should not be to produce billions of lines of code every month. The ideal software factory should produce a low number of high-quality PRs."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-11-7",
+              "section": "Programming, Design & Data Science",
+              "title": "Visualizing code helps a lot (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://www.robimoller.com/blog/article/2026/12/visualizing-code-helps-a-lot?utm_source=tldrnewsletter",
+              "summary": "Atlas is a Claude Code plugin that visualizes codebases as boxes that users can open in place and see what changed. It is useful for seeing where changes sit within the overall system architecture. Atlas can show the commits involved in a session. It displays multi-commit sessions as containers and relationships, with much more context.",
+              "paragraphs": [
+                "Atlas is a Claude Code plugin that visualizes codebases as boxes that users can open in place and see what changed. It is useful for seeing where changes sit within the overall system architecture. Atlas can show the commits involved in a session. It displays multi-commit sessions as containers and relationships, with much more context."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-11-8",
+              "section": "Miscellaneous",
+              "title": "Dario Amodei Is TIME's 2026 Person of the Year (56 minute read)",
+              "readTime": "56 min",
+              "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/?utm_source=tldrnewsletter",
+              "summary": "Dario Amodei, 43, is a reluctant businessman who leads one of the world's fastest-growing companies. Depending on who you talk to, Amodei is either AI's most responsible leader, the industry's biggest hypocrite, humanity's savior, or the world's most dangerous man. This article presents a portrait of Amodei based on dozens of hours of interviews with more than 40 people.",
+              "paragraphs": [
+                "Dario Amodei, 43, is a reluctant businessman who leads one of the world's fastest-growing companies. Depending on who you talk to, Amodei is either AI's most responsible leader, the industry's biggest hypocrite, humanity's savior, or the world's most dangerous man. This article presents a portrait of Amodei based on dozens of hours of interviews with more than 40 people."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-11-9",
+              "section": "Miscellaneous",
+              "title": "How do you make a compute future? (11 minute read)",
+              "readTime": "11 min",
+              "url": "https://sfcompute.com/news/how-do-you-make-a-compute-future#how-do-you-make-a-compute-future?utm_source=tldrnewsletter",
+              "summary": "The standard path in the compute finance space is cash settlement, which doesn't work because the vast majority of data is for single-node machines. Multi-node supercomputers are completely different hardware. One option to make a cash-settled future is to build a spot market or auction house for large, multi-node GPU clusters. The data from this market could be used to build an index against which you could settle a future.",
+              "paragraphs": [
+                "The standard path in the compute finance space is cash settlement, which doesn't work because the vast majority of data is for single-node machines. Multi-node supercomputers are completely different hardware. One option to make a cash-settled future is to build a spot market or auction house for large, multi-node GPU clusters. The data from this market could be used to build an index against which you could settle a future."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-11-10",
+              "section": "Quick Links",
+              "title": "How much work does your AI spend buy? (Sponsor)",
+              "readTime": "",
+              "url": "https://devin.ai/paid/ai-efficiency-report?utm_source=tldr&utm_medium=paid_email&utm_campaign=ai_efficiency_report&utm_content=flagship_quick_links&utm_term=dec_2026-12-11_tldr",
+              "summary": "Cognition's report shows how to set usage caps by productive engineering hours per dollar. Get the report.",
+              "paragraphs": [
+                "Cognition's report shows how to set usage caps by productive engineering hours per dollar. Get the report."
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "tech-2026-12-11-11",
+              "section": "Quick Links",
+              "title": "From Task Driven Agents to Goal Driven Agent Teams (Sponsor)",
+              "readTime": "",
+              "url": "https://tldr.tech/blog/task-driven-to-goal-driven-agents-azure",
+              "summary": "A single agent handles clear tasks well. When you hand it a big goal, it can fall apart. Learn how a coordinator agent plans the work, hands tasks to specialist agents, and keeps going until the goal is met. Read the article here.",
+              "paragraphs": [
+                "A single agent handles clear tasks well. When you hand it a big goal, it can fall apart. Learn how a coordinator agent plans the work, hands tasks to specialist agents, and keeps going until the goal is met. Read the article here."
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "tech-2026-12-11-12",
+              "section": "Quick Links",
+              "title": "Attention (Really) Is All You Need (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://nickalexander.org/attention-really-is-all-you-need.html?utm_source=tldrnewsletter",
+              "summary": "Focused human attention, the most powerful force in the world, is at an all-time low.",
+              "paragraphs": [
+                "Focused human attention, the most powerful force in the world, is at an all-time low."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-11-13",
+              "section": "Quick Links",
+              "title": "Eric Schmidt bought a nearly bankrupt rocket company—now it has a $7 billion backlog (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://arstechnica.com/space/2026/12/two-years-after-a-near-death-experience-relativity-space-is-roaring-back-to-life/?utm_source=tldrnewsletter",
+              "summary": "Relativity Space was on the brink of bankruptcy two years ago - now its customer backlog exceeds $7 billion, which is remarkable for a rocket company that has yet to put a satellite into orbit.",
+              "paragraphs": [
+                "Relativity Space was on the brink of bankruptcy two years ago - now its customer backlog exceeds $7 billion, which is remarkable for a rocket company that has yet to put a satellite into orbit."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-11-14",
+              "section": "Quick Links",
+              "title": "Browser Automation as a Code Optimization Problem (17 minute read)",
+              "readTime": "17 min",
+              "url": "https://builders.ramp.com/post/browser-automation-as-a-code-optimization-problem?utm_source=tldrnewsletter",
+              "summary": "Browser automation is a problem where a code-based approach yields a quick return on investment.",
+              "paragraphs": [
+                "Browser automation is a problem where a code-based approach yields a quick return on investment."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-11-15",
+              "section": "Quick Links",
+              "title": "The Strait of Hormuz of Software (9 minute read)",
+              "readTime": "9 min",
+              "url": "https://grandimam.net/posts/the-strait-of-hormuz-of-software/?utm_source=tldrnewsletter",
+              "summary": "What now limits an organization is how much work still has to pass through a human before the next thing can happen.",
+              "paragraphs": [
+                "What now limits an organization is how much work still has to pass through a human before the next thing can happen."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-11-16",
+              "section": "Quick Links",
+              "title": "The Leverage Compiler: What The Diamond Age Got Right About the AI Divide (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://cloudnetworking.pro/the-leverage-compiler-what-the-diamond-age-got-right-about-the-ai-divide/?utm_source=tldrnewsletter",
+              "summary": "The aristocracy wins if frontier capabilities stay locked behind meters controlled by a few.",
+              "paragraphs": [
+                "The aristocracy wins if frontier capabilities stay locked behind meters controlled by a few."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-11-17",
+              "section": "Quick Links",
+              "title": "YouTube Enters Audiobook Market to Take on Spotify, Amazon (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-10/youtube-enters-audiobook-market-to-take-on-spotify-amazon?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njk2ODc0MSwiZXhwIjoxNzk3NTczNTQxLCJhcnRpY2xlSWQiOiJUUFNSNDNLSkg2VjcwMCIsImJjb25uZWN0SWQiOiI2NTc1NjkyN0UwMkM0N0MwQkQ0MDNEQTJGMEUyNzIyMyJ9.fNmErVAYcsn3IDPQ2Nn90ygUvfRAqM0Lsj97CpN-oeA&utm_source=tldrnewsletter",
+              "summary": "YouTube has launched a dedicated landing page for books that highlights user-generated videos about titles they enjoyed, reviews, and more, as well as free audiobooks.",
+              "paragraphs": [
+                "YouTube has launched a dedicated landing page for books that highlights user-generated videos about titles they enjoyed, reviews, and more, as well as free audiobooks."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
         {
           "date": "2026-12-10",
           "issueUrl": "https://tldr.tech/tech/2026-12-10",
@@ -84,24 +311,24 @@
             {
               "id": "tech-2026-12-10-6",
               "section": "Programming, Design & Data Science",
-              "title": "What every Agent Harness is missing (11 minute read)",
-              "readTime": "11 min",
-              "url": "https://glass.ramp.com/news/what-every-agent-harness-is-missing?utm_source=tldrnewsletter",
-              "summary": "Companies need to control their intelligence and become less dependent on others' harnesses. Stop burying the model call under unnecessary abstractions. Harnesses should be legible and reverse-engineerable, and every abstraction added on top of them needs to earn its place. A clean harness with plugins that have clear boundaries allows for the whole team to contribute, not just the engineers.",
-              "paragraphs": [
-                "Companies need to control their intelligence and become less dependent on others' harnesses. Stop burying the model call under unnecessary abstractions. Harnesses should be legible and reverse-engineerable, and every abstraction added on top of them needs to earn its place. A clean harness with plugins that have clear boundaries allows for the whole team to contribute, not just the engineers."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-10-7",
-              "section": "Programming, Design & Data Science",
               "title": "GPUI Has Its Own Repository (6 minute read)",
               "readTime": "6 min",
               "url": "https://zed.dev/blog/gpui-own-repository?utm_source=tldrnewsletter",
               "summary": "GPUI has moved out of Zed's repository into its own under an Apache 2.0 license. This allows both Zed and Delta to pull from there. The repository includes an AGENTS.md and a set of skills for coding agents. A new release of GPUI is available on crates.io.",
               "paragraphs": [
                 "GPUI has moved out of Zed's repository into its own under an Apache 2.0 license. This allows both Zed and Delta to pull from there. The repository includes an AGENTS.md and a set of skills for coding agents. A new release of GPUI is available on crates.io."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-10-7",
+              "section": "Programming, Design & Data Science",
+              "title": "What every Agent Harness is missing (11 minute read)",
+              "readTime": "11 min",
+              "url": "https://glass.ramp.com/news/what-every-agent-harness-is-missing?utm_source=tldrnewsletter",
+              "summary": "Companies need to control their intelligence and become less dependent on others' harnesses. Stop burying the model call under unnecessary abstractions. Harnesses should be legible and reverse-engineerable, and every abstraction added on top of them needs to earn its place. A clean harness with plugins that have clear boundaries allows for the whole team to contribute, not just the engineers.",
+              "paragraphs": [
+                "Companies need to control their intelligence and become less dependent on others' harnesses. Stop burying the model call under unnecessary abstractions. Harnesses should be legible and reverse-engineerable, and every abstraction added on top of them needs to earn its place. A clean harness with plugins that have clear boundaries allows for the whole team to contribute, not just the engineers."
               ],
               "isSponsor": false
             },
@@ -452,231 +679,6 @@
               "summary": "Outcome engineering is where analytics, feedback, experiments, implementation, deployment, and measurement are all in one loop, and the system asks whether the thing was worth building.",
               "paragraphs": [
                 "Outcome engineering is where analytics, feedback, experiments, implementation, deployment, and measurement are all in one loop, and the system asks whether the thing was worth building."
-              ],
-              "isSponsor": false
-            }
-          ]
-        },
-        {
-          "date": "2026-12-08",
-          "issueUrl": "https://tldr.tech/tech/2026-12-08",
-          "items": [
-            {
-              "id": "tech-2026-12-08-0",
-              "section": "Top Stories",
-              "title": "AI models can't explain themselves. Neither can logs. (Sponsor)",
-              "readTime": "",
-              "url": "https://www.seekr.com/resource/explainability-you-can-defend/?utm_source=email&utm_medium=newsletter&utm_campaign=56162737-TLDR&utm_content=TLDR+Flagship_header_ai_models_cant&utm_term=2026-12-08_tldr",
-              "summary": "Observability tells you what an AI system did, but not what drove the outcome. The model's generated explanation aren't reliable evidence either. So how do you close the loop on explainability?\n\nSeekr's Dr. Stefanos Poulis (Chief Technology and AI Officer) and Dr. Andrew Bauer (VP of Applied AI) argue the missing control layer is \"receipts\": credible evidence of what actually drove a result.\n\nTheir whitepaper covers the four properties of a credible explanation (plausibility, faithfulness, consistency, sufficiency) and a practical architecture for attribution and contestability across context, data, and model behavior.\n\nDownload the whitepaper: Explainability You Can Defend",
-              "paragraphs": [
-                "Observability tells you what an AI system did, but not what drove the outcome. The model's generated explanation aren't reliable evidence either. So how do you close the loop on explainability?",
-                "Seekr's Dr. Stefanos Poulis (Chief Technology and AI Officer) and Dr. Andrew Bauer (VP of Applied AI) argue the missing control layer is \"receipts\": credible evidence of what actually drove a result.",
-                "Their whitepaper covers the four properties of a credible explanation (plausibility, faithfulness, consistency, sufficiency) and a practical architecture for attribution and contestability across context, data, and model behavior.",
-                "Download the whitepaper: Explainability You Can Defend"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-08-1",
-              "section": "Big Tech & Startups",
-              "title": "Tesla, SpaceX Call Off Merger Talks (1 minute read)",
-              "readTime": "1 min",
-              "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-07-2026/card/tesla-spacex-call-off-merger-talks-ZLBQIjMhclrcAMynQJPV?utm_source=tldrnewsletter",
-              "summary": "Tesla and SpaceX were unable to reach an agreement on a merger. Committees at both companies were unable to reach agreement on terms, including valuation, and have ended discussions. They had been discussing an all-stock merger. Shares for Tesla slumped about 9% premarket, while SpaceX stock ticked up.",
-              "paragraphs": [
-                "Tesla and SpaceX were unable to reach an agreement on a merger. Committees at both companies were unable to reach agreement on terms, including valuation, and have ended discussions. They had been discussing an all-stock merger. Shares for Tesla slumped about 9% premarket, while SpaceX stock ticked up."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-08-2",
-              "section": "Big Tech & Startups",
-              "title": "Inside Nvidia's \"secret agreement\" with Beijing, hidden from the US until last week (11 minute read)",
-              "readTime": "11 min",
-              "url": "https://www.cbsnews.com/news/nvidia-secret-agreement-china-jensen-huang/?utm_source=tldrnewsletter",
-              "summary": "Nvidia made an agreement with the Chinese government in 2020 that helped state-controlled companies circumvent US export controls. The agreement was kept secret from investors until more than three years later, and some details still have yet to be disclosed. The decision to make this kind of deal with China wasn't unprecedented. Other companies in the US have similar agreements with the Chinese, and the US government rarely gets involved.",
-              "paragraphs": [
-                "Nvidia made an agreement with the Chinese government in 2020 that helped state-controlled companies circumvent US export controls. The agreement was kept secret from investors until more than three years later, and some details still have yet to be disclosed. The decision to make this kind of deal with China wasn't unprecedented. Other companies in the US have similar agreements with the Chinese, and the US government rarely gets involved."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-08-3",
-              "section": "Science & Futuristic Technology",
-              "title": "What AI math is like: a look into the sub-n-log-n multiplication algorithm (28 minute read)",
-              "readTime": "28 min",
-              "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html?utm_source=tldrnewsletter",
-              "summary": "AI has recently made a significant number of algorithmic discoveries. The most-feared have real-world implications for cryptography deployments. This article details one of these results to explore what AI math is like, where the 'galacticness' of the results comes from, and what implications the findings have for advancements that AI will bring in the future.",
-              "paragraphs": [
-                "AI has recently made a significant number of algorithmic discoveries. The most-feared have real-world implications for cryptography deployments. This article details one of these results to explore what AI math is like, where the 'galacticness' of the results comes from, and what implications the findings have for advancements that AI will bring in the future."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-08-4",
-              "section": "Science & Futuristic Technology",
-              "title": "Alphabet's Wing Drone-Delivery Service Expands Partnership With DoorDash (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://www.wsj.com/business/alphabets-wing-drone-delivery-service-expands-partnership-with-doordash-d2bdc1b3?st=RdGhxA&reflink=desktopwebshare_permalink&utm_source=tldrnewsletter",
-              "summary": "Wing has expanded its partnership with DoorDash and will start transporting items within several cities next year. The company's small white-and-yellow drones will hover over yards and then use a tether to lower packages. Wing has been making deliveries for DoorDash in Dallas-Fort Worth, Atlanta, and Charlotte since 2024. The program is now expanding to Houston, Detroit, Kansas City, Philadelphia, Cincinnati, Orlando, and Phoenix.",
-              "paragraphs": [
-                "Wing has expanded its partnership with DoorDash and will start transporting items within several cities next year. The company's small white-and-yellow drones will hover over yards and then use a tether to lower packages. Wing has been making deliveries for DoorDash in Dallas-Fort Worth, Atlanta, and Charlotte since 2024. The program is now expanding to Houston, Detroit, Kansas City, Philadelphia, Cincinnati, Orlando, and Phoenix."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-08-5",
-              "section": "Programming, Design & Data Science",
-              "title": "Datadog's framework for monitoring ephemeral infrastructure (Sponsor)",
-              "readTime": "",
-              "url": "https://www.datadoghq.com/ebook/monitoring-modern-infrastructure/?utm_source=tldrnewsletter&utm_medium=newsletter&utm_campaign=dg-content-ebook-monitoringmoderninfrastructure-infra-multi-ww-en-701vy00000j7ob2yaj-tldr-secondary-120826",
-              "summary": "When your infrastructure is short-lived VMs and containers, static thresholds page you for things that don't matter. Datadog's eBook lays out a framework for monitoring modern infrastructure at scale: which metrics to collect, how to tag them, and how to design alerts that surface real problems. Get the Monitoring Modern Infrastructure eBook",
-              "paragraphs": [
-                "When your infrastructure is short-lived VMs and containers, static thresholds page you for things that don't matter. Datadog's eBook lays out a framework for monitoring modern infrastructure at scale: which metrics to collect, how to tag them, and how to design alerts that surface real problems. Get the Monitoring Modern Infrastructure eBook"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-08-6",
-              "section": "Programming, Design & Data Science",
-              "title": "The State of Agentic Engineering (11 minute read)",
-              "readTime": "11 min",
-              "url": "https://blog.kierangill.xyz/state-of-agentic-engineering?utm_source=tldrnewsletter",
-              "summary": "This post shares some of the best practices from engineers who make great products. Agentic development gets a lot of hype, but there is a lot of really impressive work being done with agents. The experience that senior engineers have is now favored as the intuition they have built up gives them massive leverage. Building agents allows everyone the opportunity to reap the benefits of these skills in other industries.",
-              "paragraphs": [
-                "This post shares some of the best practices from engineers who make great products. Agentic development gets a lot of hype, but there is a lot of really impressive work being done with agents. The experience that senior engineers have is now favored as the intuition they have built up gives them massive leverage. Building agents allows everyone the opportunity to reap the benefits of these skills in other industries."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-08-7",
-              "section": "Programming, Design & Data Science",
-              "title": "A 2027 roadmap for technical writers: designing docs and products for agents (13 minute read)",
-              "readTime": "13 min",
-              "url": "https://idratherbewriting.com/blog/2027-roadmap-docs-for-agents?utm_source=tldrnewsletter",
-              "summary": "AI tools can now draft release notes, summarize engineering changes, and clean up reference pages. This post looks at what technical writers should spend their time working on now. It presents a three-phase roadmap for where technical writing is likely headed in 2027: automate routine doc work, design documentation for coding agents, and feed agent friction back into product design. Phase 1 frees up time, Phase 2 takes most work, and Phase 3 ties doc work back to product quality.",
-              "paragraphs": [
-                "AI tools can now draft release notes, summarize engineering changes, and clean up reference pages. This post looks at what technical writers should spend their time working on now. It presents a three-phase roadmap for where technical writing is likely headed in 2027: automate routine doc work, design documentation for coding agents, and feed agent friction back into product design. Phase 1 frees up time, Phase 2 takes most work, and Phase 3 ties doc work back to product quality."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-08-8",
-              "section": "Miscellaneous",
-              "title": "The software industry was built on a capability gap that no longer exists (8 minute read)",
-              "readTime": "8 min",
-              "url": "https://blog.con.rs/2026/12/02/capability-gap.html?utm_source=tldrnewsletter",
-              "summary": "Software is now cheap, but developers still act like it's expensive. We removed the limitation but kept the rules. Technology only brings benefits if it diminishes a limitation, and it only pays off once you drop the rules you built to live with that limitation. Mandating the tool while keeping the old rules gets you the old results, faster and more stressed.",
-              "paragraphs": [
-                "Software is now cheap, but developers still act like it's expensive. We removed the limitation but kept the rules. Technology only brings benefits if it diminishes a limitation, and it only pays off once you drop the rules you built to live with that limitation. Mandating the tool while keeping the old rules gets you the old results, faster and more stressed."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-08-9",
-              "section": "Miscellaneous",
-              "title": "Bezos' Blue Origin valued at roughly $140 billion after closing first outside funding round (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://www.cnbc.com/2026/12/07/blue-origin-funding-round-valuation.html?utm_source=tldrnewsletter",
-              "summary": "Blue Origin's first funding round from outside investors brought in $10 billion, putting the rocket company's valuation at more than $140 billion. The company was previously funded via sales of Jeff Bezos' Amazon stock. Blue Origin is working to ramp up launches of its New Glenn rocket to compete with SpaceX. The new funding will further accelerate its momentum toward high-cadence New Glenn launches and also go toward manufacturing and deploying its planned TeraWave satellite internet service and proposed Project Sunrise orbital data center system.",
-              "paragraphs": [
-                "Blue Origin's first funding round from outside investors brought in $10 billion, putting the rocket company's valuation at more than $140 billion. The company was previously funded via sales of Jeff Bezos' Amazon stock. Blue Origin is working to ramp up launches of its New Glenn rocket to compete with SpaceX. The new funding will further accelerate its momentum toward high-cadence New Glenn launches and also go toward manufacturing and deploying its planned TeraWave satellite internet service and proposed Project Sunrise orbital data center system."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-08-10",
-              "section": "Quick Links",
-              "title": "Granola Voice Typing, now on Android (Sponsor)",
-              "readTime": "",
-              "url": "https://www.granola.ai/?via=adops-tldr-tech&dub_id=ZN64oJLZhCnlrs2H&sp=LH4XTUcnR4bE8Nmvwxn1sLG8&utm_source=affiliate&utm_medium=tldr-tech&utm_campaign=general&utm_content=newsletter_cta_start_free_header_most_important_meetings&utm_term=2026-09-22_tldr",
-              "summary": "Voice Typing in Granola now works on Android too, alongside Mac, Windows and iOS. Dictate in any app with unlimited words. Try Voice Typing.",
-              "paragraphs": [
-                "Voice Typing in Granola now works on Android too, alongside Mac, Windows and iOS. Dictate in any app with unlimited words. Try Voice Typing."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-08-11",
-              "section": "Quick Links",
-              "title": "97% of software providers say slow payment integrations cost them revenue (Sponsor)",
-              "readTime": "",
-              "url": "https://payroc.ai",
-              "summary": "Payroc's free sandbox gets you from signup to a first test transaction in minutes, with AI-ready skills, docs and an MCP server built in. Start building at payroc.ai",
-              "paragraphs": [
-                "Payroc's free sandbox gets you from signup to a first test transaction in minutes, with AI-ready skills, docs and an MCP server built in. Start building at payroc.ai"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-08-12",
-              "section": "Quick Links",
-              "title": "Copilot Fusion: #1 among coding agents, at one-third the cost (9 minute read)",
-              "readTime": "9 min",
-              "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/?utm_source=tldrnewsletter",
-              "summary": "Copilot Fusion chooses the models, workflow, and reasoning effort for every turn of an agentic coding task.",
-              "paragraphs": [
-                "Copilot Fusion chooses the models, workflow, and reasoning effort for every turn of an agentic coding task."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-08-13",
-              "section": "Quick Links",
-              "title": "What if your SVG could take arguments? (9 minute read)",
-              "readTime": "9 min",
-              "url": "https://patrickbrosset.com/articles/2026-12-07-what-if-your-svg-could-take-arguments/?utm_source=tldrnewsletter",
-              "summary": "SVG can be styled by using CSS, up to a point.",
-              "paragraphs": [
-                "SVG can be styled by using CSS, up to a point."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-08-14",
-              "section": "Quick Links",
-              "title": "I Spend Half My Time Exploring Now (12 minute read)",
-              "readTime": "12 min",
-              "url": "https://jonmagic.com/posts/i-spend-half-my-time-exploring-now/?utm_source=tldrnewsletter",
-              "summary": "Giving engineers protected hours to explore can result in compounding changes in delivery, collaboration, and shared capability.",
-              "paragraphs": [
-                "Giving engineers protected hours to explore can result in compounding changes in delivery, collaboration, and shared capability."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-08-15",
-              "section": "Quick Links",
-              "title": "Teaching agents your design system (18 minute read)",
-              "readTime": "18 min",
-              "url": "https://samrose.me/blog/ds-harness/?utm_source=tldrnewsletter",
-              "summary": "Treat AI agents like capable new teammates who have never seen the system before, and hand them the right docs just-in-time depending on the task.",
-              "paragraphs": [
-                "Treat AI agents like capable new teammates who have never seen the system before, and hand them the right docs just-in-time depending on the task."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-08-16",
-              "section": "Quick Links",
-              "title": "Local AI Is Going to Be the Daily Driver (12 minute read)",
-              "readTime": "12 min",
-              "url": "https://erichartford.com/local-ai-is-going-to-be-the-daily-driver?utm_source=tldrnewsletter",
-              "summary": "Your daily driver doesn't need to be a frontier model.",
-              "paragraphs": [
-                "Your daily driver doesn't need to be a frontier model."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-08-17",
-              "section": "Quick Links",
-              "title": "How Prices Change with User Sophistication in AI (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://tomtunguz.com/how-prices-change-with-user-sophistication-in-ai?utm_source=tldrnewsletter",
-              "summary": "Inference gets cheaper every quarter, yet agents always outspend the discount.",
-              "paragraphs": [
-                "Inference gets cheaper every quarter, yet agents always outspend the discount."
               ],
               "isSponsor": false
             }
@@ -1375,6 +1377,233 @@
       "name": "TLDR Dev",
       "issues": [
         {
+          "date": "2026-12-11",
+          "issueUrl": "https://tldr.tech/dev/2026-12-11",
+          "items": [
+            {
+              "id": "dev-2026-12-11-0",
+              "section": "Top Stories",
+              "title": "One identity layer for people, agents, and API keys (Sponsor)",
+              "readTime": "",
+              "url": "https://www.propelauth.com/?utm_source=tldr&utm_campaign=dec11&utm_medium=newsletter",
+              "summary": "Your customers send employees, AI agents, and scripts to your product.\n\nWith PropelAuth, each one gets auth that fits:\n\nPeople: enterprise login where each customer connects their own identity provider and sets their own security rules, with unlimited SAML and OIDC connections and SCIM provisioning.\n\nAI agents: scoped access for MCP clients like Claude, ChatGPT and Cursor, with CIMD and DCR built in and scopes capped by the user's role.\n\nAPI keys: every key belongs to a user or an organization, with rate limits, expiry, and usage broken down per key.\n\nIntegration takes one prompt. Trusted by thousands of B2B companies.",
+              "paragraphs": [
+                "Your customers send employees, AI agents, and scripts to your product.",
+                "With PropelAuth, each one gets auth that fits:",
+                "People: enterprise login where each customer connects their own identity provider and sets their own security rules, with unlimited SAML and OIDC connections and SCIM provisioning.",
+                "AI agents: scoped access for MCP clients like Claude, ChatGPT and Cursor, with CIMD and DCR built in and scopes capped by the user's role.",
+                "API keys: every key belongs to a user or an organization, with rate limits, expiry, and usage broken down per key.",
+                "Integration takes one prompt. Trusted by thousands of B2B companies."
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "dev-2026-12-11-1",
+              "section": "Articles & Tutorials",
+              "title": "What we learned from scaling Git to 40 million repos in 3 months (10 minute read)",
+              "readTime": "10 min",
+              "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos?utm_source=tldrdev",
+              "summary": "Cloudflare Artifacts grew to more than 40 million Git repositories in three months, with over 500,000 created per day and a median repo size of about 120 KB. Each repository gets its own Durable Object with an embedded SQLite database, which isolates repositories and processes their writes one at a time. The TypeScript Git engine streams pushes into SQLite in batches and exposes them only after validation, keeping large pushes within the 128 MB memory limit.",
+              "paragraphs": [
+                "Cloudflare Artifacts grew to more than 40 million Git repositories in three months, with over 500,000 created per day and a median repo size of about 120 KB. Each repository gets its own Durable Object with an embedded SQLite database, which isolates repositories and processes their writes one at a time. The TypeScript Git engine streams pushes into SQLite in batches and exposes them only after validation, keeping large pushes within the 128 MB memory limit."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-11-2",
+              "section": "Articles & Tutorials",
+              "title": "How to design AI rejections users can understand and challenge (11 minute read)",
+              "readTime": "11 min",
+              "url": "https://blog.logrocket.com/ux-design/designing-ai-rejections/?utm_source=tldrdev",
+              "summary": "An AI fraud check can block a legitimate payment without giving the user a clear way to fix it. A better rejection flow discloses that AI was involved, explains the outcome in plain language, lets the user correct or add information, and offers a human review with a timeline and status updates.",
+              "paragraphs": [
+                "An AI fraud check can block a legitimate payment without giving the user a clear way to fix it. A better rejection flow discloses that AI was involved, explains the outcome in plain language, lets the user correct or add information, and offers a human review with a timeline and status updates."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-11-3",
+              "section": "Articles & Tutorials",
+              "title": "How we built the tldraw MCP server around the browser (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://tldraw.dev/blog/building-the-tldraw-mcp-changed-how-we-think-about-the-browser?utm_source=tldrdev",
+              "summary": "The tldraw editor relies on browser APIs to measure text, render rich text, and export images. A cloud browser worked for reading files and taking screenshots, but the latency added up when an agent made a series of edits. The MCP server now uses a tab where the user already has the file open, and tldraw changed its sync logic so edits can apply even when that tab is in the background.",
+              "paragraphs": [
+                "The tldraw editor relies on browser APIs to measure text, render rich text, and export images. A cloud browser worked for reading files and taking screenshots, but the latency added up when an agent made a series of edits. The MCP server now uses a tab where the user already has the file open, and tldraw changed its sync logic so edits can apply even when that tab is in the background."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-11-4",
+              "section": "Opinions & Advice",
+              "title": "Attention (Really) Is All You Need (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://nickalexander.org/attention-really-is-all-you-need.html?utm_source=tldrdev",
+              "summary": "Smartphones combine surveillance with a steady stream of entertainment, making it harder to give any one thing sustained attention.",
+              "paragraphs": [
+                "Smartphones combine surveillance with a steady stream of entertainment, making it harder to give any one thing sustained attention."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-11-5",
+              "section": "Opinions & Advice",
+              "title": "Visualizing code helps a lot (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://www.robimoller.com/blog/article/2026/12/visualizing-code-helps-a-lot?utm_source=tldrdev",
+              "summary": "Atlas turns a codebase into an interactive map of components and their relationships, with recent commits you can explore in context. A walkthrough of the Pi repository shows where that overview helps and where questions about the main agent loop still require inspecting the code.",
+              "paragraphs": [
+                "Atlas turns a codebase into an interactive map of components and their relationships, with recent commits you can explore in context. A walkthrough of the Pi repository shows where that overview helps and where questions about the main agent loop still require inspecting the code."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-11-6",
+              "section": "Opinions & Advice",
+              "title": "Tests as data (34 minute read)",
+              "readTime": "34 min",
+              "url": "https://martinfowler.com/articles/tests-as-data.html?utm_source=tldrdev",
+              "summary": "When a coding agent writes both the code and its tests, those tests can end up checking how the code works internally, making them brittle during refactoring. Write each scenario as an input and an expected output in a table or a small test language, then use a separate runner to check the result. That gives reviewers a clear record of what the software should do even as the implementation changes.",
+              "paragraphs": [
+                "When a coding agent writes both the code and its tests, those tests can end up checking how the code works internally, making them brittle during refactoring. Write each scenario as an input and an expected output in a table or a small test language, then use a separate runner to check the result. That gives reviewers a clear record of what the software should do even as the implementation changes."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-11-7",
+              "section": "Launches & Tools",
+              "title": "What happens when you just give people in extreme poverty cash, with no strings attached? (Sponsor)",
+              "readTime": "",
+              "url": "https://www.givedirectly.org/",
+              "summary": "You get better results, according to 200+ independent studies. Nonprofit GiveDirectly is pioneering the approach of sending cash directly to the people who need it, rather than middlemen. With just a basic phone and a SIM card, Over 2M of the world's poorest people have received more than $1B. See how the tech works",
+              "paragraphs": [
+                "You get better results, according to 200+ independent studies. Nonprofit GiveDirectly is pioneering the approach of sending cash directly to the people who need it, rather than middlemen. With just a basic phone and a SIM card, Over 2M of the world's poorest people have received more than $1B. See how the tech works"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "dev-2026-12-11-8",
+              "section": "Launches & Tools",
+              "title": "MiniMax Code (GitHub Repo)",
+              "readTime": "",
+              "url": "https://github.com/MiniMax-AI/minimax-code?utm_source=tldrdev",
+              "summary": "MiniMax Code runs the same open-source coding agent in an interactive terminal, in CI, or through TypeScript and Python SDKs. It can connect to editors through the Agent Client Protocol and supports API keys from OpenAI, Anthropic, and Google Gemini. In MiniMax's benchmark, its harness used 57% fewer tokens than Claude Code at comparable quality when both used the same MiniMax M4 checkpoint.",
+              "paragraphs": [
+                "MiniMax Code runs the same open-source coding agent in an interactive terminal, in CI, or through TypeScript and Python SDKs. It can connect to editors through the Agent Client Protocol and supports API keys from OpenAI, Anthropic, and Google Gemini. In MiniMax's benchmark, its harness used 57% fewer tokens than Claude Code at comparable quality when both used the same MiniMax M4 checkpoint."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-11-9",
+              "section": "Launches & Tools",
+              "title": "Accurate, robust transcription for real-world audio (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/?utm_source=tldrdev",
+              "summary": "Google launched Gemini Transcribe Live 1 for streaming speech in 88 languages and Gemini Transcribe 1 for recordings up to eight hours, with word-level timestamps. Both models accept up to 1,000 custom vocabulary terms and are available through the Gemini API and Google AI Studio.",
+              "paragraphs": [
+                "Google launched Gemini Transcribe Live 1 for streaming speech in 88 languages and Gemini Transcribe 1 for recordings up to eight hours, with word-level timestamps. Both models accept up to 1,000 custom vocabulary terms and are available through the Gemini API and Google AI Studio."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-11-10",
+              "section": "Launches & Tools",
+              "title": "FounderOS (GitHub Repo)",
+              "readTime": "",
+              "url": "https://github.com/Bennettxai/FounderOS?utm_source=tldrdev",
+              "summary": "FounderOS is a dashboard for a one-person business, with views for client pipelines, messages, finances, social campaigns, and work handed back by AI agents. It runs locally as a single Next.js app backed by SQLite, with optional integrations for tools such as Slack, Notion, and Stripe. A demo company lets you try the workflows without API keys or external accounts.",
+              "paragraphs": [
+                "FounderOS is a dashboard for a one-person business, with views for client pipelines, messages, finances, social campaigns, and work handed back by AI agents. It runs locally as a single Next.js app backed by SQLite, with optional integrations for tools such as Slack, Notion, and Stripe. A demo company lets you try the workflows without API keys or external accounts."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-11-11",
+              "section": "Miscellaneous",
+              "title": "Why We're Doubling Down on One Codebase: Zalando's Mobile Apps on React Native (18 minute read)",
+              "readTime": "18 min",
+              "url": "https://engineering.zalando.com/posts/2026/11/doubling-down-on-one-codebase.html?utm_source=tldrdev",
+              "summary": "More than 90% of Zalando's roughly 100 screens per mobile platform now run on React Native, and over-the-air JavaScript updates reach devices on the latest version every one to two weeks. Migrating while continuing feature work required temporary bridges to native code. Profiling cut the product page's p90 meaningful render time by about 10% on iOS and 36% on Android.",
+              "paragraphs": [
+                "More than 90% of Zalando's roughly 100 screens per mobile platform now run on React Native, and over-the-air JavaScript updates reach devices on the latest version every one to two weeks. Migrating while continuing feature work required temporary bridges to native code. Profiling cut the product page's p90 meaningful render time by about 10% on iOS and 36% on Android."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-11-12",
+              "section": "Miscellaneous",
+              "title": "Inside Razorpay's Ad Network: From Offline Campaigns to Real-Time Ad Serving (15 minute read)",
+              "readTime": "15 min",
+              "url": "https://engineering.razorpay.com/inside-razorpays-ad-network-from-offline-campaigns-to-real-time-ad-serving-ad64dcb8599c?utm_source=tldrdev",
+              "summary": "Razorpay replaced manual ad campaigns with a platform that uses anonymised payment signals to make real-time ad decisions without sharing the underlying data with publishers. Warmed caches, hashed audience checks, and a single Redis round trip for caps and budgets help it serve over 4,000 requests per second in under 50 ms.",
+              "paragraphs": [
+                "Razorpay replaced manual ad campaigns with a platform that uses anonymised payment signals to make real-time ad decisions without sharing the underlying data with publishers. Warmed caches, hashed audience checks, and a single Redis round trip for caps and budgets help it serve over 4,000 requests per second in under 50 ms."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-11-13",
+              "section": "Miscellaneous",
+              "title": "Understanding the acceleration in AI capabilities (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities?utm_source=tldrdev",
+              "summary": "A research model explores whether automating AI research can accelerate progress even as new ideas get harder to find and some tasks still require human judgment. In most of the 219 scenarios shown, Anthropic's capability index rose by more than 110 points by the end of 2028, roughly twice the pace of the previous two years. The result depends on how well the index captures abilities beyond coding and math.",
+              "paragraphs": [
+                "A research model explores whether automating AI research can accelerate progress even as new ideas get harder to find and some tasks still require human judgment. In most of the 219 scenarios shown, Anthropic's capability index rose by more than 110 points by the end of 2028, roughly twice the pace of the previous two years. The result depends on how well the index captures abilities beyond coding and math."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-11-14",
+              "section": "Quick Links",
+              "title": "Tutorial: Create a Claude Routine to triage your AI agent's overnight errors (Sponsor)",
+              "readTime": "",
+              "url": "https://sentry.io/cookbook/automate-ai-agent-triage-claude-routines/?utm_source=tldr&utm_medium=paid-community&utm_campaign=automateddebugging-fy27q4-cookbook&utm_content=newsletter-quick-links-claude-routines-trysentry",
+              "summary": "See how to set up a daily routine that reads your agent's traces through the Sentry MCP, flags tool failures and loops, and files Linear tickets. Copy the promptfrom the Sentry recipe.",
+              "paragraphs": [
+                "See how to set up a daily routine that reads your agent's traces through the Sentry MCP, flags tool failures and loops, and files Linear tickets. Copy the promptfrom the Sentry recipe."
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "dev-2026-12-11-15",
+              "section": "Quick Links",
+              "title": "CSS Wrapped 2026 (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://developer.chrome.com/blog/css-wrapped-2026?utm_source=tldrdev",
+              "summary": "Chrome's annual roundup highlights 33 web platform features that shipped in 2026.",
+              "paragraphs": [
+                "Chrome's annual roundup highlights 33 web platform features that shipped in 2026."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-11-16",
+              "section": "Quick Links",
+              "title": "Does your Next.js app really 'use cache'? (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://blog.sentry.io/nextjs-use-cache/?utm_source=tldrdev",
+              "summary": "Sentry found that Vercel's CDN could serve a cached Next.js page shell while the server still queried the database, and using 'use cache: remote' let instances share those request-time results.",
+              "paragraphs": [
+                "Sentry found that Vercel's CDN could serve a cached Next.js page shell while the server still queried the database, and using 'use cache: remote' let instances share those request-time results."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-11-17",
+              "section": "Quick Links",
+              "title": "The Meaning of Replacing Software (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://etbe.coker.com.au/2026/12/09/meaning-replacing-software/?utm_source=tldrdev",
+              "summary": "Software can take over through adoption even when it makes some everyday tasks harder.",
+              "paragraphs": [
+                "Software can take over through adoption even when it makes some everyday tasks harder."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
+        {
           "date": "2026-12-10",
           "issueUrl": "https://tldr.tech/dev/2026-12-10",
           "items": [
@@ -1805,259 +2034,6 @@
               "isSponsor": false
             }
           ]
-        },
-        {
-          "date": "2026-12-08",
-          "issueUrl": "https://tldr.tech/dev/2026-12-08",
-          "items": [
-            {
-              "id": "dev-2026-12-08-0",
-              "section": "Top Stories",
-              "title": "The session identified as Claude Duet. But can you trust it? 🤨 (Sponsor)",
-              "readTime": "",
-              "url": "https://fingerprint.com/blog/how-to-detect-claude-duet/?utm_source=tldrdev&utm_medium=newsletter&utm_campaign=Primary120826&utm_content=header_session_identified_as&utm_term=2026-12-08_tldr_dev",
-              "summary": "Anthropic's Claude Duet is a new personal assistant, and it's already browsing your website. It signs in, clicks around, and buys for real users from its own cloud browser.\n\nThe good news: Duet announces itself with a User-Agent header.\n\nThe bad news: Anyone can copy a header, and Duet trips none of the usual automation flags.\n\nFingerprint now detects Claude Duet by name:\n\nBot Detection labels it bot_type: “claude_duet”, separate from regular Claude assistant traffic.\n\nRecognized, but unverified. A copied header doesn't inherit the trust you give the real agent.\n\nAllow it, add friction at login and checkout, or block it.\n\nLearn how to detect Claude Duet traffic in minutes",
-              "paragraphs": [
-                "Anthropic's Claude Duet is a new personal assistant, and it's already browsing your website. It signs in, clicks around, and buys for real users from its own cloud browser.",
-                "The good news: Duet announces itself with a User-Agent header.",
-                "The bad news: Anyone can copy a header, and Duet trips none of the usual automation flags.",
-                "Fingerprint now detects Claude Duet by name:",
-                "Bot Detection labels it bot_type: “claude_duet”, separate from regular Claude assistant traffic.",
-                "Recognized, but unverified. A copied header doesn't inherit the trust you give the real agent.",
-                "Allow it, add friction at login and checkout, or block it.",
-                "Learn how to detect Claude Duet traffic in minutes"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "dev-2026-12-08-1",
-              "section": "Articles & Tutorials",
-              "title": "Lazy loading images tested: loading=lazy saved 44% of data, a script saved 78% (8 minute read)",
-              "readTime": "8 min",
-              "url": "https://tabishapps.com/blog/lazy-loading-images-test?utm_source=tldrdev",
-              "summary": "The author loaded one 24-photo gallery five ways in Chrome. Native loading=\"lazy\" cut first-load image data by 44%, but without width and height it saved nothing and caused a 0.31 layout shift. A small script that loads images 200 px early cut data by 78% and made LCP 2.3 times faster on slow 4G.",
-              "paragraphs": [
-                "The author loaded one 24-photo gallery five ways in Chrome. Native loading=\"lazy\" cut first-load image data by 44%, but without width and height it saved nothing and caused a 0.31 layout shift. A small script that loads images 200 px early cut data by 78% and made LCP 2.3 times faster on slow 4G."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-08-2",
-              "section": "Articles & Tutorials",
-              "title": "What if your SVG could take arguments? (8 minute read)",
-              "readTime": "8 min",
-              "url": "https://patrickbrosset.com/articles/2026-12-07-what-if-your-svg-could-take-arguments?utm_source=tldrdev",
-              "summary": "An SVG used in an img tag or a CSS background-image can't be styled from the page. Link parameters change that by passing CSS environment variables into the external SVG. Support is early, with Firefox Nightly ahead and WebKit and Chromium still working on it.",
-              "paragraphs": [
-                "An SVG used in an img tag or a CSS background-image can't be styled from the page. Link parameters change that by passing CSS environment variables into the external SVG. Support is early, with Firefox Nightly ahead and WebKit and Chromium still working on it."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-08-3",
-              "section": "Articles & Tutorials",
-              "title": "You can delete that transitionend listener with CSS (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://allthingssmitty.com/2026/12/07/you-can-delete-that-transitionend-listener-with-css?utm_source=tldrdev",
-              "summary": "Animating a dialog closed usually takes a transitionend listener, plus a cancel listener because Escape skips it. This post replaces that with CSS: @starting-style for the entry animation, and display and overlay transitions with allow-discrete for the exit. Entry animations work in all current browsers, but the full fade-out only works in Chrome and Edge.",
-              "paragraphs": [
-                "Animating a dialog closed usually takes a transitionend listener, plus a cancel listener because Escape skips it. This post replaces that with CSS: @starting-style for the entry animation, and display and overlay transitions with allow-discrete for the exit. Entry animations work in all current browsers, but the full fade-out only works in Chrome and Edge."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-08-4",
-              "section": "Opinions & Advice",
-              "title": "In Defence of Lockfiles (5 minute read)",
-              "readTime": "5 min",
-              "url": "https://nesbitt.io/2026/12/07/in-defence-of-lockfiles.html?utm_source=tldrdev",
-              "summary": "Andrew Nesbitt agrees that upgrading dependencies regularly is a good idea, but he defends lockfiles as one of the best features package managers have. He says they give you identical installs across servers and CI jobs, safe rollbacks, hotfixes, and a record of every version change. His main point is that he wants to decide when his dependencies change.",
-              "paragraphs": [
-                "Andrew Nesbitt agrees that upgrading dependencies regularly is a good idea, but he defends lockfiles as one of the best features package managers have. He says they give you identical installs across servers and CI jobs, safe rollbacks, hotfixes, and a record of every version change. His main point is that he wants to decide when his dependencies change."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-08-5",
-              "section": "Opinions & Advice",
-              "title": "Relentless positivity in big tech companies (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://seangoedecke.com/relentless-positivity-in-big-tech-companies/?utm_source=tldrdev",
-              "summary": "The relentless positivity in big tech is a cultural norm, a political tactic, and a survival strategy. Staying positive gives opponents in a political fight nothing to latch onto and looks calm to senior leaders. It doesn't mean giving in, since a positive \"no\" lets you concede less ground.",
-              "paragraphs": [
-                "The relentless positivity in big tech is a cultural norm, a political tactic, and a survival strategy. Staying positive gives opponents in a political fight nothing to latch onto and looks calm to senior leaders. It doesn't mean giving in, since a positive \"no\" lets you concede less ground."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-08-6",
-              "section": "Opinions & Advice",
-              "title": "Are your tests slop? (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://varoa.net/2026/12/07/are-your-tests-slop.html?utm_source=tldrdev",
-              "summary": "Coding agents can push code coverage to 90-95%, but coverage doesn't show whether a test would catch a bug. This team used mutation testing, which injects small code changes and checks whether the tests fail. Agents cut the surviving mutants from 566 to 110, but the extra Go tests took 11,938 lines.",
-              "paragraphs": [
-                "Coding agents can push code coverage to 90-95%, but coverage doesn't show whether a test would catch a bug. This team used mutation testing, which injects small code changes and checks whether the tests fail. Agents cut the surviving mutants from 566 to 110, but the extra Go tests took 11,938 lines."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-08-7",
-              "section": "Launches & Tools",
-              "title": "Did your agent just clone the whole repo to read one file? (Sponsor)",
-              "readTime": "",
-              "url": "https://about.gitlab.com/resources/rethinking-source-code-management/?utm_medium=sponsorship&utm_source=tldr&utm_campaign=20261202_global_cmp_prospecting_devops_x_competitive&utm_content=next-gen-scm_whitepaper_x",
-              "summary": "Now multiply that by every agent and every retry. Git was built for human-paced work. It was not built for hundreds of concurrent agents burning network, storage, and compute repeating the same transfer. GitLab explains why Git workflows strain at machine scale and the six capabilities next-generation SCM needs. Get the whitepaper",
-              "paragraphs": [
-                "Now multiply that by every agent and every retry. Git was built for human-paced work. It was not built for hundreds of concurrent agents burning network, storage, and compute repeating the same transfer. GitLab explains why Git workflows strain at machine scale and the six capabilities next-generation SCM needs. Get the whitepaper"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "dev-2026-12-08-8",
-              "section": "Launches & Tools",
-              "title": "Copilot Fusion: #1 among coding agents, at one-third the cost (8 minute read)",
-              "readTime": "8 min",
-              "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost?utm_source=tldrdev",
-              "summary": "GitHub Copilot Fusion is now generally available on all Copilot plans. For every turn of a coding task, it decides which models to use, how they work together, and how hard each one thinks. GitHub says Fusion Max ranks first on the Artificial Analysis Coding Agent Index at about a third of the cost of Claude Code with Claude Opus 5.5.",
-              "paragraphs": [
-                "GitHub Copilot Fusion is now generally available on all Copilot plans. For every turn of a coding task, it decides which models to use, how they work together, and how hard each one thinks. GitHub says Fusion Max ranks first on the Artificial Analysis Coding Agent Index at about a third of the cost of Claude Code with Claude Opus 5.5."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-08-9",
-              "section": "Launches & Tools",
-              "title": "Stream a Vercel Sandbox desktop to your browser or chat client (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://vercel.com/changelog/stream-a-vercel-sandbox-desktop-to-your-browser-or-chat-client?utm_source=tldrdev",
-              "summary": "Vercel Labs released screen-relay, an open-source tool that streams the desktop of a Vercel Sandbox to your browser or chat client. You can control the remote desktop yourself, watch an agent control it, or work alongside the agent in the sandbox.",
-              "paragraphs": [
-                "Vercel Labs released screen-relay, an open-source tool that streams the desktop of a Vercel Sandbox to your browser or chat client. You can control the remote desktop yourself, watch an agent control it, or work alongside the agent in the sandbox."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-08-10",
-              "section": "Miscellaneous",
-              "title": "Attackers Aren't Removing Your CSP, They're Editing It (7 minute read)",
-              "readTime": "7 min",
-              "url": "https://blog.report-uri.com/attackers-arent-removing-your-csp-theyre-editing-it?utm_source=tldrdev",
-              "summary": "A Magecart card-skimmer kit on Magento stores leaves the Content Security Policy in place and adds its own hosts to it. Report URI found 62 infected stores where the attacker had modified the CSP. It advises keeping a known-good copy of your CSP and alerting when a host or directive is added.",
-              "paragraphs": [
-                "A Magecart card-skimmer kit on Magento stores leaves the Content Security Policy in place and adds its own hosts to it. Report URI found 62 infected stores where the attacker had modified the CSP. It advises keeping a known-good copy of your CSP and alerting when a host or directive is added."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-08-11",
-              "section": "Miscellaneous",
-              "title": "GitHub needs collective moderation primitives (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://blog.yossarian.net/2026/12/07/github-needs-collective-moderation-primitives?utm_source=tldrdev",
-              "summary": "GitHub has a spam problem driven by LLM-mediated pull requests. A ban only covers one account or organization, so a banned spammer can open spam PRs on other organizations he belongs to. GitHub should provide ways for maintainers to share moderation decisions and apply them across repositories at once.",
-              "paragraphs": [
-                "GitHub has a spam problem driven by LLM-mediated pull requests. A ban only covers one account or organization, so a banned spammer can open spam PRs on other organizations he belongs to. GitHub should provide ways for maintainers to share moderation decisions and apply them across repositories at once."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-08-12",
-              "section": "Miscellaneous",
-              "title": "They are vibecoding in the field (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/?utm_source=tldrdev",
-              "summary": "At the Reef Futures conference, the author found reef conservationists using AI agents to build their own software, like coral health tagging systems. Many have no coding experience and little support. He expects this to spread, and says engineers should go to their users before those users build something good enough themselves.",
-              "paragraphs": [
-                "At the Reef Futures conference, the author found reef conservationists using AI agents to build their own software, like coral health tagging systems. Many have no coding experience and little support. He expects this to spread, and says engineers should go to their users before those users build something good enough themselves."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-08-13",
-              "section": "Quick Links",
-              "title": "PolyAI handles speech, turn-taking and telephony, so you just write the tools and flows in code. (Sponsor)",
-              "readTime": "",
-              "url": "https://poly.ai/lp/developers?utm_campaign=tldr_1208&utm_source=tldr&utm_medium=newsletter",
-              "summary": "Test calls right from your terminal, and merge when you're ready to deploy. New accounts get $20 in credit.",
-              "paragraphs": [
-                "Test calls right from your terminal, and merge when you're ready to deploy. New accounts get $20 in credit."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "dev-2026-12-08-14",
-              "section": "Quick Links",
-              "title": "termdom (GitHub Repo)",
-              "readTime": "",
-              "url": "https://github.com/bikeshaving/termdom?utm_source=tldrdev",
-              "summary": "TermDOM renders a real DOM with CSS, including flexbox, grid, and tables, in the terminal using ANSI escape sequences, so you can build terminal apps with plain HTML and CSS.",
-              "paragraphs": [
-                "TermDOM renders a real DOM with CSS, including flexbox, grid, and tables, in the terminal using ANSI escape sequences, so you can build terminal apps with plain HTML and CSS."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-08-15",
-              "section": "Quick Links",
-              "title": "The command element (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://heydonworks.com/article/the-command-element?utm_source=tldrdev",
-              "summary": "Functional menus shouldn't copy desktop application menus, and a labeled list of buttons is better than the ARIA role=\"menu\" pattern or the obsolete command element.",
-              "paragraphs": [
-                "Functional menus shouldn't copy desktop application menus, and a labeled list of buttons is better than the ARIA role=\"menu\" pattern or the obsolete command element."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-08-16",
-              "section": "Quick Links",
-              "title": "Waku v1.0.0-rc.6 (1 minute read)",
-              "readTime": "1 min",
-              "url": "https://github.com/wakujs/waku/releases/tag/v1.0.0-rc.6?utm_source=tldrdev",
-              "summary": "This Waku release candidate improves security, routing, and stability ahead of v1.0, and includes breaking removals of rerenderRoute, notFound, redirect, and the build-ID mismatch callbacks.",
-              "paragraphs": [
-                "This Waku release candidate improves security, routing, and stability ahead of v1.0, and includes breaking removals of rerenderRoute, notFound, redirect, and the build-ID mismatch callbacks."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-08-17",
-              "section": "Quick Links",
-              "title": "unkernel (GitHub Repo)",
-              "readTime": "",
-              "url": "https://github.com/pithings/unkernel?utm_source=tldrdev",
-              "summary": "A real Linux kernel compiled to WebAssembly that boots to a shell in under a second, now on Linux 7.3.8 with faster multi-CPU boot in the v0.3.0 release from December 7.",
-              "paragraphs": [
-                "A real Linux kernel compiled to WebAssembly that boots to a shell in under a second, now on Linux 7.3.8 with faster multi-CPU boot in the v0.3.0 release from December 7."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-08-18",
-              "section": "Quick Links",
-              "title": "Bombadil (GitHub Repo)",
-              "readTime": "",
-              "url": "https://github.com/antithesishq/bombadil?utm_source=tldrdev",
-              "summary": "Antithesis' open-source property-based testing tool drives Chrome through random clicks, typing, and navigation, and a write-up shows its default checks finding a bug in 32 seconds.",
-              "paragraphs": [
-                "Antithesis' open-source property-based testing tool drives Chrome through random clicks, typing, and navigation, and a write-up shows its default checks finding a bug in 32 seconds."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-08-19",
-              "section": "Quick Links",
-              "title": "Materia-UI: A Final Fantasy VII UI component library (1 minute read)",
-              "readTime": "1 min",
-              "url": "https://www.materia-ui.com/?utm_source=tldrdev",
-              "summary": "A React 19 component library that recreates the 1997 PlayStation Final Fantasy VII UI, with 45 shadcn-style components, 6 classic window themes, and bundled Web Audio menu sound effects.",
-              "paragraphs": [
-                "A React 19 component library that recreates the 1997 PlayStation Final Fantasy VII UI, with 45 shadcn-style components, 6 classic window themes, and bundled Web Audio menu sound effects."
-              ],
-              "isSponsor": false
-            }
-          ]
         }
       ]
     },
@@ -2065,6 +2041,170 @@
       "id": "product",
       "name": "TLDR Product",
       "issues": [
+        {
+          "date": "2026-12-11",
+          "issueUrl": "https://tldr.tech/product/2026-12-11",
+          "items": [
+            {
+              "id": "product-2026-12-11-0",
+              "section": "Top Stories",
+              "title": "Stop typing your prompts. Say them, and Wispr Flow types them 4x faster (Sponsor)",
+              "readTime": "",
+              "url": "https://ref.wisprflow.ai/tldr-dec11-product-primary-headline?sp=zLVUiQCPnA3B7_BSefwbOw1B",
+              "summary": "The prompt that gets you a good prototype in Lovable, v0 or Cursor is long: the user, the flow, the edge cases, what to skip. Typing all of that is slow, so most of it gets cut.\n\nWith Wispr Flow, you talk it through and clean, formatted text shows up in any app, with the filler words gone. It runs on Canto-2, the speech-to-text model that made fewer errors than Google's and OpenAI's on real-world English dictation. Mac, Windows, iPhone and Android.\n\nTry Wispr Flow free | See the Canto-2 results",
+              "paragraphs": [
+                "The prompt that gets you a good prototype in Lovable, v0 or Cursor is long: the user, the flow, the edge cases, what to skip. Typing all of that is slow, so most of it gets cut.",
+                "With Wispr Flow, you talk it through and clean, formatted text shows up in any app, with the filler words gone. It runs on Canto-2, the speech-to-text model that made fewer errors than Google's and OpenAI's on real-world English dictation. Mac, Windows, iPhone and Android.",
+                "Try Wispr Flow free | See the Canto-2 results"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "product-2026-12-11-1",
+              "section": "News & Trends",
+              "title": "Strategic Impact (18 minute read)",
+              "readTime": "18 min",
+              "url": "https://blog.ravi-mehta.com/p/strategic-impact?utm_source=tldrproduct",
+              "summary": "Strategic Impact means compounding successive outcomes into durable company advantages rather than merely meeting quarterly goals. Evaluating bets across probability, impact, latency, cost, reversibility, and second-order effects is essential, especially as AI accelerates execution and demands continuous strategy reassessment.",
+              "paragraphs": [
+                "Strategic Impact means compounding successive outcomes into durable company advantages rather than merely meeting quarterly goals. Evaluating bets across probability, impact, latency, cost, reversibility, and second-order effects is essential, especially as AI accelerates execution and demands continuous strategy reassessment."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "product-2026-12-11-2",
+              "section": "News & Trends",
+              "title": "When Product Managers Absorb Disagreement (10 minute read)",
+              "readTime": "10 min",
+              "url": "https://amycmitchell.substack.com/p/product-managers-absorb-disagreement?utm_source=tldrproduct",
+              "summary": "Product managers shouldn't endlessly persuade peers to resolve cross-functional disagreements. When discussions stall without ownership or deadlines, PMs must re-anchor on customer outcomes, make tradeoffs explicit, and escalate to leaders who hold the authority to prioritize and commit resources.",
+              "paragraphs": [
+                "Product managers shouldn't endlessly persuade peers to resolve cross-functional disagreements. When discussions stall without ownership or deadlines, PMs must re-anchor on customer outcomes, make tradeoffs explicit, and escalate to leaders who hold the authority to prioritize and commit resources."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "product-2026-12-11-3",
+              "section": "Opinions & Tutorials",
+              "title": "Prototype Behaviors, Not Products (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://pawelbrodzinski.substack.com/p/prototype-behaviors-not-products?utm_source=tldrproduct",
+              "summary": "Product discovery should prototype customer behaviors rather than full products. Testing actions through low-cost simulations reveals real customer behavior faster and cheaper than building features first.",
+              "paragraphs": [
+                "Product discovery should prototype customer behaviors rather than full products. Testing actions through low-cost simulations reveals real customer behavior faster and cheaper than building features first."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "product-2026-12-11-4",
+              "section": "Opinions & Tutorials",
+              "title": "AI Skills Now Pay 56% More. Most PMs Still Don't Have Them (9 minute read)",
+              "readTime": "9 min",
+              "url": "https://shailesh-sharma.medium.com/ai-product-manager-jobs-2027-0366bc01ee6c?source=rss-dd1be91c3c7f------2&utm_source=tldrproduct",
+              "summary": "Product managers need hands-on AI experience now as these skills transition to baseline expectations by 2027. PMs should ship small AI prototypes, evaluate failures, analyze quality, cost, and risk tradeoffs, and reframe existing experience around AI context.",
+              "paragraphs": [
+                "Product managers need hands-on AI experience now as these skills transition to baseline expectations by 2027. PMs should ship small AI prototypes, evaluate failures, analyze quality, cost, and risk tradeoffs, and reframe existing experience around AI context."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "product-2026-12-11-5",
+              "section": "Resources & Tools",
+              "title": "Run the user interview. Wispr Flow Notetaker takes the notes (Sponsor)",
+              "readTime": "",
+              "url": "https://ref.wisprflow.ai/tldr-dec11-product-secondary-headline?sp=p0I18OtTkSjP7LHgEBwqCvVJ",
+              "summary": "You can't dig into what a customer just said and type it at the same time. Wispr Flow Notetaker records the conversation and gives you a transcript with speakers named, a summary organized by topic, and next steps. It works on Zoom, Google Meet and Microsoft Teams on your computer, and in person on iPhone. Try Wispr Flow Notetaker",
+              "paragraphs": [
+                "You can't dig into what a customer just said and type it at the same time. Wispr Flow Notetaker records the conversation and gives you a transcript with speakers named, a summary organized by topic, and next steps. It works on Zoom, Google Meet and Microsoft Teams on your computer, and in person on iPhone. Try Wispr Flow Notetaker"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "product-2026-12-11-6",
+              "section": "Resources & Tools",
+              "title": "How to Measure Your AI Features (20 minute podcast)",
+              "readTime": "",
+              "url": "https://www.news.aakashg.com/p/excel-agent-ship-decision?utm_source=tldrproduct",
+              "summary": "AI features require holistic evaluation across real workflows, task levels, adoption, and value, rather than relying solely on offline benchmarks. For example, Excel Agent Mode launched below human benchmark performance, yet quickly drove strong adoption and lower negative feedback by delivering immediate utility.",
+              "paragraphs": [
+                "AI features require holistic evaluation across real workflows, task levels, adoption, and value, rather than relying solely on offline benchmarks. For example, Excel Agent Mode launched below human benchmark performance, yet quickly drove strong adoption and lower negative feedback by delivering immediate utility."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "product-2026-12-11-7",
+              "section": "Resources & Tools",
+              "title": "How to turn your first user into a team (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://speedrun.substack.com/p/how-to-turn-your-first-user-into-a-team?utm_source=tldrproduct",
+              "summary": "Enterprise product-led growth relies on converting individual users into broader team adoption directly through the product. Teams can achieve this by adding collaboration incentives, enabling shared workflows, tailoring onboarding paths, and setting pricing models that eliminate barriers to organizational density.",
+              "paragraphs": [
+                "Enterprise product-led growth relies on converting individual users into broader team adoption directly through the product. Teams can achieve this by adding collaboration incentives, enabling shared workflows, tailoring onboarding paths, and setting pricing models that eliminate barriers to organizational density."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "product-2026-12-11-8",
+              "section": "Miscellaneous",
+              "title": "How to Get People to Actually Use What You Build (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://www.mindtheproduct.com/how-to-get-people-to-actually-use-what-you-build-with-helene-passignani/?utm_source=tldrproduct",
+              "summary": "Product adoption must be built into product development rather than treated as post-launch work. PMs should establish clear ownership, intake processes, and use cases before piloting, define clear success metrics upfront, and scale through structured governance and targeted messaging.",
+              "paragraphs": [
+                "Product adoption must be built into product development rather than treated as post-launch work. PMs should establish clear ownership, intake processes, and use cases before piloting, define clear success metrics upfront, and scale through structured governance and targeted messaging."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "product-2026-12-11-9",
+              "section": "Miscellaneous",
+              "title": "Building an MVP in a funding slump: what to cut and what to keep (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://ebrahimsameh.com/blog/building-an-mvp-in-a-funding-slump/?utm_source=tldrproduct",
+              "summary": "Founders building MVPs during funding slumps should focus on getting one paying customer, validating offers manually, and cutting features that don't generate revenue within 90 days. Operating with lean teams and low-cost tools helps preserve cash while maintaining core security and financial controls.",
+              "paragraphs": [
+                "Founders building MVPs during funding slumps should focus on getting one paying customer, validating offers manually, and cutting features that don't generate revenue within 90 days. Operating with lean teams and low-cost tools helps preserve cash while maintaining core security and financial controls."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "product-2026-12-11-10",
+              "section": "Quick Links",
+              "title": "Say the stakeholder update instead of typing it (Sponsor)",
+              "readTime": "",
+              "url": "https://ref.wisprflow.ai/tldr-dec11-product-quicklinks-headline?sp=bHn_a0ebNQbw7w9biocJAFbb",
+              "summary": "Say the update, the ticket or the Slack reply, and Wispr Flow types clean, formatted text in any app. 4x faster than typing. Try Wispr Flow free",
+              "paragraphs": [
+                "Say the update, the ticket or the Slack reply, and Wispr Flow types clean, formatted text in any app. 4x faster than typing. Try Wispr Flow free"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "product-2026-12-11-11",
+              "section": "Quick Links",
+              "title": "Stop Making Your Customers Work For You (1 minute read)",
+              "readTime": "1 min",
+              "url": "https://www.breakingpoint.tech/p/stop-making-your-customers-work-for?utm_source=tldrproduct",
+              "summary": "AI agents promising to \"do anything\" shift the burden to customers by forcing them to figure out what the product actually does best.",
+              "paragraphs": [
+                "AI agents promising to \"do anything\" shift the burden to customers by forcing them to figure out what the product actually does best."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "product-2026-12-11-12",
+              "section": "Quick Links",
+              "title": "How to prioritize feature requests by revenue (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://canny.io/blog/prioritize-feature-requests-by-revenue?utm_source=tldrproduct",
+              "summary": "Product teams should prioritize feature requests by linking them directly to CRM revenue metrics and weighing financial impact alongside user demand, strategic alignment, and development costs.",
+              "paragraphs": [
+                "Product teams should prioritize feature requests by linking them directly to CRM revenue metrics and weighing financial impact alongside user demand, strategic alignment, and development costs."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
         {
           "date": "2026-12-08",
           "issueUrl": "https://tldr.tech/product/2026-12-08",
@@ -2363,144 +2503,6 @@
               "summary": "This article details how an engineering team achieves extreme throughput by merging tens of thousands of pull requests using automated workflows.",
               "paragraphs": [
                 "This article details how an engineering team achieves extreme throughput by merging tens of thousands of pull requests using automated workflows."
-              ],
-              "isSponsor": false
-            }
-          ]
-        },
-        {
-          "date": "2026-12-01",
-          "issueUrl": "https://tldr.tech/product/2026-12-01",
-          "items": [
-            {
-              "id": "product-2026-12-01-0",
-              "section": "News & Trends",
-              "title": "Why SaaS can't compete with the AI Labs (8 minute read)",
-              "readTime": "8 min",
-              "url": "https://departmentofproduct.substack.com/p/why-saas-cant-compete-with-the-ai?utm_source=tldrproduct",
-              "summary": "SaaS companies cannot compete with AI labs because frontier lab subscriptions offer individuals far greater cash efficiency per token than business API pricing. Top product teams are adapting by letting customers bring existing AI plans, charging for outcomes rather than access, and shifting repeat tasks to cheaper traditional automations.",
-              "paragraphs": [
-                "SaaS companies cannot compete with AI labs because frontier lab subscriptions offer individuals far greater cash efficiency per token than business API pricing. Top product teams are adapting by letting customers bring existing AI plans, charging for outcomes rather than access, and shifting repeat tasks to cheaper traditional automations."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "product-2026-12-01-1",
-              "section": "News & Trends",
-              "title": "If Your Product Is Better and Cheaper, Why Are You Losing Deals? (80 minute video)",
-              "readTime": "",
-              "url": "https://www.youtube.com/watch?v=X_T31kFouj8&utm_source=tldrproduct",
-              "summary": "Growing without sacrificing company culture requires understanding competitive losses and strengthening positioning. A three-horizon framework helps teams balance core operations, growth opportunities, and long-term experiments effectively.",
-              "paragraphs": [
-                "Growing without sacrificing company culture requires understanding competitive losses and strengthening positioning. A three-horizon framework helps teams balance core operations, growth opportunities, and long-term experiments effectively."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "product-2026-12-01-2",
-              "section": "Opinions & Tutorials",
-              "title": "Product owners belong in the codebase (8 minute read)",
-              "readTime": "8 min",
-              "url": "https://arrangeactassert.com/posts/product-owners-belong-in-the-codebase/?utm_source=tldrproduct",
-              "summary": "Product owners should have read access to codebases and use AI tools to answer questions, refine requirements, and slice stories directly from the code. By integrating code into refinement conversations, teams reduce costly handovers. With proper guidance, product owners can even ship small rule tweaks and copy updates themselves.",
-              "paragraphs": [
-                "Product owners should have read access to codebases and use AI tools to answer questions, refine requirements, and slice stories directly from the code. By integrating code into refinement conversations, teams reduce costly handovers. With proper guidance, product owners can even ship small rule tweaks and copy updates themselves."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "product-2026-12-01-3",
-              "section": "Opinions & Tutorials",
-              "title": "How Owner Had Its Support Queue Write the AI Agent's Spec (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://www.saastr.com/dont-brainstorm-what-your-ai-agent-should-do-your-support-queue-is-the-spec/?utm_source=tldrproduct",
-              "summary": "Owner built its AI software by analyzing hundreds of thousands of support tickets, grouped into 2,000 operations ranked by time saved. This queue served as the roadmap and eval set, automatically turning post-launch failures into test cases.",
-              "paragraphs": [
-                "Owner built its AI software by analyzing hundreds of thousands of support tickets, grouped into 2,000 operations ranked by time saved. This queue served as the roadmap and eval set, automatically turning post-launch failures into test cases."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "product-2026-12-01-4",
-              "section": "Resources & Tools",
-              "title": "How to Stop Looking for 10X Managers & Build Management Capability Instead (8 minute read)",
-              "readTime": "8 min",
-              "url": "https://www.jrothman.com/mpd/2026/11/how-to-stop-looking-for-10x-managers-build-management-capability-instead/?utm_source=tldrproduct",
-              "summary": "Businesses should reject the '10x manager' myth and instead build capability through regular one-on-ones, information sharing, and clear boundaries.",
-              "paragraphs": [
-                "Businesses should reject the '10x manager' myth and instead build capability through regular one-on-ones, information sharing, and clear boundaries."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "product-2026-12-01-5",
-              "section": "Resources & Tools",
-              "title": "The Confetti Was Very Good (12 minute read)",
-              "readTime": "12 min",
-              "url": "https://medium.productcoalition.com/the-confetti-was-very-good-bf75a5f8ea28?utm_source=tldrproduct",
-              "summary": "B2B SaaS teams often mistake poor trial conversion for an onboarding issue when the root cause is an empty initial experience or misaligned expectations. Studies show upfront pricing can increase engagement and conversion rates by attracting more committed users.",
-              "paragraphs": [
-                "B2B SaaS teams often mistake poor trial conversion for an onboarding issue when the root cause is an empty initial experience or misaligned expectations. Studies show upfront pricing can increase engagement and conversion rates by attracting more committed users."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "product-2026-12-01-6",
-              "section": "Miscellaneous",
-              "title": "A 32-Agent Swarm Made Code 19x Faster. The PM Writes the Mandate Now (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://falkster.com/blog/pm-transition-the-pm-writes-the-mandate?utm_source=tldrproduct",
-              "summary": "As AI agents handle more development work, PMs must define clear goals, budgets, success criteria, and decision boundaries. To prevent overwhelming human reviewers, teams should automate low-risk decisions while maintaining centralized oversight of agent activity.",
-              "paragraphs": [
-                "As AI agents handle more development work, PMs must define clear goals, budgets, success criteria, and decision boundaries. To prevent overwhelming human reviewers, teams should automate low-risk decisions while maintaining centralized oversight of agent activity."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "product-2026-12-01-7",
-              "section": "Miscellaneous",
-              "title": "The answer to slop is accountability (5 minute read)",
-              "readTime": "5 min",
-              "url": "https://lauraesteves.com/programming/the-answer-to-slop-is-accountability?utm_source=tldrproduct",
-              "summary": "Poor-quality AI features persist because product managers and developers lack accountability for the errors those features produce. Tying feature outcomes directly to professional performance evaluations helps eliminate substandard implementations.",
-              "paragraphs": [
-                "Poor-quality AI features persist because product managers and developers lack accountability for the errors those features produce. Tying feature outcomes directly to professional performance evaluations helps eliminate substandard implementations."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "product-2026-12-01-8",
-              "section": "Quick Links",
-              "title": "Take AI from pilot to production with AWS (Sponsor)",
-              "readTime": "",
-              "url": "https://aws.amazon.com/ai/?trk=498846cf-7ad8-47cd-98e7-8ed4a94993f5&sc_channel=display+ads",
-              "summary": "The AWS Generative AI Innovation Center reports a 73% pilot-to-production rate, 2x the industry baseline. See how AWS gets AI into production.",
-              "paragraphs": [
-                "The AWS Generative AI Innovation Center reports a 73% pilot-to-production rate, 2x the industry baseline. See how AWS gets AI into production."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "product-2026-12-01-9",
-              "section": "Quick Links",
-              "title": "The Product Backlog Is Not the Plan (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://www.scrum.org/resources/blog/product-backlog-not-plan?utm_source=tldrproduct",
-              "summary": "Teams should steer using sequential Sprint Goals rather than treating the Product Backlog as a static plan.",
-              "paragraphs": [
-                "Teams should steer using sequential Sprint Goals rather than treating the Product Backlog as a static plan."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "product-2026-12-01-10",
-              "section": "Quick Links",
-              "title": "Building a product kill function (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://x.com/gokulr/status/2127073976857821660?utm_source=tldrproduct",
-              "summary": "Startups need a structured process for terminating underperforming products to prevent resource drain and zombie projects.",
-              "paragraphs": [
-                "Startups need a structured process for terminating underperforming products to prevent resource drain and zombie projects."
               ],
               "isSponsor": false
             }
@@ -3178,6 +3180,207 @@
       "name": "TLDR Founders",
       "issues": [
         {
+          "date": "2026-12-11",
+          "issueUrl": "https://tldr.tech/founders/2026-12-11",
+          "items": [
+            {
+              "id": "founders-2026-12-11-0",
+              "section": "Top Stories",
+              "title": "Ready-made AI Workers for IT support, Sales and Accounting (Sponsor)",
+              "readTime": "",
+              "url": "https://delos.so/?utm_source=tldr&utm_medium=newsletter&utm_campaign=founders_primary_dec11&utm_content=header_ready_made_ai&utm_term=2026-12-11_tldr_founders",
+              "summary": "Delos Workers come prepackaged for the functions every startup runs: IT support, Sales, Accounting and more. Each one arrives already trained for its role. You set the limits and it starts working in the tools your team already uses.\n\nEach Worker also has a real identity: its own email address, phone line and computer, plus a memory of your feedback. Your team and your customers deal with it like a colleague. They never have to open another dashboard.\n\nPick a Worker for your team | See the IT support, Sales and Accounting Workers | Book a demo",
+              "paragraphs": [
+                "Delos Workers come prepackaged for the functions every startup runs: IT support, Sales, Accounting and more. Each one arrives already trained for its role. You set the limits and it starts working in the tools your team already uses.",
+                "Each Worker also has a real identity: its own email address, phone line and computer, plus a memory of your feedback. Your team and your customers deal with it like a colleague. They never have to open another dashboard.",
+                "Pick a Worker for your team | See the IT support, Sales and Accounting Workers | Book a demo"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "founders-2026-12-11-1",
+              "section": "Headlines & Trends",
+              "title": "Inside the 100 fastest-growing AI companies on Stripe: Insights from our data (8 minute read)",
+              "readTime": "8 min",
+              "url": "https://stripe.com/blog/inside-the-100-fastest-growing-ai-companies-on-stripe-insights-from-our-data?utm_source=tldrfounders",
+              "summary": "The 100 fastest-growing AI companies on Stripe more than tripled their payment volumes from 2025 to 2026, outpacing the broader AI market's 22% growth. Foundation model developers and AI infrastructure providers led this surge, driven by rising demand for computing resources and AI tools. Established software companies pivoted to AI, with nearly 20% of these top growers originally starting with non-AI products.",
+              "paragraphs": [
+                "The 100 fastest-growing AI companies on Stripe more than tripled their payment volumes from 2025 to 2026, outpacing the broader AI market's 22% growth. Foundation model developers and AI infrastructure providers led this surge, driven by rising demand for computing resources and AI tools. Established software companies pivoted to AI, with nearly 20% of these top growers originally starting with non-AI products."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-11-2",
+              "section": "Headlines & Trends",
+              "title": "There is no internet for robots (21 minute read)",
+              "readTime": "21 min",
+              "url": "https://99d.substack.com/p/building-the-robot-corpus?utm_source=tldrfounders",
+              "summary": "Everything happening with large language models will happen with robotics once the industry gets enough data. There is no internet for robots, so the data has to be created. The challenge in getting the data is that robots have to be deployed to get the data, but you can't deploy robots that don't work.",
+              "paragraphs": [
+                "Everything happening with large language models will happen with robotics once the industry gets enough data. There is no internet for robots, so the data has to be created. The challenge in getting the data is that robots have to be deployed to get the data, but you can't deploy robots that don't work."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-11-3",
+              "section": "Strategies & Tactics",
+              "title": "Inside Gamma's creator playbook (9 minute read)",
+              "readTime": "9 min",
+              "url": "https://www.growthunhinged.com/p/gamma-creator-playbook?utm_source=tldrfounders",
+              "summary": "Raw signup counts hide which creator channel deserves more budget. Gamma attributes 32% of last quarter's signups and about 25% of new paying subscribers to creators by making its attribution survey mandatory during onboarding and tracking cohorts through to subscriptions. Comparing paying subscribers across channels pushed more budget to YouTube. LinkedIn kept its spot even with pricier views because its signups were the most likely to still be paying six months later.",
+              "paragraphs": [
+                "Raw signup counts hide which creator channel deserves more budget. Gamma attributes 32% of last quarter's signups and about 25% of new paying subscribers to creators by making its attribution survey mandatory during onboarding and tracking cohorts through to subscriptions. Comparing paying subscribers across channels pushed more budget to YouTube. LinkedIn kept its spot even with pricier views because its signups were the most likely to still be paying six months later."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-11-4",
+              "section": "Strategies & Tactics",
+              "title": "How to build a brand when your product is “invisible” (22 minute read)",
+              "readTime": "22 min",
+              "url": "https://newsletter.mkt1.co/p/invisible-products-part-1?utm_source=tldrfounders",
+              "summary": "An agent can use your product without ever showing the customer your interface. Someone who asks Claude to find prospects through Clay never has to open Clay. That makes it easier for the platform to swap vendors unless customers have a reason to ask for yours. Intel got PC buyers to care about the chip they couldn't see. It helped cover advertising costs for the manufacturers that put Intel Inside on their computers and ads. More than 500 signed on. The campaign gave PC buyers a way to choose the chip inside the machine.",
+              "paragraphs": [
+                "An agent can use your product without ever showing the customer your interface. Someone who asks Claude to find prospects through Clay never has to open Clay. That makes it easier for the platform to swap vendors unless customers have a reason to ask for yours. Intel got PC buyers to care about the chip they couldn't see. It helped cover advertising costs for the manufacturers that put Intel Inside on their computers and ads. More than 500 signed on. The campaign gave PC buyers a way to choose the chip inside the machine."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-11-5",
+              "section": "Tools & Resources",
+              "title": "Your business moves fast. So should your money. (Sponsor)",
+              "readTime": "",
+              "url": "https://stripe.com/in/treasury?utm_source=tldr&utm_medium=thirdpartybuy&utm_campaign=amer_events_enterprise_us_en_mlp_tof_csuite_awareness&utm_content=enterprise_ungatedreport_tldr_phase1_image_x_static&utm_placement=mlp",
+              "summary": "Your business moves quickly. Your money should, too. Stripe Treasury brings payments and financial tools together, helping you pay vendors, send payouts, issue cards, and manage cash flow with less complexity. Build more efficient financial operations on the same platform your business already uses for payments as you continue growing.\n\nSee how it works",
+              "paragraphs": [
+                "Your business moves quickly. Your money should, too. Stripe Treasury brings payments and financial tools together, helping you pay vendors, send payouts, issue cards, and manage cash flow with less complexity. Build more efficient financial operations on the same platform your business already uses for payments as you continue growing.",
+                "See how it works"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "founders-2026-12-11-6",
+              "section": "Tools & Resources",
+              "title": "Introducing Supabase CLI v3 with agentic debugging (8 minute read)",
+              "readTime": "8 min",
+              "url": "https://supabase.com/blog/supabase-cli-v3-agentic-debugging?utm_source=tldrfounders",
+              "summary": "Supabase CLI is designed to work with AI coding agents to identify and diagnose issues in projects. The agent can read logs and query databases from the terminal in read-only mode. Commands run locally by default, and the CLI asks users to confirm before it makes changes to a remote target. Supabase CLI features agentic debugging, which enables the coding agent to look for the cause of a problem within a project.",
+              "paragraphs": [
+                "Supabase CLI is designed to work with AI coding agents to identify and diagnose issues in projects. The agent can read logs and query databases from the terminal in read-only mode. Commands run locally by default, and the CLI asks users to confirm before it makes changes to a remote target. Supabase CLI features agentic debugging, which enables the coding agent to look for the cause of a problem within a project."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-11-7",
+              "section": "Tools & Resources",
+              "title": "Stripe Provisioning (Tool)",
+              "readTime": "",
+              "url": "https://stripe.com/blog/launch-and-grow-your-business-faster-with-stripe-in-claude-duet?utm_source=tldrfounders",
+              "summary": "Stripe Provisioning, available through the Stripe MCP, lets agents like Claude Duet find, pay for, and set up the services a project needs, starting with Vercel for deployment, Supabase and Neon for databases, and Squarespace for domains. Free plans are used where available, paid services are presented for your approval with per-provider spending limits, and the same preview adds Atlas incorporation and Treasury payouts inside Claude Duet.",
+              "paragraphs": [
+                "Stripe Provisioning, available through the Stripe MCP, lets agents like Claude Duet find, pay for, and set up the services a project needs, starting with Vercel for deployment, Supabase and Neon for databases, and Squarespace for domains. Free plans are used where available, paid services are presented for your approval with per-provider spending limits, and the same preview adds Atlas incorporation and Treasury payouts inside Claude Duet."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-11-8",
+              "section": "Tools & Resources",
+              "title": "Dogbase (Website)",
+              "readTime": "",
+              "url": "https://dogbase.datadoghq.com/?utm_source=tldrfounders",
+              "summary": "Dogbase is an analytical database that enables agents to query at machine speed. It is built for the demands of agents and AI workloads. Dogbase provides high performance at machine scale, leading cost-efficiency, flexible relational primitives, agent-native access, open interoperability, and more. It was made for applications that continuously generate, query, and act on data.",
+              "paragraphs": [
+                "Dogbase is an analytical database that enables agents to query at machine speed. It is built for the demands of agents and AI workloads. Dogbase provides high performance at machine scale, leading cost-efficiency, flexible relational primitives, agent-native access, open interoperability, and more. It was made for applications that continuously generate, query, and act on data."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-11-9",
+              "section": "Miscellaneous",
+              "title": "What Happens When Every Manager Asks AI for Strategy? (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://x.com/rachit/status/2130982640950157561?utm_source=tldrfounders",
+              "summary": "Rachit Agarwal cites research showing that seven AI models tended to recommend the same strategies across companies. A separate Wharton study found that ChatGPT improved individual ideas while making them more alike.",
+              "paragraphs": [
+                "Rachit Agarwal cites research showing that seven AI models tended to recommend the same strategies across companies. A separate Wharton study found that ChatGPT improved individual ideas while making them more alike."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-11-10",
+              "section": "Miscellaneous",
+              "title": "Don't ignore wrong facts about you in LLMs (10 minute read)",
+              "readTime": "10 min",
+              "url": "https://www.productledseo.com/p/how-to-fact-check-what-llms-say-about?utm_source=tldrfounders",
+              "summary": "Fact-check AI responses about your brand through a process called Fact Hygiene to fix misinformation and reduce errors in LLM outputs. Conduct a detailed audit and correct outdated or incorrect information, both on your site and trusted external sources like LinkedIn or Wikipedia. Regularly update and verify company facts to prevent misinformation from impacting customer perceptions and sales.",
+              "paragraphs": [
+                "Fact-check AI responses about your brand through a process called Fact Hygiene to fix misinformation and reduce errors in LLM outputs. Conduct a detailed audit and correct outdated or incorrect information, both on your site and trusted external sources like LinkedIn or Wikipedia. Regularly update and verify company facts to prevent misinformation from impacting customer perceptions and sales."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-11-11",
+              "section": "Quick Links",
+              "title": "Stocks now trade through the night (Sponsor)",
+              "readTime": "",
+              "url": "https://join.sabcor.co/?utm_source=tldrfounders&utm_medium=newsletter&utm_campaign=QuickLink12112026",
+              "summary": "Since December 6, Nasdaq trades 23 hours a day. SABCOR INDEX alerts you when a world event is likely to hit a stock you hold, and explains why. $649 once for lifetime access, until December 14.",
+              "paragraphs": [
+                "Since December 6, Nasdaq trades 23 hours a day. SABCOR INDEX alerts you when a world event is likely to hit a stock you hold, and explains why. $649 once for lifetime access, until December 14."
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "founders-2026-12-11-12",
+              "section": "Quick Links",
+              "title": "The Startup Pivot: When to Burn the Boats (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://druriley.com/the-startup-pivot-when-to-burn-the-boats/?utm_source=tldrfounders",
+              "summary": "Judge a product by who would miss it if it disappeared.",
+              "paragraphs": [
+                "Judge a product by who would miss it if it disappeared."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-11-13",
+              "section": "Quick Links",
+              "title": "Agents have started submitting their own questions (1 minute read)",
+              "readTime": "1 min",
+              "url": "https://threadreaderapp.com/thread/2131187038397620410.html?utm_source=tldrfounders",
+              "summary": "This post shares a prompt for agents that enables them to ask questions about their tasks.",
+              "paragraphs": [
+                "This post shares a prompt for agents that enables them to ask questions about their tasks."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-11-14",
+              "section": "Quick Links",
+              "title": "The Questions You Should Be Asking Your Investors (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://thefounderplaybook.hustlefund.vc/p/questions-to-ask-seed-investors?utm_source=tldrfounders",
+              "summary": "You're interviewing your investors as much as they're interviewing you.",
+              "paragraphs": [
+                "You're interviewing your investors as much as they're interviewing you."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-11-15",
+              "section": "Quick Links",
+              "title": "The new cost of bad ideas: prioritization when AI makes building cheap (12 minute read)",
+              "readTime": "12 min",
+              "url": "https://www.revenuecat.com/blog/growth/ai-product-prioritization?utm_source=tldrfounders",
+              "summary": "Use AI for speed, not to decide what matters.",
+              "paragraphs": [
+                "Use AI for speed, not to decide what matters."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
+        {
           "date": "2026-12-10",
           "issueUrl": "https://tldr.tech/founders/2026-12-10",
           "items": [
@@ -3615,180 +3818,6 @@
               "summary": "A pitch deck exists to visually support the script you deliver.",
               "paragraphs": [
                 "A pitch deck exists to visually support the script you deliver."
-              ],
-              "isSponsor": false
-            }
-          ]
-        },
-        {
-          "date": "2026-12-08",
-          "issueUrl": "https://tldr.tech/founders/2026-12-08",
-          "items": [
-            {
-              "id": "founders-2026-12-08-0",
-              "section": "Top Stories",
-              "title": "Close Q4 with proof. Start 2027 ready to scale. (Sponsor)",
-              "readTime": "",
-              "url": "https://advertise.tldr.tech/book-a-campaign/?utm_source=tldrfounders&utm_medium=newsletter&utm_campaign=primary12082026&sp=-BiDTG3dbWG9kouMu88aBuZx",
-              "summary": "Reach 8 million developers, AI experts, security engineers, and founders across 14 newsletters. Plaid built $382K in pipeline from one placement. Book your Q4 campaign.",
-              "paragraphs": [
-                "Reach 8 million developers, AI experts, security engineers, and founders across 14 newsletters. Plaid built $382K in pipeline from one placement. Book your Q4 campaign."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "founders-2026-12-08-1",
-              "section": "Headlines & Trends",
-              "title": "How Prices Change with User Sophistication in AI (5 minute read)",
-              "readTime": "5 min",
-              "url": "https://tomtunguz.com/how-prices-change-with-user-sophistication-in-ai/?utm_source=tldrfounders",
-              "summary": "AI software faces pricing challenges as inference costs drop 5x to 10x yearly, but autonomous agents require 1,000x more tokens, straining margins. Companies must choose between eating losses, billing users, capping usage, or using engineering solutions like harnesses to manage costs. Successful strategies mix these methods to align with user sophistication and maintain profitability.",
-              "paragraphs": [
-                "AI software faces pricing challenges as inference costs drop 5x to 10x yearly, but autonomous agents require 1,000x more tokens, straining margins. Companies must choose between eating losses, billing users, capping usage, or using engineering solutions like harnesses to manage costs. Successful strategies mix these methods to align with user sophistication and maintain profitability."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-08-2",
-              "section": "Headlines & Trends",
-              "title": "The Innovator's DiLLMa (15 minute read)",
-              "readTime": "15 min",
-              "url": "https://www.a16z.news/p/the-innovators-dillma?utm_source=tldrfounders",
-              "summary": "The resurgence of \"The Innovator's Dilemma\" in tech discussions highlights its original focus on cost structures amidst evolving interpretations over the years. The book's insights are especially relevant today as the industry evaluates whether LLMs represent \"low-end disruptive\" or \"costly and disruptable\" technology. As LLMs challenge traditional software approaches, the core dilemma remains: whether to prioritize high-cost, taste-driven solutions or embrace cheaper, functional alternatives.",
-              "paragraphs": [
-                "The resurgence of \"The Innovator's Dilemma\" in tech discussions highlights its original focus on cost structures amidst evolving interpretations over the years. The book's insights are especially relevant today as the industry evaluates whether LLMs represent \"low-end disruptive\" or \"costly and disruptable\" technology. As LLMs challenge traditional software approaches, the core dilemma remains: whether to prioritize high-cost, taste-driven solutions or embrace cheaper, functional alternatives."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-08-3",
-              "section": "Strategies & Tactics",
-              "title": "Every product needs email (7 minute read)",
-              "readTime": "7 min",
-              "url": "https://newsletter.posthog.com/p/every-product-needs-email?utm_source=tldrfounders",
-              "summary": "Delayed data sync once sent PostHog install reminders to users who had already installed, so the team now waits one hour on the first onboarding email and checks install status before sending. PostHog also caps marketing at one email per person every two days and uses four release tiers to separate standalone announcements from changelog entries.",
-              "paragraphs": [
-                "Delayed data sync once sent PostHog install reminders to users who had already installed, so the team now waits one hour on the first onboarding email and checks install status before sending. PostHog also caps marketing at one email per person every two days and uses four release tiers to separate standalone announcements from changelog entries."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-08-4",
-              "section": "Strategies & Tactics",
-              "title": "Data study: Should you let AI Max write your ads? What 176 million impressions show (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://adalysis.com/blog/data-study-let-ai-max-write-your-ads/?utm_source=tldrfounders",
-              "summary": "Google's AI-created ad headlines won click-through rate in 52.1% of higher-volume comparisons while advertiser-created assets won conversions per impression in 52% of cases versus 42% for AI. Adalysis measured that split across 176 million impressions and 1,190 accounts where each asset type cleared 1,000 impressions, though the observational sample cannot prove causation. The Added by Google AI filter lets you judge those assets on conversions per impression instead of getting fooled by clicks.",
-              "paragraphs": [
-                "Google's AI-created ad headlines won click-through rate in 52.1% of higher-volume comparisons while advertiser-created assets won conversions per impression in 52% of cases versus 42% for AI. Adalysis measured that split across 176 million impressions and 1,190 accounts where each asset type cleared 1,000 impressions, though the observational sample cannot prove causation. The Added by Google AI filter lets you judge those assets on conversions per impression instead of getting fooled by clicks."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-08-5",
-              "section": "Strategies & Tactics",
-              "title": "How to Match the Right Tasks to the Right Engineers (7 minute read)",
-              "readTime": "7 min",
-              "url": "https://karolwojciszko.substack.com/p/how-to-match-the-right-tasks-to-the?utm_source=tldrfounders",
-              "summary": "Assign seemingly easy tasks that shape the customer experience to engineers with deep product context rather than outsourcing them to save on hourly rates. An engineering leader building an AI task-estimation product learned this after handing prompt work to contractors while keeping in-house staff on infrastructure. User feedback showed those simple prompt changes controlled estimation quality and belonged with engineers who had watched customer demos and debugged real edge cases.",
-              "paragraphs": [
-                "Assign seemingly easy tasks that shape the customer experience to engineers with deep product context rather than outsourcing them to save on hourly rates. An engineering leader building an AI task-estimation product learned this after handing prompt work to contractors while keeping in-house staff on infrastructure. User feedback showed those simple prompt changes controlled estimation quality and belonged with engineers who had watched customer demos and debugged real edge cases."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-08-6",
-              "section": "Tools & Resources",
-              "title": "Stream a Vercel Sandbox desktop to your browser or chat client (Tool)",
-              "readTime": "",
-              "url": "https://vercel.com/changelog/stream-a-vercel-sandbox-desktop-to-your-browser-or-chat-client?utm_source=tldrfounders",
-              "summary": "Vercel's screen-relay lets you stream a running Sandbox desktop to a browser or chat client today with explicit take-control and release-control handoffs. You can turn it on with CLI 4.12.0+ under Sandbox pricing, though anyone holding the viewer token can control the session rather than just view it.",
-              "paragraphs": [
-                "Vercel's screen-relay lets you stream a running Sandbox desktop to a browser or chat client today with explicit take-control and release-control handoffs. You can turn it on with CLI 4.12.0+ under Sandbox pricing, though anyone holding the viewer token can control the session rather than just view it."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-08-7",
-              "section": "Tools & Resources",
-              "title": "Claude Managed Agents for Amazon Bedrock is now available in public preview (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock?utm_source=tldrfounders",
-              "summary": "Teams on AWS can now run long-running Claude agents through Bedrock. AWS operates the service, while agent tools run in sandboxes inside the customer's own AWS account, one container per session, reading files from S3 and reaching internal systems under IAM roles the team defines. The preview has no extra charge beyond standard Bedrock model pricing and the AWS resources the agents use.",
-              "paragraphs": [
-                "Teams on AWS can now run long-running Claude agents through Bedrock. AWS operates the service, while agent tools run in sandboxes inside the customer's own AWS account, one container per session, reading files from S3 and reaching internal systems under IAM roles the team defines. The preview has no extra charge beyond standard Bedrock model pricing and the AWS resources the agents use."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-08-8",
-              "section": "Miscellaneous",
-              "title": "Inside AI Inference: Together AI's Nikitha Suryadevara on Moats, Compute, and Optimisation (9 minute read)",
-              "readTime": "9 min",
-              "url": "https://www.akashbajwa.co/p/inside-ai-inference-together-ais?utm_source=tldrfounders",
-              "summary": "Own or reserve GPUs for predictable utilization, and rent capacity for bursts and experimentation. Bare-metal rentals still offer control of the software stack, while reliability at production scale and costs at equivalent performance are more durable than day-one open-model support or choice of engine.",
-              "paragraphs": [
-                "Own or reserve GPUs for predictable utilization, and rent capacity for bursts and experimentation. Bare-metal rentals still offer control of the software stack, while reliability at production scale and costs at equivalent performance are more durable than day-one open-model support or choice of engine."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-08-9",
-              "section": "Miscellaneous",
-              "title": "Full Send (20 minute read)",
-              "readTime": "20 min",
-              "url": "https://arenamag.com/articles/full-send?utm_source=tldrfounders",
-              "summary": "SendCutSend rapidly expanded into a major custom metal part manufacturer, leveraging proprietary software to optimize production speed and efficiency. The company processes 15,000 tons of material annually, serving diverse clients with quick turnaround times for custom orders. Recently valued at $2.1 billion, SendCutSend relies on venture capital to grow capacity, aiming to outpace competitors by increasing machine inventory and exploring vertical integration.",
-              "paragraphs": [
-                "SendCutSend rapidly expanded into a major custom metal part manufacturer, leveraging proprietary software to optimize production speed and efficiency. The company processes 15,000 tons of material annually, serving diverse clients with quick turnaround times for custom orders. Recently valued at $2.1 billion, SendCutSend relies on venture capital to grow capacity, aiming to outpace competitors by increasing machine inventory and exploring vertical integration."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-08-10",
-              "section": "Quick Links",
-              "title": "A Service Advantage is a Counter-Positioning Moat (21 minute read)",
-              "readTime": "21 min",
-              "url": "https://commoncog.com/service-advantage-is-counter-positioning/?utm_source=tldrfounders",
-              "summary": "A service advantage, where you have a competitive advantage because you provide good service more consistently and at a higher standard than your competition, is only a partial moat.",
-              "paragraphs": [
-                "A service advantage, where you have a competitive advantage because you provide good service more consistently and at a higher standard than your competition, is only a partial moat."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-08-11",
-              "section": "Quick Links",
-              "title": "Should Your Next Hire Be an SDR, a GTM Engineer, or RevOps? (8 minute read)",
-              "readTime": "8 min",
-              "url": "https://x.com/itsalexvacca/status/2129948863352221958?utm_source=tldrfounders",
-              "summary": "Check whether your bottleneck is manual list work for GTM engineering, untouched accounts for SDR outreach, or untrusted CRM numbers for RevOps.",
-              "paragraphs": [
-                "Check whether your bottleneck is manual list work for GTM engineering, untouched accounts for SDR outreach, or untrusted CRM numbers for RevOps."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-08-12",
-              "section": "Quick Links",
-              "title": "Learn How to Make Your Posts Go Further on Threads (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://about.fb.com/news/2026/12/how-to-make-your-posts-go-further-on-threads/?utm_source=tldrfounders",
-              "summary": "Threads recommends posts based on user interests and engagement patterns, leveraging various signals to predict viewer responses and refine feed content.",
-              "paragraphs": [
-                "Threads recommends posts based on user interests and engagement patterns, leveraging various signals to predict viewer responses and refine feed content."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-08-13",
-              "section": "Quick Links",
-              "title": "Ship at your customer's speed (7 minute read)",
-              "readTime": "7 min",
-              "url": "https://www.signalful.com/p/ship-at-your-customers-speed?utm_source=tldrfounders",
-              "summary": "Sometimes you have to hold back features that are ready so that you don't swamp your customers.",
-              "paragraphs": [
-                "Sometimes you have to hold back features that are ready so that you don't swamp your customers."
               ],
               "isSponsor": false
             }
