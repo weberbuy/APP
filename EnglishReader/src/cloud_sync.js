@@ -154,15 +154,39 @@ function mergeErVocab(localList, remoteList) {
 }
 
 function applyErRemotePayload(data, replaceMode) {
-  if (!data || typeof data !== 'object') return;
+  if (!data || typeof data !== 'object') return { localHadNewerData: false };
+  var remoteArticles = Array.isArray(data.articles) ? data.articles : [];
+  var remoteVocab = Array.isArray(data.vocab) ? data.vocab : [];
+  var localHadNewerData = false;
   _erApplyingRemote = true;
   try {
     if (replaceMode) {
-      state.articles = Array.isArray(data.articles) ? data.articles.slice(0, 60) : [];
-      state.vocab = Array.isArray(data.vocab) ? data.vocab.slice() : [];
+      state.articles = remoteArticles.slice(0, 60);
+      state.vocab = remoteVocab.slice();
     } else {
-      state.articles = mergeErArticles(state.articles, data.articles);
-      state.vocab = mergeErVocab(state.vocab, data.vocab);
+      var mergedArticles = mergeErArticles(state.articles, remoteArticles);
+      var mergedVocab = mergeErVocab(state.vocab, remoteVocab);
+      if (mergedArticles.length > remoteArticles.length || mergedVocab.length > remoteVocab.length) {
+        localHadNewerData = true;
+      } else {
+        // 檢查本機是否有比雲端更新的 SRS 複習進度
+        for (var i = 0; i < mergedVocab.length; i++) {
+          var mv = mergedVocab[i];
+          var mNorm = typeof normalizeWord === 'function' ? normalizeWord(mv.word) : String(mv.word || '').toLowerCase();
+          var rv = remoteVocab.find(function (x) {
+            var rNorm = typeof normalizeWord === 'function' ? normalizeWord(x.word) : String(x.word || '').toLowerCase();
+            return rNorm === mNorm;
+          });
+          if (!rv) { localHadNewerData = true; break; }
+          var mRep = Number((mv.srs && mv.srs.repetitions) || 0);
+          var rRep = Number((rv.srs && rv.srs.repetitions) || 0);
+          var mTs = Number(mv.updatedAt || mv.createdAt || 0);
+          var rTs = Number(rv.updatedAt || rv.createdAt || 0);
+          if (mRep > rRep || mTs > rTs) { localHadNewerData = true; break; }
+        }
+      }
+      state.articles = mergedArticles;
+      state.vocab = mergedVocab;
     }
     if (data.prefs && typeof data.prefs === 'object') {
       state.prefs = Object.assign({}, state.prefs, data.prefs);
@@ -177,6 +201,7 @@ function applyErRemotePayload(data, replaceMode) {
   if (typeof applyTypographyPrefs === 'function') applyTypographyPrefs();
   if (typeof renderMyArticles === 'function') renderMyArticles();
   if (typeof refreshVocabViews === 'function') refreshVocabViews();
+  return { localHadNewerData: localHadNewerData };
 }
 
 function scheduleErCloudSync() {
@@ -255,7 +280,7 @@ async function syncErFromCloud(opts) {
     });
 
     if (res && res.ok && res.data) {
-      applyErRemotePayload(res.data, replaceLocal);
+      var applyInfo = applyErRemotePayload(res.data, replaceLocal);
       erStore.set('cloud_owner_id', u.ownerKey);
 
       var failedTracks = Array.isArray(res.failedTracks) ? res.failedTracks : [];
@@ -278,7 +303,13 @@ async function syncErFromCloud(opts) {
       } else {
         updateErCloudSyncUI('已同步', '已同步最新（' + formatErTrackNames(u.tracks) + '）', 'ok');
       }
-      if (!silent && typeof showToast === 'function') showToast('🟢 已從雲端同步最新閱讀清單與生字進度');
+      if (!replaceLocal && applyInfo && applyInfo.localHadNewerData) {
+        // 本機合併後有比雲端更多或更新的生字/文章，立即自動回寫雲端，確保其他裝置同步取得完整聯集
+        _erSyncInFlight = false;
+        await pushErToCloud({ silent: silent });
+      } else if (!silent && typeof showToast === 'function') {
+        showToast('🟢 已從雲端同步最新閱讀清單與生字進度');
+      }
       return res;
     }
 
@@ -418,6 +449,22 @@ async function initErCloudSync() {
       updateErCloudSyncUI('無權限', '此帳號未授權 EnglishReader 雲端空間，僅存本機', 'error');
     } else {
       updateErCloudSyncUI('未登入', '目前為本機離線模式，點擊登入啟用雲端同步', 'idle');
+    }
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+      var _erHiddenAt = 0;
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') {
+          _erHiddenAt = Date.now();
+        } else if (document.visibilityState === 'visible') {
+          if (_erHiddenAt > 0 && (Date.now() - _erHiddenAt) >= 10000) {
+            _erHiddenAt = 0;
+            var cur = getErUnifiedAuthState();
+            if (cur.authenticated && !cur.noScope) {
+              syncErFromCloud({ silent: true, replaceLocal: false });
+            }
+          }
+        }
+      });
     }
   } catch (e) {
     updateErCloudSyncUI('本機模式', '雲端登入初始化略過，使用本機儲存', 'idle');
