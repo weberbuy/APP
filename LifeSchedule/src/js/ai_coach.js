@@ -7,14 +7,15 @@ const AI_CHAT_DRAFTS_STORAGE_KEY = 'my_ai_chat_drafts';
 const AI_MAX_DRAFTS_COUNT = 12;
 const AI_MAX_TURNS_PER_DRAFT = 40;
 const AI_VALID_SLOTS = ['全天', '上午', '下午', '晚上', '夜間'];
-const AI_VALID_RECURRENCES = ['none', 'daily', 'weekdays', 'weekends', 'weekly', 'monthly'];
+const AI_VALID_RECURRENCES = ['none', 'daily', 'weekdays', 'weekends', 'weekly', 'monthly', 'yearly'];
 const AI_RECURRENCE_OPTIONS = [
     { value: 'none', label: '單次任務 (不循環)' },
     { value: 'daily', label: '🔄 每日循環' },
     { value: 'weekdays', label: '🔄 工作日(一~五)' },
     { value: 'weekends', label: '🔄 週末循環(六、日)' },
     { value: 'weekly', label: '🔄 每週循環' },
-    { value: 'monthly', label: '🔄 每月循環' }
+    { value: 'monthly', label: '🔄 每月循環' },
+    { value: 'yearly', label: '🔄 每年循環' }
 ];
 
 let currentAiCoachThoughtId = null;
@@ -1977,8 +1978,8 @@ JSON 格式規範如下：
       "stepDate": "YYYY-MM-DD 或空字串",
       "stepTime": "預估工時如 0.5小時、1小時、2小時",
       "stepTimeSlot": "全天 | 上午 | 下午 | 晚上 | 夜間",
-      "recurrence": "none | daily | weekdays | weekends | weekly | monthly",
-      "steps": [ { "text": "初始步驟", "stepDate": "YYYY-MM-DD或空字串", "stepTime": "1小時", "stepTimeSlot": "全天", "recurrence": "none | daily | weekdays | weekends | weekly | monthly" } ],
+      "recurrence": "none | daily | weekdays | weekends | weekly | monthly | yearly",
+      "steps": [ { "text": "初始步驟", "stepDate": "YYYY-MM-DD或空字串", "stepTime": "1小時", "stepTimeSlot": "全天", "recurrence": "none | daily | weekdays | weekends | weekly | monthly | yearly" } ],
       "reason": "簡短說明為什麼建議此項新增或改寫"
     }
   ]

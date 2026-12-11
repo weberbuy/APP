@@ -780,7 +780,7 @@
             <div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <h1 class="text-2xl font-bold text-slate-900 tracking-tight">🧠 思緒卡片與目標拆解</h1>
-<span id="app-version" class="text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200 shadow-2xs">v6.6.2 (2026-12-10)</span>
+<span id="app-version" class="text-xs font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200 shadow-2xs">v6.7.0 (2026-12-11)</span>
                 </div>
                 <p class="text-xs text-slate-500 mt-1">100% 本地儲存 · 雙擊目標/步驟精密區分跳轉編輯</p>
             </div>
@@ -1430,6 +1430,7 @@
                         <option value="weekends">🔄 週末循環 (週六、日)</option>
                         <option value="weekly">🔄 每週循環 (每週 1 次)</option>
                         <option value="monthly">🔄 每月循環 (每月 1 次)</option>
+                        <option value="yearly">🔄 每年循環 (每年 1 次)</option>
                     </select>
                 </div>
 
@@ -1778,7 +1779,7 @@
         </button>
     </div>
     <script>
-window.APP_VERSION = "v6.6.2 (2026-12-10)";
+window.APP_VERSION = "v6.7.0 (2026-12-11)";
 const _bootAppLockProtected = (function() {
     try {
         return localStorage.getItem('ls_applock_enabled') === 'true' && localStorage.getItem('ls_e2ee_enabled') === 'true';
@@ -2082,6 +2083,7 @@ function getRecurrenceLabel(recurrence) {
     if (recurrence === 'weekends') return '週末循環(六、日)';
     if (recurrence === 'weekly') return '每週循環';
     if (recurrence === 'monthly') return '每月循環';
+    if (recurrence === 'yearly') return '每年循環';
     return '';
 }
 
@@ -2089,8 +2091,33 @@ function getRecurrenceLabel(recurrence) {
 function getNextRecurrenceDate(baseDateStr, recurrence) {
     if (!baseDateStr || baseDateStr === '未指定日期') baseDateStr = todayStr;
 
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(baseDateStr).trim());
+    if (!match) return todayStr;
 
-    const d = new Date(baseDateStr + 'T00:00:00');
+    if (typeof Temporal !== 'undefined' && Temporal.PlainDate && (recurrence === 'monthly' || recurrence === 'yearly')) {
+        try {
+            const plain = Temporal.PlainDate.from(match[0]);
+            return (recurrence === 'yearly'
+                ? plain.add({ years: 1 }, { overflow: 'constrain' })
+                : plain.add({ months: 1 }, { overflow: 'constrain' })
+            ).toString();
+        } catch (e) {}
+    }
+
+    const baseYear = Number(match[1]);
+    const baseMonth = Number(match[2]);
+    const baseDay = Number(match[3]);
+
+    if (recurrence === 'monthly' || recurrence === 'yearly') {
+        const totalMonths = (baseYear * 12 + (baseMonth - 1)) + (recurrence === 'yearly' ? 12 : 1);
+        const targetYear = Math.floor(totalMonths / 12);
+        const targetMonth = (totalMonths % 12) + 1;
+        const maxDay = new Date(targetYear, targetMonth, 0).getDate();
+        const clampedDay = Math.min(baseDay, maxDay);
+        return `${String(targetYear).padStart(4, '0')}-${String(targetMonth).padStart(2, '0')}-${String(clampedDay).padStart(2, '0')}`;
+    }
+
+    const d = new Date(baseYear, baseMonth - 1, baseDay);
     if (isNaN(d.getTime())) return todayStr;
     if (recurrence === 'daily') {
         d.setDate(d.getDate() + 1);
@@ -2104,10 +2131,7 @@ function getNextRecurrenceDate(baseDateStr, recurrence) {
         } while (d.getDay() !== 0 && d.getDay() !== 6);
     } else if (recurrence === 'weekly') {
         d.setDate(d.getDate() + 7);
-    } else if (recurrence === 'monthly') {
-        d.setMonth(d.getMonth() + 1);
     }
-
 
     const yyyy = d.getFullYear();
     const mm = String(d.getMonth() + 1).padStart(2, '0');
@@ -4498,7 +4522,7 @@ function updateContainerWidth() {
             if (rec === 'weekly') {
                 const daysDiff = Math.max(1, Math.round((today - effectiveStart) / 86400000));
                 expected = Math.max(1, Math.round(daysDiff / 7));
-            } else if (rec === 'monthly') {
+            } else if (rec === 'monthly' || rec === 'yearly') {
                 expected = 1;
             }
             
@@ -4907,6 +4931,17 @@ function updateContainerWidth() {
                     btnLabel: '⏭️ 遞延至下月',
                     title: `跳過逾期紀錄，維持每月週期延至下月 (${nextDate})`,
                     toastText: `已跳過逾期紀錄，步驟「${step.text}」已維持每月週期遞延至下月 (${nextDate})！`
+                };
+            } else if (rec === 'yearly') {
+                let nextDate = getNextRecurrenceDate(oldDate, 'yearly');
+                while (nextDate <= todayStr) {
+                    nextDate = getNextRecurrenceDate(nextDate, 'yearly');
+                }
+                return {
+                    targetDate: nextDate,
+                    btnLabel: '⏭️ 遞延至明年',
+                    title: `跳過逾期紀錄，維持每年週期延至明年 (${nextDate})`,
+                    toastText: `已跳過逾期紀錄，步驟「${step.text}」已維持每年週期遞延至明年 (${nextDate})！`
                 };
             } else if (rec === 'weekends') {
                 const todayDay = todayObj.getDay();
@@ -6285,6 +6320,7 @@ const card = document.createElement('div');
                                             <option value="weekends" ${s.recurrence === 'weekends' ? 'selected' : ''}>🔄 週末循環 (週六、日)</option>
                                             <option value="weekly" ${s.recurrence === 'weekly' ? 'selected' : ''}>🔄 每週循環</option>
                                             <option value="monthly" ${s.recurrence === 'monthly' ? 'selected' : ''}>🔄 每月循環</option>
+                                            <option value="yearly" ${s.recurrence === 'yearly' ? 'selected' : ''}>🔄 每年循環</option>
                                         </select>
                                     </div>
                                     <input type="number" min="0.1" max="24" step="0.5" id="edit-step-time-${thought.id}-${s.id}" value="${parseHours(s.stepTime) || ''}" placeholder="工時(小時)" class="w-full min-w-0 px-2 py-1 text-xs border border-slate-300 rounded font-bold bg-white text-center">
@@ -6617,6 +6653,7 @@ const card = document.createElement('div');
                                                     <option value="weekends">🔄 週末循環 (週六、日)</option>
                                                     <option value="weekly">🔄 每週循環</option>
                                                     <option value="monthly">🔄 每月循環</option>
+                                                    <option value="yearly">🔄 每年循環</option>
                                                 </select>
                                             </div>
                                             <input type="number" min="0.1" max="24" step="0.5" id="step-time-${thought.id}" value="0.5" placeholder="預估工時(小時)" class="w-full min-w-0 px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white text-center font-bold">

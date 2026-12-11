@@ -276,7 +276,8 @@ var state = {
   phraseAnchor: null, activeLookup: null, lookupSeq: 0,
   lookupExpanded: false, lookupAnchorEl: null, lookupAnchorRect: null, lookupOpenY: 0,
   dictAudioUrl: '', dictCache: {}, vocabSubMode: 'review',
-  reviewQueue: [], reviewFlipped: false, reviewShowHint: false, isReadingAll: false, pendingSelectionText: ''
+  reviewQueue: [], reviewFlipped: false, reviewShowHint: false, isReadingAll: false, pendingSelectionText: '',
+  bookshelfScrollY: 0, readerOriginTab: 'bookshelf', historyDepth: 0
 };
 
 function readStoredTheme() {
@@ -336,7 +337,27 @@ function syncTabHostPlacement() {
   if (tablist.parentElement !== target) target.appendChild(tablist);
 }
 
-function switchMainTab(tabId) {
+function syncDocumentTitleForTab(tabId) {
+  if (typeof document === 'undefined') return;
+  if (tabId === 'reader') {
+    var artTitle = state.currentArticle && state.currentArticle.title ? String(state.currentArticle.title).trim() : '';
+    document.title = artTitle ? (artTitle + ' · EnglishReader') : '閱讀器 · EnglishReader';
+  } else if (tabId === 'vocab') {
+    document.title = '生字複習 · EnglishReader';
+  } else {
+    document.title = 'EnglishReader · AI 英文點讀與生字複習';
+  }
+}
+
+function switchMainTab(tabId, options) {
+  var opts = options || {};
+  var prevTab = state.activeTab;
+  if (prevTab === 'bookshelf' && tabId !== 'bookshelf') {
+    state.bookshelfScrollY = (typeof window !== 'undefined' && typeof window.scrollY === 'number') ? window.scrollY : 0;
+  }
+  if (tabId === 'reader' && prevTab !== 'reader') {
+    state.readerOriginTab = prevTab || 'bookshelf';
+  }
   state.activeTab = tabId;
   var map = { bookshelf: ['tab-bookshelf', 'panel-bookshelf'], reader: ['tab-reader', 'panel-reader'], vocab: ['tab-vocab', 'panel-vocab'] };
   Object.keys(map).forEach(function (key) {
@@ -361,6 +382,90 @@ function switchMainTab(tabId) {
     if (typeof closeLookupSheet === 'function') closeLookupSheet();
   }
   if (tabId === 'vocab' && typeof refreshVocabViews === 'function') refreshVocabViews();
+  if (!opts.fromPopstate && prevTab !== tabId && typeof window !== 'undefined' && window.history && typeof window.history.pushState === 'function') {
+    try {
+      if (opts.replaceHistory) {
+        window.history.replaceState({ erTab: tabId, depth: state.historyDepth }, '', '#' + tabId);
+      } else {
+        state.historyDepth += 1;
+        window.history.pushState({ erTab: tabId, depth: state.historyDepth, prevTab: prevTab }, '', '#' + tabId);
+      }
+    } catch (e) {}
+  }
+  if (tabId === 'bookshelf' && opts.restoreScroll && typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+    var targetY = state.bookshelfScrollY || 0;
+    var restoreFn = function () { window.scrollTo({ top: targetY, behavior: 'auto' }); };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(restoreFn);
+    else restoreFn();
+  }
+  syncDocumentTitleForTab(tabId);
+}
+
+function returnToBookshelf() {
+  if (state.activeTab === 'bookshelf') return;
+  if (typeof window !== 'undefined' && window.history && typeof window.history.back === 'function' && state.historyDepth > 0 && state.readerOriginTab === 'bookshelf') {
+    try { window.history.back(); return; } catch (e) {}
+  }
+  switchMainTab('bookshelf', { fromPopstate: true, restoreScroll: true });
+  state.historyDepth = 0;
+  if (typeof window !== 'undefined' && window.history && typeof window.history.replaceState === 'function') {
+    try { window.history.replaceState({ erTab: 'bookshelf', depth: 0 }, '', window.location.pathname + (window.location.search || '')); } catch (e) {}
+  }
+}
+
+function scrollReaderToTop() {
+  if (typeof window === 'undefined' || typeof window.scrollTo !== 'function') return;
+  var reducedMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+}
+
+function initHistoryNavigation() {
+  if (typeof window === 'undefined' || !window.history) return;
+  if (typeof window.history.replaceState === 'function') {
+    try {
+      window.history.replaceState({ erTab: state.activeTab || 'bookshelf', depth: 0 }, '', window.location.pathname + (window.location.search || ''));
+    } catch (e) {}
+  }
+  state.historyDepth = 0;
+  window.addEventListener('popstate', function (e) {
+    var st = (e && e.state && typeof e.state === 'object') ? e.state : null;
+    var targetTab = (st && (st.erTab === 'bookshelf' || st.erTab === 'reader' || st.erTab === 'vocab')) ? st.erTab : 'bookshelf';
+    state.historyDepth = (st && typeof st.depth === 'number') ? st.depth : 0;
+    switchMainTab(targetTab, { fromPopstate: true, restoreScroll: targetTab === 'bookshelf' });
+  });
+}
+
+function initReaderBackFabFallback() {
+  if (typeof document === 'undefined') return;
+  var fab = document.getElementById('readerBackFab');
+  if (fab) {
+    fab.addEventListener('focusout', function (e) {
+      if (e && e.relatedTarget === null && typeof window !== 'undefined' && (window.scrollY || 0) <= 40) {
+        var panel = document.getElementById('panel-reader');
+        if (panel && !panel.hasAttribute('hidden') && typeof panel.focus === 'function') {
+          panel.focus({ preventScroll: true });
+        }
+      }
+    });
+  }
+  var supportsScrollState = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('container-type', 'scroll-state');
+  if (supportsScrollState) return;
+  var sentinel = document.getElementById('readerScrollSentinel');
+  var root = document.documentElement;
+  if (sentinel && typeof IntersectionObserver === 'function') {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        root.classList.toggle('is-scrolled', !entry.isIntersecting);
+      });
+    }, { threshold: 0 });
+    obs.observe(sentinel);
+    return;
+  }
+  if (typeof window !== 'undefined') {
+    window.addEventListener('scroll', function () {
+      root.classList.toggle('is-scrolled', (window.scrollY || 0) > 80);
+    }, { passive: true });
+  }
 }
 
 function setupModernDialogFallbacks() {

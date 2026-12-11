@@ -366,7 +366,7 @@ function handleIncomingWebShare() {
   if (!sTitle && !sText && !sUrl) return;
 
   if (window.history && typeof window.history.replaceState === 'function') {
-    try { window.history.replaceState({}, '', window.location.pathname); } catch (e) {}
+    try { window.history.replaceState({ erTab: state.activeTab || 'bookshelf', depth: state.historyDepth || 0 }, '', window.location.pathname); } catch (e) {}
   }
   var embeddedUrlMatch = sText.match(/https?:\/\/\S+/i);
   var targetUrl = /^https?:\/\//i.test(sUrl) ? sUrl : (embeddedUrlMatch ? embeddedUrlMatch[0] : '');
@@ -415,6 +415,8 @@ document.addEventListener('DOMContentLoaded', function () {
     readerContainer.addEventListener('touchend', function () { scheduleSelectionCheck(true); });
   }
   document.addEventListener('selectionchange', function () { scheduleSelectionCheck(false); });
+  if (typeof initHistoryNavigation === 'function') initHistoryNavigation();
+  if (typeof initReaderBackFabFallback === 'function') initReaderBackFabFallback();
   handleIncomingWebShare();
   if (typeof initErCloudSync === 'function') initErCloudSync();
   if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof location !== 'undefined' && /^https?:$/i.test(location.protocol || '')) {

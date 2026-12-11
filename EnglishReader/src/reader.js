@@ -273,7 +273,11 @@ function openArticleInReader(article, shouldSave) {
   if (shouldSave) saveArticleToLibrary(article);
   renderReaderArticle();
   switchMainTab('reader');
-  if (typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (typeof syncDocumentTitleForTab === 'function') syncDocumentTitleForTab('reader');
+  if (typeof window.scrollTo === 'function') {
+    var reducedMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+  }
 }
 
 function setReaderMode(mode) {
@@ -375,7 +379,12 @@ function renderReaderArticle() {
     return '<div class="reader-paragraph" data-p="' + para.pIndex + '">' + sentHtml + '</div>';
   }).join('');
 
-  container.innerHTML = headerHtml + '<div class="reader-prose" id="readerProseBody">' + bodyHtml + '</div>';
+  var footerNavHtml = '<nav class="article-footer-nav" aria-label="文章結尾導覽">' +
+    '<button type="button" class="btn-secondary" style="min-height:44px;padding:8px 16px;" onclick="returnToBookshelf()">← 返回書架</button>' +
+    '<button type="button" class="btn-soft" style="min-height:44px;padding:8px 16px;" onclick="scrollReaderToTop()">↑ 回到篇首</button>' +
+    '</nav>';
+
+  container.innerHTML = headerHtml + '<div class="reader-prose" id="readerProseBody">' + bodyHtml + '</div>' + footerNavHtml;
   updateReaderModeUI();
   applyTypographyPrefs();
 }
@@ -577,48 +586,26 @@ function positionLookupBubble() {
   }
   if (!sheet.classList.contains('is-open')) return;
   sheet.classList.add('is-floating');
+  sheet.classList.remove('uses-css-anchor', 'prefer-above', 'prefer-below');
+  sheet.style.top = '';
+  sheet.style.left = '';
 
   var rect = (state.lookupAnchorEl && state.lookupAnchorEl.isConnected && typeof state.lookupAnchorEl.getBoundingClientRect === 'function')
     ? state.lookupAnchorEl.getBoundingClientRect()
-    : state.lookupAnchorRect;
-  var vh = window.innerHeight || 800;
-  var vw = window.innerWidth || 390;
-  var wantAbove = rect ? (rect.top > vh * 0.50) : false;
-
-  sheet.classList.toggle('prefer-above', Boolean(wantAbove));
-  sheet.classList.toggle('prefer-below', !wantAbove);
-
-  var supportsAnchor = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' &&
-    CSS.supports('position-area: block-end') && CSS.supports('anchor-name: --a');
-  if (supportsAnchor && state.lookupAnchorEl && state.lookupAnchorEl.isConnected && !state.lookupExpanded) {
-    sheet.classList.add('uses-css-anchor');
-    sheet.style.top = '';
-    sheet.style.left = '';
-    return;
+    : null;
+  if (rect && typeof window.scrollBy === 'function') {
+    var vh = window.innerHeight || 700;
+    var sheetH = sheet.offsetHeight || 190;
+    var safeBottom = vh - sheetH - 18;
+    if (rect.bottom > safeBottom) {
+      var delta = Math.round(rect.bottom - (vh - sheetH - 28));
+      if (delta > 0) {
+        state._lookupAutoScrollAt = Date.now();
+        window.scrollBy({ top: delta, behavior: 'auto' });
+        state.lookupOpenY = window.scrollY || 0;
+      }
+    }
   }
-
-  sheet.classList.remove('uses-css-anchor');
-  var bubbleW = Math.min(360, vw - 20);
-  var bubbleH = sheet.offsetHeight || 140;
-  var topBar = document.getElementById('topBar');
-  var minTop = (topBar && typeof topBar.getBoundingClientRect === 'function' ? Math.max(0, topBar.getBoundingClientRect().bottom) : 0) + 8;
-
-  if (!rect) {
-    sheet.style.top = Math.round(Math.max(minTop, vh - bubbleH - 14)) + 'px';
-    sheet.style.left = Math.round((vw - bubbleW) / 2) + 'px';
-    return;
-  }
-
-  var spaceBelow = vh - rect.bottom - 14;
-  var spaceAbove = rect.top - minTop - 10;
-  var placeAbove = wantAbove ? (spaceAbove >= 95 || spaceAbove >= spaceBelow) : (spaceBelow < bubbleH && spaceAbove > spaceBelow);
-  var topPx = placeAbove
-    ? Math.max(minTop, rect.top - bubbleH - 10)
-    : Math.min(Math.max(minTop, vh - bubbleH - 10), rect.bottom + 10);
-  var centerX = rect.left + (rect.width || 0) / 2;
-  var leftPx = Math.max(10, Math.min(vw - bubbleW - 10, centerX - bubbleW / 2));
-  sheet.style.top = Math.round(topPx) + 'px';
-  sheet.style.left = Math.round(leftPx) + 'px';
 }
 
 function toggleLookupExpanded(forceVal) {
@@ -664,6 +651,7 @@ async function runLookupSheet(targetText, pIndex, sIndex, wIndex) {
     sheet.classList.remove('is-expanded');
     sheet.classList.add('is-open', 'has-active-lookup');
   }
+  if (typeof document !== 'undefined' && document.body) document.body.classList.add('has-lookup-open');
 
   var isSingleWord = !/\s/.test(targetText.trim());
   var dictState = { done: !isSingleWord, data: null };
@@ -785,12 +773,12 @@ function renderLookupSheetResult(dictArg, aiArg) {
   }
   var count = state.lookupCounts[cur.normalized] || 0;
   if (state.prefs.autoSavePrompt && count >= 2 && !isCurrentLookupSaved()) {
-    detailParts.push('<div class="field-hint" style="color:var(--accent);font-weight:700;margin-top:6px;">💡 已查詢過 ' + count + ' 次，建議按「⭐ 收藏」納入複習！</div>');
+    detailParts.push('<div class="field-hint" style="color:var(--accent);font-weight:700;margin-top:6px;">💡 已查詢過 ' + count + ' 次，建議按「⭐ 收藏生字」納入複習！</div>');
   }
 
   var miniBox = document.getElementById('lookupMiniBox');
   var detailBox = document.getElementById('lookupDetailBox');
-  if (miniBox) miniBox.innerHTML = miniParts.join('') || '<div class="field-hint">點擊上方「⭐」可保留此字與原句。</div>';
+  if (miniBox) miniBox.innerHTML = miniParts.join('') || '<div class="field-hint">點擊下方「⭐ 收藏生字」可保留此字與原句。</div>';
   if (detailBox) detailBox.innerHTML = detailParts.join('') || '<div class="field-hint">點擊上方「📝 翻這整句」或句尾「譯」可看整句解析。</div>';
   updateLookupSaveBtn();
 
@@ -805,8 +793,9 @@ function updateLookupSaveBtn() {
   var b = document.getElementById('lookupSaveBtn');
   if (!b) return;
   var saved = isCurrentLookupSaved();
-  b.textContent = saved ? '✅ 已存' : '⭐ 收藏';
+  b.textContent = saved ? '✅ 已收藏' : '⭐ 收藏生字';
   b.setAttribute('aria-pressed', String(saved));
+  b.classList.toggle('is-saved', saved);
 }
 function toggleSaveLookupToVocab() {
   if (!state.activeLookup) return;
@@ -830,6 +819,7 @@ function closeLookupSheet() {
     s.style.top = '';
     s.style.left = '';
   }
+  if (typeof document !== 'undefined' && document.body) document.body.classList.remove('has-lookup-open');
   state.activeLookup = null;
   state.lookupAnchorEl = null;
   state.lookupAnchorRect = null;
@@ -855,6 +845,7 @@ function initLookupAutoDismiss() {
   });
   window.addEventListener('scroll', function () {
     if (isSplitLookupLayout() || state.lookupExpanded) return;
+    if (state._lookupAutoScrollAt && (Date.now() - state._lookupAutoScrollAt) < 350) return;
     var sheet = document.getElementById('lookupSheet');
     if (!sheet || !sheet.classList.contains('is-open')) return;
     if (Math.abs((window.scrollY || 0) - state.lookupOpenY) > 90) closeLookupSheet();

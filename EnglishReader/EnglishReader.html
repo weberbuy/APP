@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <script>
     (function () {
@@ -96,7 +96,7 @@
       --danger: var(--danger-dark); --danger-soft: var(--danger-soft-dark); --shadow: var(--shadow-dark);
     }
 
-    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; container-type: scroll-state; accent-color: var(--accent); }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; container-type: scroll-state; accent-color: var(--accent); scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0; min-height: 100dvh; background-color: var(--bg); color: var(--ink);
@@ -191,8 +191,8 @@
       .tablist-desktop-slot .main-tab[aria-selected="true"]::after { inset: auto 8px 0 8px; }
     }
 
-    .app-main { max-width: 1120px; margin: 0 auto; padding: 16px 14px 96px; }
-    @media (min-width: 760px) { .app-main { padding: 22px 24px 104px; } }
+    .app-main { max-width: 1120px; margin: 0 auto; padding: 16px 14px calc(96px + env(safe-area-inset-bottom, 0px)); }
+    @media (min-width: 760px) { .app-main { padding: 22px 24px calc(104px + env(safe-area-inset-bottom, 0px)); } }
     .panel-inner { min-width: 0; }
     #panel-reader .panel-inner { container: reader-panel / inline-size; }
     .reader-workspace { display: block; }
@@ -357,27 +357,20 @@
       display: flex;
       position: fixed;
       z-index: 60;
-      width: min(360px, calc(100vw - 20px));
-      max-height: min(44dvh, 270px);
+      inset: auto 10px max(10px, env(safe-area-inset-bottom, 0px)) 10px;
+      width: auto;
+      max-width: 520px;
+      margin-inline: auto;
+      max-height: min(46dvh, 300px);
+      border-radius: 18px;
+      box-shadow: 0 -4px 28px -6px rgba(28, 25, 23, 0.22), var(--shadow);
     }
     .lookup-sheet.is-open.is-expanded {
-      max-height: min(62dvh, 460px);
+      max-height: min(68dvh, 480px);
     }
-    @supports (position-area: block-end) and (anchor-name: --a) {
-      .er-word.is-lookup-anchor { anchor-name: --er-lookup-anchor; }
-      .lookup-sheet.is-floating.uses-css-anchor {
-        position: fixed;
-        position-anchor: --er-lookup-anchor;
-        inset: auto;
-        margin: 8px 10px;
-        justify-self: anchor-center;
-        position-area: block-end;
-        position-try-fallbacks: flip-block;
-      }
-      .lookup-sheet.is-floating.uses-css-anchor.prefer-above {
-        position-area: block-start;
-        position-try-fallbacks: flip-block;
-      }
+    @media (max-height: 480px) {
+      .lookup-sheet.is-open.is-floating { max-height: min(58dvh, 210px); }
+      .lookup-sheet.is-open.is-floating.is-expanded { max-height: min(76dvh, 290px); }
     }
     .lookup-idle-hint {
       padding: 18px 16px;
@@ -393,21 +386,35 @@
     }
     .lookup-sheet-body {
       padding: 10px 12px; overflow-y: auto; overscroll-behavior: contain;
-      display: flex; flex-direction: column; gap: 8px;
+      display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; min-height: 0;
     }
     .lookup-word-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; }
     .lookup-headword { margin: 0; font-family: var(--reader-font-family); font-size: 1.2rem; font-weight: 700; overflow-wrap: anywhere; line-height: 1.25; }
-    .lookup-header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-    .lookup-icon-btn, .lookup-pill-btn {
-      min-height: 36px; min-width: 36px; padding: 4px 10px; font-size: 0.78rem; border-radius: 10px;
+    .lookup-close-btn {
+      min-height: 40px; min-width: 40px; padding: 4px; font-size: 0.88rem; border-radius: 11px; flex-shrink: 0;
+    }
+    .lookup-thumb-bar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 12px max(10px, env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--border); background: var(--surface); flex-shrink: 0;
+    }
+    .lookup-thumb-btn {
+      min-height: 44px; min-width: 44px; padding: 6px 12px; font-size: 0.86rem; border-radius: 12px; flex-shrink: 0;
+    }
+    .lookup-save-btn {
+      flex: 1 1 auto; min-height: 44px; padding: 8px 14px; font-size: 0.92rem; font-weight: 800; border-radius: 12px;
+    }
+    .lookup-save-btn.is-saved {
+      background: var(--accent-soft); color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 42%, transparent);
     }
     .lookup-extra-panel {
       display: flex; flex-direction: column; gap: 8px;
       margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border);
     }
     .lookup-sheet.is-floating:not(.is-expanded) .lookup-extra-panel { display: none; }
-    .lookup-extra-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-    .lookup-extra-actions .btn-soft { min-height: 36px; padding: 4px 10px; font-size: 0.78rem; }
+    .lookup-extra-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .lookup-extra-actions .btn-soft { min-height: 40px; padding: 6px 12px; font-size: 0.82rem; }
     .lookup-detail-box { font-size: 0.86rem; line-height: 1.6; display: flex; flex-direction: column; gap: 6px; overflow-wrap: break-word; }
     .phonetic-badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 8px; }
     .ai-box { background: var(--surface-soft); border-radius: 12px; padding: 10px 12px; font-size: 0.9rem; line-height: 1.6; overflow-wrap: break-word; }
@@ -423,16 +430,57 @@
         position: sticky;
         inset: auto;
         top: 68px;
-        position-anchor: none;
-        position-area: none;
         transform: none;
         width: 100%;
+        max-width: none;
         max-height: calc(100dvh - 88px);
         margin: 0;
+        border-radius: 16px;
+        box-shadow: var(--shadow);
         z-index: 20;
       }
       .lookup-sheet .lookup-expand-btn { display: none; }
       .lookup-sheet .lookup-sheet-body { padding: 14px 16px; }
+      .lookup-sheet .lookup-thumb-bar { padding-bottom: 10px; }
+    }
+
+    /* 閱讀器捲動感知返回書架快捷鈕 & 文章結尾導覽 */
+    .reader-scroll-sentinel { height: 0; width: 0; visibility: hidden; pointer-events: none; }
+    .reader-back-fab {
+      position: fixed;
+      right: max(14px, env(safe-area-inset-right, 0px));
+      bottom: max(18px, env(safe-area-inset-bottom, 0px));
+      z-index: 45;
+      min-height: 44px; min-width: 84px; padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--accent) 36%, var(--border));
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      color: var(--accent); font-size: 0.88rem; font-weight: 800;
+      box-shadow: var(--shadow);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      visibility: hidden; opacity: 0; translate: 0 14px; pointer-events: none;
+      transition: visibility 0.22s, opacity 0.22s ease, translate 0.22s ease;
+    }
+    .reader-back-fab:hover { background: var(--surface); }
+    .reader-back-fab:active { transform: scale(0.97); }
+    html.is-scrolled .reader-back-fab {
+      visibility: visible; opacity: 1; translate: 0 0; pointer-events: auto;
+    }
+    @supports (container-type: scroll-state) {
+      @container scroll-state(scrollable: top) {
+        .reader-back-fab {
+          visibility: visible; opacity: 1; translate: 0 0; pointer-events: auto;
+        }
+      }
+    }
+    #panel-reader[hidden] .reader-back-fab { display: none !important; }
+    body.has-lookup-open .reader-back-fab {
+      visibility: hidden; opacity: 0; pointer-events: none;
+    }
+    .article-footer-nav {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);
     }
 
     /* 生字與 SRS 複習 */
@@ -482,7 +530,7 @@
         <a href="../index.html" class="icon-btn" title="返回 Weber Workspace" aria-label="返回 Weber Workspace"><span aria-hidden="true">←</span></a>
         <div class="brand-title-wrap">
           <h1 class="brand-title">EnglishReader</h1>
-          <span class="version-pill" id="appVersionBadge">v1.4.1</span>
+          <span class="version-pill" id="appVersionBadge">v1.5.0</span>
         </div>
       </div>
 
@@ -559,6 +607,7 @@
     </section>
 
     <section id="panel-reader" role="tabpanel" aria-labelledby="tab-reader" hidden="until-found">
+      <div class="reader-scroll-sentinel" id="readerScrollSentinel" aria-hidden="true"></div>
       <div class="panel-inner">
         <div class="card reader-controls-card">
           <div class="segmented-group" role="group" aria-label="點擊互動模式">
@@ -600,12 +649,7 @@
                 <span class="phonetic-badge" id="lookupPhonetic" hidden></span>
                 <span class="tag-chip" id="lookupPos" hidden></span>
               </div>
-              <div class="lookup-header-actions">
-                <button type="button" class="btn-soft lookup-icon-btn" onclick="speakLookupTarget(false)" title="標準發音" aria-label="標準發音">🔊</button>
-                <button type="button" class="btn-soft lookup-pill-btn" id="lookupSaveBtn" aria-pressed="false" onclick="toggleSaveLookupToVocab()">⭐ 收藏</button>
-                <button type="button" class="btn-soft lookup-pill-btn lookup-expand-btn" id="lookupExpandBtn" aria-expanded="false" aria-controls="lookupExtraPanel" onclick="toggleLookupExpanded()">詳情</button>
-                <button type="button" class="btn-soft lookup-icon-btn lookup-close-btn" onclick="closeLookupSheet()" aria-label="關閉解析">✕</button>
-              </div>
+              <button type="button" class="btn-soft lookup-close-btn" onclick="closeLookupSheet()" aria-label="關閉解析">✕</button>
             </div>
             <div class="lookup-sheet-body lookup-active-only">
               <div class="ai-box" id="lookupResultBox">
@@ -621,9 +665,17 @@
                 </div>
               </div>
             </div>
+            <div class="lookup-thumb-bar lookup-active-only" role="toolbar" aria-label="單字操作">
+              <button type="button" class="btn-soft lookup-thumb-btn" onclick="speakLookupTarget(false)" title="標準發音" aria-label="標準發音">🔊 發音</button>
+              <button type="button" class="btn-soft lookup-thumb-btn lookup-expand-btn" id="lookupExpandBtn" aria-expanded="false" aria-controls="lookupExtraPanel" onclick="toggleLookupExpanded()">詳情</button>
+              <button type="button" class="btn-primary lookup-save-btn" id="lookupSaveBtn" aria-pressed="false" onclick="toggleSaveLookupToVocab()">⭐ 收藏生字</button>
+            </div>
           </aside>
         </div>
       </div>
+      <button type="button" id="readerBackFab" class="reader-back-fab" onclick="returnToBookshelf()" aria-label="返回書架">
+        <span aria-hidden="true">←</span><span>書架</span>
+      </button>
     </section>
 
     <section id="panel-vocab" role="tabpanel" aria-labelledby="tab-vocab" hidden="until-found">
@@ -821,7 +873,7 @@
 
   <div id="toastBanner" class="toast-banner" hidden role="status" aria-live="polite"></div>
 
-  <script>window.APP_VERSION = 'v1.4.1 (2026-12-11)';</script>
+  <script>window.APP_VERSION = 'v1.5.0 (2026-12-11)';</script>
   <script src="./src/core.js"></script>
   <script src="./src/tts.js"></script>
   <script src="./src/ai.js"></script>
