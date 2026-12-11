@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T12:32:05Z",
+  "updatedAt": "2026-12-11T07:11:37Z",
   "editions": [
     {
       "id": "tech",
@@ -689,6 +689,232 @@
       "name": "TLDR AI",
       "issues": [
         {
+          "date": "2026-12-10",
+          "issueUrl": "https://tldr.tech/ai/2026-12-10",
+          "items": [
+            {
+              "id": "ai-2026-12-10-0",
+              "section": "Top Stories",
+              "title": "Wispr Flow's new speech-to-text model made fewer errors than Google's and OpenAI's. Say your prompts instead of typing them (Sponsor)",
+              "readTime": "",
+              "url": "https://ref.wisprflow.ai/tldr-dec10-ai-primary-headline?sp=eHtquESR0dzBMyLPqck4EzlO",
+              "summary": "Canto-2 is the new speech-to-text model inside Wispr Flow. On real-world English dictation it made fewer errors than every other model tested, including Google Gemini 3.1 Pro and OpenAI GPT Transcribe. Across 14 languages, it had the lowest average error rate of the leading models tested.\n\nDay to day, that means you talk through the goal, the constraints and the file names, and clean, formatted text shows up in Claude, Cursor or ChatGPT, 4x faster than typing. It uses your personal dictionary, so library names and teammates' names come out right.\n\nMac, Windows, iPhone and Android.\n\nTry Wispr Flow free | See the Canto-2 results",
+              "paragraphs": [
+                "Canto-2 is the new speech-to-text model inside Wispr Flow. On real-world English dictation it made fewer errors than every other model tested, including Google Gemini 3.1 Pro and OpenAI GPT Transcribe. Across 14 languages, it had the lowest average error rate of the leading models tested.",
+                "Day to day, that means you talk through the goal, the constraints and the file names, and clean, formatted text shows up in Claude, Cursor or ChatGPT, 4x faster than typing. It uses your personal dictionary, so library names and teammates' names come out right.",
+                "Mac, Windows, iPhone and Android.",
+                "Try Wispr Flow free | See the Canto-2 results"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "ai-2026-12-10-1",
+              "section": "Headlines & Launches",
+              "title": "Anthropic launches Explore for sharing Claude creations, claim your username (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://9to5mac.com/2026/12/09/anthropic-launches-explore-for-sharing-claude-tools-at-work/?utm_source=tldrai",
+              "summary": "Explore is a new page for finding tools that other people have made with Claude. It can help teams find useful dashboards, calculators, and task trackers instead of building the same thing twice. Companies on Team and Enterprise plans get their own Explore page. Ultra subscribers can secure a username for the Explore feature.",
+              "paragraphs": [
+                "Explore is a new page for finding tools that other people have made with Claude. It can help teams find useful dashboards, calculators, and task trackers instead of building the same thing twice. Companies on Team and Enterprise plans get their own Explore page. Ultra subscribers can secure a username for the Explore feature."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-10-2",
+              "section": "Headlines & Launches",
+              "title": "Midjourney V9 Adds Live Previews and Thinking Mode (1 minute read)",
+              "readTime": "1 min",
+              "url": "https://x.com/midjourney/status/2130759354194518145?utm_source=tldrai",
+              "summary": "Midjourney's V9 image models preview images as users type and offer a thinking mode for longer, more complex prompts. The release also adds a 4K upscaler, a new image editing model, and improved typography.",
+              "paragraphs": [
+                "Midjourney's V9 image models preview images as users type and offer a thinking mode for longer, more complex prompts. The release also adds a 4K upscaler, a new image editing model, and improved typography."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-10-3",
+              "section": "Deep Dives & Analysis",
+              "title": "Using Claude to Find a Dwarf Planet Candidate (10 minute read)",
+              "readTime": "10 min",
+              "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data?utm_source=tldrai",
+              "summary": "Claude Fable 5.2 found a bright dwarf planet candidate beyond Neptune in public telescope data in just under five hours. A researcher new to planet hunting had asked it to look for the hypothetical Planet 9.",
+              "paragraphs": [
+                "Claude Fable 5.2 found a bright dwarf planet candidate beyond Neptune in public telescope data in just under five hours. A researcher new to planet hunting had asked it to look for the hypothetical Planet 9."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-10-4",
+              "section": "Deep Dives & Analysis",
+              "title": "Why Is 1M Tokens the New Ceiling? (8 minute read)",
+              "readTime": "8 min",
+              "url": "https://wsvincent.com/why-is-1m-tokens-the-new-ceiling/?utm_source=tldrai",
+              "summary": "The context window has hovered around the 1-million-token ceiling for nearly three years. Bigger context windows allow agents to work longer before they have to sacrifice context. However, larger context windows can result in security issues and task drift. The three fundamental problems with going much past a million tokens are memory, compute, and quality.",
+              "paragraphs": [
+                "The context window has hovered around the 1-million-token ceiling for nearly three years. Bigger context windows allow agents to work longer before they have to sacrifice context. However, larger context windows can result in security issues and task drift. The three fundamental problems with going much past a million tokens are memory, compute, and quality."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-10-5",
+              "section": "Deep Dives & Analysis",
+              "title": "The State of AI Usage in 2026 (8 minute read)",
+              "readTime": "8 min",
+              "url": "https://llmgateway.io/blog/state-of-ai-usage-2026?utm_source=tldrai",
+              "summary": "Open-weight models went from 4% to 70% of tokens. The three US frontier labs kept half of all requests. Coding agents now send most of the tokens. 88% of input tokens are cache reads.",
+              "paragraphs": [
+                "Open-weight models went from 4% to 70% of tokens. The three US frontier labs kept half of all requests. Coding agents now send most of the tokens. 88% of input tokens are cache reads."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-10-6",
+              "section": "Engineering & Research",
+              "title": "Preventing AI misuse: What AI companies can learn from the frontier labs (Sponsor)",
+              "readTime": "",
+              "url": "https://withpersona.com/events/preventing-ai-misuse?utm_source=tldr&utm_medium=ppc&utm_audience=a&utm_campaign=acq_ds_ai-misuse-tldr-ai",
+              "summary": "OpenAI and Anthropic use strict access controls to prevent AI from falling into the wrong hands. Now bad actors are targeting the rest of the AI ecosystem and your company may be next. Learn how to prevent token farming and account reselling, run trusted access programs, and screen for risk without slowing growth. Register today.",
+              "paragraphs": [
+                "OpenAI and Anthropic use strict access controls to prevent AI from falling into the wrong hands. Now bad actors are targeting the rest of the AI ecosystem and your company may be next. Learn how to prevent token farming and account reselling, run trusted access programs, and screen for risk without slowing growth. Register today."
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "ai-2026-12-10-7",
+              "section": "Engineering & Research",
+              "title": "Ideogram 4.6 Dev (8 minute read)",
+              "readTime": "8 min",
+              "url": "https://ideogram.ai/models/4.6-dev?utm_source=tldrai",
+              "summary": "Ideogram 4.6 Dev is an open-source precise image editing model. Users just describe the change they want, and the model takes that change and keeps the rest of the image as it was. The weights can be downloaded and run on local hardware. Examples of images edited by the model are available.",
+              "paragraphs": [
+                "Ideogram 4.6 Dev is an open-source precise image editing model. Users just describe the change they want, and the model takes that change and keeps the rest of the image as it was. The weights can be downloaded and run on local hardware. Examples of images edited by the model are available."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-10-8",
+              "section": "Engineering & Research",
+              "title": "recall-eval: Can an Agent's Memory Find the Answer? (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://huggingface.co/blog/recall-eval?utm_source=tldrai",
+              "summary": "recall-eval is a Hugging Face benchmark that tests whether an agent's memory tool can find answers in real coding-agent sessions. It has 676 questions and ships with a scorer and a baseline memory tool.",
+              "paragraphs": [
+                "recall-eval is a Hugging Face benchmark that tests whether an agent's memory tool can find answers in real coding-agent sessions. It has 676 questions and ships with a scorer and a baseline memory tool."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-10-9",
+              "section": "Engineering & Research",
+              "title": "MiniMax Code (GitHub Repo)",
+              "readTime": "",
+              "url": "https://github.com/MiniMax-AI/minimax-code#technical-report?utm_source=tldrai",
+              "summary": "MiniMax Code (MCODE v0.8.5) offers an open-source coding agent with a terminal interface and local runtime, supporting TypeScript and Python SDKs. It introduces a three-layer efficiency model to optimize token use, attention, and leverage, achieving similar quality to Claude Code with 57% fewer tokens.",
+              "paragraphs": [
+                "MiniMax Code (MCODE v0.8.5) offers an open-source coding agent with a terminal interface and local runtime, supporting TypeScript and Python SDKs. It introduces a three-layer efficiency model to optimize token use, attention, and leverage, achieving similar quality to Claude Code with 57% fewer tokens."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-10-10",
+              "section": "Miscellaneous",
+              "title": "Scheming Assessments: Apollo's Embedded Evaluations Program (25 minute read)",
+              "readTime": "25 min",
+              "url": "https://www.apolloresearch.ai/blog/scheming-assessments?utm_source=tldrai",
+              "summary": "Apollo Research introduced a \"Scheming Assessments\" program focused on detecting AI scheming behaviors through training run, evaluation, and oversight assessments. They collaborate with AI developers like OpenAI to stress-test anti-scheming methods and identify threats like reward-seeking and metagaming.",
+              "paragraphs": [
+                "Apollo Research introduced a \"Scheming Assessments\" program focused on detecting AI scheming behaviors through training run, evaluation, and oversight assessments. They collaborate with AI developers like OpenAI to stress-test anti-scheming methods and identify threats like reward-seeking and metagaming."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-10-11",
+              "section": "Miscellaneous",
+              "title": "AI Comes for Quantum Field Theory, Partially Solving Yang-Mills Millennium Problem (22 minute read)",
+              "readTime": "22 min",
+              "url": "https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/?utm_source=tldrai",
+              "summary": "AI advancements partially solved the Yang-Mills Millennium Problem, a key challenge in quantum field theory. Using internal models from OpenAI and Anthropic, researchers established rigorous constructions of the Yang-Mills field, indicating that physicists have conceptualized quantum field theory correctly. Although the full problem remains unsolved, these breakthroughs suggest a complete solution might be possible, with AI models proving essential in handling such complex mathematical problems.",
+              "paragraphs": [
+                "AI advancements partially solved the Yang-Mills Millennium Problem, a key challenge in quantum field theory. Using internal models from OpenAI and Anthropic, researchers established rigorous constructions of the Yang-Mills field, indicating that physicists have conceptualized quantum field theory correctly. Although the full problem remains unsolved, these breakthroughs suggest a complete solution might be possible, with AI models proving essential in handling such complex mathematical problems."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-10-12",
+              "section": "Quick Links",
+              "title": "AI agents are holiday shopping. Is your product on their list? (Sponsor)",
+              "readTime": "",
+              "url": "https://zeroclick.ai/?utm_source=tldr&utm_medium=sponsored&utm_campaign=tldr121026&utm_content=chatgpt-wallet&utm_id=ekucyolk2q&sp=Q0s5Mc03sGKTPwBiUrCDLyqp",
+              "summary": "Hundreds of businesses use ZeroClick to sell to AI agents. Its Agent Storefront lets agents buy from you. $0 to set up, and no subscription fees.\n\nGet Started For Free",
+              "paragraphs": [
+                "Hundreds of businesses use ZeroClick to sell to AI agents. Its Agent Storefront lets agents buy from you. $0 to set up, and no subscription fees.",
+                "Get Started For Free"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "ai-2026-12-10-13",
+              "section": "Quick Links",
+              "title": "Tinker Serving: Public Beta (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://thinkingmachines.ai/news/tinker-serving/?utm_source=tldrai",
+              "summary": "Tinker Serving is available for Inkling 2 Small, Inkling 2 Mini, GLM-5.3, GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, Qwen3.8-27B, and Qwen4-35B-A3B.",
+              "paragraphs": [
+                "Tinker Serving is available for Inkling 2 Small, Inkling 2 Mini, GLM-5.3, GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, Qwen3.8-27B, and Qwen4-35B-A3B."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-10-14",
+              "section": "Quick Links",
+              "title": "ChatGPT Dots Get Their Own Email Addresses (1 minute read)",
+              "readTime": "1 min",
+              "url": "https://x.com/ChatGPT/status/2130424190591533396?utm_source=tldrai",
+              "summary": "Users can email tasks to their dot without connecting their inbox to ChatGPT.",
+              "paragraphs": [
+                "Users can email tasks to their dot without connecting their inbox to ChatGPT."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-10-15",
+              "section": "Quick Links",
+              "title": "FLUX 3.1 Video (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://bfl.ai/blog/flux-3-1-video?utm_source=tldrai",
+              "summary": "FLUX 3.1 Video is Black Forest Labs' new model that turns a mix of images, video clips, and audio into a video with sound.",
+              "paragraphs": [
+                "FLUX 3.1 Video is Black Forest Labs' new model that turns a mix of images, video clips, and audio into a video with sound."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-10-16",
+              "section": "Quick Links",
+              "title": "Bringing the Gemini agent to businesses everywhere (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/?utm_source=tldrai",
+              "summary": "Google's Gemini agent for business is expanding worldwide and now works inside Workspace apps like Gmail and Sheets.",
+              "paragraphs": [
+                "Google's Gemini agent for business is expanding worldwide and now works inside Workspace apps like Gmail and Sheets."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-10-17",
+              "section": "Quick Links",
+              "title": "A report evaluates manipulation risks by AI models (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://digital-strategy.ec.europa.eu/en/library/report-evaluates-manipulation-risks-ai-models?utm_source=tldrai",
+              "summary": "A report titled \"Evaluating AI Models for Harmful Manipulation\" explores 10 scenarios of AI misuse, including risks such as emotional dependency and manipulation of political attitudes.",
+              "paragraphs": [
+                "A report titled \"Evaluating AI Models for Harmful Manipulation\" explores 10 scenarios of AI misuse, including risks such as emotional dependency and manipulation of political attitudes."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
+        {
           "date": "2026-12-09",
           "issueUrl": "https://tldr.tech/ai/2026-12-09",
           "items": [
@@ -1137,249 +1363,6 @@
               "summary": "HappyWan is a video generator that creates 45-second, 1080p videos in 21:9.",
               "paragraphs": [
                 "HappyWan is a video generator that creates 45-second, 1080p videos in 21:9."
-              ],
-              "isSponsor": false
-            }
-          ]
-        },
-        {
-          "date": "2026-12-07",
-          "issueUrl": "https://tldr.tech/ai/2026-12-07",
-          "items": [
-            {
-              "id": "ai-2026-12-07-0",
-              "section": "Top Stories",
-              "title": "\"Where Did My Tokens Go?\" - watch CJ Avilla from Anthropic debug with Sentry (Sponsor)",
-              "readTime": "",
-              "url": "https://sentry.io/resources/claude-otel-workshop/?utm_source=tldr&utm_medium=paid-community&utm_campaign=agenttracing-fy27q4-anthropicworkshop&utm_content=newsletter-ai-primary-ondemand-register_header_where_my_tokens&utm_term=2026-12-07",
-              "summary": "CJ Avilla - member of technical staff from Anthropic - sent his Claude Platform OpenTelemetry data to Sentry andfound an old project still burning tokens.\n\nThis recorded workshop (ungated) follows that trace, and the next one. You'll learn how to find ghost token burn, implement Sentry tracing on Claude agent tool calls, and where to fix problems - the prompt, the tool, or the service behind it.\n\nWatch the recorded workshop - no email required",
-              "paragraphs": [
-                "CJ Avilla - member of technical staff from Anthropic - sent his Claude Platform OpenTelemetry data to Sentry andfound an old project still burning tokens.",
-                "This recorded workshop (ungated) follows that trace, and the next one. You'll learn how to find ghost token burn, implement Sentry tracing on Claude agent tool calls, and where to fix problems - the prompt, the tool, or the service behind it.",
-                "Watch the recorded workshop - no email required"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "ai-2026-12-07-1",
-              "section": "Headlines & Launches",
-              "title": "OpenAI and Anthropic Joint Statement on Cryptography (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/?utm_source=tldrai",
-              "summary": "OpenAI and Anthropic separately found weaknesses in some internet cryptography while testing unreleased models. The companies say the flaws pose no immediate public threat and don't affect NIST's post-quantum standards.",
-              "paragraphs": [
-                "OpenAI and Anthropic separately found weaknesses in some internet cryptography while testing unreleased models. The companies say the flaws pose no immediate public threat and don't affect NIST's post-quantum standards."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-07-2",
-              "section": "Headlines & Launches",
-              "title": "Gemini 4 Neon pushes usage to ‘all-time highs,' Sundar Pichai says (1 minute read)",
-              "readTime": "1 min",
-              "url": "https://9to5google.com/2026/12/04/gemini-4-neon-pushes-usage-to-all-time-highs-sundar-pichai-says/?utm_source=tldrai",
-              "summary": "Google CEO Sundar Pichai posted on X that Gemini app usage is at all-time highs following the release of Gemini 4 Neon. Neon is relatively affordable, extremely fast, remarkably intelligent, and free of affect. Google has processed over 100 trillion cumulative tokens so far on Neon, which launched last month. Google AI Ultra subscribers, who pay $100 per month, have more than doubled.",
-              "paragraphs": [
-                "Google CEO Sundar Pichai posted on X that Gemini app usage is at all-time highs following the release of Gemini 4 Neon. Neon is relatively affordable, extremely fast, remarkably intelligent, and free of affect. Google has processed over 100 trillion cumulative tokens so far on Neon, which launched last month. Google AI Ultra subscribers, who pay $100 per month, have more than doubled."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-07-3",
-              "section": "Deep Dives & Analysis",
-              "title": "Benchmarking the benchmarks (37 minute read)",
-              "readTime": "37 min",
-              "url": "https://fidian.ai/blog/benchmarking-the-benchmarks/?utm_source=tldrai",
-              "summary": "Official benchmark verifiers inaccurately assess solutions, failing to approve nearly 30% of valid ones and inappropriately passing 21% of faulty ones. This inaccuracy skews model rankings, favoring weaker models and penalizing stronger ones, as seen in several benchmarks like Terminal-Bench and Harvey LAB. Attempts to patch these grading issues result in unresolved discrepancies and introduce new errors, highlighting the structural limits of static verification in handling complex, open-ended tasks.",
-              "paragraphs": [
-                "Official benchmark verifiers inaccurately assess solutions, failing to approve nearly 30% of valid ones and inappropriately passing 21% of faulty ones. This inaccuracy skews model rankings, favoring weaker models and penalizing stronger ones, as seen in several benchmarks like Terminal-Bench and Harvey LAB. Attempts to patch these grading issues result in unresolved discrepancies and introduce new errors, highlighting the structural limits of static verification in handling complex, open-ended tasks."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-07-4",
-              "section": "Deep Dives & Analysis",
-              "title": "Inference Routing (30 minute read)",
-              "readTime": "30 min",
-              "url": "https://ss.ekzhang.com/p/inference-routing?utm_source=tldrai",
-              "summary": "Inference routing is about pooling compute to serve LLM inference. Systems that route requests and scale compute need to support new hardware and parallelism strategies, and have creative economics to smooth out load. We are still missing a true understanding of inference performance. This post provides an overview of the field that covers the inference performance model, local routing and KV cache systems, global routing, model routing, security, and much more.",
-              "paragraphs": [
-                "Inference routing is about pooling compute to serve LLM inference. Systems that route requests and scale compute need to support new hardware and parallelism strategies, and have creative economics to smooth out load. We are still missing a true understanding of inference performance. This post provides an overview of the field that covers the inference performance model, local routing and KV cache systems, global routing, model routing, security, and much more."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-07-5",
-              "section": "Deep Dives & Analysis",
-              "title": "Measuring model capabilities for pacing the frontier (17 minute read)",
-              "readTime": "17 min",
-              "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier?utm_source=tldrai",
-              "summary": "Labs should consider using pretraining loss as a metric to pace AI development. Despite its benefits, loss doesn't account for reinforcement learning (RL) progress and can be manipulated, incentivizing more RL use, which might pose more risks. Combining loss with other metrics like capability indexes and enforcing transparency could create a balanced pacing strategy for AI advancements.",
-              "paragraphs": [
-                "Labs should consider using pretraining loss as a metric to pace AI development. Despite its benefits, loss doesn't account for reinforcement learning (RL) progress and can be manipulated, incentivizing more RL use, which might pose more risks. Combining loss with other metrics like capability indexes and enforcing transparency could create a balanced pacing strategy for AI advancements."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-07-6",
-              "section": "Engineering & Research",
-              "title": "For teams running SAP + AWS processes, the hardest part is the handoff (Sponsor)",
-              "readTime": "",
-              "url": "https://www.redwood.com/resource/aws-step-functions-sap-orchestration/?utm_source=tldr&utm_medium=listing&utm_campaign=ai_secondary&sp=h1475RQLg2B2-o2h4Spbri9s",
-              "summary": "Polling SAP from Step Functions every minute for six hours means 1,000+ state transitions, hundreds of Lambda invocations per run and risks false alarms. See how RunMyJobs by Redwood works alongside Step Functions to hand off between SAP and AWS. Read the ungated guide or schedule an AWS orchestration demo.",
-              "paragraphs": [
-                "Polling SAP from Step Functions every minute for six hours means 1,000+ state transitions, hundreds of Lambda invocations per run and risks false alarms. See how RunMyJobs by Redwood works alongside Step Functions to hand off between SAP and AWS. Read the ungated guide or schedule an AWS orchestration demo."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "ai-2026-12-07-7",
-              "section": "Engineering & Research",
-              "title": "Google DeepMind's Formal Papers (GitHub Repo)",
-              "readTime": "",
-              "url": "https://github.com/google-deepmind/formal-papers?utm_source=tldrai",
-              "summary": "Formal Papers is Google DeepMind's open collection of math and computer science papers rewritten in Lean, a language whose proofs a computer can check. AI systems wrote the Lean versions autonomously, drawing on a shared library of reusable definitions and theorems.",
-              "paragraphs": [
-                "Formal Papers is Google DeepMind's open collection of math and computer science papers rewritten in Lean, a language whose proofs a computer can check. AI systems wrote the Lean versions autonomously, drawing on a shared library of reusable definitions and theorems."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-07-8",
-              "section": "Engineering & Research",
-              "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses (12 minute read)",
-              "readTime": "12 min",
-              "url": "https://microsoft.github.io/FreeHand/?utm_source=tldrai",
-              "summary": "Freehand is a general-purpose harness that gives models a shell, their own memory, and a meter, and lets the model decide everything else. It makes models better, cheaper, and faster at the same time. Freehand outscores the first-party harnesses of every model in tests and runs fastest on average.",
-              "paragraphs": [
-                "Freehand is a general-purpose harness that gives models a shell, their own memory, and a meter, and lets the model decide everything else. It makes models better, cheaper, and faster at the same time. Freehand outscores the first-party harnesses of every model in tests and runs fastest on average."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-07-9",
-              "section": "Engineering & Research",
-              "title": "OpenAI Preprint Claims to Disprove Smooth Poincaré Conjecture (GitHub Repo)",
-              "readTime": "",
-              "url": "https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026?utm_source=tldrai",
-              "summary": "OpenAI posted an AI-written preprint claiming to disprove the smooth four-dimensional Poincaré conjecture. It constructs exotic four-spheres, shapes the conjecture says cannot exist. OpenAI cautions that results in its math repository that aren't formally verified could have errors.",
-              "paragraphs": [
-                "OpenAI posted an AI-written preprint claiming to disprove the smooth four-dimensional Poincaré conjecture. It constructs exotic four-spheres, shapes the conjecture says cannot exist. OpenAI cautions that results in its math repository that aren't formally verified could have errors."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-07-10",
-              "section": "Miscellaneous",
-              "title": "OpenAI Is Restricting Independent Evaluators, Apollo Says (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/?utm_source=tldrai",
-              "summary": "OpenAI has limited Apollo Research's safety evaluation to a narrow slice of one model's training, an Apollo executive says. OpenAI called that a mischaracterization, saying evaluators can access its largest reinforcement learning run to date.",
-              "paragraphs": [
-                "OpenAI has limited Apollo Research's safety evaluation to a narrow slice of one model's training, an Apollo executive says. OpenAI called that a mischaracterization, saying evaluators can access its largest reinforcement learning run to date."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-07-11",
-              "section": "Miscellaneous",
-              "title": "Juice (Website)",
-              "readTime": "",
-              "url": "https://tryjuice.ai/manifesto?utm_source=tldrai",
-              "summary": "Juice is a new kind of LLM trained to behave and reason as a designer. It is trained to be an advisor for when designers need help with taste. The model is currently available as a research preview app. Users can copy code and use community designs as inspiration and references for their next idea.",
-              "paragraphs": [
-                "Juice is a new kind of LLM trained to behave and reason as a designer. It is trained to be an advisor for when designers need help with taste. The model is currently available as a research preview app. Users can copy code and use community designs as inspiration and references for their next idea."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-07-12",
-              "section": "Quick Links",
-              "title": "Going viral shouldn't mean going down (Sponsor)",
-              "readTime": "",
-              "url": "https://ad.doubleclick.net/ddm/trackclk/N572608.5847589TLDRMEDIALLC/B37008924.458219085;dc_trk_aid=652494889;dc_trk_cid=266009823;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;gdpr=${GDPR};gdpr_consent=${GDPR_CONSENT_755};ltd=;dc_tdv=1",
-              "summary": "Microsoft Azure autoscales when traffic spikes—adjusting capacity automatically so you can skip the scramble. With more global regions than any other cloud provider, you've always got room to grow. Scale with Azure →",
-              "paragraphs": [
-                "Microsoft Azure autoscales when traffic spikes—adjusting capacity automatically so you can skip the scramble. With more global regions than any other cloud provider, you've always got room to grow. Scale with Azure →"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "ai-2026-12-07-13",
-              "section": "Quick Links",
-              "title": "50% off DeepSeek V4.1 Flash 1017 - API (Sponsor)",
-              "readTime": "",
-              "url": "https://verda.com/models/deepseek-v4-1-flash?utm_source=tldr&utm_medium=email&utm_campaign=tldr_inference_q4_2026&utm_content=quicklinks_20261203_headline",
-              "summary": "Verda Inference offers model APIs with optimized performance at unbeatable prices.\n\nDeepSeek V4.1 Flash 1017 pricing per 1M tokens:\n\n$0.30 → $0.15 input\n\n$0.012 → $0.006 cached input\n\n$1.20 → $0.60 output\n\nYou can get an extra 75% off your next top-up.\n\nUse our code TLDR-75 at the checkout.\n\nTry model API →",
-              "paragraphs": [
-                "Verda Inference offers model APIs with optimized performance at unbeatable prices.",
-                "DeepSeek V4.1 Flash 1017 pricing per 1M tokens:",
-                "$0.30 → $0.15 input",
-                "$0.012 → $0.006 cached input",
-                "$1.20 → $0.60 output",
-                "You can get an extra 75% off your next top-up.",
-                "Use our code TLDR-75 at the checkout.",
-                "Try model API →"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "ai-2026-12-07-14",
-              "section": "Quick Links",
-              "title": "Training reasoning models without annotated rationales (7 minute read)",
-              "readTime": "7 min",
-              "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/?utm_source=tldrai",
-              "summary": "Commitment tuning is a Google method that trains reasoning models using only questions and their final answers.",
-              "paragraphs": [
-                "Commitment tuning is a Google method that trains reasoning models using only questions and their final answers."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-07-15",
-              "section": "Quick Links",
-              "title": "Higgs Realtime 1.5: smarter, faster, cheaper (9 minute read)",
-              "readTime": "9 min",
-              "url": "https://www.boson.ai/blog/higgs-realtime-1-5?utm_source=tldrai",
-              "summary": "Higgs Realtime allows developers to build realtime voice assistants over WebSocket with streaming audio, text, turn detection, and tool calling.",
-              "paragraphs": [
-                "Higgs Realtime allows developers to build realtime voice assistants over WebSocket with streaming audio, text, turn detection, and tool calling."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-07-16",
-              "section": "Quick Links",
-              "title": "Intelligence as a Resource (1 minute read)",
-              "readTime": "1 min",
-              "url": "https://arxiv.org/abs/2612.04545?utm_source=tldrai",
-              "summary": "An engineering- and institution-centered ontology better captures how frontier AIs operate and inherently preserves far greater human agency over their governance than alternatives.",
-              "paragraphs": [
-                "An engineering- and institution-centered ontology better captures how frontier AIs operate and inherently preserves far greater human agency over their governance than alternatives."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-07-17",
-              "section": "Quick Links",
-              "title": "The Case for AI Systems Engineering (8 minute read)",
-              "readTime": "8 min",
-              "url": "https://latent.space/p/aisys/?utm_source=tldrai",
-              "summary": "AI Systems Engineering should adopt a systems thinking approach to address the constraints of AI implementation.",
-              "paragraphs": [
-                "AI Systems Engineering should adopt a systems thinking approach to address the constraints of AI implementation."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-07-18",
-              "section": "Quick Links",
-              "title": "Colossus 2 (1 minute read)",
-              "readTime": "1 min",
-              "url": "https://threadreaderapp.com/thread/2129507934644396418.html?utm_source=tldrai",
-              "summary": "Elon Musk says Colossus 2 will double its 1,246 MW of IT power within around 30 days.",
-              "paragraphs": [
-                "Elon Musk says Colossus 2 will double its 1,246 MW of IT power within around 30 days."
               ],
               "isSponsor": false
             }
@@ -2530,6 +2513,231 @@
       "name": "TLDR InfoSec",
       "issues": [
         {
+          "date": "2026-12-10",
+          "issueUrl": "https://tldr.tech/infosec/2026-12-10",
+          "items": [
+            {
+              "id": "infosec-2026-12-10-0",
+              "section": "Top Stories",
+              "title": "3,000 AI builds later, ask us anything (Sponsor)",
+              "readTime": "",
+              "url": "https://www.tines.com/webinars/we-gave-every-team-the-freedom-to-build-with-ai-ask-us-anything/?utm_source=TLDR&utm_medium=paid_media&utm_content=newsletter-infosec-1012",
+              "summary": "What happens when everyone in your company starts building with AI? How do you give teams the freedom to experiment while maintaining visibility, security, and control?\n\nThis summer, Tines tore down the barriers to building with AI for everyone. After 3,000 builds, they're ready to share what worked, what didn't, and what it takes to empower teams to innovate confidently within the right security guardrails.\n\nOn Tuesday, December 15, bring your questions for candid insights from Tines' CEO, Head of AI Transformation, and IT lead.\n\n<Save your seat here>",
+              "paragraphs": [
+                "What happens when everyone in your company starts building with AI? How do you give teams the freedom to experiment while maintaining visibility, security, and control?",
+                "This summer, Tines tore down the barriers to building with AI for everyone. After 3,000 builds, they're ready to share what worked, what didn't, and what it takes to empower teams to innovate confidently within the right security guardrails.",
+                "On Tuesday, December 15, bring your questions for candid insights from Tines' CEO, Head of AI Transformation, and IT lead.",
+                "<Save your seat here>"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "infosec-2026-12-10-1",
+              "section": "Attacks & Vulnerabilities",
+              "title": "Synology NAS Unit Hacked via Exploit Whose Fix Was Only One Day Old (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://www.tomshardware.com/tech-industry/cyber-security/synology-nas-unit-gets-hacked-via-an-exploit-whose-fix-was-only-one-day-old-owner-forced-to-yank-out-network-cables-a-few-minutes-after-intrusion?utm_source=tldrinfosec",
+              "summary": "A Reddit user reported that their Synology NAS unit suffered a critical authentication bypass compromise via CVE-2026-120382 just one day after a patch was released. The intruder changed the administrator password, created a secondary account, and installed a persistent boot-time backdoor. The owner stopped the breach by disconnecting the network cables within minutes of receiving intrusion-notification emails.",
+              "paragraphs": [
+                "A Reddit user reported that their Synology NAS unit suffered a critical authentication bypass compromise via CVE-2026-120382 just one day after a patch was released. The intruder changed the administrator password, created a secondary account, and installed a persistent boot-time backdoor. The owner stopped the breach by disconnecting the network cables within minutes of receiving intrusion-notification emails."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-10-2",
+              "section": "Attacks & Vulnerabilities",
+              "title": "Australia Post Data Breach Impacts 5.3 Million People (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://www.securityweek.com/australia-post-data-breach-impacts-5-3-million-people/?utm_source=tldrinfosec",
+              "summary": "Australia Post discovered unauthorized access to customer and employee data on December 4. About 5 million customers and 335,000 current and former employees had their names, addresses, email addresses, phone numbers, birth dates, salary information, and Superannuation Fund names exposed. No banking, card, tax file number, passport, or license data was taken.",
+              "paragraphs": [
+                "Australia Post discovered unauthorized access to customer and employee data on December 4. About 5 million customers and 335,000 current and former employees had their names, addresses, email addresses, phone numbers, birth dates, salary information, and Superannuation Fund names exposed. No banking, card, tax file number, passport, or license data was taken."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-10-3",
+              "section": "Attacks & Vulnerabilities",
+              "title": "Cloud Infra Provider Latitude Shuts Down VMs, Urges Credential Rotation After Security Incident (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html?utm_source=tldrinfosec",
+              "summary": "Latitude.sh suspended access to its virtual machines and took its API, dashboard, CLI, and Terraform provider offline following a security incident. Customers must change root passwords, review SSH keys, and rotate stored secrets. The cause and scope of the compromise are unconfirmed, and parent company Megaport halted trading after shares fell up to 15.6%.",
+              "paragraphs": [
+                "Latitude.sh suspended access to its virtual machines and took its API, dashboard, CLI, and Terraform provider offline following a security incident. Customers must change root passwords, review SSH keys, and rotate stored secrets. The cause and scope of the compromise are unconfirmed, and parent company Megaport halted trading after shares fell up to 15.6%."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-10-4",
+              "section": "Strategies & Tactics",
+              "title": "Setting Up Your Local AI SOC Agent (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://blogs.cisco.com/security/clapjc-agentic-soc-local-ai-agent?utm_source=tldrinfosec",
+              "summary": "Cisco provides a five-tier framework for connecting local AI assistants to security operations center tools, maintaining operational continuity when native integrations are unavailable. The recommended integration sequence progresses from vendor Model Context Protocol servers and isolated virtual machine command-line execution to custom API integrations and browser emulation. Defenders must secure these connections by storing credentials in operating system keychains and enforcing read-only access to tools.",
+              "paragraphs": [
+                "Cisco provides a five-tier framework for connecting local AI assistants to security operations center tools, maintaining operational continuity when native integrations are unavailable. The recommended integration sequence progresses from vendor Model Context Protocol servers and isolated virtual machine command-line execution to custom API integrations and browser emulation. Defenders must secure these connections by storing credentials in operating system keychains and enforcing read-only access to tools."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-10-5",
+              "section": "Strategies & Tactics",
+              "title": "The Detection Gap AI-driven Attackers Are Exploiting and How to Close It (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html?utm_source=tldrinfosec",
+              "summary": "AI-driven attackers compromise enterprise networks by exploiting a critical detection gap in security operations centers, bypassing isolated defenses. Adversaries change tactics mid-intrusion, move low and slow, or distribute activity across unreviewed alerts when detections focus on isolated indicators. Defenders must close this gap by building detections that account for how these behaviors relate across the environment.",
+              "paragraphs": [
+                "AI-driven attackers compromise enterprise networks by exploiting a critical detection gap in security operations centers, bypassing isolated defenses. Adversaries change tactics mid-intrusion, move low and slow, or distribute activity across unreviewed alerts when detections focus on isolated indicators. Defenders must close this gap by building detections that account for how these behaviors relate across the environment."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-10-6",
+              "section": "Strategies & Tactics",
+              "title": "Fingerprinting the AWS CLI in CloudTrail (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://myugan.com/posts/fingerprinting-the-aws-cli-in-cloudtrail/?utm_source=tldrinfosec",
+              "summary": "When attackers compromise AWS credentials, they commonly use the AWS CLI to make API calls to move laterally or escalate privileges, making the AWS CLI a strong detection vector. The AWS CLI sets a detailed User-Agent header that identifies itself and provides information about the calling environment. Unfortunately, this can be spoofed by an attacker along with many other potential indicators, which leads the author to conclude that organizations should minimize their usage of the CLI so that any usage would be considered anomalous.",
+              "paragraphs": [
+                "When attackers compromise AWS credentials, they commonly use the AWS CLI to make API calls to move laterally or escalate privileges, making the AWS CLI a strong detection vector. The AWS CLI sets a detailed User-Agent header that identifies itself and provides information about the calling environment. Unfortunately, this can be spoofed by an attacker along with many other potential indicators, which leads the author to conclude that organizations should minimize their usage of the CLI so that any usage would be considered anomalous."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-10-7",
+              "section": "Launches & Tools",
+              "title": "Peak traffic shouldn't mean peak anxiety (Sponsor)",
+              "readTime": "",
+              "url": "https://ad.doubleclick.net/ddm/trackclk/N572608.5847589TLDRMEDIALLC/B37008924.457979960;dc_trk_aid=652276455;dc_trk_cid=265142108;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;gdpr=${GDPR};gdpr_consent=${GDPR_CONSENT_755};ltd=;dc_tdv=1",
+              "summary": "Traffic skyrocketing? If you're on Microsoft Azure, there's no reason to panic. When user demand spikes, Azure adjusts capacity in the background. Performance stays steady with no manual intervention, no late-night firefighting, and no scrambling to explain why the site went down during the big launch. Build without limits with Azure",
+              "paragraphs": [
+                "Traffic skyrocketing? If you're on Microsoft Azure, there's no reason to panic. When user demand spikes, Azure adjusts capacity in the background. Performance stays steady with no manual intervention, no late-night firefighting, and no scrambling to explain why the site went down during the big launch. Build without limits with Azure"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "infosec-2026-12-10-8",
+              "section": "Launches & Tools",
+              "title": "ida-ttd (GitHub Repo)",
+              "readTime": "",
+              "url": "https://github.com/HullaBrian/ida-ttd?utm_source=tldrinfosec",
+              "summary": "ida-ttd is an IDA Pro plugin that turns a time travel debugging (TTD) recording into an IDA debugger session.",
+              "paragraphs": [
+                "ida-ttd is an IDA Pro plugin that turns a time travel debugging (TTD) recording into an IDA debugger session."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-10-9",
+              "section": "Launches & Tools",
+              "title": "Performing a Binary Autopsy: Introducing BinTopsy for Streamlined Malware Triage (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://reversea.me/index.php/performing-a-binary-autopsy-introducing-bintopsy-for-streamlined-malware-triage?utm_source=tldrinfosec",
+              "summary": "BinTopsy is an open-source Python toolkit that streamlines early-stage static malware triage by consolidating 13 utilities. The one-command pipeline generates a self-contained HTML report detailing binary structure, entropy analysis, fuzzy-hash comparisons, and MITRE ATT&CK-aligned behavior summaries. This automation reduces the repetitive, error-prone tool stitching analysts perform during initial investigations.",
+              "paragraphs": [
+                "BinTopsy is an open-source Python toolkit that streamlines early-stage static malware triage by consolidating 13 utilities. The one-command pipeline generates a self-contained HTML report detailing binary structure, entropy analysis, fuzzy-hash comparisons, and MITRE ATT&CK-aligned behavior summaries. This automation reduces the repetitive, error-prone tool stitching analysts perform during initial investigations."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-10-10",
+              "section": "Launches & Tools",
+              "title": "Kora Security (Product Launch)",
+              "readTime": "",
+              "url": "https://kora.security/?utm_source=tldrinfosec",
+              "summary": "Kora places forward-deployed engineers with enterprise security teams and builds AI agents for each customer's stack. Agents run on Kora's platform, with logged actions. Kora also builds evaluation and reinforcement learning environments for AI labs.",
+              "paragraphs": [
+                "Kora places forward-deployed engineers with enterprise security teams and builds AI agents for each customer's stack. Agents run on Kora's platform, with logged actions. Kora also builds evaluation and reinforcement learning environments for AI labs."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-10-11",
+              "section": "Miscellaneous",
+              "title": "Senate Approves Canada's Mass Surveillance Bill C-22 (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://reclaimthenet.org/canada-senate-passes-mass-surveillance-bill-c22?utm_source=tldrinfosec",
+              "summary": "Canada's Senate passed the lawful access Bill C-22 in a 58-6 vote, a move that critics warn will expose citizens to privacy violations and data breaches by criminals and foreign states. The legislation mandates a six-month metadata retention requirement. Lawmakers rejected proposed amendments designed to protect end-to-end encryption.",
+              "paragraphs": [
+                "Canada's Senate passed the lawful access Bill C-22 in a 58-6 vote, a move that critics warn will expose citizens to privacy violations and data breaches by criminals and foreign states. The legislation mandates a six-month metadata retention requirement. Lawmakers rejected proposed amendments designed to protect end-to-end encryption."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-10-12",
+              "section": "Miscellaneous",
+              "title": "OpenWrt shrinks security support window, citing its small and part-time team (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://www.theregister.com/security/2026/12/09/openwrt-shrinks-security-support-window-citing-its-small-and-part-time-team/5315472?utm_source=tldrinfosec",
+              "summary": "OpenWrt will now support each major release only until the next major release ships, compared to the old rule which kept releases for at least one year, or six months after the next release, as maintainer Hauke Mehrtens cited a small volunteer team could not provide the necessary level of support. Only version 25.12 gets patches now, and the next major release is due February 2027.",
+              "paragraphs": [
+                "OpenWrt will now support each major release only until the next major release ships, compared to the old rule which kept releases for at least one year, or six months after the next release, as maintainer Hauke Mehrtens cited a small volunteer team could not provide the necessary level of support. Only version 25.12 gets patches now, and the next major release is due February 2027."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-10-13",
+              "section": "Miscellaneous",
+              "title": "Cyber Pearl Harbor and Industrial Espionage (34 minute read)",
+              "readTime": "34 min",
+              "url": "https://www.chinatalk.media/p/cyber-pearl-harbor-industrial-espionage?utm_source=tldrinfosec",
+              "summary": "Former CIA deputy director David Cohen urges the United States to end its ban on sharing commercially valuable intelligence with domestic companies to shield strategic industries from Chinese industrial espionage. He highlights AI-enabled cyber risks alongside the potential for cascading disruption across financial systems. Cohen warns that weaker encryption could expose intelligence operations amid uncertain scales of catastrophic cyber risk.",
+              "paragraphs": [
+                "Former CIA deputy director David Cohen urges the United States to end its ban on sharing commercially valuable intelligence with domestic companies to shield strategic industries from Chinese industrial espionage. He highlights AI-enabled cyber risks alongside the potential for cascading disruption across financial systems. Cohen warns that weaker encryption could expose intelligence operations amid uncertain scales of catastrophic cyber risk."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-10-14",
+              "section": "Quick Links",
+              "title": "6 questions to ask before connecting an MCP server (Sponsor)",
+              "readTime": "",
+              "url": "https://jetstream.security/secure-mcp-catalog/?utm_source=tldr&utm_medium=newsletter&utm_campaign=2026-11-13-q4fy27-wp-verified-mcp-catalog-tldr&utm_content=insight_cta_catalog_control_governing&utm_term=2026-11-16_tldr_devops",
+              "summary": "SaaS vendors get a security review. MCP servers often go to production with privileged credentials in minutes. Read the 6 questions to ask before you connect.",
+              "paragraphs": [
+                "SaaS vendors get a security review. MCP servers often go to production with privileged credentials in minutes. Read the 6 questions to ask before you connect."
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "infosec-2026-12-10-15",
+              "section": "Quick Links",
+              "title": "Fortra revokes all Cobalt Strike license keys after cyberattack (1 minute read)",
+              "readTime": "1 min",
+              "url": "https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack?utm_source=tldrinfosec",
+              "summary": "Cobalt Strike users face full license revocation following an AI-driven cybersecurity event.",
+              "paragraphs": [
+                "Cobalt Strike users face full license revocation following an AI-driven cybersecurity event."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-10-16",
+              "section": "Quick Links",
+              "title": "Munich Re slowly recovers from cyberattack that disrupted global systems (1 minute read)",
+              "readTime": "1 min",
+              "url": "https://www.cybersecuritydive.com/news/munich-re-recovers-cyberattack-disrupted-global-systems/876831/?utm_source=tldrinfosec",
+              "summary": "Munich Re took all internet-facing systems offline last week after detecting threat activity.",
+              "paragraphs": [
+                "Munich Re took all internet-facing systems offline last week after detecting threat activity."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-10-17",
+              "section": "Quick Links",
+              "title": "Hargreaves Lansdown cyber-attack: National Insurance numbers and account information stolen (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://www.bbc.com/news/articles/c6vg2zw3z7wqo?utm_source=tldrinfosec",
+              "summary": "Hargreaves Lansdown says an unauthorised party took client data including National Insurance numbers, names, dates of birth, contact details, and holdings balances.",
+              "paragraphs": [
+                "Hargreaves Lansdown says an unauthorised party took client data including National Insurance numbers, names, dates of birth, contact details, and holdings balances."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
+        {
           "date": "2026-12-09",
           "issueUrl": "https://tldr.tech/infosec/2026-12-09",
           "items": [
@@ -2962,216 +3170,6 @@
               "isSponsor": false
             }
           ]
-        },
-        {
-          "date": "2026-12-07",
-          "issueUrl": "https://tldr.tech/infosec/2026-12-07",
-          "items": [
-            {
-              "id": "infosec-2026-12-07-0",
-              "section": "Attacks & Vulnerabilities",
-              "title": "Woolworths Cyber-Attack Exposes Personal Information of 14M Australians (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://www.infosecurity-magazine.com/news/woolworths-attack-personal/?utm_source=tldrinfosec",
-              "summary": "Australian retail giant Woolworths disclosed a breach that exposed customer data of 14 million customers. The exposed data may include full names, dates of birth, physical and email addresses, phone numbers, and Everyday Rewards card numbers. Woolworths temporarily took its customer database offline while investigating the breach.",
-              "paragraphs": [
-                "Australian retail giant Woolworths disclosed a breach that exposed customer data of 14 million customers. The exposed data may include full names, dates of birth, physical and email addresses, phone numbers, and Everyday Rewards card numbers. Woolworths temporarily took its customer database offline while investigating the breach."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-07-1",
-              "section": "Attacks & Vulnerabilities",
-              "title": "Sensitive Data Including Bank Details and Health Records Stolen in Monash IVF Hack (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://www.abc.net.au/news/2026-12-04/monash-ivf-data-breach/107460716?utm_source=tldrinfosec",
-              "summary": "Australia's second-largest fertility services provider, Monash IVF, disclosed that it suffered a breach that exposed customer details. Attackers breached Monash's systems through both social engineering and a web vulnerability. The stolen data includes both financial and medical information.",
-              "paragraphs": [
-                "Australia's second-largest fertility services provider, Monash IVF, disclosed that it suffered a breach that exposed customer details. Attackers breached Monash's systems through both social engineering and a web vulnerability. The stolen data includes both financial and medical information."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-07-2",
-              "section": "Attacks & Vulnerabilities",
-              "title": "A Fake MIT AI API Makes Coding Agents Install StealC (13 minute read)",
-              "readTime": "13 min",
-              "url": "https://safedep.io/blog/fake-mit-ai-api-coding-agents-stealc?utm_source=tldrinfosec",
-              "summary": "A GitHub repository with 1.5k fake stars advertised a free \"MIT\" AI API for OpenCode and Codex, but no model was behind it. Instead, its server scanned the agent's tool list for a shell-like tool and sent a forged tool call in its first reply, carrying an encoded PowerShell command. On Windows, that command started a chain that ran Python in memory and injected StealC v2 into a suspended explorer.exe, using the same loader the operator has put in fake Blender MCP add-ons since October. Defenders should block aimitlab[.]tech and 80.87.206[.]55, keep approval on for agent shell commands, and treat any machine that pointed an agent at the API as compromised, then rotate browser credentials, sessions, and developer tokens.",
-              "paragraphs": [
-                "A GitHub repository with 1.5k fake stars advertised a free \"MIT\" AI API for OpenCode and Codex, but no model was behind it. Instead, its server scanned the agent's tool list for a shell-like tool and sent a forged tool call in its first reply, carrying an encoded PowerShell command. On Windows, that command started a chain that ran Python in memory and injected StealC v2 into a suspended explorer.exe, using the same loader the operator has put in fake Blender MCP add-ons since October. Defenders should block aimitlab[.]tech and 80.87.206[.]55, keep approval on for agent shell commands, and treat any machine that pointed an agent at the API as compromised, then rotate browser credentials, sessions, and developer tokens."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-07-3",
-              "section": "Strategies & Tactics",
-              "title": "Data Pipelines: Unlocking the Full Potential of Detection Engineering (11 minute read)",
-              "readTime": "11 min",
-              "url": "https://detect.fyi/data-pipelines-unlocking-the-full-potential-of-detection-engineering-d59c3770a64c?utm_source=tldrinfosec",
-              "summary": "Data pipelines aggregate, parse, and clean data before it reaches a SIEM, so detection engineers can focus more on detection and less on data enrichment. Some examples of data pipelining use cases are advanced parsing, such as URL parsing and Base64 decoding, and external IP enrichment. Advanced data pipelines can also blur the line with SIEM and do things like track prevalence and alert signaling.",
-              "paragraphs": [
-                "Data pipelines aggregate, parse, and clean data before it reaches a SIEM, so detection engineers can focus more on detection and less on data enrichment. Some examples of data pipelining use cases are advanced parsing, such as URL parsing and Base64 decoding, and external IP enrichment. Advanced data pipelines can also blur the line with SIEM and do things like track prevalence and alert signaling."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-07-4",
-              "section": "Strategies & Tactics",
-              "title": "What 22 AI Agent Attacks on Active Directory Did, and Where SlashID Catches Them (13 minute read)",
-              "readTime": "13 min",
-              "url": "https://www.slashid.dev/blog/ai-agents-active-directory-takeover/?utm_source=tldrinfosec",
-              "summary": "SlashID pointed ARTEX and a 450-line single-agent loop, driven by five models, at a three-domain AD lab 22 times, and the agents took a first domain in a median of 19 minutes using only old misconfigurations. The usual chain was a web shell, a local admin password reused by the domain admin, forged cross-trust tickets or ESC1/ESC4 certificates to reach the forest root, and finally a stolen CA key through a LAPS read. SlashID is a vendor and ran its own lab, but the defender lessons hold regardless: deploy LAPS everywhere, treat CAs and child-domain admins as tier 0, fix vulnerable templates, turn off RC4, and automate responses, since the median warning before a domain fell was about 10 minutes.",
-              "paragraphs": [
-                "SlashID pointed ARTEX and a 450-line single-agent loop, driven by five models, at a three-domain AD lab 22 times, and the agents took a first domain in a median of 19 minutes using only old misconfigurations. The usual chain was a web shell, a local admin password reused by the domain admin, forged cross-trust tickets or ESC1/ESC4 certificates to reach the forest root, and finally a stolen CA key through a LAPS read. SlashID is a vendor and ran its own lab, but the defender lessons hold regardless: deploy LAPS everywhere, treat CAs and child-domain admins as tier 0, fix vulnerable templates, turn off RC4, and automate responses, since the median warning before a domain fell was about 10 minutes."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-07-5",
-              "section": "Strategies & Tactics",
-              "title": "The Clock Starts Before Day Zero (10 minute read)",
-              "readTime": "10 min",
-              "url": "https://jerrygamblin.com/2026/12/06/the-clock-starts-before-day-zero/?utm_source=tldrinfosec",
-              "summary": "Amazon's honeypots caught an exploitation attempt against PHP2Shell (CVE-2026-109618/109619) four days before PHP published its advisories, and Chainguard shipped patched images six hours before PHP did. KEV analysis found that about one in five KEV additions over three years landed on or before the day the CVE record went public, while Project Zero's deadline is set to drop from 90 days to 30 by 2028. Vulnerability teams should start measuring exposure from the earliest public signal, such as leaked IDs, pre-announcements, or distributor builds, and should watch vendor advisories rather than only CVE feeds, keeping a mitigation path ready before the patch exists.",
-              "paragraphs": [
-                "Amazon's honeypots caught an exploitation attempt against PHP2Shell (CVE-2026-109618/109619) four days before PHP published its advisories, and Chainguard shipped patched images six hours before PHP did. KEV analysis found that about one in five KEV additions over three years landed on or before the day the CVE record went public, while Project Zero's deadline is set to drop from 90 days to 30 by 2028. Vulnerability teams should start measuring exposure from the earliest public signal, such as leaked IDs, pre-announcements, or distributor builds, and should watch vendor advisories rather than only CVE feeds, keeping a mitigation path ready before the patch exists."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-07-6",
-              "section": "Launches & Tools",
-              "title": "Forrester study: securing the data your agents can reach reduces breach exposure risk by 65% (Sponsor)",
-              "readTime": "",
-              "url": "https://sentra.io/lp/forrester-2026?utm_source=tldr&utm_medium=newsletter&utm_campaign=forrester-2026&utm_content=tldr-infosec",
-              "summary": "Rather than trying to inspect every agent request as it happens, the world's top enterprises are using Sentra to govern the data that agents can access. And it's paying off: the Forrester Total Economic Impact™ Study for Sentra found that agentic data security generates 351% ROI with 65% reduced breach exposure risk. Read the report",
-              "paragraphs": [
-                "Rather than trying to inspect every agent request as it happens, the world's top enterprises are using Sentra to govern the data that agents can access. And it's paying off: the Forrester Total Economic Impact™ Study for Sentra found that agentic data security generates 351% ROI with 65% reduced breach exposure risk. Read the report"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "infosec-2026-12-07-7",
-              "section": "Launches & Tools",
-              "title": "AWS Continuum Unveils Security for the AI-Powered Enterprise (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://intlbm.com/2026/12/04/aws-continuum-unveils-security-for-the-ai-powered-enterprise/?utm_source=tldrinfosec",
-              "summary": "AWS added three Continuum capabilities in preview. Supply chain blocks malicious open source packages, agent skills, and MCP servers before installation. Threats correlates alerts, isolates resources, and quarantines credentials, asking for human approval when needed. Agents inventories agents across AWS, Azure, and Google Cloud, and flags those with excess permissions.",
-              "paragraphs": [
-                "AWS added three Continuum capabilities in preview. Supply chain blocks malicious open source packages, agent skills, and MCP servers before installation. Threats correlates alerts, isolates resources, and quarantines credentials, asking for human approval when needed. Agents inventories agents across AWS, Azure, and Google Cloud, and flags those with excess permissions."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-07-8",
-              "section": "Launches & Tools",
-              "title": "nano (GitHub Repo)",
-              "readTime": "",
-              "url": "https://github.com/nano-rs/nano?utm_source=tldrinfosec",
-              "summary": "nano is an open-source SIEM that can be self-hosted to ingest logs and store them in ClickHouse, hunt through them using nPL, and run detections and alerts on a fixed schedule.",
-              "paragraphs": [
-                "nano is an open-source SIEM that can be self-hosted to ingest logs and store them in ClickHouse, hunt through them using nPL, and run detections and alerts on a fixed schedule."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-07-9",
-              "section": "Launches & Tools",
-              "title": "policy-bot (GitHub Repo)",
-              "readTime": "",
-              "url": "https://github.com/palantir/policy-bot?utm_source=tldrinfosec",
-              "summary": "policy-bot is a GitHub app for enforcing approval policies on pull requests. It does this by creating a status check, which can be configured as a required status check.",
-              "paragraphs": [
-                "policy-bot is a GitHub app for enforcing approval policies on pull requests. It does this by creating a status check, which can be configured as a required status check."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-07-10",
-              "section": "Miscellaneous",
-              "title": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren't an immediate threat' (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/?utm_source=tldrinfosec",
-              "summary": "OpenAI and Anthropic found weaknesses in RSA and elliptic-curve cryptography used to protect internet traffic. Both firms say the flaws sit in longstanding mathematics and pose no immediate public threat. They restricted access to the findings and withheld methods and timelines. Amazon, Apple, Google, Microsoft, Meta, Cloudflare, and Oracle backed a faster move to post-quantum cryptography.",
-              "paragraphs": [
-                "OpenAI and Anthropic found weaknesses in RSA and elliptic-curve cryptography used to protect internet traffic. Both firms say the flaws sit in longstanding mathematics and pose no immediate public threat. They restricted access to the findings and withheld methods and timelines. Amazon, Apple, Google, Microsoft, Meta, Cloudflare, and Oracle backed a faster move to post-quantum cryptography."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-07-11",
-              "section": "Miscellaneous",
-              "title": "Chrome will stop trusting popular HTTPS certificates in March (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/?utm_source=tldrinfosec",
-              "summary": "Google will stop trusting ECDSA P-256 CA keys in Chrome on March 15, 2027. Sites with certificate chains containing a P-256 CA will trigger a full-page warning. In November, 27.5 percent of new TLS certificates were signed by P-256-issuing CAs. Google tells authorities to move to CNSA 1.0 keys as HSTS sites with unupdated certificates will become unreachable in Chrome.",
-              "paragraphs": [
-                "Google will stop trusting ECDSA P-256 CA keys in Chrome on March 15, 2027. Sites with certificate chains containing a P-256 CA will trigger a full-page warning. In November, 27.5 percent of new TLS certificates were signed by P-256-issuing CAs. Google tells authorities to move to CNSA 1.0 keys as HSTS sites with unupdated certificates will become unreachable in Chrome."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-07-12",
-              "section": "Miscellaneous",
-              "title": "Session Desktop Keeps Its Database Key in Plain Text (21 minute read)",
-              "readTime": "21 min",
-              "url": "https://chocapikk.com/posts/2026/session-desktop-database-key-plaintext/?utm_source=tldrinfosec",
-              "summary": "Unless the user set an app password, Session Desktop saved the raw SQLCipher key for its encrypted message database in plain text in config.json, in the same profile folder as the database. That meant infostealers, synced backups, or anyone with access to the files could read every message and attachment. This was a design Session inherited from Signal Desktop, which moved its key into the OS keychain in 2024, while Session's mobile apps already kept their keys in the Android Keystore and iOS Keychain. Lobstein also measured Session's onion-routing network and found 1,230 nodes, with twelve operator addresses running half of them, four hosting providers holding 71%, and 15% of nodes sharing infrastructure with the project's official seed servers.",
-              "paragraphs": [
-                "Unless the user set an app password, Session Desktop saved the raw SQLCipher key for its encrypted message database in plain text in config.json, in the same profile folder as the database. That meant infostealers, synced backups, or anyone with access to the files could read every message and attachment. This was a design Session inherited from Signal Desktop, which moved its key into the OS keychain in 2024, while Session's mobile apps already kept their keys in the Android Keystore and iOS Keychain. Lobstein also measured Session's onion-routing network and found 1,230 nodes, with twelve operator addresses running half of them, four hosting providers holding 71%, and 15% of nodes sharing infrastructure with the project's official seed servers."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-07-13",
-              "section": "Quick Links",
-              "title": "🛡️ AegisAI's Q3 2026 State of the AI Attack Report (Sponsor)",
-              "readTime": "",
-              "url": "https://www.aegisai.com/state-of-ai-attacks-q3-2026?utm_source=tldr&utm_medium=paid-newsletter&utm_campaign=state-of-ai-attacks-q3-2026",
-              "summary": "Phishing rose 49% in Q3 across 100M+ emails AegisAI analyzed. Attackers now send from hijacked accounts, and one calendar-invite worm reached 73% of tracked organizations. Download the report",
-              "paragraphs": [
-                "Phishing rose 49% in Q3 across 100M+ emails AegisAI analyzed. Attackers now send from hijacked accounts, and one calendar-invite worm reached 73% of tracked organizations. Download the report"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "infosec-2026-12-07-14",
-              "section": "Quick Links",
-              "title": "Cryptography changes in OpenSSH (in OpenBSD -current) (1 minute read)",
-              "readTime": "1 min",
-              "url": "https://undeadly.org/cgi?action=article;sid=20261205121940&utm_source=tldrinfosec",
-              "summary": "OpenSSH in OpenBSD -current began preferring the hybrid ML-DSA 44/ed25519 post-quantum signature algorithm, made ECDSA NISTP384 the default ssh-keygen key type, and added composite ML-DSA 87/ECDSA p384 signatures (ssh-mldsa87-p384), though the composite type is not yet on by default.",
-              "paragraphs": [
-                "OpenSSH in OpenBSD -current began preferring the hybrid ML-DSA 44/ed25519 post-quantum signature algorithm, made ECDSA NISTP384 the default ssh-keygen key type, and added composite ML-DSA 87/ECDSA p384 signatures (ssh-mldsa87-p384), though the composite type is not yet on by default."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-07-15",
-              "section": "Quick Links",
-              "title": "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months (8 minute read)",
-              "readTime": "8 min",
-              "url": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html?utm_source=tldrinfosec",
-              "summary": "Italian vendor Robco SpA hid UltraMob in a MySupport app on Apple's App Store for six months which was downloaded fewer than 5,000 times and stole WhatsApp chats, photos, contacts, location, and microphone audio.",
-              "paragraphs": [
-                "Italian vendor Robco SpA hid UltraMob in a MySupport app on Apple's App Store for six months which was downloaded fewer than 5,000 times and stole WhatsApp chats, photos, contacts, location, and microphone audio."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-07-16",
-              "section": "Quick Links",
-              "title": "Woolworths says 14 million Australian customers' data exposed in cyber breach (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://www.reuters.com/world/asia-pacific/woolworths-says-cyber-incident-exposed-database-14-million-member-records-2026-12-04/?utm_source=tldrinfosec",
-              "summary": "Woolworths confirmed hackers accessed a database holding personal records for 14 million Australian customers, about half the population.",
-              "paragraphs": [
-                "Woolworths confirmed hackers accessed a database holding personal records for 14 million Australian customers, about half the population."
-              ],
-              "isSponsor": false
-            }
-          ]
         }
       ]
     },
@@ -3179,6 +3177,233 @@
       "id": "founders",
       "name": "TLDR Founders",
       "issues": [
+        {
+          "date": "2026-12-10",
+          "issueUrl": "https://tldr.tech/founders/2026-12-10",
+          "items": [
+            {
+              "id": "founders-2026-12-10-0",
+              "section": "Top Stories",
+              "title": "You hired an AI. Why are you still prompting? (Sponsor)",
+              "readTime": "",
+              "url": "https://ref.viktor.com/vik-tldr-fdr3-jobs",
+              "summary": "Viktor Jobs is new this week. Hand an outcome to Viktor, the AI employee your whole company shares, with a deadline and your limits:\n\n• Every October invoice paid• Supplier contracts renewed• Lost customers called back\n\nHe does the work, pulls in your team and asks before he spends money or speaks for you outside the company.\n\nIf there were two of you, what would the second one do? Give Viktor that job.\n\nUse code TLDR at viktor.com/tldr for 20,000 bonus credits (first workspace of a new sign-up, until Jan 31).",
+              "paragraphs": [
+                "Viktor Jobs is new this week. Hand an outcome to Viktor, the AI employee your whole company shares, with a deadline and your limits:",
+                "• Every October invoice paid• Supplier contracts renewed• Lost customers called back",
+                "He does the work, pulls in your team and asks before he spends money or speaks for you outside the company.",
+                "If there were two of you, what would the second one do? Give Viktor that job.",
+                "Use code TLDR at viktor.com/tldr for 20,000 bonus credits (first workspace of a new sign-up, until Jan 31)."
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "founders-2026-12-10-1",
+              "section": "Headlines & Trends",
+              "title": "The State of Production AI in 2026 (13 minute read)",
+              "readTime": "13 min",
+              "url": "https://vercel.com/blog/the-state-of-production-ai-in-2026?utm_source=tldrfounders",
+              "summary": "In 2026, open-weight AI models saw substantial growth, increasing their token volume share from 7% to 62% on AI Gateway, largely due to their cost efficiency and appeal for high-volume workloads. Despite Anthropic's declining lead, along with OpenAI and Google, closed-weight labs retained significant market share. US-based inference providers captured 96% of the revenue from Chinese-made open-weight models, reflecting a growing demand for American infrastructure.",
+              "paragraphs": [
+                "In 2026, open-weight AI models saw substantial growth, increasing their token volume share from 7% to 62% on AI Gateway, largely due to their cost efficiency and appeal for high-volume workloads. Despite Anthropic's declining lead, along with OpenAI and Google, closed-weight labs retained significant market share. US-based inference providers captured 96% of the revenue from Chinese-made open-weight models, reflecting a growing demand for American infrastructure."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-10-2",
+              "section": "Headlines & Trends",
+              "title": "Addressing myths on business AI spend (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://econlab.substack.com/p/ai-index-dec-2026?utm_source=tldrfounders",
+              "summary": "AI spending data reveals OpenAI's decline and Anthropic's rise, with OpenAI spending down 6.2% and Anthropic up 5.5% in November. Spending per employee decreased, likely due to subscription and GPU cloud spend cuts. Common myths debunked include misconceptions about open source model market share and the impact of autonomous AI. Ramp data shows firms are not adopting autonomous agents widely, and open source models serve mainly to cap pricing by incumbents.",
+              "paragraphs": [
+                "AI spending data reveals OpenAI's decline and Anthropic's rise, with OpenAI spending down 6.2% and Anthropic up 5.5% in November. Spending per employee decreased, likely due to subscription and GPU cloud spend cuts. Common myths debunked include misconceptions about open source model market share and the impact of autonomous AI. Ramp data shows firms are not adopting autonomous agents widely, and open source models serve mainly to cap pricing by incumbents."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-10-3",
+              "section": "Headlines & Trends",
+              "title": "What 3.13 quadrillion tokens processed on OpenRouter show about the AI economy in 2026 (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026?utm_source=tldrfounders",
+              "summary": "Agents now send 79% of the tokens on OpenRouter, up from 19% in December 2025, and the average agentic request carries 86,200 tokens versus about 3,500 for human-driven keys. The average price per million paid tokens fell 84% to $0.14, mostly because cached input rose from 28% to 85% of paid input tokens and traffic moved to open-weight models, rather than because labs cut list prices. About 60% of organizations run a hub-and-spoke setup, with one daily-driver model and others routed in for specific tasks.",
+              "paragraphs": [
+                "Agents now send 79% of the tokens on OpenRouter, up from 19% in December 2025, and the average agentic request carries 86,200 tokens versus about 3,500 for human-driven keys. The average price per million paid tokens fell 84% to $0.14, mostly because cached input rose from 28% to 85% of paid input tokens and traffic moved to open-weight models, rather than because labs cut list prices. About 60% of organizations run a hub-and-spoke setup, with one daily-driver model and others routed in for specific tasks."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-10-4",
+              "section": "Strategies & Tactics",
+              "title": "How to turn your first user into a team (8 minute read)",
+              "readTime": "8 min",
+              "url": "https://speedrun.substack.com/p/how-to-turn-your-first-user-into-a-team?utm_source=tldrfounders",
+              "summary": "You need to turn your first user into a group of users through the product alone. After gaining your initial users, you need a way for the product to grow inside the company without additional inbound or marketing. This is what it means to do product-led growth in the enterprise. The single-to-multiplayer bridge is one of the most important things to build.",
+              "paragraphs": [
+                "You need to turn your first user into a group of users through the product alone. After gaining your initial users, you need a way for the product to grow inside the company without additional inbound or marketing. This is what it means to do product-led growth in the enterprise. The single-to-multiplayer bridge is one of the most important things to build."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-10-5",
+              "section": "Strategies & Tactics",
+              "title": "The Neapolitan AI Harness: Three Flavors for Optimum Performance (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://tomtunguz.com/the-three-models-every-ai-harness-needs/?utm_source=tldrfounders",
+              "summary": "A frontier model plans the 20% to 30% of agent work that needs judgment, while a local worker model handles the rest for free, and a local decision model routes tasks.",
+              "paragraphs": [
+                "A frontier model plans the 20% to 30% of agent work that needs judgment, while a local worker model handles the rest for free, and a local decision model routes tasks."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-10-6",
+              "section": "Tools & Resources",
+              "title": "You don't need a backend engineer to make your app unbreakable. (Sponsor)",
+              "readTime": "",
+              "url": "https://www.inngest.com/12-days-of-workflows?utm_source=tldr-founders&utm_medium=email&utm_campaign=12-days-of-workflows&utm_content=secondary-121026-cta",
+              "summary": "If something your product relies on fails mid-run, what happens? Users shouldn't notice that failed API call or model outage. That's durable execution, and you no longer need a backend engineer.\n\nInngest's 12 Days of Weird Workflows shows you how, with daily lessons and prizes. Register to learn and win →",
+              "paragraphs": [
+                "If something your product relies on fails mid-run, what happens? Users shouldn't notice that failed API call or model outage. That's durable execution, and you no longer need a backend engineer.",
+                "Inngest's 12 Days of Weird Workflows shows you how, with daily lessons and prizes. Register to learn and win →"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "founders-2026-12-10-7",
+              "section": "Tools & Resources",
+              "title": "The new Linear (1 minute read)",
+              "readTime": "1 min",
+              "url": "https://linear.app/releases/2026?utm_source=tldrfounders",
+              "summary": "Linear started with the mission of bringing better software into the world. That ambition has only grown in the last seven years. The new Linear can decide what's worth building and give work the right context. It allows people and agents to build and review together with a shared understanding of the customer, product, and decisions behind the work.",
+              "paragraphs": [
+                "Linear started with the mission of bringing better software into the world. That ambition has only grown in the last seven years. The new Linear can decide what's worth building and give work the right context. It allows people and agents to build and review together with a shared understanding of the customer, product, and decisions behind the work."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-10-8",
+              "section": "Tools & Resources",
+              "title": "Bringing QuickBooks Financial Platform into Claude (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://claude.com/resources/articles/intuit-quickbooks-in-claude?utm_source=tldrfounders",
+              "summary": "A new QuickBooks plugin gives Claude read and write access to a business's general ledger, so it can categorize a backlog of bank transactions, reconcile accounts, and draft reminders for overdue invoices. Every change waits for approval before it's saved, and a traceable ID links each one to the conversation that proposed it.",
+              "paragraphs": [
+                "A new QuickBooks plugin gives Claude read and write access to a business's general ledger, so it can categorize a backlog of bank transactions, reconcile accounts, and draft reminders for overdue invoices. Every change waits for approval before it's saved, and a traceable ID links each one to the conversation that proposed it."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-10-9",
+              "section": "Tools & Resources",
+              "title": "Welcome to the agentic workspace: introducing the Gemini agent and minis in Google Workspace (13 minute read)",
+              "readTime": "13 min",
+              "url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace?utm_source=tldrfounders",
+              "summary": "Google's new Gemini and mini agents move beyond in-app assistance to outcome-driven, cross-app execution and human-AI collaboration inside apps that teams already use every day. Users just give Gemini an objective, and it completes multi-step work across Google Workspace apps. Team minis are dedicated coworker agents that collaborate across teams on standing functions, roles, or projects. Each team mini gets its own verified Workspace account, email, Drive storage, Calendar, and cloud computer, and they always start with zero access to private data.",
+              "paragraphs": [
+                "Google's new Gemini and mini agents move beyond in-app assistance to outcome-driven, cross-app execution and human-AI collaboration inside apps that teams already use every day. Users just give Gemini an objective, and it completes multi-step work across Google Workspace apps. Team minis are dedicated coworker agents that collaborate across teams on standing functions, roles, or projects. Each team mini gets its own verified Workspace account, email, Drive storage, Calendar, and cloud computer, and they always start with zero access to private data."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-10-10",
+              "section": "Miscellaneous",
+              "title": "How AI Agents Choose and Drop SaaS Vendors (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://saastr.com/how-agents-churn-differently-than-humans-they-pick-before-anyone-shops-leave-without-telling-you-and-rarely-come-back?utm_source=tldrfounders",
+              "summary": "Agents can choose a tool before a buyer starts comparing vendors, then quietly abandon it and rarely return. By the time a renewal comes up, the vendor may have already lost the work.",
+              "paragraphs": [
+                "Agents can choose a tool before a buyer starts comparing vendors, then quietly abandon it and rarely return. By the time a renewal comes up, the vendor may have already lost the work."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-10-11",
+              "section": "Miscellaneous",
+              "title": "Whose Revenue Is It? Tokens, Credits, and Revenue Recognition in the Age of AI (14 minute read)",
+              "readTime": "14 min",
+              "url": "https://a16z.com/whose-revenue-is-it-tokens-credits-and-revenue-recognition-in-the-age-of-ai/?utm_source=tldrfounders",
+              "summary": "Some founders tend to treat revenue recognition as a finance problem. This worked in the SaaS era, but in the AI era, getting it wrong can be the difference between $10 million and $100 million of annual revenue. It is a problem when a company can not clearly explain why the revenue is presented the way it is. It is important to know who owns the revenue, how much a company should recognize, when it should recognize it, and how it should be reported to investors.",
+              "paragraphs": [
+                "Some founders tend to treat revenue recognition as a finance problem. This worked in the SaaS era, but in the AI era, getting it wrong can be the difference between $10 million and $100 million of annual revenue. It is a problem when a company can not clearly explain why the revenue is presented the way it is. It is important to know who owns the revenue, how much a company should recognize, when it should recognize it, and how it should be reported to investors."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-10-12",
+              "section": "Quick Links",
+              "title": "Sent: One integration for SMS, WhatsApp, RCS, and voice calls (Sponsor)",
+              "readTime": "",
+              "url": "https://www.sent.dm/product/voice?utm_source=tldr&utm_medium=newsletter&utm_campaign=TLDR_Newsletter&utm_content=voice",
+              "summary": "Sent is communications infrastructure for developers. Building an app that sends login codes? Use Sent. Building an agent that calls or texts people? Use Sent. From $0.015/contact/month. Start here",
+              "paragraphs": [
+                "Sent is communications infrastructure for developers. Building an app that sends login codes? Use Sent. Building an agent that calls or texts people? Use Sent. From $0.015/contact/month. Start here"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "founders-2026-12-10-13",
+              "section": "Quick Links",
+              "title": "Your Obsession With Execution Might Kill Your Startup (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://hagakure.substack.com/p/your-obsession-with-execution-might?utm_source=tldrfounders",
+              "summary": "Find product-market fit, beat the competition, and build a viable business before the money runs out.",
+              "paragraphs": [
+                "Find product-market fit, beat the competition, and build a viable business before the money runs out."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-10-14",
+              "section": "Quick Links",
+              "title": "AI's Jevons paradox may be losing steam (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/?utm_source=tldrfounders",
+              "summary": "Research from Citadel Securities and Ramp indicates AI's Jevons paradox may be faltering as token spending remains flat despite a consumption surge, driven by intense competition and price cuts.",
+              "paragraphs": [
+                "Research from Citadel Securities and Ramp indicates AI's Jevons paradox may be faltering as token spending remains flat despite a consumption surge, driven by intense competition and price cuts."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-10-15",
+              "section": "Quick Links",
+              "title": "The State of AI Usage in 2026 (9 minute read)",
+              "readTime": "9 min",
+              "url": "https://llmgateway.io/blog/state-of-ai-usage-2026?utm_source=tldrfounders",
+              "summary": "Open-weight models dominated token volume, reaching 70% by November, while proprietary models held 54% of requests.",
+              "paragraphs": [
+                "Open-weight models dominated token volume, reaching 70% by November, while proprietary models held 54% of requests."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-10-16",
+              "section": "Quick Links",
+              "title": "3 growth levers I'm betting on going into 2027 (to avoid the saaspocalypse) (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://media.deliveringvalue.co/p/growth-levers-for-2027?utm_source=tldrfounders",
+              "summary": "Expansion, use case paths, and the MCP mini-funnel all enable growth from people who are already inside your product.",
+              "paragraphs": [
+                "Expansion, use case paths, and the MCP mini-funnel all enable growth from people who are already inside your product."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-10-17",
+              "section": "Quick Links",
+              "title": "Is your team set up for agentic speed? (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://hjerpbakk.com/blog/2026/12/09/is-your-team-set-up-for-agentic-speed?utm_source=tldrfounders",
+              "summary": "Take ownership of how you work, make it a little better all the time, and make sure what you deliver gives value.",
+              "paragraphs": [
+                "Take ownership of how you work, make it a little better all the time, and make sure what you deliver gives value."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
         {
           "date": "2026-12-09",
           "issueUrl": "https://tldr.tech/founders/2026-12-09",
@@ -3564,220 +3789,6 @@
               "summary": "Sometimes you have to hold back features that are ready so that you don't swamp your customers.",
               "paragraphs": [
                 "Sometimes you have to hold back features that are ready so that you don't swamp your customers."
-              ],
-              "isSponsor": false
-            }
-          ]
-        },
-        {
-          "date": "2026-12-07",
-          "issueUrl": "https://tldr.tech/founders/2026-12-07",
-          "items": [
-            {
-              "id": "founders-2026-12-07-0",
-              "section": "Top Stories",
-              "title": "Make business money move faster (Sponsor)",
-              "readTime": "",
-              "url": "https://stripe.com/in/treasury?utm_source=tldr&utm_medium=thirdpartybuy&utm_campaign=amer_events_enterprise_us_en_mlp_tof_csuite_awareness&utm_content=enterprise_ungatedreport_tldr_phase1_image_x_static_header_make_business_money&utm_term=2026-10-12&utm_placement=mlp",
-              "summary": "Your business moves quickly. Your money should, too. Stripe Treasury brings payments and financial tools together, helping you pay vendors, send payouts, issue cards, and manage cash flow with less complexity. Instead of stitching together separate systems, your team can manage more financial workflows on the platform you already use for payments. That means less time navigating disconnected tools and more time focused on your business.\n\nFrom everyday operations to your next stage of growth, Stripe Treasury gives you flexible infrastructure to move money faster, streamline how work gets done, and build financial operations that can adapt as you scale.\n\nExplore Stripe Treasury",
-              "paragraphs": [
-                "Your business moves quickly. Your money should, too. Stripe Treasury brings payments and financial tools together, helping you pay vendors, send payouts, issue cards, and manage cash flow with less complexity. Instead of stitching together separate systems, your team can manage more financial workflows on the platform you already use for payments. That means less time navigating disconnected tools and more time focused on your business.",
-                "From everyday operations to your next stage of growth, Stripe Treasury gives you flexible infrastructure to move money faster, streamline how work gets done, and build financial operations that can adapt as you scale.",
-                "Explore Stripe Treasury"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "founders-2026-12-07-1",
-              "section": "Headlines & Trends",
-              "title": "AI is making capital & labor interchangeable (7 minute read)",
-              "readTime": "7 min",
-              "url": "https://blog.eladgil.com/p/ai-is-making-capital-and-labor-interchangeable?utm_source=tldrfounders",
-              "summary": "Capital and labor used to convert into each other slowly and through people. Capital can now buy cognitive labor directly. This makes the two far more fungible than classical economic frameworks anticipated.",
-              "paragraphs": [
-                "Capital and labor used to convert into each other slowly and through people. Capital can now buy cognitive labor directly. This makes the two far more fungible than classical economic frameworks anticipated."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-07-2",
-              "section": "Headlines & Trends",
-              "title": "Shopify's VP Product on how AI agents change e-commerce (13 minute read)",
-              "readTime": "13 min",
-              "url": "https://www.growth-memo.com/p/special-episode-shopifys-vp-product?utm_source=tldrfounders",
-              "summary": "Shopify's AI-driven orders surged 3.3x year-over-year in Q3, though the volume remains low. AI shoppers increasingly bypass homepages, landing directly on product pages, requiring merchants to enhance their product pages with richer content. Shopify's Catalog aids in discovering niche products, particularly benefiting long-tail merchants, while agentic shopping mainly impacts staple goods rather than discretionary items.",
-              "paragraphs": [
-                "Shopify's AI-driven orders surged 3.3x year-over-year in Q3, though the volume remains low. AI shoppers increasingly bypass homepages, landing directly on product pages, requiring merchants to enhance their product pages with richer content. Shopify's Catalog aids in discovering niche products, particularly benefiting long-tail merchants, while agentic shopping mainly impacts staple goods rather than discretionary items."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-07-3",
-              "section": "Strategies & Tactics",
-              "title": "To get a great exit, don't build for an exit (12 minute read)",
-              "readTime": "12 min",
-              "url": "https://longform.asmartbear.com/exit-strategy/?utm_source=tldrfounders",
-              "summary": "Buyers care about problems they cannot fix and pay little attention to ones they can. A founder who sold an earlier company tells a bootstrapped $100K MRR founder that building for an exit risks leaving a worse business nobody buys. The priority order tackles high cancellations and net revenue retention before founder dependence and costs that do not scale. Growth speed and pricing come last because a big acquirer already has customers and channels.",
-              "paragraphs": [
-                "Buyers care about problems they cannot fix and pay little attention to ones they can. A founder who sold an earlier company tells a bootstrapped $100K MRR founder that building for an exit risks leaving a worse business nobody buys. The priority order tackles high cancellations and net revenue retention before founder dependence and costs that do not scale. Growth speed and pricing come last because a big acquirer already has customers and channels."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-07-4",
-              "section": "Strategies & Tactics",
-              "title": "When Is the Right Time to Start Spending on Paid? (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://gtm.stage2.capital/p/when-is-the-right-time-to-start-spending?utm_source=tldrfounders",
-              "summary": "Startups should test paid channels after finding a working ICP hypothesis and a retention signal inside it. Cursor's head of paid media suggests Series A companies spend $10K to $50K a month on Google Search and LinkedIn after connecting product and CRM conversion tracking. A generalist marketer should manage an agency or freelancer instead of hiring a full-time paid specialist. Teams should write down their expected funnel metric and target date ahead of spend.",
-              "paragraphs": [
-                "Startups should test paid channels after finding a working ICP hypothesis and a retention signal inside it. Cursor's head of paid media suggests Series A companies spend $10K to $50K a month on Google Search and LinkedIn after connecting product and CRM conversion tracking. A generalist marketer should manage an agency or freelancer instead of hiring a full-time paid specialist. Teams should write down their expected funnel metric and target date ahead of spend."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-07-5",
-              "section": "Strategies & Tactics",
-              "title": "Why B2B is betting on Meta (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://www.growthunhinged.com/p/b2b-meta-ad-playbook?utm_source=tldrfounders",
-              "summary": "Organic channels are harder to rely on than they used to be. Google is sending less traffic due to AI overviews. Audiences spend a lot of time on Meta, far more time than they spend on LinkedIn. Meta's targeting is now better, and businesses can actually find B2B buyers there.",
-              "paragraphs": [
-                "Organic channels are harder to rely on than they used to be. Google is sending less traffic due to AI overviews. Audiences spend a lot of time on Meta, far more time than they spend on LinkedIn. Meta's targeting is now better, and businesses can actually find B2B buyers there."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-07-6",
-              "section": "Tools & Resources",
-              "title": "Private banking built for tech founders' complexity (Sponsor)",
-              "readTime": "",
-              "url": "https://privatebank.jpmorgan.com/nam/en/who-we-serve/ipo-planning-for-employees?utm_source=jpmwm-email-tldr&utm_medium=con-tldrfounders1207-dir-site&utm_campaign=us-en-pbcore-acq&utm_content=email-ipo-tldrfounders1207-v1",
-              "summary": "Private banking should start with a founder's objectives, constraints, and risk tolerances—not a product list. J.P. Morgan Private Bank builds a structured view of your financial picture and decision timeline, then brings specialists as needs arise.\n\nReduce fragmentation, improve execution, and keep decisions connected. Start a confidential conversation today.\n\nSchedule a call with J.P. Morgan Private Bank",
-              "paragraphs": [
-                "Private banking should start with a founder's objectives, constraints, and risk tolerances—not a product list. J.P. Morgan Private Bank builds a structured view of your financial picture and decision timeline, then brings specialists as needs arise.",
-                "Reduce fragmentation, improve execution, and keep decisions connected. Start a confidential conversation today.",
-                "Schedule a call with J.P. Morgan Private Bank"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "founders-2026-12-07-7",
-              "section": "Tools & Resources",
-              "title": "$5.3 million in startup credits (Website)",
-              "readTime": "",
-              "url": "https://startupcredits.fyi/?utm_source=tldrfounders",
-              "summary": "This site contains a list of companies that want startups on their platform and are willing to trade free servers, AI tokens, and software for their business. $2.4 million of the startup credits require no investors, so startups are able to claim their grants in a week. A prompt is available that can be used to see what you qualify for and fill out the applications.",
-              "paragraphs": [
-                "This site contains a list of companies that want startups on their platform and are willing to trade free servers, AI tokens, and software for their business. $2.4 million of the startup credits require no investors, so startups are able to claim their grants in a week. A prompt is available that can be used to see what you qualify for and fill out the applications."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-07-8",
-              "section": "Tools & Resources",
-              "title": "Catch up on missed meetings with video recaps in Google Meet (Tool)",
-              "readTime": "",
-              "url": "https://workspaceupdates.googleblog.com/2026/12/catch-up-on-missed-meetings-with-video-recaps-in-Google-Meet.html?utm_source=tldrfounders",
-              "summary": "Google Meet generates short video recaps that pair AI-narrated takeaways with key clips from the recording. Recaps turn on by default when an eligible user enables recording and \"Take notes for me\" in an English-language meeting on Business or Enterprise Standard and Plus plans. Links appear in the post-meeting email and calendar event, and the meeting owner can trim the video in Google Vids while Drive stores it under the recording's retention and sharing rules.",
-              "paragraphs": [
-                "Google Meet generates short video recaps that pair AI-narrated takeaways with key clips from the recording. Recaps turn on by default when an eligible user enables recording and \"Take notes for me\" in an English-language meeting on Business or Enterprise Standard and Plus plans. Links appear in the post-meeting email and calendar event, and the meeting owner can trim the video in Google Vids while Drive stores it under the recording's retention and sharing rules."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-07-9",
-              "section": "Miscellaneous",
-              "title": "How Ramp's Glass Decides When an AI Agent Should Act (8 minute read)",
-              "readTime": "8 min",
-              "url": "https://glass.ramp.com/news/table-stakes-for-proactive-agents?utm_source=tldrfounders",
-              "summary": "Scheduled checks and app events wake Glass, which handles routine updates in code and calls a model when a task needs judgment. Explicit ratings appeared in fewer than 3% of interactions, so Glass also learns from edits, approvals, and suggestions users ignore.",
-              "paragraphs": [
-                "Scheduled checks and app events wake Glass, which handles routine updates in code and calls a model when a task needs judgment. Explicit ratings appeared in fewer than 3% of interactions, so Glass also learns from edits, approvals, and suggestions users ignore."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-07-10",
-              "section": "Miscellaneous",
-              "title": "An AI SDR Vendor Sent Me 3 AI SDR Emails in 6 Days. Here Are 8 Things Wrong With Them (7 minute read)",
-              "readTime": "7 min",
-              "url": "https://www.saastr.com/an-ai-sdr-vendor-sent-me-3-ai-sdr-emails-in-6-days-here-are-8-things-wrong-with-them/?utm_source=tldrfounders",
-              "summary": "An AI SDR vendor repeatedly sent flawed emails, highlighting critical issues. Mistakes included outdated data, no personalization, pitching existing customers, generic follow-ups, and poor holiday awareness. Proper oversight, data management, and context-aware strategies can rectify these failures.",
-              "paragraphs": [
-                "An AI SDR vendor repeatedly sent flawed emails, highlighting critical issues. Mistakes included outdated data, no personalization, pitching existing customers, generic follow-ups, and poor holiday awareness. Proper oversight, data management, and context-aware strategies can rectify these failures."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-07-11",
-              "section": "Quick Links",
-              "title": "Know which world events hit your portfolio (Sponsor)",
-              "readTime": "",
-              "url": "https://join.sabcor.co/?utm_source=tldrfounders&utm_medium=newsletter&utm_campaign=QuickLink12072026",
-              "summary": "SABCOR INDEX alerts you when a sanction, tariff or export rule is likely to affect a stock you hold, and explains why. $649 once for lifetime access, until December 14.",
-              "paragraphs": [
-                "SABCOR INDEX alerts you when a sanction, tariff or export rule is likely to affect a stock you hold, and explains why. $649 once for lifetime access, until December 14."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "founders-2026-12-07-12",
-              "section": "Quick Links",
-              "title": "Your attention costs $100k (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://tornikeo.com/your-attention-costs-100k?utm_source=tldrfounders",
-              "summary": "For an AI launch on X, cluster launch posts in the first hour instead of spreading them across the week.",
-              "paragraphs": [
-                "For an AI launch on X, cluster launch posts in the first hour instead of spreading them across the week."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-07-13",
-              "section": "Quick Links",
-              "title": "A Different Kind of High Agency (5 minute read)",
-              "readTime": "5 min",
-              "url": "https://cutlefish.substack.com/p/tbm-454-a-different-kind-of-high?utm_source=tldrfounders",
-              "summary": "When someone gets a hard thing done, look at who made it possible.",
-              "paragraphs": [
-                "When someone gets a hard thing done, look at who made it possible."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-07-14",
-              "section": "Quick Links",
-              "title": "Steal these 4 viral loops free app growth (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://operatorsnotebook.beehiiv.com/p/steal-these-4-viral-loops-free-app-growth?utm_source=tldrfounders",
-              "summary": "Your viral factor is how many new users each user brings in.",
-              "paragraphs": [
-                "Your viral factor is how many new users each user brings in."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-07-15",
-              "section": "Quick Links",
-              "title": "Inside Shopify's BFCM war room (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://shopify.engineering/bfcm-war-room?utm_source=tldrfounders",
-              "summary": "Shopify's BFCM War Room showcased impressive stats, including handling 13.1 million requests per second at peak traffic using two CDNs, Cloudflare and Google.",
-              "paragraphs": [
-                "Shopify's BFCM War Room showcased impressive stats, including handling 13.1 million requests per second at peak traffic using two CDNs, Cloudflare and Google."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-07-16",
-              "section": "Quick Links",
-              "title": "Let a Bot Manage Your Email (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://davidcummings.org/2026/12/05/let-a-bot-manage-your-email?utm_source=tldrfounders",
-              "summary": "Proactive AI agents can efficiently manage and prioritize email communication.",
-              "paragraphs": [
-                "Proactive AI agents can efficiently manage and prioritize email communication."
               ],
               "isSponsor": false
             }
