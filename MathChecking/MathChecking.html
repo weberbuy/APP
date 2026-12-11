@@ -3,23 +3,214 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MathChecking 題庫系統 v1.1.2 (2026-12-03)</title>
+    <meta name="color-scheme" content="light dark">
+    <title>MathChecking 題庫系統 v1.2.0 (2026-12-11)</title>
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('weber_theme');
+                var prefersDark = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.classList.toggle('dark', saved === 'dark' || (!saved && prefersDark));
+            } catch (e) {}
+        })();
+    </script>
+    <script src="../shared/scoped-storage.js"></script>
+    <script src="../shared/cloud-storage.js"></script>
     <style>
+        :root {
+            --bg: #f4f7f6;
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --ink: #1e293b;
+            --ink-muted: #64748b;
+            --border: #e2e8f0;
+            --accent: #4338ca;
+            --accent-soft: #e0e7ff;
+            --exp-bg: #e8f4f8;
+            --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+        }
+        html.dark {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-soft: #0f172a;
+            --ink: #f1f5f9;
+            --ink-muted: #94a3b8;
+            --border: #334155;
+            --accent: #818cf8;
+            --accent-soft: rgba(99, 102, 241, 0.2);
+            --exp-bg: rgba(14, 116, 144, 0.2);
+            --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        }
         html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; padding: 20px; max-width: 800px; margin: auto; overflow-x: clip; }
-        .card { background: white; border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        .question-title { font-weight: bold; font-size: 1.1em; color: #333; margin-bottom: 12px; white-space: pre-line; line-height: 1.6; overflow-wrap: anywhere; }
-        
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', 'Noto Sans TC', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            padding: 16px;
+            max-width: 860px;
+            margin: auto;
+            overflow-x: clip;
+        }
+        .mc-header {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .mc-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .mc-back-btn {
+            min-width: 36px;
+            min-height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface-soft);
+            color: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .mc-title {
+            margin: 0;
+            font-size: 1.25rem;
+            line-height: 1.3;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .mc-version-badge {
+            font-size: 0.72rem;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 3px 9px;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            white-space: nowrap;
+        }
+        .mc-header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .mc-sync-btn {
+            min-height: 36px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface-soft);
+            color: var(--ink);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .mc-sync-btn:hover { opacity: 0.9; }
+        .mc-sync-btn[data-tone="ok"] { border-color: #10b981; color: #059669; }
+        html.dark .mc-sync-btn[data-tone="ok"] { color: #34d399; }
+        .mc-sync-btn[data-tone="warn"] { border-color: #f59e0b; color: #b45309; }
+        html.dark .mc-sync-btn[data-tone="warn"] { color: #fbbf24; }
+        .mc-sync-btn[data-tone="error"] { border-color: #ef4444; color: #dc2626; }
+        html.dark .mc-sync-btn[data-tone="error"] { color: #f87171; }
+        .mc-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        #exam-title {
+            margin: 0;
+            font-size: 1.05rem;
+            color: var(--ink);
+        }
+        .mc-summary {
+            font-size: 0.82rem;
+            color: var(--ink-muted);
+            font-weight: 600;
+        }
+        .mc-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .mc-filter-btn {
+            min-height: 36px;
+            padding: 6px 12px;
+            border-radius: 9999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--ink-muted);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .mc-filter-btn[aria-pressed="true"] {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+        }
+        .card.is-mastered {
+            border-color: rgba(16, 185, 129, 0.45);
+        }
+        .card-top-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .question-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--ink);
+            margin-bottom: 12px;
+            white-space: pre-line;
+            line-height: 1.65;
+            overflow-wrap: anywhere;
+        }
+
         /* 方案 B：CSS 視窗裁剪容器 */
         .image-crop-container {
             width: 100%;
             display: block;
             height: 105px; /* 視窗高度，緊湊對齊題目核心圖形 */
             overflow: hidden;
-            border: 1px solid #ccc;
-            border-radius: 5px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
             margin-top: 10px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             background: #ffffff;
         }
         .crop-img {
@@ -28,25 +219,479 @@
             transform-origin: 0 0; /* 縮放基準點設在左上角 */
         }
 
-        .status-badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 0.8em; color: white; margin-bottom: 10px; }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: white;
+        }
         .badge-wrong { background-color: #e74c3c; }
         .badge-correct { background-color: #2ecc71; }
-        .btn { background-color: #3498db; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-size: 1em; }
+        .badge-mastered { background-color: #059669; margin-left: 6px; }
+        .card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn {
+            min-height: 38px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
         .btn:hover { background-color: #2980b9; }
-        .explanation-box { background-color: #e8f4f8; padding: 15px; border-radius: 5px; margin-top: 15px; display: none; white-space: pre-line; line-height: 1.6; overflow-wrap: anywhere; }
+        .btn-master {
+            min-height: 38px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface-soft);
+            color: var(--ink);
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+        .btn-master.active {
+            background: #059669;
+            border-color: #059669;
+            color: #ffffff;
+        }
+        .explanation-box {
+            background-color: var(--exp-bg);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 14px;
+            display: none;
+            white-space: pre-line;
+            line-height: 1.65;
+            overflow-wrap: anywhere;
+        }
+        .mc-toast {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 60;
+            background: #1e293b;
+            color: #ffffff;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
     </style>
 </head>
 <body>
 
-    <h1>MathChecking 數學題庫系統 <span style="font-size: 0.45em; vertical-align: middle; background: #e0e7ff; color: #4338ca; border: 1px solid #c7d2fe; padding: 3px 9px; border-radius: 9999px; font-weight: bold; font-family: monospace;">v1.1.2 (2026-12-03)</span></h1>
-    <h3 id="exam-title">載入中...</h3>
+    <header class="mc-header">
+        <div class="mc-brand">
+            <a href="../index.html" class="mc-back-btn" title="返回 Weber Workspace" aria-label="返回 Weber Workspace">←</a>
+            <h1 class="mc-title">
+                <span>MathChecking 數學題庫系統</span>
+                <span id="app-version" class="mc-version-badge">v1.2.0 (2026-12-11)</span>
+            </h1>
+        </div>
+        <div class="mc-header-actions">
+            <div id="weberAuthMount" style="display:flex;align-items:center;flex-shrink:0;"></div>
+            <button type="button" id="mcCloudSyncBtn" class="mc-sync-btn" onclick="handleMcSyncBadgeClick()" title="點擊管理或執行雲端同步">
+                <span id="mcCloudSyncIcon" aria-hidden="true">☁️</span>
+                <span id="mcCloudSyncText">未登入</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="mc-toolbar">
+        <h3 id="exam-title">載入中...</h3>
+        <div id="mcProgressSummary" class="mc-summary"></div>
+    </div>
+
+    <div class="mc-filter-bar" role="group" aria-label="題目篩選">
+        <button type="button" class="mc-filter-btn" id="filterAllBtn" aria-pressed="true" onclick="setMcFilter('all')">全部題目</button>
+        <button type="button" class="mc-filter-btn" id="filterWrongBtn" aria-pressed="false" onclick="setMcFilter('wrong')">答錯需複習</button>
+        <button type="button" class="mc-filter-btn" id="filterTodoBtn" aria-pressed="false" onclick="setMcFilter('unmastered')">尚未掌握</button>
+        <button type="button" class="mc-filter-btn" id="filterMasteredBtn" aria-pressed="false" onclick="setMcFilter('mastered')">已複習掌握</button>
+    </div>
+
     <div id="quiz-container"></div>
+    <div id="mcToast" class="mc-toast" hidden role="status" aria-live="polite"></div>
 
     <!-- 支援直接以 file:// 雙擊開啟（避開瀏覽器本機 CORS 限制） -->
     <script src="data/exam_data.js"></script>
     <script>
-        window.APP_VERSION = "v1.1.2 (2026-12-03)";
+        window.APP_VERSION = "v1.2.0 (2026-12-11)";
+
+        const mcStore = (typeof window !== 'undefined' && window.WeberStorage && window.WeberStorage.createScopedStorage)
+            ? window.WeberStorage.createScopedStorage('mc_')
+            : {
+                get: (k, fb = '') => { try { const v = localStorage.getItem('mc_' + k); return v === null ? fb : v; } catch (e) { return fb; } },
+                set: (k, v) => { try { localStorage.setItem('mc_' + k, String(v)); } catch (e) {} },
+                remove: (k) => { try { localStorage.removeItem('mc_' + k); } catch (e) {} }
+            };
+
         let examData = {};
+        let mcProgress = {}; // { [questionId]: { mastered: boolean, reviewCount: number, updatedAt: number } }
+        let mcActiveFilter = 'all';
+        let _mcSyncTimer = null;
+        let _mcSyncInFlight = false;
+        let _mcApplyingRemote = false;
+        let _mcLastAuthIdentity = null;
+        let _mcToastTimer = null;
+
+        function escapeHtml(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function showMcToast(msg) {
+            const el = document.getElementById('mcToast');
+            if (!el) return;
+            el.textContent = msg;
+            el.hidden = false;
+            if (_mcToastTimer) clearTimeout(_mcToastTimer);
+            _mcToastTimer = setTimeout(() => { el.hidden = true; }, 2800);
+        }
+
+        function loadLocalMcProgress() {
+            try {
+                const raw = mcStore.get('progress_v1', '{}');
+                const parsed = JSON.parse(raw || '{}');
+                mcProgress = (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+            } catch (e) {
+                mcProgress = {};
+            }
+        }
+
+        function saveLocalMcProgress(skipSync = false) {
+            mcStore.set('progress_v1', JSON.stringify(mcProgress));
+            if (!skipSync && !_mcApplyingRemote) {
+                scheduleMcCloudSync();
+            }
+        }
+
+        function getMcUnifiedAuthState() {
+            const authApi = (typeof window !== 'undefined' && window.WeberAuth) ? window.WeberAuth : null;
+            const storageApi = (typeof window !== 'undefined' && window.WeberCloudStorage) ? window.WeberCloudStorage : null;
+            const authState = (authApi && typeof authApi.getState === 'function') ? authApi.getState() : null;
+            const authenticated = Boolean(authState && authState.authenticated);
+            if (!authenticated) {
+                return { authenticated: false, tracks: [], noScope: false, account: '', ownerKey: 'anon', provider: null };
+            }
+            const tracks = (storageApi && typeof storageApi.getActiveTracks === 'function')
+                ? storageApi.getActiveTracks('mathchecking')
+                : [];
+            const rawAcc = (storageApi && typeof storageApi.getAccountName === 'function')
+                ? storageApi.getAccountName()
+                : ((authState.user && (authState.user.account || authState.user.id)) || '');
+            const account = String(rawAcc || '').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'default';
+            return {
+                authenticated: true,
+                tracks,
+                noScope: tracks.length === 0,
+                account,
+                ownerKey: `${authState.provider || 'auth'}:${account}`,
+                provider: authState.provider || null
+            };
+        }
+
+        function formatMcTrackNames(tracks) {
+            return (tracks || []).map(t => (t === 'google_drive' ? '☁️ Google Drive' : (t === 'oracle' ? '🍓 私人伺服器' : t))).join(' ＋ ');
+        }
+
+        function updateMcSyncBadge(shortLabel, detailText, tone) {
+            const btn = document.getElementById('mcCloudSyncBtn');
+            const iconEl = document.getElementById('mcCloudSyncIcon');
+            const textEl = document.getElementById('mcCloudSyncText');
+            const icon = tone === 'ok' ? '🟢' : (tone === 'warn' ? '🟡' : (tone === 'error' ? '🔴' : (tone === 'busy' ? '⏳' : '☁️')));
+            if (iconEl) iconEl.textContent = icon;
+            if (textEl) textEl.textContent = shortLabel || '雲端同步';
+            if (btn) {
+                btn.title = detailText || shortLabel || '點擊管理或執行雲端同步';
+                btn.setAttribute('data-tone', tone || 'idle');
+            }
+        }
+
+        function mergeMcProgress(localObj, remoteObj) {
+            const out = Object.assign({}, localObj || {});
+            Object.keys(remoteObj || {}).forEach(qid => {
+                const rv = remoteObj[qid];
+                if (!rv || typeof rv !== 'object') return;
+                const lv = out[qid];
+                if (!lv) {
+                    out[qid] = {
+                        mastered: Boolean(rv.mastered),
+                        reviewCount: Number(rv.reviewCount || 0),
+                        updatedAt: Number(rv.updatedAt || 0)
+                    };
+                    return;
+                }
+                const lTs = Number(lv.updatedAt || 0);
+                const rTs = Number(rv.updatedAt || 0);
+                out[qid] = {
+                    mastered: rTs >= lTs ? Boolean(rv.mastered) : Boolean(lv.mastered),
+                    reviewCount: Math.max(Number(lv.reviewCount || 0), Number(rv.reviewCount || 0)),
+                    updatedAt: Math.max(lTs, rTs)
+                };
+            });
+            return out;
+        }
+
+        function scheduleMcCloudSync() {
+            const u = getMcUnifiedAuthState();
+            if (!u.authenticated || u.noScope) return;
+            if (_mcSyncTimer) clearTimeout(_mcSyncTimer);
+            _mcSyncTimer = setTimeout(() => {
+                _mcSyncTimer = null;
+                pushMcToCloud({ silent: true });
+            }, 2000);
+        }
+
+        async function pushMcToCloud(opts = {}) {
+            const u = getMcUnifiedAuthState();
+            if (!u.authenticated || u.noScope || !window.WeberCloudStorage) return { ok: false, skipped: true };
+            if (_mcSyncInFlight) return { ok: false, busy: true };
+            _mcSyncInFlight = true;
+            updateMcSyncBadge('同步中...', '正在上傳錯題複習進度...', 'busy');
+            try {
+                const payload = {
+                    app: 'MathChecking',
+                    schemaVersion: 1,
+                    version: window.APP_VERSION,
+                    updatedAt: Date.now(),
+                    examName: examData.exam_name || '',
+                    progress: mcProgress
+                };
+                const res = await window.WeberCloudStorage.syncSaveJson('mathchecking', payload, {
+                    account: u.account,
+                    bracketAccount: false
+                });
+                mcStore.set('cloud_owner_id', u.ownerKey);
+                if (res && res.ok) {
+                    const t = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: false });
+                    if (res.partial) {
+                        updateMcSyncBadge('部分已同步', `部分軌道同步完成 (${t})`, 'warn');
+                        if (!opts.silent) showMcToast('🟡 部分雲端軌道已備份完成');
+                    } else {
+                        updateMcSyncBadge('已同步', `已同步至 ${formatMcTrackNames(u.tracks)} (${t})`, 'ok');
+                        if (!opts.silent) showMcToast('🟢 MathChecking 錯題進度已同步至雲端');
+                    }
+                    return res;
+                }
+                updateMcSyncBadge('同步異常', '雲端上傳失敗，進度仍安全保留於本機', 'error');
+                if (!opts.silent) showMcToast('⚠️ 雲端同步失敗，進度仍保留於本機');
+                return res || { ok: false };
+            } catch (err) {
+                updateMcSyncBadge('同步異常', `雲端上傳失敗：${err && err.message ? err.message : err}`, 'error');
+                return { ok: false, error: err && err.message };
+            } finally {
+                _mcSyncInFlight = false;
+            }
+        }
+
+        async function syncMcFromCloud(opts = {}) {
+            const u = getMcUnifiedAuthState();
+            if (!u.authenticated) {
+                updateMcSyncBadge('未登入', '本機模式，點擊登入啟用雲端同步', 'idle');
+                return { ok: false, skipped: true };
+            }
+            if (u.noScope) {
+                updateMcSyncBadge('無權限', '此帳號未授權 MathChecking 雲端空間', 'error');
+                return { ok: false, skipped: true };
+            }
+            if (!window.WeberCloudStorage || typeof window.WeberCloudStorage.syncLoadLatestJson !== 'function') {
+                return { ok: false, skipped: true };
+            }
+            if (_mcSyncInFlight) return { ok: false, busy: true };
+            _mcSyncInFlight = true;
+            updateMcSyncBadge('載入中...', '正在檢查雲端最新進度...', 'busy');
+            try {
+                const res = await window.WeberCloudStorage.syncLoadLatestJson('mathchecking', {
+                    account: u.account,
+                    autoHeal: true
+                });
+                if (res && res.ok && res.data) {
+                    const remoteProg = (res.data.progress && typeof res.data.progress === 'object') ? res.data.progress : {};
+                    _mcApplyingRemote = true;
+                    try {
+                        mcProgress = opts.replaceLocal ? Object.assign({}, remoteProg) : mergeMcProgress(mcProgress, remoteProg);
+                        saveLocalMcProgress(true);
+                    } finally {
+                        _mcApplyingRemote = false;
+                    }
+                    mcStore.set('cloud_owner_id', u.ownerKey);
+                    if (Array.isArray(examData.questions)) renderQuestions(examData.questions, examData.source_images);
+
+                    const failedTracks = Array.isArray(res.failedTracks) ? res.failedTracks : [];
+                    const pendingHeal = Array.isArray(res.autoHealPendingTracks) ? res.autoHealPendingTracks : [];
+                    if (pendingHeal.length > 0 && res.healingPromise && typeof res.healingPromise.then === 'function') {
+                        updateMcSyncBadge('補齊中...', `正在自動補齊 ${formatMcTrackNames(pendingHeal)}...`, 'busy');
+                        const healResults = await res.healingPromise.catch(() => []);
+                        const healedOk = healResults.filter(x => x && x.ok).map(x => x.track);
+                        const healedFail = healResults.filter(x => x && !x.ok).map(x => x.track);
+                        const allFailed = failedTracks.concat(healedFail);
+                        if (allFailed.length > 0) {
+                            updateMcSyncBadge('部分異常', `已載入最新進度，但 ${formatMcTrackNames(allFailed)} 尚未補齊`, 'warn');
+                        } else if (healedOk.length > 0) {
+                            updateMcSyncBadge('已同步', `已同步最新（自動補齊 ${formatMcTrackNames(healedOk)}）`, 'ok');
+                        } else {
+                            updateMcSyncBadge('已同步', `已同步最新（${formatMcTrackNames(u.tracks)}）`, 'ok');
+                        }
+                    } else if (failedTracks.length > 0) {
+                        updateMcSyncBadge('部分異常', `已載入進度，但 ${formatMcTrackNames(failedTracks)} 暫時離線`, 'warn');
+                    } else {
+                        updateMcSyncBadge('已同步', `已同步最新（${formatMcTrackNames(u.tracks)}）`, 'ok');
+                    }
+                    if (!opts.silent) showMcToast('🟢 已從雲端同步最新錯題複習進度');
+                    return res;
+                }
+
+                if (res && res.notFound) {
+                    mcStore.set('cloud_owner_id', u.ownerKey);
+                    if (Object.keys(mcProgress).length > 0 && !opts.replaceLocal) {
+                        _mcSyncInFlight = false;
+                        return await pushMcToCloud({ silent: opts.silent });
+                    }
+                    updateMcSyncBadge('已就緒', '雲端尚無舊進度，標記已掌握題目將自動同步', 'ok');
+                    return { ok: true, empty: true };
+                }
+
+                updateMcSyncBadge('連線異常', '無法連線雲端備份，暫以本機運作', 'warn');
+                return res || { ok: false };
+            } catch (err) {
+                updateMcSyncBadge('連線異常', `雲端同步失敗：${err && err.message ? err.message : err}`, 'warn');
+                return { ok: false, error: err && err.message };
+            } finally {
+                _mcSyncInFlight = false;
+            }
+        }
+
+        async function handleMcSyncBadgeClick() {
+            const u = getMcUnifiedAuthState();
+            if (!u.authenticated) {
+                if (window.WeberAuth && typeof window.WeberAuth.openLoginModal === 'function') {
+                    window.WeberAuth.openLoginModal();
+                }
+                return;
+            }
+            if (u.noScope) {
+                showMcToast('⛔ 目前帳號無 MathChecking 雲端權限');
+                return;
+            }
+            await syncMcFromCloud({ silent: true, replaceLocal: false });
+            await pushMcToCloud({ silent: false });
+        }
+
+        function handleMcAuthStateChange() {
+            const u = getMcUnifiedAuthState();
+            const prevOwner = _mcLastAuthIdentity || mcStore.get('cloud_owner_id', '');
+            const switched = Boolean(u.authenticated && prevOwner && prevOwner !== 'anon' && prevOwner !== u.ownerKey);
+            _mcLastAuthIdentity = u.ownerKey;
+
+            if (!u.authenticated) {
+                if (_mcSyncTimer) { clearTimeout(_mcSyncTimer); _mcSyncTimer = null; }
+                updateMcSyncBadge('未登入', '本機模式，點擊登入啟用雲端同步', 'idle');
+                return;
+            }
+            if (u.noScope) {
+                updateMcSyncBadge('無權限', '此帳號未授權 MathChecking 雲端空間', 'error');
+                return;
+            }
+            if (switched) {
+                mcProgress = {};
+                saveLocalMcProgress(true);
+                if (Array.isArray(examData.questions)) renderQuestions(examData.questions, examData.source_images);
+            }
+            syncMcFromCloud({ silent: true, replaceLocal: switched });
+        }
+
+        async function initMcCloudSync() {
+            if (typeof window === 'undefined' || !window.WeberAuth) {
+                updateMcSyncBadge('本機模式', '離線本機儲存運作中', 'idle');
+                return;
+            }
+            try {
+                if (typeof window.WeberAuth.mount === 'function') {
+                    window.WeberAuth.mount('#weberAuthMount', { compact: true });
+                }
+                if (typeof window.WeberAuth.onChange === 'function') {
+                    window.WeberAuth.onChange(handleMcAuthStateChange);
+                }
+                if (typeof window.WeberAuth.ready === 'function') {
+                    await window.WeberAuth.ready();
+                }
+                const u = getMcUnifiedAuthState();
+                const storedOwner = mcStore.get('cloud_owner_id', '');
+                const switched = Boolean(u.authenticated && storedOwner && storedOwner !== 'anon' && storedOwner !== u.ownerKey);
+                _mcLastAuthIdentity = u.ownerKey;
+                if (u.authenticated && !u.noScope) {
+                    if (switched) {
+                        mcProgress = {};
+                        saveLocalMcProgress(true);
+                        if (Array.isArray(examData.questions)) renderQuestions(examData.questions, examData.source_images);
+                    }
+                    await syncMcFromCloud({ silent: true, replaceLocal: switched });
+                } else if (u.authenticated && u.noScope) {
+                    updateMcSyncBadge('無權限', '此帳號未授權 MathChecking 雲端空間', 'error');
+                } else {
+                    updateMcSyncBadge('未登入', '本機模式，點擊登入啟用雲端同步', 'idle');
+                }
+            } catch (e) {
+                updateMcSyncBadge('本機模式', '離線本機儲存運作中', 'idle');
+            }
+        }
+
+        function setMcFilter(filterName) {
+            mcActiveFilter = filterName;
+            const ids = {
+                all: 'filterAllBtn',
+                wrong: 'filterWrongBtn',
+                unmastered: 'filterTodoBtn',
+                mastered: 'filterMasteredBtn'
+            };
+            Object.keys(ids).forEach(k => {
+                const btn = document.getElementById(ids[k]);
+                if (btn) btn.setAttribute('aria-pressed', String(k === filterName));
+            });
+            if (Array.isArray(examData.questions)) {
+                renderQuestions(examData.questions, examData.source_images);
+            }
+        }
+
+        function toggleQuestionMastered(id) {
+            const key = String(id);
+            const cur = mcProgress[key] || { mastered: false, reviewCount: 0, updatedAt: 0 };
+            const nextMastered = !cur.mastered;
+            mcProgress[key] = {
+                mastered: nextMastered,
+                reviewCount: Number(cur.reviewCount || 0) + (nextMastered ? 1 : 0),
+                updatedAt: Date.now()
+            };
+            saveLocalMcProgress(false);
+            if (Array.isArray(examData.questions)) {
+                renderQuestions(examData.questions, examData.source_images);
+            }
+            showMcToast(nextMastered ? '✅ 已標記為複習掌握' : '⭕ 已改回待複習狀態');
+        }
+
+        function updateMcSummary(questions) {
+            const el = document.getElementById('mcProgressSummary');
+            if (!el || !Array.isArray(questions)) return;
+            const total = questions.length;
+            const wrong = questions.filter(q => !q.is_correct).length;
+            const mastered = questions.filter(q => Boolean(mcProgress[String(q.id)] && mcProgress[String(q.id)].mastered)).length;
+            el.textContent = `共 ${total} 題 · 原答錯 ${wrong} 題 · 已掌握 ${mastered}/${total}`;
+        }
 
         function initExam(data) {
             examData = data;
@@ -54,7 +699,88 @@
             renderQuestions(data.questions, data.source_images);
         }
 
-        // 1. 若本地 script 已載入 EXAM_DATA 則直接初始化，否則嘗試 fetch('data/exam_01.json')
+        // 2. 渲染題目與套用 CSS 裁剪檢視器
+        function renderQuestions(questions, sourceImages) {
+            const container = document.getElementById('quiz-container');
+            if (!container) return;
+            container.innerHTML = '';
+            const list = Array.isArray(questions) ? questions : [];
+            updateMcSummary(list);
+
+            const filtered = list.filter(q => {
+                const prog = mcProgress[String(q.id)];
+                const isMastered = Boolean(prog && prog.mastered);
+                if (mcActiveFilter === 'wrong') return !q.is_correct;
+                if (mcActiveFilter === 'unmastered') return !isMastered;
+                if (mcActiveFilter === 'mastered') return isMastered;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="card" style="text-align:center;color:var(--ink-muted);">目前篩選條件下沒有題目。</div>';
+                return;
+            }
+
+            filtered.forEach(q => {
+                const card = document.createElement('div');
+                const prog = mcProgress[String(q.id)] || { mastered: false, reviewCount: 0 };
+                const isMastered = Boolean(prog.mastered);
+                card.className = 'card' + (isMastered ? ' is-mastered' : '');
+
+                const badgeClass = q.is_correct ? 'badge-correct' : 'badge-wrong';
+                const badgeText = q.is_correct ? '答對' : '答錯需複習';
+
+                // CSS 視窗顯示大圖中的特定區域
+                let imgHtml = '';
+                if (q.has_image && q.page_ref && sourceImages && sourceImages[q.page_ref]) {
+                    const imgSrc = escapeHtml(sourceImages[q.page_ref]);
+                    const containerStyle = q.container_height ? `style="height: ${escapeHtml(q.container_height)};"` : '';
+                    const cropStyle = escapeHtml(q.css_crop_style || '');
+                    imgHtml = `
+                        <div class="image-crop-container" ${containerStyle}>
+                            <img src="${imgSrc}" class="crop-img" style="${cropStyle}" alt="題目附圖檢視">
+                        </div>
+                    `;
+                }
+
+                const safeId = escapeHtml(q.id);
+                const reviewHint = prog.reviewCount > 0 ? `（已複習 ${prog.reviewCount} 次）` : '';
+
+                card.innerHTML = `
+                    <div class="card-top-row">
+                        <div>
+                            <span class="status-badge ${badgeClass}">${badgeText}</span>
+                            ${isMastered ? `<span class="status-badge badge-mastered">✅ 已掌握${reviewHint}</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="question-title">${escapeHtml(q.question_text)}</div>
+                    ${imgHtml}
+                    <div class="card-actions">
+                        <button type="button" class="btn" onclick="toggleExplanation('${safeId}')">顯示解答與解析</button>
+                        <button type="button" class="btn-master ${isMastered ? 'active' : ''}" onclick="toggleQuestionMastered('${safeId}')">
+                            ${isMastered ? '✅ 已複習掌握' : '⭕ 標記已弄懂'}
+                        </button>
+                    </div>
+
+                    <div id="exp-${safeId}" class="explanation-box">
+                        <strong>正確答案：</strong> ${escapeHtml(q.correct_answer)} <br>
+                        <strong>當時作答：</strong> ${escapeHtml(q.user_answer)} <br>
+                        <strong>AI V3 盲算解析：</strong>\n${escapeHtml(q.explanation)}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // 3. 切換解答顯示
+        function toggleExplanation(id) {
+            const expBox = document.getElementById(`exp-${id}`);
+            if (!expBox) return;
+            expBox.style.display = (expBox.style.display === "none" || expBox.style.display === "") ? "block" : "none";
+        }
+
+        // 1. 載入本機複習進度，並初始化題庫（支援 file:// 與 HTTPS）
+        loadLocalMcProgress();
         if (typeof EXAM_DATA !== 'undefined') {
             initExam(EXAM_DATA);
         } else {
@@ -67,52 +793,12 @@
                 });
         }
 
-        // 2. 渲染題目與套用 CSS 裁剪檢視器
-        function renderQuestions(questions, sourceImages) {
-            const container = document.getElementById('quiz-container');
-            container.innerHTML = '';
-            
-            questions.forEach(q => {
-                const card = document.createElement('div');
-                card.className = 'card';
-                
-                const badgeClass = q.is_correct ? 'badge-correct' : 'badge-wrong';
-                const badgeText = q.is_correct ? '答對' : '答錯需複習';
-                
-                // CSS 視窗顯示大圖中的特定區域
-                let imgHtml = '';
-                if (q.has_image && q.page_ref && sourceImages[q.page_ref]) {
-                    const imgSrc = sourceImages[q.page_ref];
-                    const containerStyle = q.container_height ? `style="height: ${q.container_height};"` : '';
-                    imgHtml = `
-                        <div class="image-crop-container" ${containerStyle}>
-                            <img src="${imgSrc}" class="crop-img" style="${q.css_crop_style}" alt="題目附圖檢視">
-                        </div>
-                    `;
-                }
-
-                card.innerHTML = `
-                    <span class="status-badge ${badgeClass}">${badgeText}</span>
-                    <div class="question-title">${q.question_text}</div>
-                    ${imgHtml}
-                    <button class="btn" onclick="toggleExplanation('${q.id}')">顯示解答與解析</button>
-                    
-                    <div id="exp-${q.id}" class="explanation-box">
-                        <strong>正確答案：</strong> ${q.correct_answer} <br>
-                        <strong>當時作答：</strong> ${q.user_answer} <br>
-                        <strong>AI V3 盲算解析：</strong>\n${q.explanation}
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        // 3. 切換解答顯示
-        function toggleExplanation(id) {
-            const expBox = document.getElementById(`exp-${id}`);
-            expBox.style.display = (expBox.style.display === "none" || expBox.style.display === "") ? "block" : "none";
-        }
+        document.addEventListener('DOMContentLoaded', () => {
+            initMcCloudSync();
+        });
     </script>
+    <!-- 全站統一登入條（Google OAuth + Oracle 私人帳號雙入口） -->
+    <script defer src="../shared/auth.js"></script>
     <!-- 跨 App 通用匿名回饋元件 -->
     <script defer src="../shared/feedback-widget.js" data-app="MathChecking" data-position="bottom-left"></script>
 </body>
