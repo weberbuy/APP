@@ -431,10 +431,10 @@ function loadPersistedState() {
   state.prefs = Object.assign({}, state.prefs, safeJsonParse(erStore.get('reader_prefs_v1', '{}'), {}));
   state.translationCache = safeJsonParse(erStore.get('translation_cache_v1', '{}'), {});
 }
-function saveArticles() { erStore.set('articles_v1', JSON.stringify(state.articles.slice(0, 60))); }
-function saveVocab() { erStore.set('vocab_v1', JSON.stringify(state.vocab)); updateDueBadge(); }
+function saveArticles() { erStore.set('articles_v1', JSON.stringify(state.articles.slice(0, 60))); if (typeof scheduleErCloudSync === 'function') scheduleErCloudSync(); }
+function saveVocab() { erStore.set('vocab_v1', JSON.stringify(state.vocab)); updateDueBadge(); if (typeof scheduleErCloudSync === 'function') scheduleErCloudSync(); }
 function saveAiConfig() { erStore.set('ai_config_v1', JSON.stringify(state.aiConfig)); }
-function savePrefs() { erStore.set('reader_prefs_v1', JSON.stringify(state.prefs)); }
+function savePrefs() { erStore.set('reader_prefs_v1', JSON.stringify(state.prefs)); if (typeof scheduleErCloudSync === 'function') scheduleErCloudSync(); }
 function saveTranslationCache() {
   var keys = Object.keys(state.translationCache);
   if (keys.length > 350) keys.slice(0, keys.length - 300).forEach(function (k) { delete state.translationCache[k]; });

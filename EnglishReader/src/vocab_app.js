@@ -230,6 +230,7 @@ function openSettingsDialog() {
   var speechStatusEl = document.getElementById('speechTestStatus');
   if (speechStatusEl) speechStatusEl.textContent = '';
   updateGeminiModelUI(state.aiConfig.cachedModels, state.aiConfig.model || 'gemini-2.5-flash');
+  if (typeof renderErCloudPanel === 'function') renderErCloudPanel();
   onAiProviderChange(); applyTheme(readStoredTheme()); openDialogSafe('settingsDialog');
 }
 function onAiProviderChange() {
@@ -415,6 +416,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   document.addEventListener('selectionchange', function () { scheduleSelectionCheck(false); });
   handleIncomingWebShare();
+  if (typeof initErCloudSync === 'function') initErCloudSync();
   if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof location !== 'undefined' && /^https?:$/i.test(location.protocol || '')) {
     navigator.serviceWorker.register('./sw.js').catch(function () {});
   }

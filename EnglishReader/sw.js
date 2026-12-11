@@ -1,4 +1,4 @@
-const CACHE_NAME = 'weber-englishreader-pwa-v1.3.0';
+const CACHE_NAME = 'weber-englishreader-pwa-v1.4.0';
 const PRECACHE_URLS = [
   './EnglishReader.html',
   './manifest.json',
@@ -6,6 +6,7 @@ const PRECACHE_URLS = [
   './src/tts.js',
   './src/ai.js',
   './src/reader.js',
+  './src/cloud_sync.js',
   './src/vocab_app.js',
   './data/tldr_feed.json',
   './icons/icon-192.png',
@@ -33,6 +34,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api/')) return;
 
   // Network-First：確保線上取得最新版本與每日 TLDR 更新，離線時自動回退快取
   event.respondWith(
