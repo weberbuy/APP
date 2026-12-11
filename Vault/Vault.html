@@ -11,6 +11,7 @@
   <meta name="apple-mobile-web-app-title" content="Weber Vault" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <script src="../shared/scoped-storage.js"></script>
+  <script src="../shared/cloud-storage.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script>
@@ -36,6 +37,25 @@
     }
     body {
       overflow-x: clip;
+    }
+    details.vt-legacy-accordion > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+    details.vt-legacy-accordion > summary::-webkit-details-marker {
+      display: none;
+    }
+    details.vt-legacy-accordion > summary::before {
+      content: '▸';
+      display: inline-block;
+      font-size: 0.85em;
+      transition: rotate 0.2s ease;
+    }
+    details.vt-legacy-accordion[open] > summary::before {
+      rotate: 90deg;
     }
   </style>
 </head>
@@ -86,15 +106,18 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Weber Vault 私人加密雲端保險箱</h1>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60 font-bold" id="appVersionBadge">v1.2.4 · WBVLT1</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60 font-bold" id="appVersionBadge">v1.3.0 · WBVLT1</span>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              瀏覽器端 PBKDF2 (600,000 次) + AES-256-GCM 零知識加密 · 檔名與內容雙重隱匿 · 🍓 樹莓派 + ☁️ Google Drive 雙軌自癒備份
+              瀏覽器端 PBKDF2 (600,000 次) + AES-256-GCM 零知識加密 · 檔名與內容雙重隱匿 · 🍓 私人伺服器 + ☁️ Google Drive 雙軌自癒備份
             </p>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
+          <!-- 全站統一登入條掛載點 -->
+          <div id="weberAuthMount" class="flex items-center shrink-0"></div>
+
           <!-- 金鑰解鎖狀態按鈕 -->
           <button id="vaultLockBtn" onclick="handleVaultLockBtnClick()" class="px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition-all bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-800 hover:opacity-90">
             <i class="fa-solid fa-lock" id="vaultLockIcon"></i>
@@ -377,47 +400,20 @@
       </div>
 
       <div class="space-y-4 text-xs">
-        <div>
-          <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">帳號代號 (Account)</label>
-          <input type="text" id="cfgAccount" placeholder="例如：weber" class="w-full px-3.5 py-2 font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl" />
-          <p class="text-[11px] text-slate-400 mt-1">Vault 獨立儲存於 `vt_pi_account`（初次開啟會自動帶入既有設定），用於區隔不同家庭成員的加密保險箱。</p>
-        </div>
-
-        <!-- 軌道 1：樹莓派 api-server -->
-        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-slate-800 dark:text-slate-200">🍓 軌道一：樹莓派 API Server</span>
-            <button type="button" onclick="testPiServer()" class="px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold hover:opacity-80">測試連線</button>
+        <!-- 統一登入與雲端雙軌狀態面板 -->
+        <div id="vtUnifiedAuthPanel" class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/35 border border-indigo-200 dark:border-indigo-800/70 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="font-bold text-indigo-950 dark:text-indigo-200">☁️ 全站統一登入與零金鑰雙軌同步</span>
+            <span id="vtUnifiedAuthBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">未登入</span>
           </div>
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
-              <label class="block text-[11px] text-slate-500">伺服器網址 (`vt_pi_server_url`)</label>
-              <button type="button" id="vtFillKnownUrlBtn" onclick="fillKnownPiUrlToVt()" class="hidden text-[11px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 border border-indigo-200 dark:border-indigo-800 px-2.5 py-1 rounded-lg transition cursor-pointer">📋 帶入已設定網址</button>
-            </div>
-            <input type="text" id="cfgPiUrl" placeholder="例如：https://pi.yourdomain.com 或 http://192.168.1.100:3000" class="w-full px-3 py-2 font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl" />
+          <p id="vtUnifiedAuthDesc" class="text-[11px] text-indigo-900/80 dark:text-indigo-200/80 leading-relaxed">
+            登入全站帳號後即可免輸入任何 API 金鑰，自動啟用 Google Drive（支援 &gt;5MB 續傳上傳）與授權私人伺服器雙軌備份。
+          </p>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="vtUnifiedAuthActionBtn" onclick="if(window.WeberAuth && typeof window.WeberAuth.openLoginModal==='function'){window.WeberAuth.openLoginModal();}" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-xs transition-all cursor-pointer">
+              🔐 管理全站登入
+            </button>
           </div>
-          <div>
-            <label class="block text-[11px] text-slate-500 mb-1">API 金鑰 (`vt_pi_api_key`)</label>
-            <input type="password" id="cfgPiKey" placeholder="對應樹莓派 .env 的 API_KEY" class="w-full px-3 py-2 font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl" />
-          </div>
-          <p id="piTestStatus" class="text-[11px] font-mono text-slate-500"></p>
-        </div>
-
-        <!-- 軌道 2：Google Drive (GAS Web App) -->
-        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-slate-800 dark:text-slate-200">☁️ 軌道二：Google 雲端硬碟 (GAS 免彈窗雙軌端點)</span>
-            <button type="button" onclick="testGasServer()" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold hover:opacity-80">測試連線</button>
-          </div>
-          <div>
-            <label class="block text-[11px] text-slate-500 mb-1">GAS Web App URL (`gas_vault_url`)</label>
-            <input type="text" id="cfgGasUrl" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl" />
-          </div>
-          <div>
-            <label class="block text-[11px] text-slate-500 mb-1">GAS API 金鑰 (`gas_vault_key`)</label>
-            <input type="password" id="cfgGasKey" placeholder="對應 gas-vault.gs 的 GAS_API_KEY" class="w-full px-3 py-2 font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl" />
-          </div>
-          <p id="gasTestStatus" class="text-[11px] font-mono text-slate-500"></p>
         </div>
 
         <!-- 👆 【v1.1.0】指紋 / Face ID 與 🛡️ 最高防護 (App Lock + 本機金鑰加密) -->
@@ -445,16 +441,67 @@
           </label>
         </div>
 
-        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-slate-700 dark:text-slate-300">🔁 跨裝置設定碼（快速搬移設定）</span>
+        <!-- 進階 / 傳統手動連線設定（未登入全站帳號時作為備援） -->
+        <details id="vtLegacySyncDetails" class="vt-legacy-accordion rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30 p-3.5">
+          <summary class="font-bold text-slate-700 dark:text-slate-300 select-none">
+            <span>⚙️ 進階：傳統手動伺服器 / GAS 連線設定（未登入時備援）</span>
+          </summary>
+          <div class="space-y-4 pt-3.5 mt-3 border-t border-slate-200/70 dark:border-slate-700/70">
+            <div>
+              <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">帳號代號 (Account)</label>
+              <input type="text" id="cfgAccount" placeholder="例如：weber" class="w-full px-3.5 py-2 font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl" />
+              <p class="text-[11px] text-slate-400 mt-1">Vault 獨立儲存於 `vt_pi_account`（初次開啟會自動帶入既有設定），用於區隔不同家庭成員的加密保險箱。</p>
+            </div>
+
+            <!-- 軌道 1：樹莓派 api-server -->
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-800 dark:text-slate-200">🍓 軌道一：私人伺服器 API Server</span>
+                <button type="button" onclick="testPiServer()" class="px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold hover:opacity-80">測試連線</button>
+              </div>
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
+                  <label class="block text-[11px] text-slate-500">伺服器網址 (`vt_pi_server_url`)</label>
+                  <button type="button" id="vtFillKnownUrlBtn" onclick="fillKnownPiUrlToVt()" class="hidden text-[11px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 border border-indigo-200 dark:border-indigo-800 px-2.5 py-1 rounded-lg transition cursor-pointer">📋 帶入已設定網址</button>
+                </div>
+                <input type="text" id="cfgPiUrl" placeholder="例如：https://pi.yourdomain.com 或 http://192.168.1.100:3000" class="w-full px-3 py-2 font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-500 mb-1">API 金鑰 (`vt_pi_api_key`)</label>
+                <input type="password" id="cfgPiKey" placeholder="對應伺服器 .env 的 API_KEY" class="w-full px-3 py-2 font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl" />
+              </div>
+              <p id="piTestStatus" class="text-[11px] font-mono text-slate-500"></p>
+            </div>
+
+            <!-- 軌道 2：Google Drive (GAS Web App) -->
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-800 dark:text-slate-200">☁️ 軌道二：Google 雲端硬碟 (GAS 傳統端點)</span>
+                <button type="button" onclick="testGasServer()" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold hover:opacity-80">測試連線</button>
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-500 mb-1">GAS Web App URL (`gas_vault_url`)</label>
+                <input type="text" id="cfgGasUrl" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-500 mb-1">GAS API 金鑰 (`gas_vault_key`)</label>
+                <input type="password" id="cfgGasKey" placeholder="對應 gas-vault.gs 的 GAS_API_KEY" class="w-full px-3 py-2 font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl" />
+              </div>
+              <p id="gasTestStatus" class="text-[11px] font-mono text-slate-500"></p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-700 dark:text-slate-300">🔁 跨裝置設定碼（快速搬移設定）</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="exportVtConfigCode()" class="w-full min-h-[36px] px-3 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold border border-slate-300 dark:border-slate-600 transition cursor-pointer">📤 複製設定碼</button>
+                <button type="button" onclick="importVtConfigCode()" class="w-full min-h-[36px] px-3 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold border border-slate-300 dark:border-slate-600 transition cursor-pointer">📥 貼上設定碼</button>
+              </div>
+              <p id="vtCfgCodeStatus" role="status" class="text-[11px] font-medium min-h-[1rem] opacity-0 transition-opacity duration-150"></p>
+            </div>
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="exportVtConfigCode()" class="w-full min-h-[36px] px-3 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold border border-slate-300 dark:border-slate-600 transition cursor-pointer">📤 複製設定碼</button>
-            <button type="button" onclick="importVtConfigCode()" class="w-full min-h-[36px] px-3 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold border border-slate-300 dark:border-slate-600 transition cursor-pointer">📥 貼上設定碼</button>
-          </div>
-          <p id="vtCfgCodeStatus" role="status" class="text-[11px] font-medium min-h-[1rem] opacity-0 transition-opacity duration-150"></p>
-        </div>
+        </details>
 
         <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
           <button type="button" onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100">取消</button>
@@ -595,7 +642,7 @@
     // ============================================================
     // 🔐 Weber Vault 前端核心邏輯 (WBVLT1 與雙軌同步引擎)
     // ============================================================
-    window.APP_VERSION = 'v1.2.4 (2026-12-07)';
+    window.APP_VERSION = 'v1.3.0 (2026-12-11)';
     const VAULT_MAGIC_STR = 'WBVLT1';
     const VAULT_FORMAT_ID = 'weber_vault_v1';
     const VAULT_VERSION = 1;
@@ -837,6 +884,114 @@
         hasPi: Boolean(defaultPiUrl && piKey),
         hasGas: Boolean(gasUrl && gasKey)
       };
+    }
+
+    let _lastVaultAuthIdentity = null;
+
+    function getUnifiedVaultState() {
+      const authApi = (typeof window !== 'undefined' && window.WeberAuth) ? window.WeberAuth : null;
+      const storageApi = (typeof window !== 'undefined' && window.WeberCloudStorage) ? window.WeberCloudStorage : null;
+      const authState = (authApi && typeof authApi.getState === 'function') ? authApi.getState() : null;
+      const authenticated = Boolean(authState && authState.authenticated);
+      if (!authenticated) {
+        return { unified: false, authenticated: false, tracks: [], hasOracle: false, hasDrive: false, noVaultScope: false, account: '', authState };
+      }
+      const tracks = (storageApi && typeof storageApi.getActiveTracks === 'function')
+        ? storageApi.getActiveTracks('vault')
+        : [];
+      const hasOracle = tracks.includes('oracle');
+      const hasDrive = tracks.includes('google_drive');
+      const rawAcc = (storageApi && typeof storageApi.getAccountName === 'function')
+        ? storageApi.getAccountName()
+        : ((authState.user && (authState.user.account || authState.user.id)) || '');
+      const account = String(rawAcc || '').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'weber';
+      return {
+        unified: true,
+        authenticated: true,
+        tracks,
+        hasOracle,
+        hasDrive,
+        noVaultScope: tracks.length === 0,
+        account,
+        authState
+      };
+    }
+
+    function getEffectiveVaultTrackFlags() {
+      const u = getUnifiedVaultState();
+      if (u.unified) {
+        return {
+          unified: true,
+          hasPi: u.hasOracle,
+          hasGas: u.hasDrive,
+          tracks: u.tracks,
+          noVaultScope: u.noVaultScope,
+          account: u.account,
+          authState: u.authState
+        };
+      }
+      const legacy = getConnConfig();
+      return {
+        unified: false,
+        hasPi: legacy.hasPi,
+        hasGas: legacy.hasGas,
+        tracks: [],
+        noVaultScope: false,
+        account: legacy.account,
+        authState: u.authState
+      };
+    }
+
+    function renderVtUnifiedAuthPanel() {
+      const badge = document.getElementById('vtUnifiedAuthBadge');
+      const desc = document.getElementById('vtUnifiedAuthDesc');
+      const btn = document.getElementById('vtUnifiedAuthActionBtn');
+      const legacyDetails = document.getElementById('vtLegacySyncDetails');
+      const u = getUnifiedVaultState();
+
+      if (legacyDetails) {
+        legacyDetails.open = !u.unified;
+      }
+      if (!badge || !desc) return;
+
+      if (!u.unified) {
+        badge.textContent = '未登入';
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+        desc.textContent = '登入全站帳號後即可免輸入任何 API 金鑰，自動啟用 Google Drive（支援 >5MB 續傳上傳）與授權私人伺服器雙軌備份；未登入時可改用下方傳統手動設定。';
+        if (btn) btn.textContent = '🔐 立即登入全站帳號';
+        return;
+      }
+
+      const providerLabel = u.authState && u.authState.provider === 'google' ? 'Google OAuth' : 'Oracle 私人帳號';
+      if (u.noVaultScope) {
+        badge.textContent = '⛔ 無 Vault 權限';
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800';
+        desc.textContent = `目前以 ${providerLabel}（帳號：${u.account}）登入，但此帳號未被授予 Vault 儲存權限；系統已隔離本機舊金鑰，僅支援「僅加密存本機」與離線解密。`;
+      } else {
+        const trackLabels = [];
+        if (u.hasOracle) trackLabels.push('🍓 私人伺服器 (Oracle 代理)');
+        if (u.hasDrive) trackLabels.push('☁️ Google Drive (drive.file)');
+        badge.textContent = `已登入 · ${providerLabel}`;
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+        desc.textContent = `目前帳號：${u.account} ｜ 啟用軌道：${trackLabels.join(' ＋ ')}（全自動免金鑰模式，WBVLT1 仍於瀏覽器端完成零知識加密）。`;
+      }
+      if (btn) btn.textContent = '👤 管理 / 切換登入帳號';
+    }
+
+    async function deleteItemFromClouds(item) {
+      const flags = getEffectiveVaultTrackFlags();
+      if (flags.unified && window.WeberCloudStorage && typeof window.WeberCloudStorage.vaultDeleteDual === 'function') {
+        if (flags.noVaultScope) throw new Error('目前帳號無 Vault 雲端權限');
+        return await window.WeberCloudStorage.vaultDeleteDual({
+          fileName: item.fileName,
+          driveFileId: item.driveFileId
+        });
+      }
+      await Promise.allSettled([
+        item.onPi ? deleteWbvltFromPi(item.fileName) : Promise.resolve(),
+        item.onGas ? deleteWbvltFromGas(item.fileName) : Promise.resolve()
+      ]);
+      return { ok: true };
     }
 
     // ============================================================
@@ -1233,11 +1388,76 @@
     // 🔄 雙軌清單整合、標頭解密與自癒補同步 (Split-Brain Self-Healing)
     // ============================================================
     async function refreshVaultList() {
-      const { hasPi, hasGas } = getConnConfig();
+      const flags = getEffectiveVaultTrackFlags();
+      const { unified, hasPi, hasGas, noVaultScope, account } = flags;
       const spin = document.getElementById('refreshSpinIcon');
       if (spin) spin.classList.add('fa-spin');
 
       try {
+        const badge = document.getElementById('dualTrackBadge');
+        const spaceEl = document.getElementById('piSpaceBadge');
+
+        if (unified) {
+          if (noVaultScope) {
+            if (badge) {
+              badge.innerHTML = `<span class="text-rose-600 dark:text-rose-400">⛔ 無 Vault 權限</span>`;
+            }
+            if (spaceEl) spaceEl.textContent = '僅限本機離線加解密';
+            _vaultItems = [];
+            updateFolderDatalistUI();
+            updateSelfHealBanner(false, false);
+            renderVaultList();
+            return;
+          }
+
+          const mergedRes = await window.WeberCloudStorage.vaultListMerged({ account });
+          const oracleRes = mergedRes && mergedRes.tracks ? mergedRes.tracks.oracle : null;
+          const driveRes = mergedRes && mergedRes.tracks ? mergedRes.tracks.google_drive : null;
+          const piOk = Boolean(hasPi && oracleRes && oracleRes.ok);
+          const gasOk = Boolean(hasGas && driveRes && driveRes.ok);
+          const piCount = piOk && Array.isArray(oracleRes.files) ? oracleRes.files.length : 0;
+          const gasCount = gasOk && Array.isArray(driveRes.files) ? driveRes.files.length : 0;
+
+          if (spaceEl) {
+            if (mergedRes.freeBytes !== undefined && mergedRes.freeBytes !== null) {
+              spaceEl.textContent = `🍓 剩餘 ${formatBytes(mergedRes.freeBytes)} · 單檔 ${mergedRes.maxUploadMb || 50}MB`;
+            } else if (hasGas && !hasPi) {
+              spaceEl.textContent = '☁️ Google Drive 直連 (大檔續傳)';
+            } else {
+              spaceEl.textContent = '上限 50MB/檔';
+            }
+          }
+
+          if (badge) {
+            const piStatus = !hasPi ? '🍓 未啟用' : (piOk ? `🍓 🟢 (${piCount})` : '🍓 🔴 離線');
+            const gasStatus = !hasGas ? '☁️ 未啟用' : (gasOk ? `☁️ 🟢 (${gasCount})` : '☁️ 🔴 離線');
+            badge.innerHTML = `<span>${piStatus}</span><span class="text-slate-300 dark:text-slate-600">|</span><span>${gasStatus}</span>`;
+          }
+
+          const rawList = Array.isArray(mergedRes && mergedRes.files) ? mergedRes.files : [];
+          _vaultItems = rawList.map(f => ({
+            fileName: f.fileName,
+            size: f.size,
+            createdAt: (f.header && f.header.createdAt) || f.mtimeMs || Date.now(),
+            header: f.header,
+            onPi: Array.isArray(f.tracks) && f.tracks.includes('oracle'),
+            onGas: Array.isArray(f.tracks) && f.tracks.includes('google_drive'),
+            driveFileId: f.driveFileId || null,
+            tracks: Array.isArray(f.tracks) ? f.tracks.slice() : [],
+            decryptedMeta: null,
+            decryptFailed: false
+          })).sort((a, b) => b.createdAt - a.createdAt);
+
+          if (_memoryPassphrase) {
+            await loadEncryptedCustomFolders(_memoryPassphrase);
+            await decryptAllLoadedHeaders(_memoryPassphrase);
+          }
+          updateFolderDatalistUI();
+          updateSelfHealBanner(piOk, gasOk);
+          renderVaultList();
+          return;
+        }
+
         const [piSettled, gasSettled] = await Promise.allSettled([
           hasPi ? fetchVaultListFromPi() : Promise.resolve({ ok: false, files: [] }),
           hasGas ? fetchVaultListFromGas() : Promise.resolve({ ok: false, files: [] })
@@ -1249,7 +1469,6 @@
         const gasFiles = gasOk ? gasSettled.value.files : [];
 
         // 更新頂部雙軌連線狀態徽章
-        const badge = document.getElementById('dualTrackBadge');
         if (badge) {
           const piStatus = !hasPi ? '🍓 未設' : (piOk ? `🍓 🟢 (${piFiles.length})` : '🍓 🔴 離線');
           const gasStatus = !hasGas ? '☁️ 未設' : (gasOk ? `☁️ 🟢 (${gasFiles.length})` : '☁️ 🔴 離線');
@@ -1265,13 +1484,17 @@
             header: f.header,
             onPi: true,
             onGas: false,
+            driveFileId: null,
+            tracks: ['oracle'],
             decryptedMeta: null,
             decryptFailed: false
           });
         }
         for (const f of gasFiles) {
           if (map.has(f.fileName)) {
-            map.get(f.fileName).onGas = true;
+            const existing = map.get(f.fileName);
+            existing.onGas = true;
+            if (!existing.tracks.includes('google_drive')) existing.tracks.push('google_drive');
           } else {
             map.set(f.fileName, {
               fileName: f.fileName,
@@ -1280,6 +1503,8 @@
               header: f.header,
               onPi: false,
               onGas: true,
+              driveFileId: null,
+              tracks: ['google_drive'],
               decryptedMeta: null,
               decryptFailed: false
             });
@@ -1317,7 +1542,7 @@
     }
 
     function updateSelfHealBanner(piOk, gasOk) {
-      const { hasPi, hasGas } = getConnConfig();
+      const { hasPi, hasGas } = getEffectiveVaultTrackFlags();
       const banner = document.getElementById('selfHealBanner');
       const textEl = document.getElementById('selfHealBannerText');
       if (!banner) return;
@@ -1328,7 +1553,7 @@
       const missingCount = _vaultItems.filter(it => !it.onPi || !it.onGas).length;
       if (missingCount > 0) {
         if (textEl) {
-          textEl.textContent = `偵測到 ${missingCount} 個加密檔案僅存在於單邊（🍓 樹莓派 或 ☁️ Google Drive），可一鍵原封轉傳密文補齊雙軌！`;
+          textEl.textContent = `偵測到 ${missingCount} 個加密檔案僅存在於單邊（🍓 私人伺服器 或 ☁️ Google Drive），可一鍵原封轉傳密文補齊雙軌！`;
         }
         banner.classList.remove('hidden');
       } else {
@@ -1340,19 +1565,37 @@
     async function syncSingleTrack(fileName) {
       const item = _vaultItems.find(x => x.fileName === fileName);
       if (!item) return;
+      const flags = getEffectiveVaultTrackFlags();
       try {
         if (item.onPi && !item.onGas) {
-          showToast(`⏳ 正在從 🍓 樹莓派提取密文並補傳至 ☁️ Google Drive...`, 'info');
-          const bytes = await downloadWbvltFromPi(fileName);
-          await uploadWbvltToGas(fileName, bytes, item.header);
+          showToast(`⏳ 正在從 🍓 私人伺服器提取密文並補傳至 ☁️ Google Drive...`, 'info');
+          if (flags.unified && window.WeberCloudStorage) {
+            const dl = await window.WeberCloudStorage.oracleAdapter.vaultDownload(fileName);
+            if (!dl || !dl.ok || !dl.bytes) throw new Error((dl && dl.error) || '私人伺服器讀取失敗');
+            const up = await window.WeberCloudStorage.gdriveAdapter.vaultUpload(fileName, dl.bytes);
+            item.driveFileId = (up && up.fileId) || item.driveFileId;
+          } else {
+            const bytes = await downloadWbvltFromPi(fileName);
+            await uploadWbvltToGas(fileName, bytes, item.header);
+          }
           item.onGas = true;
+          if (!Array.isArray(item.tracks)) item.tracks = [];
+          if (!item.tracks.includes('google_drive')) item.tracks.push('google_drive');
           showToast(`✅ 已成功將 ${fileName} 補齊至 ☁️ Google Drive！`, 'success');
         } else if (item.onGas && !item.onPi) {
-          showToast(`⏳ 正在從 ☁️ Google Drive 提取密文並補傳至 🍓 樹莓派...`, 'info');
-          const bytes = await downloadWbvltFromGas(fileName);
-          await uploadWbvltToPi(fileName, bytes);
+          showToast(`⏳ 正在從 ☁️ Google Drive 提取密文並補傳至 🍓 私人伺服器...`, 'info');
+          if (flags.unified && window.WeberCloudStorage) {
+            const dl = await window.WeberCloudStorage.gdriveAdapter.vaultDownload(item.driveFileId || fileName);
+            if (!dl || !dl.ok || !dl.bytes) throw new Error((dl && dl.error) || 'Google Drive 讀取失敗');
+            await window.WeberCloudStorage.oracleAdapter.vaultUpload(fileName, dl.bytes);
+          } else {
+            const bytes = await downloadWbvltFromGas(fileName);
+            await uploadWbvltToPi(fileName, bytes);
+          }
           item.onPi = true;
-          showToast(`✅ 已成功將 ${fileName} 補齊至 🍓 樹莓派！`, 'success');
+          if (!Array.isArray(item.tracks)) item.tracks = [];
+          if (!item.tracks.includes('oracle')) item.tracks.push('oracle');
+          showToast(`✅ 已成功將 ${fileName} 補齊至 🍓 私人伺服器！`, 'success');
         }
         renderVaultList();
         updateSelfHealBanner(true, true);
@@ -1637,9 +1880,14 @@
         return;
       }
 
-      const { account, hasPi, hasGas } = getConnConfig();
+      const flags = getEffectiveVaultTrackFlags();
+      const { unified, account, hasPi, hasGas, noVaultScope } = flags;
+      if (!localOnly && unified && noVaultScope) {
+        showToast('⛔ 目前登入帳號沒有 Vault 雲端儲存權限，請改點「僅加密存本機」或切換帳號', 'error');
+        return;
+      }
       if (!localOnly && !hasPi && !hasGas) {
-        showToast('請先設定 🍓 樹莓派或 ☁️ Google Drive 連線資訊，或改點「僅加密存本機」', 'error');
+        showToast('請先登入全站帳號，或設定 🍓 私人伺服器 / ☁️ Google Drive 連線資訊，或改點「僅加密存本機」', 'error');
         openSettingsModal();
         return;
       }
@@ -1755,31 +2003,43 @@
             }
 
             stepEl.textContent = '🚀 雙軌平行上傳中...';
-            const [piRes, gasRes] = await Promise.allSettled([
-              hasPi ? uploadWbvltToPi(vaultId, containerBytes) : Promise.reject(new Error('未啟用')),
-              hasGas ? uploadWbvltToGas(vaultId, containerBytes, header) : Promise.reject(new Error('未啟用'))
-            ]);
+            let piOk = false;
+            let gasOk = false;
+            let piMsg = '🍓 略過';
+            let gasMsg = '☁️ 略過';
 
-            const piOk = piRes.status === 'fulfilled';
-            const gasOk = gasRes.status === 'fulfilled';
-            const piMsg = !hasPi ? '🍓 略過' : (piOk ? '🍓 樹莓派: ✅ 成功' : `🍓 樹莓派: ❌ ${piRes.reason.message}`);
-            const gasMsg = !hasGas ? '☁️ 略過' : (gasOk ? '☁️ GDrive: ✅ 成功' : `☁️ GDrive: ❌ ${gasRes.reason.message}`);
+            if (unified && window.WeberCloudStorage && typeof window.WeberCloudStorage.vaultUploadDual === 'function') {
+              const upRes = await window.WeberCloudStorage.vaultUploadDual(vaultId, containerBytes);
+              const oTrack = upRes && upRes.tracks ? upRes.tracks.oracle : null;
+              const gTrack = upRes && upRes.tracks ? upRes.tracks.google_drive : null;
+              piOk = Boolean(hasPi && oTrack && oTrack.ok);
+              gasOk = Boolean(hasGas && gTrack && gTrack.ok);
+              piMsg = !hasPi ? '🍓 略過' : (piOk ? '🍓 私人伺服器: ✅ 成功' : `🍓 私人伺服器: ❌ ${(oTrack && oTrack.error) || '失敗'}`);
+              gasMsg = !hasGas ? '☁️ 略過' : (gasOk ? '☁️ GDrive: ✅ 成功' : `☁️ GDrive: ❌ ${(gTrack && gTrack.error) || '失敗'}`);
+            } else {
+              const [piRes, gasRes] = await Promise.allSettled([
+                hasPi ? uploadWbvltToPi(vaultId, containerBytes) : Promise.reject(new Error('未啟用')),
+                hasGas ? uploadWbvltToGas(vaultId, containerBytes, header) : Promise.reject(new Error('未啟用'))
+              ]);
+              piOk = piRes.status === 'fulfilled';
+              gasOk = gasRes.status === 'fulfilled';
+              piMsg = !hasPi ? '🍓 略過' : (piOk ? '🍓 私人伺服器: ✅ 成功' : `🍓 私人伺服器: ❌ ${piRes.reason.message}`);
+              gasMsg = !hasGas ? '☁️ 略過' : (gasOk ? '☁️ GDrive: ✅ 成功' : `☁️ GDrive: ❌ ${gasRes.reason.message}`);
+            }
 
+            const allEnabledOk = (!hasPi || piOk) && (!hasGas || gasOk);
             if (piOk || gasOk) {
               // Copy-on-Write 安全覆蓋：確認新加密容器已成功上傳後，才移除舊的同名重複檔案
               if (duplicates.length > 0 && chosenAction === 'overwrite') {
                 stepEl.textContent = '🧹 正在清理被覆蓋的舊版加密檔...';
                 for (const oldItem of duplicates) {
-                  await Promise.allSettled([
-                    oldItem.onPi ? deleteWbvltFromPi(oldItem.fileName) : Promise.resolve(),
-                    oldItem.onGas ? deleteWbvltFromGas(oldItem.fileName) : Promise.resolve()
-                  ]);
+                  await deleteItemFromClouds(oldItem).catch(() => {});
                 }
-                stepEl.textContent = (piOk && gasOk) ? '🟢 安全覆蓋並完成雙軌備份' : '🟡 安全覆蓋完成 (單軌成功)';
+                stepEl.textContent = allEnabledOk ? '🟢 安全覆蓋並完成備份' : '🟡 安全覆蓋完成 (單軌成功)';
               } else {
-                stepEl.textContent = (piOk && gasOk) ? '🟢 雙軌備份完成' : '🟡 單軌備份成功 (可稍後補同步)';
+                stepEl.textContent = allEnabledOk ? '🟢 備份完成' : '🟡 單軌備份成功 (可稍後補同步)';
               }
-              stepEl.className = `text-[11px] font-mono font-bold ${piOk && gasOk ? 'text-emerald-600' : 'text-amber-600'}`;
+              stepEl.className = `text-[11px] font-mono font-bold ${allEnabledOk ? 'text-emerald-600' : 'text-amber-600'}`;
               detailEl.textContent = `${piMsg} ｜ ${gasMsg}`;
             } else {
               stepEl.textContent = '❌ 雙軌皆上傳失敗 (舊檔完好保留)';
@@ -1806,12 +2066,23 @@
     // 📥 從雲端解密下載、安全預覽、移動資料夾與刪除
     // ============================================================
     async function fetchContainerBytesSmart(item) {
+      const flags = getEffectiveVaultTrackFlags();
+      if (flags.unified && window.WeberCloudStorage && typeof window.WeberCloudStorage.vaultDownloadFallback === 'function') {
+        if (flags.noVaultScope) throw new Error('目前帳號無 Vault 雲端權限');
+        const res = await window.WeberCloudStorage.vaultDownloadFallback({
+          fileName: item.fileName,
+          driveFileId: item.driveFileId,
+          tracks: item.tracks
+        });
+        if (res && res.ok && res.bytes) return res.bytes;
+        throw new Error((res && res.error) || '雲端下載失敗');
+      }
       if (item.onPi) {
         try {
           return await downloadWbvltFromPi(item.fileName);
         } catch (e) {
           if (item.onGas) {
-            showToast('🍓 樹莓派無法連線，已自動切換從 ☁️ Google Drive 讀取密文！', 'info');
+            showToast('🍓 私人伺服器無法連線，已自動切換從 ☁️ Google Drive 讀取密文！', 'info');
             return await downloadWbvltFromGas(item.fileName);
           }
           throw e;
@@ -1840,7 +2111,8 @@
       const targetFolder = normalizeVaultFolderPath(rawNew);
       if (targetFolder === currentFolder) return;
 
-      const { hasPi, hasGas } = getConnConfig();
+      const flags = getEffectiveVaultTrackFlags();
+      const { unified, hasPi, hasGas } = flags;
       try {
         showToast(`⏳ 正在更新加密標頭並移動至「${targetFolder || '根目錄'}」...`, 'info');
         const oldContainer = await fetchContainerBytesSmart(item);
@@ -1885,13 +2157,24 @@
         newContainer.set(newBodyBytes, 10 + headerBytes.byteLength);
 
         // 先刪除舊容器再寫入同名容器（或雙軌更新）
-        if (hasPi && item.onPi) {
-          await deleteWbvltFromPi(fileName);
-          await uploadWbvltToPi(fileName, newContainer);
-        }
-        if (hasGas && item.onGas) {
-          await deleteWbvltFromGas(fileName);
-          await uploadWbvltToGas(fileName, newContainer, updatedHeader);
+        if (unified && window.WeberCloudStorage) {
+          if (hasPi && item.onPi) {
+            await window.WeberCloudStorage.oracleAdapter.vaultDelete(fileName);
+            await window.WeberCloudStorage.oracleAdapter.vaultUpload(fileName, newContainer);
+          }
+          if (hasGas && item.onGas) {
+            await window.WeberCloudStorage.gdriveAdapter.vaultDelete(item.driveFileId || fileName);
+            await window.WeberCloudStorage.gdriveAdapter.vaultUpload(fileName, newContainer);
+          }
+        } else {
+          if (hasPi && item.onPi) {
+            await deleteWbvltFromPi(fileName);
+            await uploadWbvltToPi(fileName, newContainer);
+          }
+          if (hasGas && item.onGas) {
+            await deleteWbvltFromGas(fileName);
+            await uploadWbvltToGas(fileName, newContainer, updatedHeader);
+          }
         }
 
         if (targetFolder) {
@@ -1945,14 +2228,11 @@
       const item = _vaultItems.find(x => x.fileName === fileName);
       if (!item) return;
       const displayName = item.decryptedMeta ? `${item.decryptedMeta.originalName} (${fileName})` : fileName;
-      if (!confirm(`⚠️ 確定要從雲端永久刪除「${displayName}」嗎？\n（將同時從已連線的 🍓 樹莓派與 ☁️ Google Drive 移除）`)) {
+      if (!confirm(`⚠️ 確定要從雲端永久刪除「${displayName}」嗎？\n（將同時從已連線的 🍓 私人伺服器與 ☁️ Google Drive 移除）`)) {
         return;
       }
       try {
-        await Promise.allSettled([
-          item.onPi ? deleteWbvltFromPi(fileName) : Promise.resolve(),
-          item.onGas ? deleteWbvltFromGas(fileName) : Promise.resolve()
-        ]);
+        await deleteItemFromClouds(item);
         showToast(`🗑️ 已刪除 ${displayName}`, 'success');
         await refreshVaultList();
       } catch (e) {
@@ -2077,18 +2357,18 @@
 
       const childFolders = Array.from(childFolderStats.values()).sort((a, b) => a.name.localeCompare(b.name, 'zh-TW'));
 
+      const { hasPi, hasGas, noVaultScope } = getEffectiveVaultTrackFlags();
+
       if (childFolders.length === 0 && filtered.length === 0) {
         container.innerHTML = `
           <div class="h-72 flex flex-col items-center justify-center text-center text-slate-400 dark:text-slate-500 p-6">
-            <i class="fa-solid fa-folder-open text-3xl mb-3 text-slate-300 dark:text-slate-700"></i>
-            <p class="text-sm font-bold text-slate-600 dark:text-slate-400">${_currentFolderPath ? `加密資料夾「${escapeHtml(_currentFolderPath)}」目前為空` : '目前尚無符合條件的加密檔案'}</p>
-            <p class="text-xs mt-1">從左側選取檔案或整個資料夾，即可直接加密上傳至此目錄</p>
+            <i class="fa-solid ${noVaultScope ? 'fa-shield-halved text-rose-400' : 'fa-folder-open text-slate-300 dark:text-slate-700'} text-3xl mb-3"></i>
+            <p class="text-sm font-bold text-slate-600 dark:text-slate-400">${noVaultScope ? '目前登入帳號無 Vault 雲端權限' : (_currentFolderPath ? `加密資料夾「${escapeHtml(_currentFolderPath)}」目前為空` : '目前尚無符合條件的加密檔案')}</p>
+            <p class="text-xs mt-1">${noVaultScope ? '可切換具備 Vault 權限的帳號，或使用左側「僅加密存本機」與「離線救援解密」功能' : '從左側選取檔案或整個資料夾，即可直接加密上傳至此目錄'}</p>
           </div>
         `;
         return;
       }
-
-      const { hasPi, hasGas } = getConnConfig();
 
       const folderCardsHtml = childFolders.map(fd => `
         <div onclick="navigateToVaultFolder('${escapeJs(fd.fullPath)}')" class="p-3.5 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/60 hover:border-amber-400 dark:hover:border-amber-600 cursor-pointer transition-all flex items-center justify-between">
@@ -2343,6 +2623,7 @@
       document.getElementById('gasTestStatus').textContent = '';
       refreshVtKnownUrlHint();
       updateVaultBioSettingsUI();
+      renderVtUnifiedAuthPanel();
       document.getElementById('settingsModal').classList.remove('hidden');
     }
 
@@ -2961,17 +3242,72 @@
       }
     });
 
-    document.addEventListener('DOMContentLoaded', () => {
+    function isVaultAppLockOverlayVisible() {
+      const ov = document.getElementById('vaultAppLockOverlay');
+      return Boolean(ov && !ov.classList.contains('hidden'));
+    }
+
+    function handleVaultAuthStateChange(state) {
+      const nextId = state && state.authenticated
+        ? `${state.provider || ''}:${(state.user && (state.user.account || state.user.id)) || ''}`
+        : 'anon';
+      const switched = _lastVaultAuthIdentity !== null && _lastVaultAuthIdentity !== nextId;
+      _lastVaultAuthIdentity = nextId;
+
+      renderVtUnifiedAuthPanel();
+
+      if (switched) {
+        // 切換帳號或登出時立即清除記憶體金鑰與舊帳號清單，防止跨帳號資料外洩或誤加密
+        _memoryPassphrase = '';
+        _derivedKeyCache.clear();
+        _customFolders.clear();
+        _currentFolderPath = '';
+        _vaultItems = [];
+        updateFolderDatalistUI();
+        updateLockBadgeUI();
+        renderVaultList();
+      }
+
+      if (!isVaultAppLockOverlayVisible()) {
+        refreshVaultList();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
       initTheme();
       registerVaultPWA();
       updateLockBadgeUI();
+
       if (isVaultAppLockEnabled()) {
         showVaultAppLockOverlay();
-      } else {
+      }
+
+      if (window.WeberAuth) {
+        try {
+          if (typeof window.WeberAuth.mount === 'function') {
+            window.WeberAuth.mount('#weberAuthMount', { compact: true });
+          }
+          if (typeof window.WeberAuth.onChange === 'function') {
+            window.WeberAuth.onChange(handleVaultAuthStateChange);
+          }
+          if (typeof window.WeberAuth.ready === 'function') {
+            const initState = await window.WeberAuth.ready();
+            const initId = initState && initState.authenticated
+              ? `${initState.provider || ''}:${(initState.user && (initState.user.account || initState.user.id)) || ''}`
+              : 'anon';
+            _lastVaultAuthIdentity = initId;
+            renderVtUnifiedAuthPanel();
+          }
+        } catch (e) {}
+      }
+
+      if (!isVaultAppLockOverlayVisible()) {
         refreshVaultList();
       }
     });
   </script>
+  <!-- 全站統一登入條（Google OAuth + Oracle 私人帳號雙入口） -->
+  <script defer src="../shared/auth.js"></script>
   <!-- 跨 App 通用匿名回饋元件（左下角，避開右下角 toastContainer） -->
   <script defer src="../shared/feedback-widget.js" data-app="Vault" data-position="bottom-left"></script>
 </body>

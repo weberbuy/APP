@@ -1,4 +1,4 @@
-const CACHE_NAME = 'weber-vault-pwa-v1.1.0';
+const CACHE_NAME = 'weber-vault-pwa-v1.3.0';
 const PRECACHE_URLS = [
   './Vault.html',
   './manifest.json',
@@ -27,6 +27,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api/')) return;
 
   // Network-First：確保線上取得最新版本，離線時自動回退快取
   event.respondWith(
