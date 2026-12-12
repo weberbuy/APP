@@ -51,19 +51,35 @@ function renderTldrBookshelf() {
 
   var visible = filterTldrItems(activeIssue.items, state.showSponsors);
   if (!visible.length) {
+    if (updatedEl && state.tldrFeed.updatedAt) updatedEl.textContent = '更新於 ' + state.tldrFeed.updatedAt.slice(0, 10);
     listEl.innerHTML = '<div class="card empty-state">此期無非贊助文章，可勾選「顯示贊助項目」查看全部。</div>';
     return;
   }
-  listEl.innerHTML = visible.map(function (item) {
+  var readFn = typeof isArticleRead === 'function' ? isArticleRead : function () { return false; };
+  var unreadCount = visible.filter(function (it) { return !readFn('tldr_' + it.id); }).length;
+  if (updatedEl) {
+    var baseDate = state.tldrFeed.updatedAt ? '更新於 ' + state.tldrFeed.updatedAt.slice(0, 10) + ' · ' : '';
+    updatedEl.textContent = baseDate + '未讀 ' + unreadCount + ' / ' + visible.length + ' 則';
+  }
+  var sortedVisible = visible.slice().sort(function (a, b) {
+    var aRead = readFn('tldr_' + a.id) ? 1 : 0;
+    var bRead = readFn('tldr_' + b.id) ? 1 : 0;
+    return aRead - bRead;
+  });
+  listEl.innerHTML = sortedVisible.map(function (item) {
+    var readKey = 'tldr_' + item.id;
+    var isRead = readFn(readKey);
     var safeUrl = /^https?:\/\//i.test(item.url || '') ? escapeHtml(item.url) : '';
-    return '<article class="card story-card"><div>' +
+    return '<article class="card story-card' + (isRead ? ' is-read' : '') + '"><div>' +
       '<div class="story-meta"><span class="tag-chip is-accent">' + escapeHtml(item.section || 'Top Stories') + '</span>' +
       (item.readTime ? '<span class="tag-chip">' + escapeHtml(item.readTime) + '</span>' : '') +
-      (item.isSponsor ? '<span class="tag-chip">Sponsor</span>' : '') + '</div>' +
+      (item.isSponsor ? '<span class="tag-chip">Sponsor</span>' : '') +
+      (isRead ? '<span class="tag-chip is-read-badge">✓ 已讀</span>' : '') + '</div>' +
       '<h3 class="story-title">' + escapeHtml(item.title) + '</h3>' +
       '<p class="story-summary">' + escapeHtml(item.summary || '') + '</p></div>' +
-      '<div class="card-actions"><button type="button" class="btn-primary" onclick="openTldrStory(\'' + escapeHtml(item.id) + '\')">點讀這則</button>' +
+      '<div class="card-actions"><button type="button" class="btn-primary" onclick="openTldrStory(\'' + escapeHtml(item.id) + '\')">' + (isRead ? '重讀這則' : '點讀這則') + '</button>' +
       (safeUrl ? '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" class="btn-secondary">原文 ↗</a>' : '') +
+      '<button type="button" class="btn-secondary" onclick="toggleArticleReadState(\'' + escapeHtml(readKey) + '\')">' + (isRead ? '標為未讀' : '✓ 標為已讀') + '</button>' +
       '</div></article>';
   }).join('');
 }
@@ -109,22 +125,32 @@ function renderMyArticles() {
   var listEl = document.getElementById('myArticlesList');
   var countEl = document.getElementById('myArticlesCountLabel');
   if (!listEl) return;
-  if (countEl) countEl.textContent = state.articles.length + ' 篇已儲存';
+  var readFn = typeof isArticleRead === 'function' ? isArticleRead : function () { return false; };
+  var unreadCount = state.articles.filter(function (a) { return !readFn(a.id); }).length;
+  if (countEl) countEl.textContent = state.articles.length + ' 篇已儲存' + (state.articles.length ? ' · 未讀 ' + unreadCount + ' 篇' : '');
   if (!state.articles.length) {
     listEl.innerHTML = '<div class="card empty-state" style="grid-column:1/-1;">還沒有自訂匯入文章，可點上方「從剪貼簿開讀」或打開任何一篇 TLDR 開始！</div>';
     return;
   }
-  listEl.innerHTML = state.articles.map(function (art) {
+  var sortedArticles = state.articles.slice().sort(function (a, b) {
+    var aRead = readFn(a.id) ? 1 : 0;
+    var bRead = readFn(b.id) ? 1 : 0;
+    return aRead - bRead;
+  });
+  listEl.innerHTML = sortedArticles.map(function (art) {
+    var isRead = readFn(art.id);
     var vocabCount = state.vocab.filter(function (v) { return v.articleId === art.id; }).length;
     var preview = (art.paragraphs && art.paragraphs[0]) ? art.paragraphs[0] : '';
     var dateLabel = new Date(art.createdAt || Date.now()).toLocaleDateString('zh-TW');
-    return '<article class="card story-card"><div>' +
+    return '<article class="card story-card' + (isRead ? ' is-read' : '') + '"><div>' +
       '<div class="story-meta"><span class="tag-chip is-accent">' + escapeHtml(art.source || '文章') + '</span>' +
       '<span class="tag-chip">' + escapeHtml(dateLabel) + '</span><span class="tag-chip">已存 ' + vocabCount + ' 字</span>' +
-      (art.fullTextParagraphs && art.fullTextParagraphs.length ? '<span class="tag-chip">含全文</span>' : '') + '</div>' +
+      (art.fullTextParagraphs && art.fullTextParagraphs.length ? '<span class="tag-chip">含全文</span>' : '') +
+      (isRead ? '<span class="tag-chip is-read-badge">✓ 已讀</span>' : '') + '</div>' +
       '<h3 class="story-title">' + escapeHtml(art.title) + '</h3>' +
       '<p class="story-summary">' + escapeHtml(preview) + '</p></div>' +
-      '<div class="card-actions"><button type="button" class="btn-primary" onclick="openSavedArticle(\'' + escapeHtml(art.id) + '\')">繼續閱讀</button>' +
+      '<div class="card-actions"><button type="button" class="btn-primary" onclick="openSavedArticle(\'' + escapeHtml(art.id) + '\')">' + (isRead ? '重讀文章' : '繼續閱讀') + '</button>' +
+      '<button type="button" class="btn-secondary" onclick="toggleArticleReadState(\'' + escapeHtml(art.id) + '\')">' + (isRead ? '標為未讀' : '✓ 標為已讀') + '</button>' +
       '<button type="button" class="btn-danger-soft" onclick="deleteSavedArticle(\'' + escapeHtml(art.id) + '\')">刪除</button></div></article>';
   }).join('');
 }
@@ -271,6 +297,9 @@ function openArticleInReader(article, shouldSave) {
   state.phraseAnchor = null;
   state.segmentedParagraphs = segmentArticle(article.paragraphs || []);
   if (shouldSave) saveArticleToLibrary(article);
+  if (article && article.id && typeof markArticleRead === 'function') {
+    markArticleRead(article.id, true, { skipRender: false });
+  }
   renderReaderArticle();
   switchMainTab('reader');
   if (typeof syncDocumentTitleForTab === 'function') syncDocumentTitleForTab('reader');

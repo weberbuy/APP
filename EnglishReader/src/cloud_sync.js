@@ -100,9 +100,10 @@ function buildErCloudPayload() {
   return {
     app: 'EnglishReader',
     schemaVersion: 1,
-    version: (typeof window !== 'undefined' && window.APP_VERSION) || 'v1.5.0',
+    version: (typeof window !== 'undefined' && window.APP_VERSION) || 'v1.6.0',
     updatedAt: Date.now(),
     articles: Array.isArray(state.articles) ? state.articles.slice(0, 60) : [],
+    readArticleIds: Array.isArray(state.readArticleIds) ? state.readArticleIds.slice(0, 500) : [],
     vocab: Array.isArray(state.vocab) ? state.vocab : [],
     prefs: Object.assign({}, state.prefs)
   };
@@ -157,16 +158,26 @@ function applyErRemotePayload(data, replaceMode) {
   if (!data || typeof data !== 'object') return { localHadNewerData: false };
   var remoteArticles = Array.isArray(data.articles) ? data.articles : [];
   var remoteVocab = Array.isArray(data.vocab) ? data.vocab : [];
+  var remoteReadIds = Array.isArray(data.readArticleIds) ? data.readArticleIds.filter(Boolean) : [];
   var localHadNewerData = false;
   _erApplyingRemote = true;
   try {
     if (replaceMode) {
       state.articles = remoteArticles.slice(0, 60);
       state.vocab = remoteVocab.slice();
+      state.readArticleIds = remoteReadIds.slice(0, 500);
     } else {
       var mergedArticles = mergeErArticles(state.articles, remoteArticles);
       var mergedVocab = mergeErVocab(state.vocab, remoteVocab);
-      if (mergedArticles.length > remoteArticles.length || mergedVocab.length > remoteVocab.length) {
+      var localRead = Array.isArray(state.readArticleIds) ? state.readArticleIds : [];
+      var readSeen = Object.create(null);
+      var mergedReadIds = [];
+      localRead.concat(remoteReadIds).forEach(function (id) {
+        if (!id || readSeen[id]) return;
+        readSeen[id] = true;
+        mergedReadIds.push(id);
+      });
+      if (mergedArticles.length > remoteArticles.length || mergedVocab.length > remoteVocab.length || mergedReadIds.length > remoteReadIds.length) {
         localHadNewerData = true;
       } else {
         // 檢查本機是否有比雲端更新的 SRS 複習進度
@@ -187,11 +198,13 @@ function applyErRemotePayload(data, replaceMode) {
       }
       state.articles = mergedArticles;
       state.vocab = mergedVocab;
+      state.readArticleIds = mergedReadIds.slice(0, 500);
     }
     if (data.prefs && typeof data.prefs === 'object') {
       state.prefs = Object.assign({}, state.prefs, data.prefs);
     }
     erStore.set('articles_v1', JSON.stringify(state.articles.slice(0, 60)));
+    erStore.set('read_articles_v1', JSON.stringify(state.readArticleIds));
     erStore.set('vocab_v1', JSON.stringify(state.vocab));
     erStore.set('reader_prefs_v1', JSON.stringify(state.prefs));
   } finally {
@@ -199,6 +212,7 @@ function applyErRemotePayload(data, replaceMode) {
   }
   if (typeof updateDueBadge === 'function') updateDueBadge();
   if (typeof applyTypographyPrefs === 'function') applyTypographyPrefs();
+  if (typeof renderTldrBookshelf === 'function') renderTldrBookshelf();
   if (typeof renderMyArticles === 'function') renderMyArticles();
   if (typeof refreshVocabViews === 'function') refreshVocabViews();
   return { localHadNewerData: localHadNewerData };

@@ -265,7 +265,7 @@ var SPEED_STEPS = [0.75, 0.9, 1.0, 1.15];
 
 var state = {
   activeTab: 'bookshelf', tldrFeed: STARTER_TLDR_FEED, activeEditionId: 'tech', activeIssueDate: '', showSponsors: false,
-  articles: [], vocab: [],
+  articles: [], readArticleIds: [], vocab: [],
   aiConfig: {
     provider: 'gemini', apiKey: '', model: 'gemini-2.5-flash', apiVersion: 'v1beta',
     cachedModels: [], modelLatencies: {}, lastBenchmarkAt: 0,
@@ -535,6 +535,50 @@ function loadPersistedState() {
   }
   state.prefs = Object.assign({}, state.prefs, safeJsonParse(erStore.get('reader_prefs_v1', '{}'), {}));
   state.translationCache = safeJsonParse(erStore.get('translation_cache_v1', '{}'), {});
+  var rawRead = erStore.get('read_articles_v1', '');
+  if (!rawRead) {
+    state.readArticleIds = state.articles.map(function (a) { return a && a.id; }).filter(Boolean).slice(0, 500);
+    erStore.set('read_articles_v1', JSON.stringify(state.readArticleIds));
+  } else {
+    var parsedRead = safeJsonParse(rawRead, []);
+    state.readArticleIds = Array.isArray(parsedRead) ? parsedRead.filter(Boolean).slice(0, 500) : [];
+  }
+}
+function saveReadArticles() {
+  erStore.set('read_articles_v1', JSON.stringify(state.readArticleIds.slice(0, 500)));
+  if (typeof scheduleErCloudSync === 'function') scheduleErCloudSync();
+}
+function isArticleRead(artId) {
+  return Boolean(artId && Array.isArray(state.readArticleIds) && state.readArticleIds.indexOf(artId) !== -1);
+}
+function markArticleRead(artId, read, opts) {
+  if (!artId) return;
+  if (!Array.isArray(state.readArticleIds)) state.readArticleIds = [];
+  var idx = state.readArticleIds.indexOf(artId);
+  var changed = false;
+  if (read !== false) {
+    if (idx === -1) {
+      state.readArticleIds.unshift(artId);
+      if (state.readArticleIds.length > 500) state.readArticleIds = state.readArticleIds.slice(0, 500);
+      changed = true;
+    }
+  } else if (idx !== -1) {
+    state.readArticleIds.splice(idx, 1);
+    changed = true;
+  }
+  if (changed) {
+    saveReadArticles();
+    if (!opts || !opts.skipRender) {
+      if (typeof renderTldrBookshelf === 'function') renderTldrBookshelf();
+      if (typeof renderMyArticles === 'function') renderMyArticles();
+    }
+  }
+}
+function toggleArticleReadState(artId) {
+  if (!artId) return;
+  var nextRead = !isArticleRead(artId);
+  markArticleRead(artId, nextRead, { skipRender: false });
+  showToast(nextRead ? '已標記為已讀' : '已標記為未讀，已排回前方');
 }
 function saveArticles() { erStore.set('articles_v1', JSON.stringify(state.articles.slice(0, 60))); if (typeof scheduleErCloudSync === 'function') scheduleErCloudSync(); }
 function saveVocab() { erStore.set('vocab_v1', JSON.stringify(state.vocab)); updateDueBadge(); if (typeof scheduleErCloudSync === 'function') scheduleErCloudSync(); }

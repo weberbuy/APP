@@ -260,6 +260,8 @@
     .stories-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 720px) { .stories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .story-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0; }
+    .story-card.is-read { opacity: 0.78; background: color-mix(in srgb, var(--surface) 84%, var(--surface-soft)); }
+    .story-card.is-read:hover, .story-card.is-read:focus-within { opacity: 1; }
     .story-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.74rem; color: var(--ink-muted); font-weight: 600; }
     .tag-chip {
       display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
@@ -267,6 +269,7 @@
       max-width: 100%; overflow-wrap: anywhere;
     }
     .tag-chip.is-accent { background: var(--accent-soft); color: var(--accent); }
+    .tag-chip.is-read-badge { background: color-mix(in srgb, var(--success) 14%, var(--surface-soft)); color: var(--success); }
     .tag-link { min-height: 32px; min-width: 44px; padding: 4px 12px; text-decoration: none; }
     .story-title { margin: 6px 0; font-size: 1rem; font-weight: 800; line-height: 1.38; overflow-wrap: anywhere; }
     .story-summary {
@@ -530,7 +533,7 @@
         <a href="../index.html" class="icon-btn" title="返回 Weber Workspace" aria-label="返回 Weber Workspace"><span aria-hidden="true">←</span></a>
         <div class="brand-title-wrap">
           <h1 class="brand-title">EnglishReader</h1>
-          <span class="version-pill" id="appVersionBadge">v1.5.0</span>
+          <span class="version-pill" id="appVersionBadge">v1.6.0</span>
         </div>
       </div>
 
@@ -873,7 +876,7 @@
 
   <div id="toastBanner" class="toast-banner" hidden role="status" aria-live="polite"></div>
 
-  <script>window.APP_VERSION = 'v1.5.0 (2026-12-11)';</script>
+  <script>window.APP_VERSION = 'v1.6.0 (2026-12-12)';</script>
   <script src="./src/core.js"></script>
   <script src="./src/tts.js"></script>
   <script src="./src/ai.js"></script>

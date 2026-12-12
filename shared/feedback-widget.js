@@ -65,6 +65,7 @@
       app: typeof raw.app === 'string' && raw.app.trim() ? raw.app.trim() : 'Other',
       type: typeof raw.type === 'string' && raw.type.trim() ? raw.type.trim() : 'other',
       summary: typeof raw.summary === 'string' ? raw.summary : '',
+      message: typeof raw.message === 'string' && raw.message.length > 0 ? raw.message : null,
       createdAt: typeof raw.createdAt === 'string' ? raw.createdAt : '',
       status: typeof raw.status === 'string' && raw.status.trim() ? raw.status.trim() : 'new',
       reply: typeof raw.reply === 'string' && raw.reply.length > 0 ? raw.reply : null,
@@ -141,6 +142,7 @@
       app: local.app !== 'Other' ? local.app : remote.app,
       type: local.type !== 'other' ? local.type : remote.type,
       summary: local.summary || remote.summary,
+      message: local.message || remote.message || null,
       createdAt: local.createdAt || remote.createdAt,
       status,
       reply,
@@ -157,6 +159,7 @@
       a.app === b.app &&
       a.type === b.type &&
       a.summary === b.summary &&
+      a.message === b.message &&
       a.createdAt === b.createdAt &&
       a.status === b.status &&
       a.reply === b.reply &&
@@ -759,6 +762,57 @@
         color: var(--fb-primary);
         margin-bottom: 0.25rem;
       }
+
+      .fb-details {
+        margin-top: 0.45rem;
+      }
+
+      .fb-details-summary {
+        list-style: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        min-height: 28px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--fb-primary);
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .fb-details-summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .fb-details-summary::before {
+        content: '▾';
+        display: inline-block;
+        font-size: 0.78rem;
+        transform: rotate(-90deg);
+      }
+
+      .fb-details[open] > .fb-details-summary::before {
+        transform: rotate(0deg);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .fb-details-summary::before {
+          transition: transform 0.16s ease;
+        }
+      }
+
+      .fb-details-body {
+        margin-top: 0.35rem;
+        padding: 0.55rem 0.7rem;
+        border-radius: 0.5rem;
+        background: var(--fb-bg);
+        border: 1px solid var(--fb-border);
+        font-size: 0.8rem;
+        line-height: 1.55;
+        color: var(--fb-text);
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
     </style>
 
     <button type="button" class="fb-trigger" id="fbTrigger" aria-label="意見回饋與查看回覆" title="意見回饋">
@@ -843,6 +897,10 @@
       this._selectedType = 'bug';
       this._submitting = false;
       this._themeObserver = null;
+      this._openDetailsIds = new Set();
+      this._loadingDetails = new Set();
+      this._failedDetails = new Set();
+      this._emptyDetails = new Set();
       this._onExternalSync = (e) => {
         this._updateUnreadBadge();
         if (this.$dialog?.open && this.$panelHistory && !this.$panelHistory.hidden) {
@@ -996,6 +1054,31 @@
       });
 
       this.$refreshBtn.addEventListener('click', () => this._refreshTickets(true));
+
+      this.$ticketList.addEventListener(
+        'toggle',
+        (e) => {
+          const details = e.target;
+          if (!(details instanceof HTMLDetailsElement)) return;
+          const ticketId = details.dataset.ticketId;
+          if (!ticketId) return;
+          if (details.open) {
+            this._openDetailsIds.add(ticketId);
+            const ticket = loadTickets().find((t) => t.ticketId === ticketId);
+            if (
+              ticket &&
+              !ticket.message &&
+              !this._loadingDetails.has(ticketId) &&
+              !this._emptyDetails.has(ticketId)
+            ) {
+              this._fetchTicketMessageOnDemand(ticketId);
+            }
+          } else {
+            this._openDetailsIds.delete(ticketId);
+          }
+        },
+        { capture: true }
+      );
     }
 
     openModal() {
@@ -1128,6 +1211,7 @@
           app: this.appName,
           type: this._selectedType,
           summary: title || message.split('\n')[0].slice(0, 60),
+          message,
           createdAt: data.createdAt || new Date().toISOString(),
           status: 'new',
           reply: null,
@@ -1197,6 +1281,25 @@
       this.$ticketList.innerHTML = tickets
         .map((t) => {
           const st = statusMeta(t.status);
+          const isOpen = this._openDetailsIds.has(t.ticketId);
+          let detailBody = '';
+          if (t.message) {
+            detailBody = escapeHtml(t.message);
+          } else if (this._loadingDetails.has(t.ticketId)) {
+            detailBody = '載入詳細說明中…';
+          } else if (this._failedDetails.has(t.ticketId)) {
+            detailBody = '暫時無法載入詳細說明，請稍後收合再試。';
+          } else if (this._emptyDetails.has(t.ticketId)) {
+            detailBody = '此筆紀錄無額外詳細說明。';
+          } else {
+            detailBody = '展開後將自動載入詳細說明…';
+          }
+          const detailsHtml = `
+            <details class="fb-details" data-ticket-id="${escapeHtml(t.ticketId)}"${isOpen ? ' open' : ''}>
+              <summary class="fb-details-summary">查看詳細說明</summary>
+              <div class="fb-details-body">${detailBody}</div>
+            </details>
+          `;
           const replyHtml = t.reply
             ? `<div class="fb-reply-box"><div class="fb-reply-head">💬 開發者回覆 ${escapeHtml(
                 formatLocalTime(t.repliedAt)
@@ -1210,11 +1313,55 @@
               </div>
               <div class="fb-ticket-summary">${escapeHtml(t.summary)}</div>
               <div class="fb-ticket-time">提交於 ${escapeHtml(formatLocalTime(t.createdAt))}</div>
+              ${detailsHtml}
               ${replyHtml}
             </article>
           `;
         })
         .join('');
+    }
+
+    async _fetchTicketMessageOnDemand(ticketId) {
+      const endpoint = this.endpoint;
+      if (!endpoint || !ticketId) return;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        this._failedDetails.add(ticketId);
+        this._renderTicketList();
+        return;
+      }
+
+      this._loadingDetails.add(ticketId);
+      this._failedDetails.delete(ticketId);
+      this._renderTicketList();
+
+      try {
+        const res = await fetch(
+          `${endpoint}/api/feedback/${encodeURIComponent(ticketId)}?includeMessage=1`,
+          { method: 'GET' }
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const msg = typeof data?.message === 'string' ? data.message.trim() : '';
+        if (msg) {
+          const tickets = loadTickets();
+          const idx = tickets.findIndex((t) => t.ticketId === ticketId);
+          if (idx >= 0) {
+            tickets[idx] = { ...tickets[idx], message: msg };
+            const saved = saveTickets(tickets);
+            emitTicketsChanged('detail', saved);
+          }
+          this._emptyDetails.delete(ticketId);
+        } else {
+          this._emptyDetails.add(ticketId);
+        }
+      } catch (_err) {
+        this._failedDetails.add(ticketId);
+      } finally {
+        this._loadingDetails.delete(ticketId);
+        if (this.$dialog?.open && this.$panelHistory && !this.$panelHistory.hidden) {
+          this._renderTicketList();
+        }
+      }
     }
 
     async _refreshTickets(force) {
