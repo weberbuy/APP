@@ -1,4 +1,5 @@
-const CACHE_NAME = 'weber-englishreader-pwa-v1.6.0';
+const CACHE_PREFIX = 'weber-englishreader-pwa-';
+const CACHE_NAME = 'weber-englishreader-pwa-v1.6.0-r2';
 const PRECACHE_URLS = [
   './EnglishReader.html',
   './manifest.json',
@@ -23,7 +24,12 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      // Why: Cache Storage 與其他子應用共享同網域，僅清理自身前綴舊快取避免誤刪跨 App 離線資源
+      Promise.all(
+        keys
+          .filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME)
+          .map((k) => caches.delete(k))
+      )
     )
   );
   self.clients.claim();

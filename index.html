@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#4f46e5">
   <script>
     (function () {
       try {
@@ -14,10 +15,20 @@
         var prefersDark = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches;
         var isDark = valid ? valid === 'dark' : prefersDark;
         document.documentElement.classList.toggle('dark', isDark);
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.content = isDark ? '#0f172a' : '#4f46e5';
       } catch (e) {}
     })();
   </script>
   <title>Weber Workspace · 應用入口中心</title>
+  <meta name="description" content="Weber Workspace 集中化應用導航中心，整合目標規劃、英語單字、AI 英文閱讀器、數學題庫與零知識加密保險箱。">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Workspace">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script>
@@ -86,6 +97,9 @@
       transform: translateY(-4px);
       box-shadow: 0 12px 24px -8px rgba(99, 102, 241, 0.2);
     }
+    [hidden] {
+      display: none !important;
+    }
   </style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 min-h-screen text-slate-800 dark:text-slate-100 transition-colors duration-300">
@@ -104,7 +118,7 @@
               Weber Workspace
             </h1>
             <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
-              v1.4.4 (2026-12-09)
+              v1.5.0 (2026-12-12)
             </span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap items-center gap-2">
@@ -118,6 +132,11 @@
       <!-- 統一登入狀態與主題切換 -->
       <div class="flex items-center flex-wrap gap-2.5 self-end sm:self-center">
         <div id="weberAuthMount" class="flex items-center"></div>
+        <button id="installAppBtn" type="button" hidden class="min-w-11 min-h-11 px-3.5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white border border-indigo-500 text-sm transition-all inline-flex items-center justify-center gap-2 shadow-sm shadow-indigo-500/20" title="安裝為桌面或手機應用程式" aria-label="安裝應用程式">
+          <i class="fa-solid fa-download" aria-hidden="true"></i>
+          <span class="text-xs font-semibold">安裝 App</span>
+        </button>
+        <span id="installStatus" class="sr-only" role="status" tabindex="-1"></span>
         <button id="themeToggleBtn" type="button" onclick="toggleDarkMode()" class="min-w-11 min-h-11 px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-sm transition-all flex items-center justify-center gap-2" title="切換深淺模式" aria-label="切換深淺模式">
           <i id="themeIcon" class="fa-solid fa-moon" aria-hidden="true"></i>
           <span id="themeLabel" class="text-xs font-semibold">深色模式</span>
@@ -154,7 +173,7 @@
     <!-- 頁尾資訊 -->
     <footer class="mt-12 text-center text-xs text-slate-400 dark:text-slate-600">
       <p>
-        Weber Workspace · <span class="font-mono">v1.4.4</span>
+        Weber Workspace · <span class="font-mono">v1.5.0</span>
         <span aria-hidden="true"> · </span>
         <a href="./privacy.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 underline-offset-2 hover:underline transition-colors">隱私權政策</a>
       </p>
@@ -163,7 +182,7 @@
 
   <!-- JavaScript 邏輯 -->
   <script>
-    window.APP_VERSION = "v1.4.4 (2026-12-09)";
+    window.APP_VERSION = "v1.5.0 (2026-12-12)";
 
     // 站台公開應用清單（由版主維護發布，所有讀者同步檢視）
     const DEFAULT_APPS = [
@@ -263,6 +282,8 @@
       const resolved = valid || getSystemScheme();
       const isDark = resolved === 'dark';
       document.documentElement.classList.toggle('dark', isDark);
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.content = isDark ? '#0f172a' : '#4f46e5';
       updateThemeControl(isDark);
     }
 
@@ -456,11 +477,110 @@
       setCategoryFilter('all');
     }
 
+    function registerServiceWorker() {
+      if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && window.location && /^https?:$/.test(window.location.protocol)) {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+      }
+    }
+
+    function initPwaInstall() {
+      const installBtn = document.getElementById('installAppBtn');
+      const installStatus = document.getElementById('installStatus');
+      if (!installBtn) return;
+
+      const isStandalone =
+        (typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: standalone)').matches) ||
+        (typeof navigator !== 'undefined' && navigator.standalone === true);
+      if (isStandalone) {
+        installBtn.hidden = true;
+        return;
+      }
+
+      const supportsWebInstall =
+        typeof Navigator !== 'undefined' &&
+        Boolean(Navigator.prototype) &&
+        typeof Navigator.prototype.install === 'function';
+      let deferredInstallPrompt;
+
+      if (supportsWebInstall) {
+        installBtn.hidden = false;
+      }
+
+      window.addEventListener('beforeinstallprompt', (event) => {
+        event.preventDefault();
+        deferredInstallPrompt = event;
+        if (!supportsWebInstall) {
+          installBtn.hidden = false;
+        }
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = undefined;
+        if (installStatus) {
+          installStatus.textContent = '已完成安裝 Weber Workspace 應用程式。';
+        }
+        installBtn.hidden = true;
+      });
+
+      installBtn.addEventListener('click', async () => {
+        if (installBtn.getAttribute('aria-disabled') === 'true') {
+          return;
+        }
+        // 使用 aria-disabled 避免按鈕在等待確認時失去鍵盤焦點
+        installBtn.setAttribute('aria-disabled', 'true');
+
+        try {
+          if (supportsWebInstall) {
+            await navigator.install();
+            if (installStatus) {
+              installStatus.textContent = '已完成安裝或開啟 Weber Workspace 應用程式。';
+              if (typeof installStatus.focus === 'function') {
+                installStatus.focus();
+              }
+            }
+            installBtn.hidden = true;
+          } else if (deferredInstallPrompt) {
+            const promptEvent = deferredInstallPrompt;
+            deferredInstallPrompt = undefined;
+            await promptEvent.prompt();
+            const choice = await promptEvent.userChoice;
+            if (installStatus) {
+              installStatus.textContent =
+                choice && choice.outcome === 'accepted'
+                  ? '已完成安裝 Weber Workspace 應用程式。'
+                  : '已取消安裝應用程式。';
+            }
+            if (!deferredInstallPrompt) {
+              if (installStatus && typeof installStatus.focus === 'function') {
+                installStatus.focus();
+              }
+              installBtn.hidden = true;
+            }
+          }
+        } catch (error) {
+          if (error && error.name === 'AbortError') {
+            if (installStatus) {
+              installStatus.textContent = '已取消安裝或目前環境無法完成安裝。';
+            }
+          } else {
+            if (installStatus) {
+              installStatus.textContent = '無法啟動應用程式安裝流程。';
+            }
+            console.error(error);
+          }
+        } finally {
+          installBtn.removeAttribute('aria-disabled');
+        }
+      });
+    }
+
     // 初始化載入
     document.addEventListener('DOMContentLoaded', () => {
       initTheme();
       renderDate();
       renderApps();
+      initPwaInstall();
+      registerServiceWorker();
     });
   </script>
   <!-- 跨 App 統一登入條與身份模組 -->

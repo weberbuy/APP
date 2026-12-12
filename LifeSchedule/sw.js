@@ -1,5 +1,6 @@
 // LifeSchedule PWA Service Worker (Network-First for HTML, Cache-Fallback for Offline)
-const LS_CACHE_NAME = 'lifeschedule-pwa-v6.7.0';
+const LS_CACHE_PREFIX = 'lifeschedule-pwa-';
+const LS_CACHE_NAME = 'lifeschedule-pwa-v6.7.0-r2';
 const LS_CORE_ASSETS = [
   './LifeSchedule.html',
   './manifest.json',
@@ -19,7 +20,12 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== LS_CACHE_NAME).map((k) => caches.delete(k)))
+      // Why: Cache Storage 與其他子應用共享同網域，僅清理自身前綴舊快取避免誤刪跨 App 離線資源
+      Promise.all(
+        keys
+          .filter((k) => k.startsWith(LS_CACHE_PREFIX) && k !== LS_CACHE_NAME)
+          .map((k) => caches.delete(k))
+      )
     ).then(() => self.clients.claim())
   );
 });
