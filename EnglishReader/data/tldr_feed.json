@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T15:16:58Z",
+  "updatedAt": "2026-12-12T07:08:10Z",
   "editions": [
     {
       "id": "tech",
@@ -2600,24 +2600,24 @@
             {
               "id": "infosec-2026-12-11-5",
               "section": "Strategies & Tactics",
-              "title": "Your Users' Email Inbox Is the Real Root Password (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://hackernoon.com/your-users-email-inbox-is-the-real-root-password?utm_source=tldrinfosec",
-              "summary": "Compromised user email inboxes grant attackers full account takeover capabilities across consumer platforms by allowing password reset links to provide access equivalent to a login. Attackers exploit this single point of failure to bypass authentication controls entirely. Defenders must prevent these account takeovers by implementing short-lived, single-use reset tokens, preserving two-factor authentication after resets, hiding account existence, alerting users to email changes, and offering non-email recovery methods.",
-              "paragraphs": [
-                "Compromised user email inboxes grant attackers full account takeover capabilities across consumer platforms by allowing password reset links to provide access equivalent to a login. Attackers exploit this single point of failure to bypass authentication controls entirely. Defenders must prevent these account takeovers by implementing short-lived, single-use reset tokens, preserving two-factor authentication after resets, hiding account existence, alerting users to email changes, and offering non-email recovery methods."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-11-6",
-              "section": "Strategies & Tactics",
               "title": "ClickFix campaign targets crypto users with AI coding agent (14 minute read)",
               "readTime": "14 min",
               "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/?utm_source=tldrinfosec",
               "summary": "Microsoft Threat Intelligence found a ClickFix campaign aimed at cryptocurrency users. A fake CAPTCHA tells victims to paste a PowerShell command into the Windows Run dialog, and that script installs a malicious PDF Viewer extension in Chrome, Edge, Brave, and Opera. The extension steals cookies, screenshots, and form fields. The script also launches OpenCode, a legitimate AI coding agent, with attacker prompts that collect browser cookie databases and upload them to wln[.]ink. An hourly scheduled task, PDFViewerMaintenance, reinstalls both components, so removal means deleting the extension, task runner, and scheduled task.",
               "paragraphs": [
                 "Microsoft Threat Intelligence found a ClickFix campaign aimed at cryptocurrency users. A fake CAPTCHA tells victims to paste a PowerShell command into the Windows Run dialog, and that script installs a malicious PDF Viewer extension in Chrome, Edge, Brave, and Opera. The extension steals cookies, screenshots, and form fields. The script also launches OpenCode, a legitimate AI coding agent, with attacker prompts that collect browser cookie databases and upload them to wln[.]ink. An hourly scheduled task, PDFViewerMaintenance, reinstalls both components, so removal means deleting the extension, task runner, and scheduled task."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-11-6",
+              "section": "Strategies & Tactics",
+              "title": "Your Users' Email Inbox Is the Real Root Password (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://hackernoon.com/your-users-email-inbox-is-the-real-root-password?utm_source=tldrinfosec",
+              "summary": "Compromised user email inboxes grant attackers full account takeover capabilities across consumer platforms by allowing password reset links to provide access equivalent to a login. Attackers exploit this single point of failure to bypass authentication controls entirely. Defenders must prevent these account takeovers by implementing short-lived, single-use reset tokens, preserving two-factor authentication after resets, hiding account existence, alerting users to email changes, and offering non-email recovery methods.",
+              "paragraphs": [
+                "Compromised user email inboxes grant attackers full account takeover capabilities across consumer platforms by allowing password reset links to provide access equivalent to a login. Attackers exploit this single point of failure to bypass authentication controls entirely. Defenders must prevent these account takeovers by implementing short-lived, single-use reset tokens, preserving two-factor authentication after resets, hiding account existence, alerting users to email changes, and offering non-email recovery methods."
               ],
               "isSponsor": false
             },
