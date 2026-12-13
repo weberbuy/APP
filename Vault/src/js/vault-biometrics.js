@@ -451,9 +451,14 @@
         // 切換帳號或登出時立即清除記憶體金鑰與舊帳號清單，防止跨帳號資料外洩或誤加密
         _memoryPassphrase = '';
         _derivedKeyCache.clear();
+        _decryptedTextCache.clear();
+        _contentSearchActive = false;
+        _contentSearchScannedCount = 0;
         _customFolders.clear();
         _currentFolderPath = '';
         _vaultItems = [];
+        if (typeof closePreviewModal === 'function') closePreviewModal(true);
+        if (typeof updateContentSearchStatusUI === 'function') updateContentSearchStatusUI();
         updateFolderDatalistUI();
         updateLockBadgeUI();
         renderVaultList();

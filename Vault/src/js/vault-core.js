@@ -1,7 +1,7 @@
     // ============================================================
     // 🔐 Weber Vault 前端核心邏輯 (WBVLT1 與雙軌同步引擎)
     // ============================================================
-    window.APP_VERSION = 'v1.3.1 (2026-12-11)';
+    window.APP_VERSION = 'v1.4.0 (2026-12-13)';
     const VAULT_MAGIC_STR = 'WBVLT1';
     const VAULT_FORMAT_ID = 'weber_vault_v1';
     const VAULT_VERSION = 1;
@@ -21,6 +21,9 @@
     // ⚠️ 零知識安全設計：主通行碼與衍生 CryptoKey 僅駐留於當前分頁記憶體，絕不寫入 localStorage / sessionStorage
     let _memoryPassphrase = '';
     const _derivedKeyCache = new Map(); // key: `${saltB64}:${iterations}` -> CryptoKey (non-extractable)
+    const _decryptedTextCache = new Map(); // 僅駐留於當前分頁記憶體：fileName -> { text, size, sha256 }
+    let _contentSearchScannedCount = 0;
+    let _contentSearchActive = false;
     let _selectedFiles = []; // items: { file: File, relFolder: string }
     let _vaultItems = []; // merged items: { fileName, size, createdAt, header, onPi, onGas, decryptedMeta, decryptFailed }
     let _currentFolderPath = ''; // '' 代表根目錄，子目錄如 '2026報稅' 或 '2026報稅/收據'
@@ -1547,11 +1550,11 @@
       }
     }
 
-    async function decryptAndDownloadItem(fileName, previewMode = false) {
+    async function decryptAndDownloadItem(fileName, previewMode = false, options = {}) {
       const item = _vaultItems.find(x => x.fileName === fileName);
       if (!item) return;
       if (!_memoryPassphrase) {
-        openPassphraseModal(() => decryptAndDownloadItem(fileName, previewMode));
+        openPassphraseModal(() => decryptAndDownloadItem(fileName, previewMode, options));
         return;
       }
 
@@ -1560,8 +1563,16 @@
         const containerBytes = await fetchContainerBytesSmart(item);
         const { metadata, plainBytes } = await decryptFullWbvltContainer(containerBytes, _memoryPassphrase);
 
+        if (typeof cacheDecryptedTextIfEligible === 'function') {
+          cacheDecryptedTextIfEligible(item.fileName, metadata, plainBytes);
+        }
+
         if (previewMode) {
-          openPreviewModal(metadata, plainBytes);
+          openPreviewModal(metadata, plainBytes, {
+            item,
+            editMode: Boolean(options && options.editMode),
+            initialQuery: (options && options.initialQuery) || ''
+          });
         } else {
           triggerBrowserDownload(plainBytes, metadata.originalName, metadata.mimeType);
           showToast(`🎉 解密並驗證 SHA-256 成功：${metadata.originalName}`, 'success');
@@ -1592,6 +1603,7 @@
       }
       try {
         await deleteItemFromClouds(item);
+        _decryptedTextCache.delete(fileName);
         showToast(`🗑️ 已刪除 ${displayName}`, 'success');
         await refreshVaultList();
       } catch (e) {
@@ -1704,7 +1716,10 @@
             meta ? meta.note : '',
             meta ? meta.category : ''
           ].join(' ').toLowerCase();
-          if (!hay.includes(q)) return false;
+          const metaMatched = hay.includes(q);
+          const cachedTxt = _decryptedTextCache.get(it.fileName);
+          const contentMatched = Boolean(cachedTxt && cachedTxt.text && cachedTxt.text.toLowerCase().includes(q));
+          if (!metaMatched && !contentMatched) return false;
         } else if (!isSearchingOrFiltering && meta) {
           const itemFp = normalizeVaultFolderPath(meta.folderPath);
           if (itemFp !== _currentFolderPath) return false;
@@ -1758,10 +1773,15 @@
         const catInfo = CATEGORY_META[(meta && meta.category) || 'general'] || CATEGORY_META.general;
         const displayTimeMs = (meta && meta.fileLastModified) || it.createdAt;
         const dateStr = new Date(displayTimeMs).toLocaleString('zh-TW', { hour12: false });
-        const canPreview = meta && /^(image\/|text\/|application\/pdf|application\/json)/i.test(meta.mimeType || '');
+        const isText = meta && (typeof isVaultTextFile === 'function' ? isVaultTextFile(meta) : /^(text\/|application\/json)/i.test(meta.mimeType || ''));
+        const canPreview = meta && (/^(image\/|application\/pdf)/i.test(meta.mimeType || '') || isText);
         const needsSyncToGas = hasGas && it.onPi && !it.onGas;
         const needsSyncToPi = hasPi && it.onGas && !it.onPi;
         const itemFolder = normalizeVaultFolderPath(meta && meta.folderPath);
+        const cachedTxt = q ? _decryptedTextCache.get(it.fileName) : null;
+        const contentSnippet = (q && cachedTxt && typeof extractTextSearchSnippet === 'function')
+          ? extractTextSearchSnippet(cachedTxt.text, q)
+          : null;
 
         return `
           <div class="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 hover:border-indigo-300 dark:hover:border-indigo-700 transition-all">
@@ -1780,6 +1800,13 @@
                 </div>
 
                 ${meta && meta.note ? `<p class="text-xs text-slate-600 dark:text-slate-300 mb-1.5">📝 ${escapeHtml(meta.note)}</p>` : ''}
+
+                ${contentSnippet ? `
+                  <button type="button" onclick="openVaultTextItemWithSearch('${escapeJs(it.fileName)}', false)" class="mt-1 mb-1.5 w-full text-left px-2.5 py-1.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 hover:border-amber-400 transition-all text-[11px] text-slate-700 dark:text-slate-200 font-mono">
+                    <span class="font-bold text-amber-800 dark:text-amber-300">📄 內文命中 ${contentSnippet.count} 處：</span>
+                    <span>${escapeHtml(contentSnippet.before)}<mark class="vault-search-mark rounded px-0.5">${escapeHtml(contentSnippet.match)}</mark>${escapeHtml(contentSnippet.after)}</span>
+                  </button>
+                ` : ''}
 
                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400 dark:text-slate-500 font-mono">
                   <span>📦 ${formatBytes(meta ? meta.originalSize : it.size)}</span>
@@ -1811,8 +1838,14 @@
                 ` : ''}
 
                 ${canPreview ? `
-                  <button onclick="decryptAndDownloadItem('${escapeJs(it.fileName)}', true)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-200/70 dark:bg-slate-700 hover:bg-slate-300 text-slate-700 dark:text-slate-200 transition-all" title="記憶體內解密預覽">
+                  <button onclick="openVaultTextItemWithSearch('${escapeJs(it.fileName)}', false)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-200/70 dark:bg-slate-700 hover:bg-slate-300 text-slate-700 dark:text-slate-200 transition-all" title="記憶體內解密預覽">
                     <i class="fa-solid fa-eye"></i>
+                  </button>
+                ` : ''}
+
+                ${isText ? `
+                  <button onclick="openVaultTextItemWithSearch('${escapeJs(it.fileName)}', true)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800 transition-all" title="解密並線上編輯純文字內容">
+                    <i class="fa-solid fa-pen-to-square"></i>
                   </button>
                 ` : ''}
 
@@ -1936,6 +1969,9 @@
     function lockVaultSession() {
       _memoryPassphrase = '';
       _derivedKeyCache.clear();
+      _decryptedTextCache.clear();
+      _contentSearchActive = false;
+      _contentSearchScannedCount = 0;
       _customFolders.clear();
       _currentFolderPath = '';
       if (isVaultAppLockEnabled()) {
@@ -1945,6 +1981,8 @@
         it.decryptedMeta = null;
         it.decryptFailed = false;
       }
+      if (typeof closePreviewModal === 'function') closePreviewModal(true);
+      if (typeof updateContentSearchStatusUI === 'function') updateContentSearchStatusUI();
       updateFolderDatalistUI();
       updateLockBadgeUI();
       renderVaultList();
@@ -2067,40 +2105,7 @@
       }
     }
 
-    // 預覽 Modal
-    function openPreviewModal(metadata, plainBytes) {
-      closePreviewModal();
-      const modal = document.getElementById('previewModal');
-      const title = document.getElementById('previewTitle');
-      const body = document.getElementById('previewBody');
-      const dlBtn = document.getElementById('previewDownloadBtn');
-
-      title.textContent = `👁️ ${metadata.originalName} (${formatBytes(metadata.originalSize)})`;
-      const blob = new Blob([plainBytes], { type: metadata.mimeType || 'application/octet-stream' });
-      _activePreviewUrl = URL.createObjectURL(blob);
-
-      dlBtn.onclick = () => triggerBrowserDownload(plainBytes, metadata.originalName, metadata.mimeType);
-
-      const mime = (metadata.mimeType || '').toLowerCase();
-      if (mime.startsWith('image/')) {
-        body.innerHTML = `<img src="${_activePreviewUrl}" class="max-h-[65vh] rounded-xl object-contain" alt="preview" />`;
-      } else if (mime === 'application/pdf') {
-        body.innerHTML = `<iframe src="${_activePreviewUrl}" class="w-full h-[65vh] rounded-xl border-0"></iframe>`;
-      } else {
-        const textPreview = new TextDecoder().decode(plainBytes.subarray(0, 32768));
-        body.innerHTML = `<pre class="w-full max-h-[65vh] overflow-auto text-xs font-mono p-4 bg-slate-900 text-slate-100 rounded-xl">${escapeHtml(textPreview)}</pre>`;
-      }
-      modal.classList.remove('hidden');
-    }
-
-    function closePreviewModal() {
-      if (_activePreviewUrl) {
-        URL.revokeObjectURL(_activePreviewUrl);
-        _activePreviewUrl = null;
-      }
-      document.getElementById('previewBody').innerHTML = '';
-      document.getElementById('previewModal').classList.add('hidden');
-    }
+    // 預覽與文字編輯控制已模組化至 js/vault-text-tools.js
 
     function openHelpModal() {
       document.getElementById('helpModal').classList.remove('hidden');

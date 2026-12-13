@@ -14,12 +14,25 @@ async function fetchWithTimeout(url, options, timeoutMs) {
     return fetch(url, options);
   }
   var ctrl = new AbortController();
+  var extSignal = options && options.signal ? options.signal : null;
+  var onExtAbort = null;
+  if (extSignal) {
+    if (extSignal.aborted) {
+      try { ctrl.abort(); } catch (e) {}
+    } else {
+      onExtAbort = function () { try { ctrl.abort(); } catch (e) {} };
+      try { extSignal.addEventListener('abort', onExtAbort, { once: true }); } catch (e) {}
+    }
+  }
   var timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, timeoutMs || 12000);
   var reqOpts = Object.assign({}, options || {}, { signal: ctrl.signal });
   try {
     return await fetch(url, reqOpts);
   } finally {
     clearTimeout(timer);
+    if (extSignal && onExtAbort) {
+      try { extSignal.removeEventListener('abort', onExtAbort); } catch (e) {}
+    }
   }
 }
 
@@ -93,9 +106,10 @@ function buildGeminiThinkingCandidates(modelName, preferredMode) {
   return list;
 }
 
-function buildGeminiGenConfig(ver, requestJsonMime, thinkingMode) {
+function buildGeminiGenConfig(ver, requestJsonMime, thinkingMode, maxOutputTokens) {
   var cfg = { temperature: 0.2 };
   if (requestJsonMime && ver === 'v1beta') cfg.responseMimeType = 'application/json';
+  if (typeof maxOutputTokens === 'number' && maxOutputTokens > 0) cfg.maxOutputTokens = maxOutputTokens;
   if (thinkingMode === 'minimal') cfg.thinkingConfig = { thinkingLevel: 'MINIMAL' };
   else if (thinkingMode === 'low') cfg.thinkingConfig = { thinkingLevel: 'LOW' };
   else if (thinkingMode === 'budget0') cfg.thinkingConfig = { thinkingBudget: 0 };
@@ -265,10 +279,177 @@ function parseAiJsonText(raw) {
   throw new Error('AI 回傳格式無法解析為 JSON');
 }
 
+async function runSingleGeminiAttempt(apiKey, model, ver, contentsPayload, requestJsonMime, thinkingModes, timeoutMs, maxOutputTokens, externalSignal) {
+  var lastErr = '';
+  for (var tIdx = 0; tIdx < thinkingModes.length; tIdx++) {
+    if (externalSignal && externalSignal.aborted) {
+      return { ok: false, model: model, ver: ver, kind: 'aborted', error: '已取消' };
+    }
+    var tMode = thinkingModes[tIdx];
+    var u = 'https://generativelanguage.googleapis.com/' + ver + '/models/' + encodeURIComponent(model) + ':generateContent';
+    var reqStart = Date.now();
+    try {
+      var response = await fetchWithTimeout(u, {
+        method: 'POST',
+        signal: externalSignal || undefined,
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+        body: JSON.stringify({
+          contents: contentsPayload,
+          generationConfig: buildGeminiGenConfig(ver, requestJsonMime, tMode, maxOutputTokens)
+        })
+      }, timeoutMs);
+
+      if (response.ok) {
+        var elapsedMs = Math.max(1, Date.now() - reqStart);
+        var data = await response.json();
+        var aiText = extractGeminiResponseText(data);
+        return { ok: true, model: model, ver: ver, text: aiText, elapsedMs: elapsedMs, thinkingMode: tMode };
+      }
+
+      var errBody = await response.json().catch(function () { return {}; });
+      lastErr = (errBody.error && errBody.error.message) || ('HTTP ' + response.status);
+      var lowerErr = lastErr.toLowerCase();
+
+      if (response.status === 404 || response.status === 410 || lowerErr.includes('not found') ||
+          lowerErr.includes('no longer available') || lowerErr.includes('deprecated')) {
+        return { ok: false, model: model, ver: ver, kind: 'not_found', error: lastErr, shouldSwitchModel: lowerErr.includes('no longer available') };
+      }
+      if (response.status === 400) {
+        if (tIdx + 1 < thinkingModes.length) continue;
+        var fbStart = Date.now();
+        var fbBody = { contents: contentsPayload };
+        if (typeof maxOutputTokens === 'number' && maxOutputTokens > 0) fbBody.generationConfig = { maxOutputTokens: maxOutputTokens };
+        var fbRes = await fetchWithTimeout(u, {
+          method: 'POST',
+          signal: externalSignal || undefined,
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+          body: JSON.stringify(fbBody)
+        }, timeoutMs);
+        if (fbRes.ok) {
+          var fbMs = Math.max(1, Date.now() - fbStart);
+          var fbData = await fbRes.json();
+          return { ok: true, model: model, ver: ver, text: extractGeminiResponseText(fbData), elapsedMs: fbMs, thinkingMode: 'none' };
+        }
+        return { ok: false, model: model, ver: ver, kind: 'bad_request', error: lastErr };
+      }
+      if (isTransientGeminiError(response.status, lastErr)) {
+        return { ok: false, model: model, ver: ver, kind: 'transient', error: lastErr };
+      }
+      var authHint = (response.status === 401 || response.status === 403) ? '（請確認金鑰來自 Google AI Studio 或已啟用 Generative Language API）' : '';
+      return { ok: false, model: model, ver: ver, kind: 'fatal_auth', error: lastErr + authHint };
+    } catch (err) {
+      if (externalSignal && externalSignal.aborted) {
+        return { ok: false, model: model, ver: ver, kind: 'aborted', error: '已取消' };
+      }
+      var isAbort = err && err.name === 'AbortError';
+      return {
+        ok: false,
+        model: model,
+        ver: ver,
+        kind: isAbort ? 'timeout' : 'network',
+        error: isAbort ? (model + ' 回應逾時') : '網路連線異常'
+      };
+    }
+  }
+  return { ok: false, model: model, ver: ver, kind: 'bad_request', error: lastErr || 'HTTP 400' };
+}
+
+function recordGeminiSuccess(res, primaryModel) {
+  if (!state.aiConfig.modelLatencies || typeof state.aiConfig.modelLatencies !== 'object') state.aiConfig.modelLatencies = {};
+  state.aiConfig.modelLatencies[res.model] = { ms: res.elapsedMs, ver: res.ver, thinkingMode: res.thinkingMode, testedAt: Date.now() };
+  var isPrimary = (res.model === primaryModel);
+  if (isPrimary || !state.aiConfig.model) {
+    state.aiConfig.model = res.model;
+    state.aiConfig.apiVersion = res.ver;
+  }
+  saveAiConfig();
+  return {
+    ok: true,
+    text: res.text,
+    usedModel: res.model,
+    usedFallback: !isPrimary,
+    primaryModel: primaryModel,
+    elapsedMs: res.elapsedMs,
+    thinkingMode: res.thinkingMode
+  };
+}
+
+function runHedgedPrimaryPair(apiKey, primaryModel, backupModel, ver, contentsPayload, requestJsonMime, primaryModes, backupModes, timeoutMs, maxOutputTokens, hedgeDelayMs, onStatusUpdate) {
+  return new Promise(function (resolve) {
+    var primaryCtrl = new AbortController();
+    var backupCtrl = new AbortController();
+    var settled = false, primaryDone = false, backupDone = false, backupStarted = false;
+    var primaryRes = null, backupRes = null;
+    var hedgeTimer = null;
+
+    var finish = function (payload) {
+      if (settled) return;
+      settled = true;
+      if (hedgeTimer) { clearTimeout(hedgeTimer); hedgeTimer = null; }
+      resolve(payload);
+    };
+
+    hedgeTimer = setTimeout(function () {
+      if (settled || primaryDone) return;
+      backupStarted = true;
+      if (typeof onStatusUpdate === 'function') {
+        onStatusUpdate('⚡ ' + primaryModel + ' 回應較慢，已並行啟動備援模型 ' + backupModel + ' 競速...');
+      }
+      runSingleGeminiAttempt(apiKey, backupModel, ver, contentsPayload, requestJsonMime, backupModes, timeoutMs, maxOutputTokens, backupCtrl.signal)
+        .then(function (bRes) {
+          backupDone = true;
+          backupRes = bRes;
+          if (settled) return;
+          if (bRes && bRes.ok) {
+            try { primaryCtrl.abort(); } catch (e) {}
+            finish({ winner: bRes });
+            return;
+          }
+          if (bRes && bRes.kind === 'fatal_auth') {
+            try { primaryCtrl.abort(); } catch (e) {}
+            finish({ fatal: bRes.error });
+            return;
+          }
+          if (primaryDone) {
+            finish({ fellThrough: true, hedgeLaunched: true, primaryRes: primaryRes, backupRes: backupRes });
+          }
+        });
+    }, hedgeDelayMs);
+
+    runSingleGeminiAttempt(apiKey, primaryModel, ver, contentsPayload, requestJsonMime, primaryModes, timeoutMs, maxOutputTokens, primaryCtrl.signal)
+      .then(function (pRes) {
+        primaryDone = true;
+        primaryRes = pRes;
+        if (settled) return;
+        if (pRes && pRes.ok) {
+          if (backupStarted) { try { backupCtrl.abort(); } catch (e) {} }
+          finish({ winner: pRes });
+          return;
+        }
+        if (pRes && pRes.kind === 'fatal_auth') {
+          if (backupStarted) { try { backupCtrl.abort(); } catch (e) {} }
+          finish({ fatal: pRes.error });
+          return;
+        }
+        if (!backupStarted) {
+          finish({ fellThrough: true, hedgeLaunched: false, primaryRes: primaryRes, backupRes: null });
+          return;
+        }
+        if (backupDone) {
+          finish({ fellThrough: true, hedgeLaunched: true, primaryRes: primaryRes, backupRes: backupRes });
+        }
+      });
+  });
+}
+
 async function requestGeminiGenerateContent(promptText, requestJsonMime, onStatusUpdate, options) {
   var apiKey = (state.aiConfig.apiKey || '').trim();
   if (!apiKey) throw new Error('NO_API_KEY');
   var timeoutMs = (options && options.timeoutMs) || 12000;
+  var maxOutputTokens = (options && typeof options.maxOutputTokens === 'number') ? options.maxOutputTokens : 0;
+  var maxPrimaryAttempts = (options && typeof options.maxPrimaryAttempts === 'number') ? options.maxPrimaryAttempts : 2;
+  var fastFailover = Boolean(options && options.fastFailover);
+  var hedgeDelayMs = (options && typeof options.hedgeDelayMs === 'number') ? options.hedgeDelayMs : 0;
 
   var cachedModels = Array.isArray(state.aiConfig.cachedModels) ? state.aiConfig.cachedModels.slice() : [];
   if (!cachedModels.length) {
@@ -295,9 +476,46 @@ async function requestGeminiGenerateContent(promptText, requestJsonMime, onStatu
   var allCandidates = buildOrderedFallbackModels(primaryModel, cachedModels, state.aiConfig.modelLatencies);
   var uniqueVersions = Array.from(new Set([state.aiConfig.apiVersion, 'v1beta', 'v1'].filter(Boolean)));
   var contentsPayload = [{ role: 'user', parts: [{ text: promptText }] }];
-  var lastErrorMsg = '', hadTransientSpike = false, transientTriedCount = 0, MAX_TRANSIENT_MODELS = 6;
+  var lastErrorMsg = '', hadTransientSpike = false, transientTriedCount = 0;
+  var MAX_TRANSIENT_MODELS = fastFailover ? 3 : 6;
+  var startIdx = 0;
 
-  for (var mIdx = 0; mIdx < allCandidates.length; mIdx++) {
+  if (hedgeDelayMs > 0 && allCandidates.length >= 2 && uniqueVersions.length > 0 && typeof AbortController !== 'undefined') {
+    var pLat = (state.aiConfig.modelLatencies && state.aiConfig.modelLatencies[primaryModel]) || null;
+    var bModel = allCandidates[1];
+    var bLat = (state.aiConfig.modelLatencies && state.aiConfig.modelLatencies[bModel]) || null;
+    var pModes = buildGeminiThinkingCandidates(primaryModel, pLat && !pLat.failed ? pLat.thinkingMode : null);
+    var bModes = buildGeminiThinkingCandidates(bModel, bLat && !bLat.failed ? bLat.thinkingMode : null);
+    var hedgeOutcome = await runHedgedPrimaryPair(
+      apiKey, primaryModel, bModel, uniqueVersions[0], contentsPayload, requestJsonMime,
+      pModes, bModes, timeoutMs, maxOutputTokens, hedgeDelayMs, onStatusUpdate
+    );
+    if (hedgeOutcome.winner) {
+      return recordGeminiSuccess(hedgeOutcome.winner, primaryModel);
+    }
+    if (hedgeOutcome.fatal) {
+      return { ok: false, error: hedgeOutcome.fatal };
+    }
+    if (hedgeOutcome.primaryRes) {
+      lastErrorMsg = hedgeOutcome.primaryRes.error || lastErrorMsg;
+      if (hedgeOutcome.primaryRes.kind === 'transient' || hedgeOutcome.primaryRes.kind === 'timeout') {
+        hadTransientSpike = true;
+        transientTriedCount++;
+      }
+    }
+    if (hedgeOutcome.hedgeLaunched && hedgeOutcome.backupRes) {
+      lastErrorMsg = hedgeOutcome.backupRes.error || lastErrorMsg;
+      if (hedgeOutcome.backupRes.kind === 'transient' || hedgeOutcome.backupRes.kind === 'timeout') {
+        hadTransientSpike = true;
+        transientTriedCount++;
+      }
+      startIdx = 2;
+    } else {
+      startIdx = 1;
+    }
+  }
+
+  for (var mIdx = startIdx; mIdx < allCandidates.length; mIdx++) {
     if (transientTriedCount >= MAX_TRANSIENT_MODELS) break;
     var model = allCandidates[mIdx], isPrimary = (mIdx === 0);
     if (!isPrimary && typeof onStatusUpdate === 'function') {
@@ -309,96 +527,37 @@ async function requestGeminiGenerateContent(promptText, requestJsonMime, onStatu
 
     for (var vIdx = 0; vIdx < uniqueVersions.length; vIdx++) {
       var ver = uniqueVersions[vIdx];
-      var maxAttempts = isPrimary ? 2 : 1, shouldSwitchModel = false;
+      var maxAttempts = isPrimary ? maxPrimaryAttempts : 1, shouldSwitchModel = false;
       for (var attempt = 1; attempt <= maxAttempts; attempt++) {
-        var breakAttemptLoop = false;
-        var needRetryAttempt = false;
-        for (var tIdx = 0; tIdx < thinkingModes.length; tIdx++) {
-          var tMode = thinkingModes[tIdx];
-          var u = 'https://generativelanguage.googleapis.com/' + ver + '/models/' + encodeURIComponent(model) + ':generateContent';
-          var reqStart = Date.now();
-          try {
-            var response = await fetchWithTimeout(u, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-              body: JSON.stringify({ contents: contentsPayload, generationConfig: buildGeminiGenConfig(ver, requestJsonMime, tMode) })
-            }, timeoutMs);
-
-            if (response.ok) {
-              var elapsedMs = Math.max(1, Date.now() - reqStart);
-              var data = await response.json();
-              var aiText = extractGeminiResponseText(data);
-              if (!state.aiConfig.modelLatencies || typeof state.aiConfig.modelLatencies !== 'object') state.aiConfig.modelLatencies = {};
-              state.aiConfig.modelLatencies[model] = { ms: elapsedMs, ver: ver, thinkingMode: tMode, testedAt: Date.now() };
-              if (isPrimary || !state.aiConfig.model) {
-                state.aiConfig.model = model;
-                state.aiConfig.apiVersion = ver;
-              }
-              saveAiConfig();
-              return { ok: true, text: aiText, usedModel: model, usedFallback: !isPrimary, primaryModel: primaryModel, elapsedMs: elapsedMs, thinkingMode: tMode };
-            }
-
-            var errBody = await response.json().catch(function () { return {}; });
-            lastErrorMsg = (errBody.error && errBody.error.message) || ('HTTP ' + response.status);
-            var lowerErr = lastErrorMsg.toLowerCase();
-
-            if (response.status === 404 || response.status === 410 || lowerErr.includes('not found') ||
-                lowerErr.includes('no longer available') || lowerErr.includes('deprecated')) {
-              if (lowerErr.includes('no longer available')) shouldSwitchModel = true;
-              breakAttemptLoop = true;
-              break;
-            }
-            if (response.status === 400) {
-              if (tIdx + 1 < thinkingModes.length) continue;
-              var fbStart = Date.now();
-              var fbRes = await fetchWithTimeout(u, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-                body: JSON.stringify({ contents: contentsPayload })
-              }, timeoutMs);
-              if (fbRes.ok) {
-                var fbMs = Math.max(1, Date.now() - fbStart);
-                var fbData = await fbRes.json();
-                var fbText = extractGeminiResponseText(fbData);
-                if (!state.aiConfig.modelLatencies || typeof state.aiConfig.modelLatencies !== 'object') state.aiConfig.modelLatencies = {};
-                state.aiConfig.modelLatencies[model] = { ms: fbMs, ver: ver, thinkingMode: 'none', testedAt: Date.now() };
-                saveAiConfig();
-                return { ok: true, text: fbText, usedModel: model, usedFallback: !isPrimary, primaryModel: primaryModel, elapsedMs: fbMs, thinkingMode: 'none' };
-              }
-              breakAttemptLoop = true;
-              break;
-            }
-            if (isTransientGeminiError(response.status, lastErrorMsg)) {
-              hadTransientSpike = true;
-              if (attempt < maxAttempts) {
-                if (typeof onStatusUpdate === 'function') onStatusUpdate('⏳ ' + model + ' 尖峰壅塞，1 秒後自動重試...');
-                await sleepMs(1200);
-                needRetryAttempt = true;
-                break;
-              }
-              transientTriedCount++;
-              shouldSwitchModel = true;
-              breakAttemptLoop = true;
-              break;
-            }
-            var authHint = (response.status === 401 || response.status === 403) ? '（請確認金鑰來自 Google AI Studio 或已啟用 Generative Language API）' : '';
-            return { ok: false, error: lastErrorMsg + authHint };
-          } catch (err) {
-            var isAbort = err && err.name === 'AbortError';
-            if (isAbort) {
-              hadTransientSpike = true;
-              lastErrorMsg = model + ' 回應逾時';
-              transientTriedCount++;
-            } else {
-              lastErrorMsg = '網路連線異常';
-            }
-            shouldSwitchModel = true;
-            breakAttemptLoop = true;
-            break;
-          }
+        var res = await runSingleGeminiAttempt(apiKey, model, ver, contentsPayload, requestJsonMime, thinkingModes, timeoutMs, maxOutputTokens, null);
+        if (res.ok) {
+          return recordGeminiSuccess(res, primaryModel);
         }
-        if (needRetryAttempt) continue;
-        if (breakAttemptLoop) break;
+        lastErrorMsg = res.error || lastErrorMsg;
+        if (res.kind === 'fatal_auth') {
+          return { ok: false, error: res.error };
+        }
+        if (res.kind === 'not_found' || res.kind === 'bad_request') {
+          if (res.shouldSwitchModel) shouldSwitchModel = true;
+          break;
+        }
+        if (res.kind === 'transient') {
+          hadTransientSpike = true;
+          if (attempt < maxAttempts) {
+            if (typeof onStatusUpdate === 'function') onStatusUpdate('⏳ ' + model + ' 尖峰壅塞，1 秒後自動重試...');
+            await sleepMs(1200);
+            continue;
+          }
+          transientTriedCount++;
+          shouldSwitchModel = true;
+          break;
+        }
+        if (res.kind === 'timeout') {
+          hadTransientSpike = true;
+          transientTriedCount++;
+        }
+        shouldSwitchModel = true;
+        break;
       }
       if (shouldSwitchModel) break;
     }
@@ -418,13 +577,17 @@ async function callAiJson(promptText, onStatusUpdate, options) {
   if (cfg.provider === 'openai_compat') {
     var baseUrl = (cfg.baseUrl || 'https://api.openai.com/v1').trim().replace(/\/+$/, '');
     var oaiStart = Date.now();
+    var oaiBody = {
+      model: (cfg.model || 'gpt-4o-mini').trim(), temperature: 0.2, response_format: { type: 'json_object' },
+      messages: [{ role: 'system', content: 'You are an expert English-Traditional Chinese (zh-TW) reading tutor. Output strictly valid JSON.' }, { role: 'user', content: promptText }]
+    };
+    if (options && typeof options.maxOutputTokens === 'number' && options.maxOutputTokens > 0) {
+      oaiBody.max_tokens = options.maxOutputTokens;
+    }
     var res = await fetchWithTimeout(baseUrl + '/chat/completions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
-      body: JSON.stringify({
-        model: (cfg.model || 'gpt-4o-mini').trim(), temperature: 0.2, response_format: { type: 'json_object' },
-        messages: [{ role: 'system', content: 'You are an expert English-Traditional Chinese (zh-TW) reading tutor. Output strictly valid JSON.' }, { role: 'user', content: promptText }]
-      })
+      body: JSON.stringify(oaiBody)
     }, (options && options.timeoutMs) || 12000);
     if (!res.ok) throw new Error('API 錯誤 (' + res.status + ')');
     var data = await res.json();
@@ -441,6 +604,108 @@ async function callAiJson(promptText, onStatusUpdate, options) {
     usedModel: gRes.usedModel, usedFallback: gRes.usedFallback, primaryModel: gRes.primaryModel,
     elapsedMs: gRes.elapsedMs, thinkingMode: gRes.thinkingMode
   };
+}
+
+function mapShortPosLabel(rawPos) {
+  var p = String(rawPos || '').trim().toLowerCase();
+  var map = {
+    noun: 'n.', verb: 'v.', adjective: 'adj.', adverb: 'adv.',
+    preposition: 'prep.', conjunction: 'conj.', pronoun: 'pron.', interjection: 'interj.'
+  };
+  return map[p] || String(rawPos || '').trim();
+}
+
+function parseGoogleTranslatePayload(data, queryText) {
+  if (!Array.isArray(data)) return null;
+  var translation = '';
+  if (Array.isArray(data[0])) {
+    translation = data[0].map(function (seg) {
+      return (Array.isArray(seg) && typeof seg[0] === 'string') ? seg[0] : '';
+    }).join('').replace(/\s+/g, ' ').trim();
+  }
+  var dictEntries = [];
+  if (Array.isArray(data[1])) {
+    data[1].slice(0, 3).forEach(function (blk) {
+      if (!Array.isArray(blk)) return;
+      var posRaw = String(blk[0] || '').trim();
+      var terms = Array.isArray(blk[1])
+        ? blk[1].map(function (t) { return String(t || '').trim(); }).filter(Boolean).slice(0, 4)
+        : [];
+      if (terms.length) dictEntries.push({ pos: mapShortPosLabel(posRaw), terms: terms });
+    });
+  }
+  var normQ = String(queryText || '').trim().toLowerCase();
+  var isDegenerate = !translation || (translation.toLowerCase() === normQ && dictEntries.length === 0);
+  if (isDegenerate && dictEntries.length === 0) return null;
+  if (!translation && dictEntries.length) {
+    translation = dictEntries[0].terms.slice(0, 2).join('、');
+  }
+  if (!translation) return null;
+  var firstPos = dictEntries.length ? dictEntries[0].pos : '';
+  return {
+    translation: translation,
+    dictEntries: dictEntries,
+    pos: firstPos,
+    source: 'Google 翻譯'
+  };
+}
+
+async function fetchFastOnlineTranslation(targetText) {
+  var q = String(targetText || '').replace(/\s+/g, ' ').trim();
+  if (!q) return null;
+  var cacheKey = q.toLowerCase();
+  if (state.fastDictCache && state.fastDictCache[cacheKey]) {
+    return Object.assign({}, state.fastDictCache[cacheKey], { _fromCache: true });
+  }
+  if (state.translationCache && state.translationCache['fast:' + cacheKey]) {
+    var stored = Object.assign({}, state.translationCache['fast:' + cacheKey]);
+    if (!state.fastDictCache) state.fastDictCache = {};
+    state.fastDictCache[cacheKey] = stored;
+    return Object.assign({}, stored, { _fromCache: true });
+  }
+
+  // 路徑 1：Google Translate 免 Key 端點（支援單字多詞性與片語/整句）
+  try {
+    var gUrl = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t&dt=bd&q=' + encodeURIComponent(q);
+    var gRes = await fetchWithTimeout(gUrl, {}, 2800);
+    if (gRes && gRes.ok) {
+      var gJson = await gRes.json();
+      var parsed = parseGoogleTranslatePayload(gJson, q);
+      if (parsed) {
+        if (!state.fastDictCache) state.fastDictCache = {};
+        state.fastDictCache[cacheKey] = parsed;
+        if (q.length <= 160) {
+          state.translationCache['fast:' + cacheKey] = parsed;
+          saveTranslationCache();
+        }
+        return Object.assign({}, parsed);
+      }
+    }
+  } catch (e) {}
+
+  // 路徑 2：MyMemory 公開翻譯備援
+  try {
+    var mUrl = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(q) + '&langpair=en|zh-TW';
+    var mRes = await fetchWithTimeout(mUrl, {}, 2800);
+    if (mRes && mRes.ok) {
+      var mJson = await mRes.json();
+      var mText = mJson && Number(mJson.responseStatus) === 200 && mJson.responseData && typeof mJson.responseData.translatedText === 'string'
+        ? mJson.responseData.translatedText.trim()
+        : '';
+      if (mText && mText.toLowerCase() !== cacheKey) {
+        var mmOut = { translation: mText, dictEntries: [], pos: '', source: 'MyMemory 翻譯' };
+        if (!state.fastDictCache) state.fastDictCache = {};
+        state.fastDictCache[cacheKey] = mmOut;
+        if (q.length <= 160) {
+          state.translationCache['fast:' + cacheKey] = mmOut;
+          saveTranslationCache();
+        }
+        return Object.assign({}, mmOut);
+      }
+    }
+  } catch (e) {}
+
+  return null;
 }
 
 async function fetchFreeDictionary(word) {
@@ -471,13 +736,19 @@ async function fetchFreeDictionary(word) {
 async function lookupWithAI(targetText, sentenceText, paragraphText, onStatusUpdate) {
   var key = buildCacheKey('lookup', targetText, sentenceText);
   if (state.translationCache[key]) return Object.assign({}, state.translationCache[key], { _fromCache: true, _metaText: '⚡ 已從本機快取秒開' });
-  var cleanSent = String(sentenceText || '').trim();
+  var cleanSent = String(sentenceText || '').trim().slice(0, 220);
   var cleanPara = String(paragraphText || '').trim();
-  var ctxLine = (cleanPara && cleanPara !== cleanSent) ? ('Context: "' + cleanPara.slice(0, 240) + '"\n') : '';
-  var prompt = 'Explain "' + targetText + '" for a Traditional Chinese (Taiwan) learner.\n' +
-    'Sentence: "' + cleanSent + '"\n' + ctxLine +
-    'Return ONLY JSON: {"lemma":"","phonetic":"/.../","pos":"","meaning":"簡短繁中釋義","contextNote":"1句繁中說明此句用法","collocations":["最多2組常用搭配"]}';
-  var res = await callAiJson(prompt, onStatusUpdate);
+  var ctxLine = (cleanSent.length < 45 && cleanPara && cleanPara !== cleanSent) ? ('Ctx: "' + cleanPara.slice(0, 120) + '"\n') : '';
+  var prompt = 'Explain "' + targetText + '" for zh-TW learner.\n' +
+    'S: "' + cleanSent + '"\n' + ctxLine +
+    'JSON ONLY: {"lemma":"","phonetic":"/.../","pos":"","meaning":"簡短繁中釋義(10字內)","contextNote":"1句繁中說明此句用法","collocations":["最多2組搭配"]}';
+  var res = await callAiJson(prompt, onStatusUpdate, {
+    timeoutMs: 5500,
+    maxOutputTokens: 220,
+    fastFailover: true,
+    maxPrimaryAttempts: 1,
+    hedgeDelayMs: 2600
+  });
   state.translationCache[key] = res.data; saveTranslationCache();
   var out = Object.assign({}, res.data);
   if (res.usedModel) {
@@ -494,9 +765,15 @@ async function translateSentenceWithAI(sentenceText, paragraphText, onStatusUpda
   var key = buildCacheKey('sent', sentenceText, paragraphText);
   if (state.translationCache[key]) return Object.assign({}, state.translationCache[key]);
   var prompt = 'Translate this English sentence into natural Traditional Chinese (Taiwan) and explain key grammar/idioms briefly.\n' +
-    'Sentence: "' + sentenceText + '"\nParagraph context: "' + String(paragraphText || '').slice(0, 600) + '"\n' +
+    'Sentence: "' + sentenceText + '"\nParagraph context: "' + String(paragraphText || '').slice(0, 420) + '"\n' +
     'Return ONLY JSON: {"translation":"zh-TW translation","note":"brief zh-TW grammar/phrase note"}';
-  var res = await callAiJson(prompt, onStatusUpdate);
+  var res = await callAiJson(prompt, onStatusUpdate, {
+    timeoutMs: 9000,
+    maxOutputTokens: 380,
+    fastFailover: true,
+    maxPrimaryAttempts: 1,
+    hedgeDelayMs: 3200
+  });
   state.translationCache[key] = res.data; saveTranslationCache();
   var out = Object.assign({}, res.data);
   if (res.usedFallback && res.usedModel) {

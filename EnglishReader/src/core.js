@@ -271,10 +271,11 @@ var state = {
     cachedModels: [], modelLatencies: {}, lastBenchmarkAt: 0,
     baseUrl: 'https://api.openai.com/v1', webProxy: '', usePublicReaderProxy: true
   },
-  prefs: { mode: 'word', autoSpeakTap: true, autoSpeakSelection: false, autoSavePrompt: true, rateIdx: 2, fontIdx: 1, voiceURI: '' },
-  translationCache: {}, lookupCounts: {}, currentArticle: null, segmentedParagraphs: [], sentenceTranslations: {},
+  prefs: { mode: 'word', lookupMode: 'hybrid', autoSpeakTap: true, autoSpeakSelection: false, autoSavePrompt: true, rateIdx: 2, fontIdx: 1, voiceURI: '' },
+  translationCache: {}, fastDictCache: {}, lookupCounts: {}, currentArticle: null, segmentedParagraphs: [], sentenceTranslations: {},
   phraseAnchor: null, activeLookup: null, lookupSeq: 0,
   lookupExpanded: false, lookupAnchorEl: null, lookupAnchorRect: null, lookupOpenY: 0,
+  lookupDockSide: 'bottom', lookupDockOverride: null, lookupManualPos: null, lookupDragging: false,
   dictAudioUrl: '', dictCache: {}, vocabSubMode: 'review',
   reviewQueue: [], reviewFlipped: false, reviewShowHint: false, isReadingAll: false, pendingSelectionText: '',
   bookshelfScrollY: 0, readerOriginTab: 'bookshelf', historyDepth: 0
@@ -534,6 +535,7 @@ function loadPersistedState() {
     state.aiConfig.usePublicReaderProxy = true;
   }
   state.prefs = Object.assign({}, state.prefs, safeJsonParse(erStore.get('reader_prefs_v1', '{}'), {}));
+  state.prefs.lookupMode = state.prefs.lookupMode === 'fast_only' ? 'fast_only' : 'hybrid';
   state.translationCache = safeJsonParse(erStore.get('translation_cache_v1', '{}'), {});
   var rawRead = erStore.get('read_articles_v1', '');
   if (!rawRead) {

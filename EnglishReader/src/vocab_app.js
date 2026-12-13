@@ -224,6 +224,8 @@ function openSettingsDialog() {
   document.getElementById('webProxyInput').value = state.aiConfig.webProxy || '';
   var pubToggle = document.getElementById('usePublicReaderToggle');
   if (pubToggle) pubToggle.checked = state.aiConfig.usePublicReaderProxy !== false;
+  var lmSel = document.getElementById('lookupModeSelect');
+  if (lmSel) lmSel.value = state.prefs.lookupMode === 'fast_only' ? 'fast_only' : 'hybrid';
   document.getElementById('autoSpeakTapToggle').checked = Boolean(state.prefs.autoSpeakTap);
   document.getElementById('autoSaveFrequentToggle').checked = Boolean(state.prefs.autoSavePrompt);
   document.getElementById('aiTestStatus').textContent = '';
@@ -248,6 +250,13 @@ function toggleApiKeyVisibility() {
   inp.type = show ? 'text' : secretType;
   btn.textContent = show ? '隱藏' : '顯示';
 }
+function saveLookupModePref() {
+  var lmSel = document.getElementById('lookupModeSelect');
+  if (!lmSel) return;
+  state.prefs.lookupMode = lmSel.value === 'fast_only' ? 'fast_only' : 'hybrid';
+  savePrefs();
+  showToast(state.prefs.lookupMode === 'fast_only' ? '已切換為「極速純線上字典」模式' : '已切換為「線上秒譯 ＋ AI 語境補完」模式');
+}
 function saveSettingsFromDialog() {
   state.aiConfig.provider = document.getElementById('aiProviderSelect').value;
   state.aiConfig.baseUrl = (document.getElementById('aiBaseUrlInput').value || '').trim();
@@ -256,6 +265,8 @@ function saveSettingsFromDialog() {
   state.aiConfig.webProxy = (document.getElementById('webProxyInput').value || '').trim();
   var pubToggle = document.getElementById('usePublicReaderToggle');
   if (pubToggle) state.aiConfig.usePublicReaderProxy = Boolean(pubToggle.checked);
+  var lmSel = document.getElementById('lookupModeSelect');
+  if (lmSel) state.prefs.lookupMode = lmSel.value === 'fast_only' ? 'fast_only' : 'hybrid';
   saveAiConfig(); saveSpeechPrefs();
   updateGeminiModelUI(state.aiConfig.cachedModels, state.aiConfig.model);
   showToast('AI 與閱讀設定已儲存');

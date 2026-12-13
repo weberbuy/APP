@@ -421,9 +421,15 @@ function renderReaderArticle() {
 function renderSentenceTranslationHtml(pIndex, sIndex, transData) {
   var boxAttr = 'data-trans-box="' + pIndex + ':' + sIndex + '"';
   if (transData.loading) {
-    return '<div class="sent-translation-box" ' + boxAttr + '>' + escapeHtml(transData.statusText || '⏳ AI 正在翻譯與分析句構...') + '</div>';
+    if (transData.fastTranslation) {
+      return '<div class="sent-translation-box" ' + boxAttr + '>' +
+        '<div><strong>中文翻譯：</strong>' + escapeHtml(transData.fastTranslation) + '</div>' +
+        '<div class="lookup-source-row"><span class="lookup-source-badge">⚡ ' + escapeHtml(transData.fastSource || '線上翻譯') + '</span>' +
+        (transData.statusText ? '<span class="field-hint">' + escapeHtml(transData.statusText) + '</span>' : '') + '</div></div>';
+    }
+    return '<div class="sent-translation-box" ' + boxAttr + '>' + escapeHtml(transData.statusText || '⏳ 正在翻譯中...') + '</div>';
   }
-  if (transData.error) {
+  if (transData.error && !transData.translation) {
     return '<div class="sent-translation-box" ' + boxAttr + '>' +
       '<div style="color:var(--danger);font-weight:700;">⚠️ ' + escapeHtml(transData.error) + '</div>' +
       '<div class="sent-trans-actions">' +
@@ -436,7 +442,9 @@ function renderSentenceTranslationHtml(pIndex, sIndex, transData) {
     (transData._fallbackNotice ? '<div class="field-hint" style="color:var(--accent);font-weight:700;margin-bottom:4px;">' + escapeHtml(transData._fallbackNotice) + '</div>' : '') +
     '<div><strong>中文翻譯：</strong>' + escapeHtml(transData.translation || '') + '</div>' +
     (transData.note ? '<div style="margin-top:4px;color:var(--ink-muted);font-size:0.84rem;"><strong>句構重點：</strong>' + escapeHtml(transData.note) + '</div>' : '') +
+    (transData._sourceLabel ? '<div class="lookup-source-row"><span class="lookup-source-badge">⚡ ' + escapeHtml(transData._sourceLabel) + '</span>' + (transData.error ? '<span class="field-hint" style="color:var(--danger);">' + escapeHtml(transData.error) + '</span>' : '') + '</div>' : '') +
     '<div class="sent-trans-actions"><button type="button" class="btn-soft" onclick="speakSentenceByIndex(' + pIndex + ',' + sIndex + ')">🔊 朗讀整句</button>' +
+    (transData._canRunAi ? '<button type="button" class="btn-soft" onclick="toggleSentenceTranslation(' + pIndex + ',' + sIndex + ',true)">✨ AI 語法解析</button>' : '') +
     '<button type="button" class="btn-soft" onclick="closeSentenceTranslation(' + pIndex + ',' + sIndex + ')">收合</button></div></div>';
 }
 function closeSentenceTranslation(pIndex, sIndex) { delete state.sentenceTranslations[pIndex + ':' + sIndex]; renderReaderArticle(); }
@@ -533,21 +541,89 @@ async function toggleSentenceTranslation(pIndex, sIndex, forceRetry) {
   var pObj = getParagraphObj(pIndex), sObj = getSentenceObj(pIndex, sIndex);
   if (!pObj || !sObj) return;
   if (state.prefs.autoSpeakTap) speakText(sObj.text);
-  state.sentenceTranslations[key] = { loading: true, statusText: '⏳ AI 正在翻譯與分析句構...' }; renderReaderArticle();
+
+  var hasApiKey = Boolean((state.aiConfig.apiKey || '').trim());
+  var runAi = hasApiKey && (state.prefs.lookupMode !== 'fast_only' || Boolean(forceRetry));
+  var reqToken = (state._sentTransSeq = (state._sentTransSeq || 0) + 1);
+  state.sentenceTranslations[key] = {
+    loading: true,
+    _token: reqToken,
+    fastTranslation: '',
+    fastSource: '',
+    statusText: runAi ? '⚡ 線上秒譯載入中，並同步準備 AI 語法解析...' : '⚡ 線上即時翻譯中...'
+  };
+  renderReaderArticle();
+
+  var isSameReq = function () {
+    return state.sentenceTranslations[key] && state.sentenceTranslations[key]._token === reqToken;
+  };
+  var fastResult = null;
+  var fastPromise = (typeof fetchFastOnlineTranslation === 'function'
+    ? fetchFastOnlineTranslation(sObj.text).catch(function () { return null; })
+    : Promise.resolve(null)
+  ).then(function (fRes) {
+    fastResult = fRes || null;
+    if (!isSameReq()) return fastResult;
+    if (state.sentenceTranslations[key].loading && fastResult && fastResult.translation) {
+      state.sentenceTranslations[key].fastTranslation = fastResult.translation;
+      state.sentenceTranslations[key].fastSource = fastResult.source || '線上翻譯';
+      state.sentenceTranslations[key].statusText = runAi ? '✨ AI 語法剖析補完中...' : '';
+      var box = document.querySelector('.sent-translation-box[data-trans-box="' + key + '"]');
+      if (box) box.outerHTML = renderSentenceTranslationHtml(pIndex, sIndex, state.sentenceTranslations[key]);
+    }
+    return fastResult;
+  });
+
+  if (!runAi) {
+    var fOnly = await fastPromise;
+    if (!isSameReq()) return;
+    if (fOnly && fOnly.translation) {
+      state.sentenceTranslations[key] = {
+        translation: fOnly.translation,
+        note: '',
+        _sourceLabel: fOnly.source || '線上翻譯',
+        _canRunAi: hasApiKey
+      };
+    } else {
+      state.sentenceTranslations[key] = {
+        error: hasApiKey
+          ? '線上翻譯暫時無法連線，可點下方重試 AI 翻譯。'
+          : '請先點右上角「設定」填入免費 Gemini API Key，或檢查網路連線以使用即時翻譯。'
+      };
+    }
+    renderReaderArticle();
+    return;
+  }
+
   try {
-    state.sentenceTranslations[key] = await translateSentenceWithAI(sObj.text, pObj.text, function (msg) {
-      if (state.sentenceTranslations[key] && state.sentenceTranslations[key].loading) {
+    var aiPromise = translateSentenceWithAI(sObj.text, pObj.text, function (msg) {
+      if (isSameReq() && state.sentenceTranslations[key].loading) {
         state.sentenceTranslations[key].statusText = msg;
         var box = document.querySelector('.sent-translation-box[data-trans-box="' + key + '"]');
-        if (box) box.textContent = msg;
+        if (box) box.outerHTML = renderSentenceTranslationHtml(pIndex, sIndex, state.sentenceTranslations[key]);
       }
     });
+    var aiOut = await aiPromise;
+    if (!isSameReq()) return;
+    state.sentenceTranslations[key] = aiOut;
   } catch (err) {
-    state.sentenceTranslations[key] = {
-      error: err.message === 'NO_API_KEY'
-        ? '請先點右上角「設定」填入免費 Gemini API Key，即可解鎖 AI 整句翻譯與文法剖析。'
-        : ('翻譯失敗：' + err.message)
-    };
+    await fastPromise;
+    if (!isSameReq()) return;
+    if (fastResult && fastResult.translation) {
+      state.sentenceTranslations[key] = {
+        translation: fastResult.translation,
+        note: '',
+        _sourceLabel: fastResult.source || '線上翻譯',
+        error: err.message === 'NO_API_KEY' ? '' : ('AI 語法解析暫時失敗：' + err.message),
+        _canRunAi: hasApiKey
+      };
+    } else {
+      state.sentenceTranslations[key] = {
+        error: err.message === 'NO_API_KEY'
+          ? '請先點右上角「設定」填入免費 Gemini API Key，即可解鎖 AI 整句翻譯與文法剖析。'
+          : ('翻譯失敗：' + err.message)
+      };
+    }
   }
   renderReaderArticle();
 }
@@ -572,7 +648,12 @@ async function openPhraseLookup(phraseText, pIndex, sIndex, anchorEl, anchorRect
 
 async function retryActiveLookup() {
   if (!state.activeLookup) return;
-  await runLookupSheet(state.activeLookup.word, state.activeLookup.pIndex, state.activeLookup.sIndex, state.activeLookup.wIndex || 0);
+  await runLookupSheet(state.activeLookup.word, state.activeLookup.pIndex, state.activeLookup.sIndex, state.activeLookup.wIndex || 0, { forceAi: true });
+}
+
+async function triggerAiForActiveLookup() {
+  if (!state.activeLookup) return;
+  await runLookupSheet(state.activeLookup.word, state.activeLookup.pIndex, state.activeLookup.sIndex, state.activeLookup.wIndex || 0, { forceAi: true });
 }
 
 async function rebenchmarkAndRetryLookup() {
@@ -604,31 +685,135 @@ async function rebenchmarkAndRetryLookup() {
   await retryActiveLookup();
 }
 
+function computeSmartLookupDock(anchorRect, viewportHeight, headerBottom) {
+  if (!anchorRect || typeof anchorRect.top !== 'number' || typeof anchorRect.bottom !== 'number') {
+    return 'bottom';
+  }
+  var vh = Number(viewportHeight) || 700;
+  var midY = (anchorRect.top + anchorRect.bottom) / 2;
+  var minClearTop = (Number(headerBottom) || 0) + 12;
+  if (midY > vh * 0.48 && vh - minClearTop > 220) {
+    return 'top';
+  }
+  return 'bottom';
+}
+
+function getLookupAnchorRect() {
+  if (state.lookupAnchorEl && state.lookupAnchorEl.isConnected && typeof state.lookupAnchorEl.getBoundingClientRect === 'function') {
+    return state.lookupAnchorEl.getBoundingClientRect();
+  }
+  return state.lookupAnchorRect || null;
+}
+
+function updateLookupDockButtonUI() {
+  var btn = document.getElementById('lookupDockToggleBtn');
+  if (!btn) return;
+  if (state.lookupDockSide === 'top') {
+    btn.textContent = '↓';
+    btn.title = '將查字卡移至螢幕下方';
+    btn.setAttribute('aria-label', '將查字卡移至螢幕下方');
+  } else {
+    btn.textContent = '↑';
+    btn.title = '將查字卡移至螢幕上方';
+    btn.setAttribute('aria-label', '將查字卡移至螢幕上方');
+  }
+}
+
+var _lookupLiveTimer = null;
+function announceLookupPosition(msg) {
+  if (typeof document === 'undefined') return;
+  var el = document.getElementById('lookupLiveRegion');
+  if (!el) return;
+  el.textContent = msg || '';
+  if (_lookupLiveTimer) clearTimeout(_lookupLiveTimer);
+  _lookupLiveTimer = setTimeout(function () { el.textContent = ''; }, 1200);
+}
+
+function moveLookupSheetTo(left, top) {
+  var sheet = document.getElementById('lookupSheet');
+  if (!sheet || typeof window === 'undefined') return;
+  var vw = window.innerWidth || 390;
+  var vh = window.innerHeight || 700;
+  var sw = sheet.offsetWidth || Math.min(vw - 20, 460);
+  var sh = sheet.offsetHeight || 200;
+  var maxLeft = Math.max(6, vw - sw - 6);
+  var maxTop = Math.max(6, vh - sh - 6);
+  var clampedLeft = Math.round(Math.max(6, Math.min(left, maxLeft)));
+  var clampedTop = Math.round(Math.max(6, Math.min(top, maxTop)));
+  state.lookupManualPos = { left: clampedLeft, top: clampedTop };
+  sheet.classList.add('is-floating', 'is-manual-pos');
+  sheet.classList.remove('dock-top');
+  sheet.style.left = clampedLeft + 'px';
+  sheet.style.top = clampedTop + 'px';
+  sheet.style.bottom = '';
+}
+
+function toggleLookupDockPosition() {
+  var nextSide = state.lookupDockSide === 'top' ? 'bottom' : 'top';
+  state.lookupManualPos = null;
+  state.lookupDockOverride = nextSide;
+  positionLookupBubble();
+  announceLookupPosition(nextSide === 'top' ? '查字卡已停靠螢幕上方' : '查字卡已停靠螢幕下方');
+}
+
 function positionLookupBubble() {
   var sheet = document.getElementById('lookupSheet');
   if (!sheet) return;
   if (isSplitLookupLayout()) {
-    sheet.classList.remove('is-floating', 'uses-css-anchor', 'prefer-above', 'prefer-below');
+    sheet.classList.remove('is-floating', 'dock-top', 'is-manual-pos', 'uses-css-anchor', 'prefer-above', 'prefer-below');
     sheet.style.top = '';
     sheet.style.left = '';
+    sheet.style.bottom = '';
     return;
   }
   if (!sheet.classList.contains('is-open')) return;
   sheet.classList.add('is-floating');
   sheet.classList.remove('uses-css-anchor', 'prefer-above', 'prefer-below');
-  sheet.style.top = '';
+
+  if (state.lookupManualPos) {
+    moveLookupSheetTo(state.lookupManualPos.left, state.lookupManualPos.top);
+    updateLookupDockButtonUI();
+    return;
+  }
+
+  sheet.classList.remove('is-manual-pos');
   sheet.style.left = '';
 
-  var rect = (state.lookupAnchorEl && state.lookupAnchorEl.isConnected && typeof state.lookupAnchorEl.getBoundingClientRect === 'function')
-    ? state.lookupAnchorEl.getBoundingClientRect()
-    : null;
-  if (rect && typeof window.scrollBy === 'function') {
-    var vh = window.innerHeight || 700;
-    var sheetH = sheet.offsetHeight || 190;
-    var safeBottom = vh - sheetH - 18;
-    if (rect.bottom > safeBottom) {
-      var delta = Math.round(rect.bottom - (vh - sheetH - 28));
-      if (delta > 0) {
+  var vh = (typeof window !== 'undefined' && window.innerHeight) || 700;
+  var topBar = (typeof document !== 'undefined') ? document.getElementById('topBar') : null;
+  var headerBottom = 0;
+  if (topBar && typeof topBar.getBoundingClientRect === 'function') {
+    var tr = topBar.getBoundingClientRect();
+    if (tr.bottom > 0 && tr.top >= -4) headerBottom = tr.bottom;
+  }
+
+  var rect = getLookupAnchorRect();
+  var dockSide = (state.lookupDockOverride === 'top' || state.lookupDockOverride === 'bottom')
+    ? state.lookupDockOverride
+    : computeSmartLookupDock(rect, vh, headerBottom);
+  state.lookupDockSide = dockSide;
+
+  if (dockSide === 'top') {
+    sheet.classList.add('dock-top');
+    sheet.style.top = Math.max(10, Math.round(headerBottom + 8)) + 'px';
+    sheet.style.bottom = '';
+  } else {
+    sheet.classList.remove('dock-top');
+    sheet.style.top = '';
+    sheet.style.bottom = '';
+  }
+  updateLookupDockButtonUI();
+
+  if (rect && typeof sheet.getBoundingClientRect === 'function' && typeof window.scrollBy === 'function') {
+    var sr = sheet.getBoundingClientRect();
+    if (sr.height > 0 && rect.bottom + 8 > sr.top && rect.top - 8 < sr.bottom) {
+      var delta = 0;
+      if (dockSide === 'bottom') {
+        delta = Math.round(rect.bottom - sr.top + 18);
+      } else if (dockSide === 'top' && (window.scrollY || 0) > 0) {
+        delta = -Math.min(window.scrollY || 0, Math.round(sr.bottom - rect.top + 18));
+      }
+      if (delta !== 0) {
         state._lookupAutoScrollAt = Date.now();
         window.scrollBy({ top: delta, behavior: 'auto' });
         state.lookupOpenY = window.scrollY || 0;
@@ -651,7 +836,13 @@ function toggleLookupExpanded(forceVal) {
   else positionLookupBubble();
 }
 
-async function runLookupSheet(targetText, pIndex, sIndex, wIndex) {
+function syncSavedVocabWithActiveLookup() {
+  if (!state.activeLookup || !isCurrentLookupSaved()) return;
+  state.vocab = upsertVocabEntry(state.vocab, state.activeLookup);
+  saveVocab();
+}
+
+async function runLookupSheet(targetText, pIndex, sIndex, wIndex, opts) {
   var seq = ++state.lookupSeq;
   var pObj = getParagraphObj(pIndex), sObj = getSentenceObj(pIndex, sIndex);
   var sentenceText = sObj ? sObj.text : (pObj ? pObj.text : targetText);
@@ -664,7 +855,9 @@ async function runLookupSheet(targetText, pIndex, sIndex, wIndex) {
   };
   state.dictAudioUrl = '';
   state.lookupExpanded = false;
-  state.lookupOpenY = window.scrollY || 0;
+  state.lookupManualPos = null;
+  state.lookupDockOverride = null;
+  state.lookupOpenY = (typeof window !== 'undefined' && window.scrollY) || 0;
 
   document.getElementById('lookupHeadword').textContent = targetText;
   document.getElementById('lookupPhonetic').hidden = true;
@@ -677,22 +870,47 @@ async function runLookupSheet(targetText, pIndex, sIndex, wIndex) {
   var sheet = document.getElementById('lookupSheet');
   if (sheet) {
     sheet.removeAttribute('hidden');
-    sheet.classList.remove('is-expanded');
+    sheet.classList.remove('is-expanded', 'dock-top', 'is-manual-pos');
+    sheet.style.top = '';
+    sheet.style.left = '';
+    sheet.style.bottom = '';
     sheet.classList.add('is-open', 'has-active-lookup');
   }
   if (typeof document !== 'undefined' && document.body) document.body.classList.add('has-lookup-open');
 
   var isSingleWord = !/\s/.test(targetText.trim());
+  var hasApiKey = Boolean((state.aiConfig.apiKey || '').trim());
+  var runAi = hasApiKey && (state.prefs.lookupMode !== 'fast_only' || Boolean(opts && opts.forceAi));
+
+  var fastState = { done: false, data: null };
   var dictState = { done: !isSingleWord, data: null };
-  var aiState = state.aiConfig.apiKey
-    ? { done: false, data: null, status: '⏳ AI 快速查詢語境解釋中...' }
-    : { done: true, data: { _noKey: true }, status: '' };
+  var aiState = !hasApiKey
+    ? { done: true, data: { _noKey: true }, status: '' }
+    : (runAi
+        ? { done: false, data: null, status: '✨ AI 語境解析補完中...' }
+        : { done: true, data: { _manualFastOnly: true }, status: '' });
   var isCurrent = function () { return state.lookupSeq === seq && state.activeLookup && state.activeLookup.word === targetText; };
 
-  renderLookupSheetResult(dictState, aiState);
+  renderLookupSheetResult(dictState, aiState, fastState);
   positionLookupBubble();
 
   var tasks = [];
+  if (typeof fetchFastOnlineTranslation === 'function') {
+    tasks.push(
+      fetchFastOnlineTranslation(targetText).catch(function () { return null; }).then(function (fastRes) {
+        if (!isCurrent()) return;
+        fastState = { done: true, data: fastRes || null };
+        if (fastRes) {
+          if (!state.activeLookup.meaning && fastRes.translation) state.activeLookup.meaning = fastRes.translation;
+          if (!state.activeLookup.pos && fastRes.pos) state.activeLookup.pos = fastRes.pos;
+        }
+        renderLookupSheetResult(dictState, aiState, fastState);
+      })
+    );
+  } else {
+    fastState = { done: true, data: null };
+  }
+
   if (isSingleWord) {
     tasks.push(
       fetchFreeDictionary(targetText).catch(function () { return null; }).then(function (dictRes) {
@@ -702,28 +920,29 @@ async function runLookupSheet(targetText, pIndex, sIndex, wIndex) {
           if (!state.activeLookup.phonetic && dictRes.phonetic) state.activeLookup.phonetic = dictRes.phonetic;
           if (dictRes.audioUrl) state.dictAudioUrl = dictRes.audioUrl;
         }
-        renderLookupSheetResult(dictState, aiState);
+        renderLookupSheetResult(dictState, aiState, fastState);
       })
     );
   }
 
-  if (state.aiConfig.apiKey) {
+  if (runAi) {
     tasks.push(
       lookupWithAI(targetText, sentenceText, paragraphText, function (msg) {
         if (!isCurrent() || aiState.done) return;
         aiState.status = msg;
-        renderLookupSheetResult(dictState, aiState);
+        renderLookupSheetResult(dictState, aiState, fastState);
       }).then(function (aiRes) {
         if (!isCurrent()) return;
         state.activeLookup.phonetic = aiRes.phonetic || state.activeLookup.phonetic;
-        state.activeLookup.pos = aiRes.pos || '';
-        state.activeLookup.meaning = aiRes.meaning || '';
+        state.activeLookup.pos = aiRes.pos || state.activeLookup.pos;
+        state.activeLookup.meaning = aiRes.meaning || state.activeLookup.meaning;
         state.activeLookup.contextNote = aiRes.contextNote || '';
         state.activeLookup.collocations = Array.isArray(aiRes.collocations) ? aiRes.collocations : [];
         state.activeLookup._fallbackNotice = aiRes._fallbackNotice || '';
         state.activeLookup._metaText = aiRes._metaText || '';
         aiState = { done: true, data: aiRes, status: '' };
-        renderLookupSheetResult(dictState, aiState);
+        syncSavedVocabWithActiveLookup();
+        renderLookupSheetResult(dictState, aiState, fastState);
         if (!state.dictAudioUrl && aiRes && aiRes.lemma) {
           var lemmaNorm = normalizeWord(aiRes.lemma);
           if (lemmaNorm && !/\s/.test(lemmaNorm) && lemmaNorm !== normalizeWord(targetText)) {
@@ -733,14 +952,14 @@ async function runLookupSheet(targetText, pIndex, sIndex, wIndex) {
               if (!state.activeLookup.phonetic && lemmaDict.phonetic) { state.activeLookup.phonetic = lemmaDict.phonetic; changed = true; }
               if (!state.dictAudioUrl && lemmaDict.audioUrl) { state.dictAudioUrl = lemmaDict.audioUrl; changed = true; }
               if (!dictState.data && lemmaDict.meanings && lemmaDict.meanings.length) { dictState = { done: true, data: lemmaDict }; changed = true; }
-              if (changed) renderLookupSheetResult(dictState, aiState);
+              if (changed) renderLookupSheetResult(dictState, aiState, fastState);
             });
           }
         }
       }).catch(function (e) {
         if (!isCurrent()) return;
         aiState = { done: true, data: { _aiError: e.message }, status: '' };
-        renderLookupSheetResult(dictState, aiState);
+        renderLookupSheetResult(dictState, aiState, fastState);
       })
     );
   }
@@ -748,7 +967,14 @@ async function runLookupSheet(targetText, pIndex, sIndex, wIndex) {
   await Promise.all(tasks);
 }
 
-function renderLookupSheetResult(dictArg, aiArg) {
+function renderFastDictTermsHtml(fastRes) {
+  if (!fastRes || !Array.isArray(fastRes.dictEntries) || !fastRes.dictEntries.length) return '';
+  return '<div class="lookup-fast-dict-list">' + fastRes.dictEntries.slice(0, 2).map(function (ent) {
+    return '<div>' + (ent.pos ? '<strong>[' + escapeHtml(ent.pos) + ']</strong> ' : '') + escapeHtml(ent.terms.join('、')) + '</div>';
+  }).join('') + '</div>';
+}
+
+function renderLookupSheetResult(dictArg, aiArg, fastArg) {
   var cur = state.activeLookup;
   if (!cur) return;
   var dDone = (dictArg && typeof dictArg.done === 'boolean') ? dictArg.done : true;
@@ -756,43 +982,78 @@ function renderLookupSheetResult(dictArg, aiArg) {
   var aDone = (aiArg && typeof aiArg.done === 'boolean') ? aiArg.done : true;
   var aiRes = (aiArg && typeof aiArg.done === 'boolean') ? aiArg.data : aiArg;
   var aiStatus = (aiArg && aiArg.status) || '';
+  var fDone = (fastArg && typeof fastArg.done === 'boolean') ? fastArg.done : true;
+  var fastRes = (fastArg && typeof fastArg.done === 'boolean') ? fastArg.data : (fastArg || null);
 
   var phEl = document.getElementById('lookupPhonetic'), posEl = document.getElementById('lookupPos'), audioBtn = document.getElementById('lookupHumanAudioBtn');
-  if (cur.phonetic && phEl) { phEl.textContent = cur.phonetic; phEl.hidden = false; }
-  if (cur.pos && posEl) { posEl.textContent = cur.pos; posEl.hidden = false; }
-  if (state.dictAudioUrl && audioBtn) audioBtn.hidden = false;
+  if (phEl) { phEl.textContent = cur.phonetic || ''; phEl.hidden = !cur.phonetic; }
+  if (posEl) { posEl.textContent = cur.pos || ''; posEl.hidden = !cur.pos; }
+  if (audioBtn) audioBtn.hidden = !state.dictAudioUrl;
 
   var miniParts = [];
+  var hasFastMeaning = Boolean(fastRes && fastRes.translation);
+  var hasAiMeaning = Boolean(aDone && aiRes && !aiRes._aiError && !aiRes._noKey && !aiRes._manualFastOnly && aiRes.meaning);
+
   if (!aDone) {
-    miniParts.push('<div class="field-hint">' + escapeHtml(aiStatus || '⏳ 正在查詢語境解釋...') + '</div>');
-    if (dictRes && dictRes.meanings && dictRes.meanings[0]) {
-      miniParts.push('<div style="margin-top:4px;font-size:0.86rem;color:var(--ink-muted);">[' + escapeHtml(dictRes.meanings[0].pos) + '] ' + escapeHtml(dictRes.meanings[0].def) + '</div>');
+    if (hasFastMeaning) {
+      miniParts.push('<div class="lookup-fast-meaning">' + escapeHtml(fastRes.translation) + '</div>');
+      miniParts.push(renderFastDictTermsHtml(fastRes));
+      miniParts.push('<div class="lookup-source-row"><span class="lookup-source-badge">⚡ ' + escapeHtml(fastRes.source || '線上翻譯') + '</span><span class="field-hint">' + escapeHtml(aiStatus || '✨ AI 語境解析補完中...') + '</span></div>');
+    } else {
+      miniParts.push('<div class="field-hint">' + escapeHtml(fDone ? (aiStatus || '✨ AI 語境解析查詢中...') : '⏳ 即時查詢線上字典與 AI 語境中...') + '</div>');
+      if (dictRes && dictRes.meanings && dictRes.meanings[0]) {
+        miniParts.push('<div style="margin-top:4px;font-size:0.86rem;color:var(--ink-muted);">[' + escapeHtml(dictRes.meanings[0].pos) + '] ' + escapeHtml(dictRes.meanings[0].def) + '</div>');
+      }
     }
-  } else {
+  } else if (hasAiMeaning) {
     if (cur._fallbackNotice) miniParts.push('<div class="field-hint" style="color:var(--accent);font-weight:700;margin-bottom:4px;">' + escapeHtml(cur._fallbackNotice) + '</div>');
-    if (cur.meaning) miniParts.push('<div style="font-size:1.05rem;font-weight:800;line-height:1.4;">' + escapeHtml(cur.meaning) + '</div>');
-    if (cur.contextNote && state.lookupExpanded) {
-      // detailBox handles full contextNote; on compact mode, keep mini box super tight
+    miniParts.push('<div class="lookup-fast-meaning">' + escapeHtml(cur.meaning) + '</div>');
+    if (cur._metaText) miniParts.push('<div class="field-hint" style="margin-top:4px;">' + escapeHtml(cur._metaText) + '</div>');
+  } else if (aiRes && aiRes._manualFastOnly) {
+    if (hasFastMeaning) {
+      miniParts.push('<div class="lookup-fast-meaning">' + escapeHtml(fastRes.translation) + '</div>');
+      miniParts.push(renderFastDictTermsHtml(fastRes));
+    } else if (dictRes && dictRes.meanings && dictRes.meanings[0]) {
+      miniParts.push('<div style="font-size:0.9rem;">[' + escapeHtml(dictRes.meanings[0].pos) + '] ' + escapeHtml(dictRes.meanings[0].def) + '</div>');
+    } else if (!fDone) {
+      miniParts.push('<div class="field-hint">⏳ 正在取得線上字典釋義...</div>');
+    } else {
+      miniParts.push('<div class="field-hint">線上字典查無此條目，可點擊下方進行 AI 語境解析。</div>');
     }
-    if (cur._metaText && !aiRes._aiError && !aiRes._noKey) {
-      miniParts.push('<div class="field-hint" style="margin-top:4px;">' + escapeHtml(cur._metaText) + '</div>');
-    }
-    if (aiRes && aiRes._noKey) {
+    miniParts.push('<div class="lookup-source-row">' +
+      (hasFastMeaning ? '<span class="lookup-source-badge">⚡ ' + escapeHtml(fastRes.source || '線上翻譯') + '</span>' : '') +
+      '<button type="button" class="btn-soft" style="min-height:30px;padding:3px 10px;font-size:0.78rem;" onclick="triggerAiForActiveLookup()">✨ AI 語境解析</button>' +
+      '</div>');
+  } else if (aiRes && aiRes._noKey) {
+    if (hasFastMeaning) {
+      miniParts.push('<div class="lookup-fast-meaning">' + escapeHtml(fastRes.translation) + '</div>');
+      miniParts.push(renderFastDictTermsHtml(fastRes));
+      miniParts.push('<div class="lookup-source-row"><span class="lookup-source-badge">⚡ ' + escapeHtml(fastRes.source || '線上翻譯') + '</span><button type="button" class="btn-soft" style="min-height:28px;padding:2px 9px;font-size:0.76rem;" onclick="openSettingsDialog()">設定免費 AI Key 看語境</button></div>');
+    } else {
       var dictQuick = (dictRes && dictRes.meanings && dictRes.meanings[0])
         ? ('<div style="font-size:0.88rem;margin-bottom:6px;">[' + escapeHtml(dictRes.meanings[0].pos) + '] ' + escapeHtml(dictRes.meanings[0].def) + '</div>')
         : '';
-      miniParts.push(dictQuick + '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:10px;background:var(--surface);border:1px solid var(--border);"><span class="field-hint">設定免費 Gemini Key 即可顯示中文語境解釋</span><button type="button" class="btn-soft" onclick="openSettingsDialog()">設定 Key</button></div>');
-    } else if (aiRes && aiRes._aiError) {
-      miniParts.push('<div style="padding:8px 10px;border-radius:10px;background:var(--danger-soft);border:1px solid color-mix(in srgb, var(--danger) 28%, transparent);"><div class="field-hint" style="color:var(--danger);font-weight:700;">⚠️ ' + escapeHtml(aiRes._aiError) + '</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;"><button type="button" class="btn-soft" onclick="retryActiveLookup()">🔄 重試</button><button type="button" class="btn-soft" onclick="rebenchmarkAndRetryLookup()">⚡ 測速換模</button><button type="button" class="btn-soft" onclick="openSettingsDialog()">⚙️ 設定</button></div></div>');
-    } else if (!cur.meaning && dictRes && dictRes.meanings && dictRes.meanings[0]) {
-      miniParts.push('<div style="font-size:0.9rem;">[' + escapeHtml(dictRes.meanings[0].pos) + '] ' + escapeHtml(dictRes.meanings[0].def) + '</div>');
+      miniParts.push(dictQuick + '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:10px;background:var(--surface);border:1px solid var(--border);"><span class="field-hint">' + (fDone ? '設定免費 Gemini Key 即可顯示完整語境解釋' : '⏳ 正在取得線上即時翻譯...') + '</span><button type="button" class="btn-soft" onclick="openSettingsDialog()">設定 Key</button></div>');
     }
+  } else if (aiRes && aiRes._aiError) {
+    if (hasFastMeaning) {
+      miniParts.push('<div class="lookup-fast-meaning">' + escapeHtml(fastRes.translation) + '</div>');
+      miniParts.push(renderFastDictTermsHtml(fastRes));
+    }
+    miniParts.push('<div style="margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--danger-soft);border:1px solid color-mix(in srgb, var(--danger) 28%, transparent);"><div class="field-hint" style="color:var(--danger);font-weight:700;">⚠️ ' + escapeHtml(aiRes._aiError) + '</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;"><button type="button" class="btn-soft" onclick="retryActiveLookup()">🔄 重試 AI</button><button type="button" class="btn-soft" onclick="rebenchmarkAndRetryLookup()">⚡ 測速換模</button><button type="button" class="btn-soft" onclick="openSettingsDialog()">⚙️ 設定</button></div></div>');
+  } else if (cur.meaning) {
+    miniParts.push('<div class="lookup-fast-meaning">' + escapeHtml(cur.meaning) + '</div>');
+  } else if (dictRes && dictRes.meanings && dictRes.meanings[0]) {
+    miniParts.push('<div style="font-size:0.9rem;">[' + escapeHtml(dictRes.meanings[0].pos) + '] ' + escapeHtml(dictRes.meanings[0].def) + '</div>');
   }
 
   var detailParts = [];
   if (cur.contextNote) detailParts.push('<div><strong>語境解析：</strong>' + escapeHtml(cur.contextNote) + '</div>');
   if (cur.collocations && cur.collocations.length) {
     detailParts.push('<div style="margin-top:6px;"><strong>常見搭配：</strong>' + cur.collocations.map(function (c) { return '<span class="tag-chip" style="margin-inline-end:4px;">' + escapeHtml(c) + '</span>'; }).join('') + '</div>');
+  }
+  if (hasFastMeaning && hasAiMeaning) {
+    detailParts.push('<div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border);font-size:0.84rem;color:var(--ink-muted);"><strong>' + escapeHtml(fastRes.source || '線上字典') + '：</strong>' + escapeHtml(fastRes.translation) + renderFastDictTermsHtml(fastRes) + '</div>');
   }
   if (dictRes && dictRes.meanings && dictRes.meanings.length) {
     detailParts.push('<div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border);font-size:0.84rem;color:var(--ink-muted);"><strong>英英字典：</strong>' +
@@ -844,19 +1105,91 @@ function translateSentenceFromLookup() {
 function closeLookupSheet() {
   var s = document.getElementById('lookupSheet');
   if (s) {
-    s.classList.remove('is-open', 'has-active-lookup', 'is-expanded', 'is-floating', 'uses-css-anchor', 'prefer-above', 'prefer-below');
+    s.classList.remove('is-open', 'has-active-lookup', 'is-expanded', 'is-floating', 'dock-top', 'is-manual-pos', 'uses-css-anchor', 'prefer-above', 'prefer-below');
     s.style.top = '';
     s.style.left = '';
+    s.style.bottom = '';
   }
   if (typeof document !== 'undefined' && document.body) document.body.classList.remove('has-lookup-open');
   state.activeLookup = null;
   state.lookupAnchorEl = null;
   state.lookupAnchorRect = null;
   state.lookupExpanded = false;
+  state.lookupManualPos = null;
+  state.lookupDockOverride = null;
+  state.lookupDragging = false;
   clearWordSelectionMarks();
 }
 
+function initLookupDrag() {
+  if (typeof document === 'undefined' || typeof window === 'undefined') return;
+  var handle = document.getElementById('lookupDragHandle');
+  var sheet = document.getElementById('lookupSheet');
+  if (!handle || !sheet || typeof handle.addEventListener !== 'function') return;
+
+  var activePointerId = null;
+  var startX = 0, startY = 0, offsetX = 0, offsetY = 0, didDrag = false;
+
+  handle.addEventListener('pointerdown', function (e) {
+    if (isSplitLookupLayout()) return;
+    if (typeof e.button === 'number' && e.button !== 0) return;
+    var rect = sheet.getBoundingClientRect();
+    activePointerId = e.pointerId;
+    startX = e.clientX;
+    startY = e.clientY;
+    offsetX = e.clientX - rect.left;
+    offsetY = e.clientY - rect.top;
+    didDrag = false;
+    state.lookupDragging = false;
+    if (typeof handle.setPointerCapture === 'function') {
+      try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+  });
+
+  handle.addEventListener('pointermove', function (e) {
+    if (activePointerId === null || e.pointerId !== activePointerId) return;
+    if (!didDrag) {
+      if (Math.hypot(e.clientX - startX, e.clientY - startY) < 4) return;
+      didDrag = true;
+      state.lookupDragging = true;
+      handle.classList.add('dragging');
+    }
+    moveLookupSheetTo(e.clientX - offsetX, e.clientY - offsetY);
+  });
+
+  var endDrag = function (e) {
+    if (activePointerId === null || (e && typeof e.pointerId === 'number' && e.pointerId !== activePointerId)) return;
+    activePointerId = null;
+    handle.classList.remove('dragging');
+    if (didDrag) {
+      announceLookupPosition('已移動查字卡位置');
+    }
+    didDrag = false;
+    state.lookupDragging = false;
+  };
+  handle.addEventListener('lostpointercapture', endDrag);
+  handle.addEventListener('pointerup', endDrag);
+  handle.addEventListener('pointercancel', endDrag);
+
+  handle.addEventListener('keydown', function (e) {
+    if (isSplitLookupLayout()) return;
+    var dx = 0, dy = 0, step = 18;
+    if (e.key === 'ArrowLeft') dx = -step;
+    else if (e.key === 'ArrowRight') dx = step;
+    else if (e.key === 'ArrowUp') dy = -step;
+    else if (e.key === 'ArrowDown') dy = step;
+    else return;
+    e.preventDefault();
+    var rect = sheet.getBoundingClientRect();
+    var baseLeft = state.lookupManualPos ? state.lookupManualPos.left : rect.left;
+    var baseTop = state.lookupManualPos ? state.lookupManualPos.top : rect.top;
+    moveLookupSheetTo(baseLeft + dx, baseTop + dy);
+    announceLookupPosition('已調整查字卡位置');
+  });
+}
+
 function initLookupAutoDismiss() {
+  initLookupDrag();
   document.addEventListener('click', function (e) {
     if (isSplitLookupLayout()) return;
     var sheet = document.getElementById('lookupSheet');
@@ -873,11 +1206,11 @@ function initLookupAutoDismiss() {
     }
   });
   window.addEventListener('scroll', function () {
-    if (isSplitLookupLayout() || state.lookupExpanded) return;
+    if (isSplitLookupLayout() || state.lookupExpanded || state.lookupManualPos || state.lookupDragging) return;
     if (state._lookupAutoScrollAt && (Date.now() - state._lookupAutoScrollAt) < 350) return;
     var sheet = document.getElementById('lookupSheet');
     if (!sheet || !sheet.classList.contains('is-open')) return;
-    if (Math.abs((window.scrollY || 0) - state.lookupOpenY) > 90) closeLookupSheet();
+    if (Math.abs((window.scrollY || 0) - state.lookupOpenY) > 150) closeLookupSheet();
   }, { passive: true });
   window.addEventListener('resize', function () {
     var sheet = document.getElementById('lookupSheet');

@@ -347,6 +347,10 @@
       border-radius: 14px; background: var(--surface); border: 1px solid var(--border);
       box-shadow: var(--shadow); max-width: calc(100vw - 24px);
     }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
     .lookup-sheet {
       display: none;
       flex-direction: column;
@@ -364,17 +368,46 @@
       width: auto;
       max-width: 520px;
       margin-inline: auto;
-      max-height: min(46dvh, 300px);
+      max-height: min(36dvh, 235px);
       border-radius: 18px;
+      background: color-mix(in srgb, var(--surface) 95%, transparent);
+      backdrop-filter: blur(10px);
       box-shadow: 0 -4px 28px -6px rgba(28, 25, 23, 0.22), var(--shadow);
     }
+    .lookup-sheet.is-open.is-floating.dock-top {
+      top: max(10px, env(safe-area-inset-top, 0px));
+      bottom: auto;
+      box-shadow: 0 8px 28px -6px rgba(28, 25, 23, 0.22), var(--shadow);
+    }
+    .lookup-sheet.is-open.is-floating.is-manual-pos {
+      inset: auto;
+      right: auto;
+      bottom: auto;
+      margin: 0;
+      width: min(calc(100vw - 20px), 460px);
+      box-shadow: 0 12px 32px -6px rgba(28, 25, 23, 0.28), var(--shadow);
+    }
     .lookup-sheet.is-open.is-expanded {
-      max-height: min(68dvh, 480px);
+      max-height: min(62dvh, 440px);
     }
     @media (max-height: 480px) {
-      .lookup-sheet.is-open.is-floating { max-height: min(58dvh, 210px); }
-      .lookup-sheet.is-open.is-floating.is-expanded { max-height: min(76dvh, 290px); }
+      .lookup-sheet.is-open.is-floating { max-height: min(48dvh, 185px); }
+      .lookup-sheet.is-open.is-floating.is-expanded { max-height: min(72dvh, 270px); }
     }
+    .lookup-drag-bar {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; min-height: 28px; padding: 6px 0; border: none;
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+      background: transparent; cursor: grab; touch-action: none;
+      -webkit-user-select: none; user-select: none; flex-shrink: 0;
+    }
+    .lookup-drag-bar.dragging { cursor: grabbing; background: color-mix(in srgb, var(--surface-soft) 60%, transparent); }
+    .lookup-drag-pill {
+      width: 38px; height: 4px; border-radius: 999px;
+      background: color-mix(in srgb, var(--ink-muted) 42%, transparent);
+    }
+    .lookup-sheet:not(.is-floating) .lookup-drag-bar,
+    .lookup-sheet:not(.is-floating) .lookup-dock-btn { display: none; }
     .lookup-idle-hint {
       padding: 18px 16px;
       font-size: 0.9rem;
@@ -385,7 +418,7 @@
     .lookup-sheet:not(.has-active-lookup) .lookup-active-only { display: none; }
     .lookup-sheet-header {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 10px 12px; border-bottom: 1px solid var(--border); flex-shrink: 0;
+      padding: 8px 12px; border-bottom: 1px solid var(--border); flex-shrink: 0;
     }
     .lookup-sheet-body {
       padding: 10px 12px; overflow-y: auto; overscroll-behavior: contain;
@@ -393,8 +426,9 @@
     }
     .lookup-word-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; }
     .lookup-headword { margin: 0; font-family: var(--reader-font-family); font-size: 1.2rem; font-weight: 700; overflow-wrap: anywhere; line-height: 1.25; }
-    .lookup-close-btn {
-      min-height: 40px; min-width: 40px; padding: 4px; font-size: 0.88rem; border-radius: 11px; flex-shrink: 0;
+    .lookup-header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .lookup-close-btn, .lookup-dock-btn {
+      min-height: 38px; min-width: 38px; padding: 4px; font-size: 0.88rem; border-radius: 11px; flex-shrink: 0;
     }
     .lookup-thumb-bar {
       display: flex; align-items: center; gap: 8px;
@@ -421,6 +455,13 @@
     .lookup-detail-box { font-size: 0.86rem; line-height: 1.6; display: flex; flex-direction: column; gap: 6px; overflow-wrap: break-word; }
     .phonetic-badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 8px; }
     .ai-box { background: var(--surface-soft); border-radius: 12px; padding: 10px 12px; font-size: 0.9rem; line-height: 1.6; overflow-wrap: break-word; }
+    .lookup-fast-meaning { font-size: 1.04rem; font-weight: 800; line-height: 1.4; }
+    .lookup-fast-dict-list { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; font-size: 0.84rem; color: var(--ink-muted); }
+    .lookup-source-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+    .lookup-source-badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); font-size: 0.72rem; font-weight: 700; color: var(--ink-muted);
+    }
     @container reader-panel (inline-size >= 53rem) {
       .reader-workspace {
         display: grid;
@@ -442,7 +483,9 @@
         box-shadow: var(--shadow);
         z-index: 20;
       }
-      .lookup-sheet .lookup-expand-btn { display: none; }
+      .lookup-sheet .lookup-expand-btn,
+      .lookup-sheet .lookup-drag-bar,
+      .lookup-sheet .lookup-dock-btn { display: none; }
       .lookup-sheet .lookup-sheet-body { padding: 14px 16px; }
       .lookup-sheet .lookup-thumb-bar { padding-bottom: 10px; }
     }
@@ -533,7 +576,7 @@
         <a href="../index.html" class="icon-btn" title="返回 Weber Workspace" aria-label="返回 Weber Workspace"><span aria-hidden="true">←</span></a>
         <div class="brand-title-wrap">
           <h1 class="brand-title">EnglishReader</h1>
-          <span class="version-pill" id="appVersionBadge">v1.6.0</span>
+          <span class="version-pill" id="appVersionBadge">v1.7.0</span>
         </div>
       </div>
 
@@ -643,8 +686,11 @@
             <div class="empty-state">請先從「書架」挑選一篇 TLDR 文章或貼上英文內容。</div>
           </article>
           <aside id="lookupSheet" class="lookup-sheet" aria-label="單字與片語即時解析">
+            <button type="button" id="lookupDragHandle" class="lookup-drag-bar lookup-active-only" aria-label="拖曳移動查字卡，或按方向鍵調整位置" title="拖曳自由移動查字卡位置">
+              <span class="lookup-drag-pill" aria-hidden="true"></span>
+            </button>
             <div class="lookup-idle-hint">
-              點擊文章任意單字或片語，右側欄即顯示音標、AI 語境解釋與常見搭配，完全不遮擋閱讀位置。
+              點擊文章任意單字或片語，右側欄即顯示音標、線上即時釋義、AI 語境解釋與常見搭配，完全不遮擋閱讀位置。
             </div>
             <div class="lookup-sheet-header lookup-active-only">
               <div class="lookup-word-row">
@@ -652,7 +698,10 @@
                 <span class="phonetic-badge" id="lookupPhonetic" hidden></span>
                 <span class="tag-chip" id="lookupPos" hidden></span>
               </div>
-              <button type="button" class="btn-soft lookup-close-btn" onclick="closeLookupSheet()" aria-label="關閉解析">✕</button>
+              <div class="lookup-header-actions">
+                <button type="button" id="lookupDockToggleBtn" class="btn-soft lookup-dock-btn" onclick="toggleLookupDockPosition()" aria-label="將查字卡切換至上方或下方" title="切換上方/下方停靠">↑</button>
+                <button type="button" class="btn-soft lookup-close-btn" onclick="closeLookupSheet()" aria-label="關閉解析">✕</button>
+              </div>
             </div>
             <div class="lookup-sheet-body lookup-active-only">
               <div class="ai-box" id="lookupResultBox">
@@ -673,6 +722,7 @@
               <button type="button" class="btn-soft lookup-thumb-btn lookup-expand-btn" id="lookupExpandBtn" aria-expanded="false" aria-controls="lookupExtraPanel" onclick="toggleLookupExpanded()">詳情</button>
               <button type="button" class="btn-primary lookup-save-btn" id="lookupSaveBtn" aria-pressed="false" onclick="toggleSaveLookupToVocab()">⭐ 收藏生字</button>
             </div>
+            <div id="lookupLiveRegion" class="sr-only" aria-live="polite"></div>
           </aside>
         </div>
       </div>
@@ -825,6 +875,14 @@
         </div>
         <div class="field-hint" id="speechTestStatus" style="margin-top:4px;"></div>
       </div>
+      <div class="field-group">
+        <label class="field-label" for="lookupModeSelect">查字速度與 AI 模式</label>
+        <select id="lookupModeSelect" class="select-input" onchange="saveLookupModePref()">
+          <option value="hybrid">⚡ 即時先顯線上翻譯 ＋ 背景 AI 語境補完（推薦）</option>
+          <option value="fast_only">🚀 極速純線上字典（免等待 AI，需要時再手動點 AI 解析）</option>
+        </select>
+        <div class="field-hint">點擊單字或片語時會優先在 0.3 秒內顯示 Google 翻譯與詞性釋義，避免中斷閱讀節奏。</div>
+      </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <label class="checkbox-pill"><input type="checkbox" id="autoSpeakTapToggle" onchange="saveSpeechPrefs()" /><span>點字自動發音</span></label>
         <label class="checkbox-pill"><input type="checkbox" id="autoSaveFrequentToggle" onchange="saveSpeechPrefs()" /><span>同字查 2 次提示收藏</span></label>
@@ -876,7 +934,7 @@
 
   <div id="toastBanner" class="toast-banner" hidden role="status" aria-live="polite"></div>
 
-  <script>window.APP_VERSION = 'v1.6.0 (2026-12-12)';</script>
+  <script>window.APP_VERSION = 'v1.7.0 (2026-12-13)';</script>
   <script src="./src/core.js"></script>
   <script src="./src/tts.js"></script>
   <script src="./src/ai.js"></script>
