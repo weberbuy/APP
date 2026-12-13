@@ -21,6 +21,7 @@
   const STORAGE_ENDPOINT_OVERRIDE_KEY = 'weber_feedback_endpoint';
   const POLL_COOLDOWN_MS = 5 * 60 * 1000; // 同票單每 5 分鐘最多自動查詢一次
   const MAX_STORED_TICKETS = 50;
+  const TICKETS_PAGE_SIZE = 10;
   const STATUS_RANK = {
     new: 1,
     triaged: 2,
@@ -88,6 +89,24 @@
       if (diff !== 0) return diff;
       return b.ticketId.localeCompare(a.ticketId);
     });
+  }
+
+  function trimTickets(sortedList, max = MAX_STORED_TICKETS) {
+    if (!Array.isArray(sortedList) || sortedList.length <= max) return sortedList;
+    const kept = [];
+    const rest = [];
+    for (const t of sortedList) {
+      const isPriority = Boolean(t.unread) || (t.status !== 'completed' && t.status !== 'not_planned');
+      if (isPriority && kept.length < max) {
+        kept.push(t);
+      } else {
+        rest.push(t);
+      }
+    }
+    if (kept.length < max) {
+      kept.push(...rest.slice(0, max - kept.length));
+    }
+    return sortTicketsNewestFirst(kept);
   }
 
   function mergeTicketPair(local, remote) {
@@ -196,7 +215,7 @@
         }
       }
     }
-    const mergedList = sortTicketsNewestFirst(Array.from(map.values())).slice(0, MAX_STORED_TICKETS);
+    const mergedList = trimTickets(sortTicketsNewestFirst(Array.from(map.values())), MAX_STORED_TICKETS);
     const changed = addedCount > 0 || updatedCount > 0 || mergedList.length !== localMap.size;
     return { mergedList, changed, addedCount, updatedCount };
   }
@@ -212,7 +231,10 @@
   }
 
   function saveTickets(list) {
-    const normalized = sortTicketsNewestFirst(list.map(normalizeTicket).filter(Boolean)).slice(0, MAX_STORED_TICKETS);
+    const normalized = trimTickets(
+      sortTicketsNewestFirst(list.map(normalizeTicket).filter(Boolean)),
+      MAX_STORED_TICKETS
+    );
     safeStorageSet(STORAGE_TICKETS_KEY, JSON.stringify(normalized));
     return normalized;
   }
@@ -813,6 +835,50 @@
         white-space: pre-wrap;
         word-break: break-word;
       }
+
+      .fb-ticket-card.is-deferred {
+        content-visibility: auto;
+        contain-intrinsic-size: auto none auto 116px;
+      }
+
+      .fb-pagination {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.45rem;
+        margin-top: 0.25rem;
+        padding-top: 0.25rem;
+      }
+
+      .fb-pagination-meta {
+        font-size: 0.74rem;
+        color: var(--fb-muted);
+      }
+
+      .fb-load-more-btn {
+        width: 100%;
+        min-height: 44px;
+        padding: 0.55rem 0.9rem;
+        border-radius: 0.65rem;
+        border: 1px solid var(--fb-border);
+        background: var(--fb-card);
+        color: var(--fb-text);
+        font: inherit;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s;
+      }
+
+      .fb-load-more-btn:hover {
+        background: var(--fb-bg);
+        border-color: var(--fb-primary);
+      }
+
+      .fb-load-more-btn:focus-visible {
+        outline: 2px solid var(--fb-primary);
+        outline-offset: 2px;
+      }
     </style>
 
     <button type="button" class="fb-trigger" id="fbTrigger" aria-label="意見回饋與查看回覆" title="意見回饋">
@@ -901,6 +967,7 @@
       this._loadingDetails = new Set();
       this._failedDetails = new Set();
       this._emptyDetails = new Set();
+      this._visibleCount = TICKETS_PAGE_SIZE;
       this._onExternalSync = (e) => {
         this._updateUnreadBadge();
         if (this.$dialog?.open && this.$panelHistory && !this.$panelHistory.hidden) {
@@ -1079,9 +1146,35 @@
         },
         { capture: true }
       );
+
+      this.$ticketList.addEventListener('click', (e) => {
+        const actionBtn = e.target instanceof Element ? e.target.closest('button[data-action]') : null;
+        if (!actionBtn) return;
+        const action = actionBtn.dataset.action;
+        if (action === 'load-more') {
+          const prevVisible = this._visibleCount;
+          this._visibleCount += TICKETS_PAGE_SIZE;
+          this._renderTicketList();
+          if (e.detail === 0) {
+            const cards = this.$ticketList.querySelectorAll('.fb-ticket-card');
+            const targetFocus =
+              cards[prevVisible]?.querySelector('.fb-details-summary') ||
+              this.$ticketList.querySelector('.fb-load-more-btn');
+            targetFocus?.focus();
+          }
+        } else if (action === 'collapse-list') {
+          this._visibleCount = TICKETS_PAGE_SIZE;
+          this._renderTicketList();
+          this.shadowRoot.querySelector('.fb-body')?.scrollTo({ top: 0 });
+          if (e.detail === 0) {
+            this.$ticketList.querySelector('button[data-action="load-more"]')?.focus();
+          }
+        }
+      });
     }
 
     openModal() {
+      this._visibleCount = TICKETS_PAGE_SIZE;
       this._updateContextLine();
       this._setStatus('', '');
       const hasUnread = loadTickets().some((t) => t.unread);
@@ -1278,8 +1371,12 @@
         return;
       }
 
-      this.$ticketList.innerHTML = tickets
-        .map((t) => {
+      const total = tickets.length;
+      const visibleLimit = Math.min(total, Math.max(TICKETS_PAGE_SIZE, this._visibleCount));
+
+      const cardsHtml = tickets
+        .slice(0, visibleLimit)
+        .map((t, idx) => {
           const st = statusMeta(t.status);
           const isOpen = this._openDetailsIds.has(t.ticketId);
           let detailBody = '';
@@ -1306,7 +1403,7 @@
               )}</div>${escapeHtml(t.reply)}</div>`
             : '';
           return `
-            <article class="fb-ticket-card">
+            <article class="fb-ticket-card${idx >= 6 ? ' is-deferred' : ''}">
               <div class="fb-ticket-top">
                 <span class="fb-ticket-id">${escapeHtml(t.ticketId)} • ${escapeHtml(t.app)}</span>
                 <span class="fb-pill ${st.cls}">${escapeHtml(st.label)}</span>
@@ -1319,6 +1416,27 @@
           `;
         })
         .join('');
+
+      let paginationHtml = '';
+      if (visibleLimit < total) {
+        const remaining = total - visibleLimit;
+        const nextStep = Math.min(TICKETS_PAGE_SIZE, remaining);
+        paginationHtml = `
+          <div class="fb-pagination">
+            <span class="fb-pagination-meta">已顯示 ${visibleLimit} / ${total} 筆紀錄</span>
+            <button type="button" class="fb-load-more-btn" data-action="load-more">顯示更多（再展開 ${nextStep} 筆，尚餘 ${remaining} 筆）</button>
+          </div>
+        `;
+      } else if (total > TICKETS_PAGE_SIZE) {
+        paginationHtml = `
+          <div class="fb-pagination">
+            <span class="fb-pagination-meta">已顯示全部 ${total} 筆紀錄</span>
+            <button type="button" class="fb-load-more-btn" data-action="collapse-list">收合為最近 ${TICKETS_PAGE_SIZE} 筆</button>
+          </div>
+        `;
+      }
+
+      this.$ticketList.innerHTML = cardsHtml + paginationHtml;
     }
 
     async _fetchTicketMessageOnDemand(ticketId) {
