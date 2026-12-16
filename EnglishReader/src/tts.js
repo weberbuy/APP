@@ -236,6 +236,9 @@ function playHumanDictionaryAudio() {
 function toggleReadAll() {
   if (state.isReadingAll) { stopReadAll(); return; }
   var queue = [];
+  if (state.segmentedTitle && state.segmentedTitle.hasEnglishWords && state.segmentedTitle.text) {
+    queue.push({ pIndex: -1, sIndex: 0, text: state.segmentedTitle.text });
+  }
   state.segmentedParagraphs.forEach(function (p) {
     p.sentences.forEach(function (s) { queue.push({ pIndex: p.pIndex, sIndex: s.sIndex, text: s.text }); });
   });
@@ -274,14 +277,18 @@ function scheduleSelectionCheck(allowSpeak) {
 }
 function checkReaderSelection(allowAutoSpeak) {
   if (state.activeTab !== 'reader') return;
-  var container = document.getElementById('readerProseBody');
+  var container = document.getElementById('readerArticleContainer');
   if (!container || typeof document.getSelection !== 'function') return;
   var sel = document.getSelection();
   if (!sel || !sel.rangeCount || sel.isCollapsed) { hideSelectionBar(); return; }
-  var text = sel.toString().replace(/\s+/g, ' ').trim();
-  if (text.length < 2 || text.length > 420 || !/[A-Za-z]/.test(text)) { hideSelectionBar(); return; }
   var range = sel.getRangeAt(0);
   if (!container.contains(range.commonAncestorContainer)) { hideSelectionBar(); return; }
+  var startEl = range.startContainer && (range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement);
+  if (startEl && typeof startEl.closest === 'function' && startEl.closest('.sent-translation-box, .article-footer-nav, .story-meta, button')) {
+    hideSelectionBar(); return;
+  }
+  var text = sel.toString().replace(/\s+/g, ' ').trim();
+  if (text.length < 2 || text.length > 420 || !/[A-Za-z]/.test(text)) { hideSelectionBar(); return; }
   state.pendingSelectionText = text;
   var rect = range.getBoundingClientRect();
   var bar = document.getElementById('selectionActionBar');
@@ -309,7 +316,12 @@ function lookupCurrentSelection() {
       if (el) {
         anchorEl = el.closest('.er-word') || null;
         var sentEl = el.closest('.er-sentence');
-        if (sentEl) { pIndex = Number(sentEl.dataset.p) || 0; sIndex = Number(sentEl.dataset.s) || 0; }
+        if (sentEl) {
+          var parsedP = Number(sentEl.dataset.p);
+          var parsedS = Number(sentEl.dataset.s);
+          pIndex = Number.isFinite(parsedP) ? parsedP : 0;
+          sIndex = Number.isFinite(parsedS) ? parsedS : 0;
+        }
       }
     }
   } catch (e) {}

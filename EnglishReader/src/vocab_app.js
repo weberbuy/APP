@@ -132,7 +132,8 @@ function jumpToVocabSource(vocabId) {
     source: '出處回顧', sourceUrl: item.sourceUrl || '', paragraphs: [item.paragraph || item.sentence || item.word], createdAt: item.createdAt || Date.now()
   }, false);
   setTimeout(function () {
-    var targetP = document.querySelector('.reader-paragraph[data-p="' + (savedArt ? (item.pIndex || 0) : 0) + '"]');
+    var targetPIdx = (savedArt && typeof item.pIndex === 'number') ? item.pIndex : 0;
+    var targetP = document.querySelector('.reader-paragraph[data-p="' + targetPIdx + '"], .article-headline[data-p="' + targetPIdx + '"], .reader-section-heading[data-p="' + targetPIdx + '"]');
     if (targetP) {
       targetP.scrollIntoView({ behavior: 'smooth', block: 'center' });
       targetP.classList.add('is-jump-flash');

@@ -324,6 +324,11 @@
     .er-sentence.is-speaking-sentence { background: var(--amber-bg); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
     .er-word { display: inline; padding: 2px 1px; border-radius: 5px; cursor: pointer; transition: background-color 0.14s ease; }
     .er-word:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+    .reader-paper[data-reader-mode="word"] .er-word {
+      touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+    }
+    .reader-paper.is-phrase-dragging { -webkit-user-select: none; user-select: none; }
+    .er-word:focus-visible, .sent-trans-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .er-word.is-saved-word {
       text-decoration: underline; text-decoration-style: dotted; text-decoration-color: var(--accent);
       text-underline-offset: 4px; text-decoration-thickness: 2px;
@@ -337,6 +342,11 @@
       border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink-muted);
       font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif; font-size: 0.74rem; font-weight: 700; line-height: 1; user-select: none;
     }
+    .title-trans-btn { margin-inline-start: 8px; vertical-align: middle; }
+    .reader-section-heading .sent-trans-btn { margin-inline-start: 6px; text-transform: none; letter-spacing: 0; }
+    .article-headline.is-jump-flash, .reader-section-heading.is-jump-flash {
+      background: var(--amber-bg); border-radius: 10px; padding: 4px 8px; transition: background-color 0.25s ease;
+    }
     .sent-trans-btn:hover, .sent-trans-btn[aria-expanded="true"] {
       background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent);
     }
@@ -346,6 +356,11 @@
       font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif; font-size: 0.9rem; line-height: 1.6; color: var(--ink);
     }
     .sent-trans-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+    .phrase-drag-preview {
+      position: fixed; z-index: 65; pointer-events: none; padding: 5px 12px; border-radius: 999px;
+      background: var(--accent); color: var(--accent-ink); font-size: 0.8rem; font-weight: 700;
+      box-shadow: var(--shadow); max-width: min(86vw, 340px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
 
     /* 反白工具列 & 底部查字卡 */
     .selection-bar {
@@ -582,7 +597,7 @@
         <a href="../index.html" class="icon-btn" title="返回 Weber Workspace" aria-label="返回 Weber Workspace"><span aria-hidden="true">←</span></a>
         <div class="brand-title-wrap">
           <h1 class="brand-title">EnglishReader</h1>
-          <span class="version-pill" id="appVersionBadge">v1.7.1</span>
+          <span class="version-pill" id="appVersionBadge">v1.8.0</span>
         </div>
       </div>
 
@@ -686,7 +701,7 @@
         </div>
 
         <div class="reader-hint-bar" id="readerModeHint">
-          <span id="readerModeHintText">單字模式：輕點任意英文單字即可即時發音並查詢 AI 語境釋義；句尾「譯」可一鍵翻譯整句。</span>
+          <span id="readerModeHintText">單字模式：輕點單字即時發音查義；直接在單字上「橫向拖拉（或微停再滑）」即可免切換查片語；標題與句尾「譯」可翻整句。</span>
           <button type="button" class="btn-soft" id="clearPhraseAnchorBtn" hidden onclick="clearPhraseSelection()">重選片語</button>
         </div>
 
@@ -941,9 +956,10 @@
     </div>
   </dialog>
 
+  <div id="phraseDragPreview" class="phrase-drag-preview" hidden aria-hidden="true"></div>
   <div id="toastBanner" class="toast-banner" hidden role="status" aria-live="polite"></div>
 
-  <script>window.APP_VERSION = 'v1.7.1 (2026-12-16)';</script>
+  <script>window.APP_VERSION = 'v1.8.0 (2026-12-16)';</script>
   <script src="./src/core.js"></script>
   <script src="./src/tts.js"></script>
   <script src="./src/ai.js"></script>

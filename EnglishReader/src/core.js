@@ -62,6 +62,38 @@ function tokenizeWordsFallback(sentenceText) {
   return tokens;
 }
 
+function tokenizeSingleSentence(sText, wordSeg) {
+  var str = String(sText || '');
+  var seg = wordSeg;
+  if (!seg && typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+    seg = new Intl.Segmenter('en', { granularity: 'word' });
+  }
+  if (seg) {
+    var tokens = [];
+    var wIdx = 0;
+    for (var wStep of seg.segment(str)) {
+      var isW = Boolean(wStep.isWordLike && /[A-Za-z]/.test(wStep.segment));
+      tokens.push({ wIndex: wIdx++, text: wStep.segment, isWord: isW, norm: isW ? normalizeWord(wStep.segment) : '' });
+    }
+    return tokens;
+  }
+  return tokenizeWordsFallback(str).map(function (tk, i) {
+    return { wIndex: i, text: tk.text, isWord: tk.isWord, norm: tk.norm };
+  });
+}
+
+function buildSegmentedTitle(titleText) {
+  var clean = String(titleText || '').trim();
+  if (!clean) return null;
+  var tokens = tokenizeSingleSentence(clean);
+  return {
+    pIndex: -1,
+    text: clean,
+    hasEnglishWords: tokens.some(function (t) { return t.isWord; }),
+    sentences: [{ sIndex: 0, text: clean, tokens: tokens }]
+  };
+}
+
 function segmentArticle(paragraphsInput) {
   var rawList = Array.isArray(paragraphsInput) ? paragraphsInput : String(paragraphsInput || '').split(/\n{2,}/);
   var paragraphs = rawList.map(function (p) { return String(p || '').trim(); }).filter(Boolean);
@@ -88,19 +120,7 @@ function segmentArticle(paragraphsInput) {
     }
 
     var sentences = rawSentences.map(function (sText, sIndex) {
-      var tokens = [];
-      if (wordSeg) {
-        var wIdx = 0;
-        for (var wStep of wordSeg.segment(sText)) {
-          var isW = Boolean(wStep.isWordLike && /[A-Za-z]/.test(wStep.segment));
-          tokens.push({ wIndex: wIdx++, text: wStep.segment, isWord: isW, norm: isW ? normalizeWord(wStep.segment) : '' });
-        }
-      } else {
-        tokens = tokenizeWordsFallback(sText).map(function (tk, i) {
-          return { wIndex: i, text: tk.text, isWord: tk.isWord, norm: tk.norm };
-        });
-      }
-      return { sIndex: sIndex, text: sText, tokens: tokens };
+      return { sIndex: sIndex, text: sText, tokens: tokenizeSingleSentence(sText, wordSeg) };
     });
     return { pIndex: pIndex, text: pText, sentences: sentences };
   });
@@ -272,8 +292,8 @@ var state = {
     baseUrl: 'https://api.openai.com/v1', webProxy: '', usePublicReaderProxy: true
   },
   prefs: { mode: 'word', lookupMode: 'hybrid', autoSpeakTap: true, autoSpeakSelection: false, autoSavePrompt: true, rateIdx: 2, fontIdx: 1, voiceURI: '' },
-  translationCache: {}, fastDictCache: {}, lookupCounts: {}, currentArticle: null, segmentedParagraphs: [], sentenceTranslations: {},
-  phraseAnchor: null, activeLookup: null, lookupSeq: 0,
+  translationCache: {}, fastDictCache: {}, lookupCounts: {}, currentArticle: null, segmentedTitle: null, segmentedParagraphs: [], sentenceTranslations: {},
+  phraseAnchor: null, _suppressWordClickUntil: 0, activeLookup: null, lookupSeq: 0,
   lookupExpanded: false, lookupAnchorEl: null, lookupAnchorRect: null, lookupOpenY: 0,
   lookupDockSide: 'bottom', lookupDockOverride: null, lookupManualPos: null, lookupDragging: false,
   dictAudioUrl: '', dictCache: {}, vocabSubMode: 'review',

@@ -406,6 +406,10 @@ function openArticleInReader(article, shouldSave) {
   state.currentArticle = article;
   state.sentenceTranslations = {};
   state.phraseAnchor = null;
+  state._suppressWordClickUntil = 0;
+  state.segmentedTitle = typeof buildSegmentedTitle === 'function'
+    ? buildSegmentedTitle(article && article.title ? article.title : '')
+    : null;
   state.segmentedParagraphs = segmentArticle(article.paragraphs || []);
   if (shouldSave) saveArticleToLibrary(article);
   if (article && article.id && typeof markArticleRead === 'function') {
@@ -431,8 +435,12 @@ function updateReaderModeUI() {
     var el = document.getElementById(pair[1]);
     if (el) el.setAttribute('aria-pressed', String(pair[0] === mode));
   });
+  var container = document.getElementById('readerArticleContainer');
+  if (container && typeof container.setAttribute === 'function') {
+    container.setAttribute('data-reader-mode', mode);
+  }
   var hints = {
-    word: '單字模式：輕點任意英文單字即時發音＋查 AI 語境釋義；句尾「譯」可翻譯整句。',
+    word: '單字模式：輕點單字即時發音查義；直接在單字上「橫向拖拉（或微停再滑）」即可免切換查片語；標題與句尾「譯」可翻整句。',
     sentence: '整句模式：輕點任意句子即可翻譯整句與文法解析，並朗讀該句。',
     phrase: '選片語模式：先點「起始單字」，再點「結尾單字」（免拖拉反白）即可查詢片語與即時發音。'
   };
@@ -476,11 +484,22 @@ function getSavedNormSet() {
   return set;
 }
 
+function renderWordTokensHtml(pIndex, sIndex, tokens, savedSet) {
+  return (Array.isArray(tokens) ? tokens : []).map(function (tk) {
+    if (!tk.isWord) return escapeHtml(tk.text);
+    var cls = savedSet.has(tk.norm) ? ' is-saved-word' : '';
+    return '<span class="er-word' + cls + '" role="button" tabindex="0" data-p="' + pIndex + '" data-s="' + sIndex + '" data-w="' + tk.wIndex + '" data-norm="' + escapeHtml(tk.norm) + '">' + escapeHtml(tk.text) + '</span>';
+  }).join('');
+}
+
 function renderReaderArticle() {
   var container = document.getElementById('readerArticleContainer');
   if (!container) return;
   var art = state.currentArticle;
   if (!art) { container.innerHTML = '<div class="empty-state">請先從「書架」挑選一篇文章或貼上英文內容。</div>'; return; }
+  if (typeof container.setAttribute === 'function') {
+    container.setAttribute('data-reader-mode', state.prefs.mode || 'word');
+  }
   var savedSet = getSavedNormSet();
   var safeSourceUrl = /^https?:\/\//i.test(art.sourceUrl || '') ? escapeHtml(art.sourceUrl) : '';
   var hasFull = Array.isArray(art.fullTextParagraphs) && art.fullTextParagraphs.length > 0;
@@ -493,24 +512,47 @@ function renderReaderArticle() {
       : '<button type="button" class="btn-primary" id="loadFullTextBtn" style="min-height:34px;padding:4px 12px;font-size:0.78rem;" onclick="loadFullTextForCurrentArticle()">📖 站內載入全文</button>';
   }
 
+  if (!state.segmentedTitle && art.title && typeof buildSegmentedTitle === 'function') {
+    state.segmentedTitle = buildSegmentedTitle(art.title);
+  }
+  var headlineHtml = '<h2 class="article-headline" data-p="-1">' + escapeHtml(art.title) + '</h2>';
+  if (state.segmentedTitle && state.segmentedTitle.sentences && state.segmentedTitle.sentences[0]) {
+    var titleSent = state.segmentedTitle.sentences[0];
+    var titleTransData = state.sentenceTranslations['-1:0'];
+    var titleTransHtml = titleTransData ? renderSentenceTranslationHtml(-1, 0, titleTransData) : '';
+    var titleBtnHtml = state.segmentedTitle.hasEnglishWords
+      ? '<button type="button" class="sent-trans-btn title-trans-btn" aria-expanded="' + Boolean(titleTransData) + '" aria-label="翻譯並朗讀文章標題" data-trans-p="-1" data-trans-s="0">譯</button>'
+      : '';
+    headlineHtml = '<h2 class="article-headline" data-p="-1"><span class="er-sentence" data-p="-1" data-s="0">' +
+      renderWordTokensHtml(-1, 0, titleSent.tokens, savedSet) + titleBtnHtml + '</span></h2>' + titleTransHtml;
+  }
+
   var headerHtml = '<header class="article-header"><div class="story-meta">' +
     '<span class="tag-chip is-accent">' + escapeHtml(art.source || 'Article') + '</span>' +
     fullBtnHtml +
     (safeSourceUrl ? '<a href="' + safeSourceUrl + '" target="_blank" rel="noopener noreferrer" class="tag-chip tag-link">查看原文連結 ↗</a>' : '') +
     '</div><div id="articleFullTextNotice" class="field-hint" style="margin-top:8px;" hidden></div>' +
-    '<h2 class="article-headline">' + escapeHtml(art.title) + '</h2>' +
-    '<div class="article-submeta"><span>共 ' + state.segmentedParagraphs.length + ' 段 · 點擊單字查義，句尾「譯」可翻整句</span></div></header>';
+    headlineHtml +
+    '<div class="article-submeta"><span>共 ' + state.segmentedParagraphs.length + ' 段 · 標題與內文皆可點字、拖拉選片語，句尾「譯」可翻整句</span></div></header>';
 
   var bodyHtml = state.segmentedParagraphs.map(function (para) {
     if (/^\[[^\]]+\]\s+/.test(para.text) && para.text.length < 180) {
-      return '<h3 class="reader-section-heading" data-p="' + para.pIndex + '">' + escapeHtml(para.text) + '</h3>';
+      var secHasEn = para.sentences.some(function (s) { return s.tokens.some(function (t) { return t.isWord; }); });
+      if (!secHasEn) {
+        return '<h3 class="reader-section-heading" data-p="' + para.pIndex + '">' + escapeHtml(para.text) + '</h3>';
+      }
+      var secTransData = state.sentenceTranslations[para.pIndex + ':0'];
+      var secTransHtml = secTransData ? renderSentenceTranslationHtml(para.pIndex, 0, secTransData) : '';
+      var secInner = para.sentences.map(function (sent) {
+        return '<span class="er-sentence" data-p="' + para.pIndex + '" data-s="' + sent.sIndex + '">' +
+          renderWordTokensHtml(para.pIndex, sent.sIndex, sent.tokens, savedSet) + '</span>';
+      }).join(' ');
+      return '<h3 class="reader-section-heading" data-p="' + para.pIndex + '">' + secInner +
+        '<button type="button" class="sent-trans-btn" aria-expanded="' + Boolean(secTransData) + '" aria-label="翻譯並朗讀此小節標題" data-trans-p="' + para.pIndex + '" data-trans-s="0">譯</button></h3>' +
+        secTransHtml;
     }
     var sentHtml = para.sentences.map(function (sent) {
-      var tokensHtml = sent.tokens.map(function (tk) {
-        if (!tk.isWord) return escapeHtml(tk.text);
-        var cls = savedSet.has(tk.norm) ? ' is-saved-word' : '';
-        return '<span class="er-word' + cls + '" role="button" tabindex="0" data-p="' + para.pIndex + '" data-s="' + sent.sIndex + '" data-w="' + tk.wIndex + '" data-norm="' + escapeHtml(tk.norm) + '">' + escapeHtml(tk.text) + '</span>';
-      }).join('');
+      var tokensHtml = renderWordTokensHtml(para.pIndex, sent.sIndex, sent.tokens, savedSet);
       var transData = state.sentenceTranslations[para.pIndex + ':' + sent.sIndex];
       var transHtml = transData ? renderSentenceTranslationHtml(para.pIndex, sent.sIndex, transData) : '';
       return '<span class="er-sentence" data-p="' + para.pIndex + '" data-s="' + sent.sIndex + '">' + tokensHtml +
@@ -565,16 +607,143 @@ function clearWordSelectionMarks() {
     .forEach(function (el) { el.classList.remove('is-active-word', 'is-phrase-anchor', 'is-phrase-range', 'is-lookup-anchor'); });
 }
 function clearPhraseSelection() { state.phraseAnchor = null; clearWordSelectionMarks(); updateReaderModeUI(); }
-function getParagraphObj(pIndex) { return state.segmentedParagraphs.find(function (p) { return p.pIndex === pIndex; }); }
+function getParagraphObj(pIndex) {
+  if (Number(pIndex) === -1) return state.segmentedTitle || null;
+  return state.segmentedParagraphs.find(function (p) { return p.pIndex === Number(pIndex); }) || null;
+}
 function getSentenceObj(pIndex, sIndex) {
   var p = getParagraphObj(pIndex);
   return p ? (p.sentences.find(function (s) { return s.sIndex === sIndex; }) || null) : null;
 }
 
+function collectParagraphTokens(pObj) {
+  var allTokens = [];
+  if (!pObj || !Array.isArray(pObj.sentences)) return allTokens;
+  pObj.sentences.forEach(function (sent) {
+    (sent.tokens || []).forEach(function (tk) {
+      allTokens.push({ sIndex: sent.sIndex, wIndex: tk.wIndex, text: tk.text, isWord: Boolean(tk.isWord) });
+    });
+  });
+  return allTokens;
+}
+
+function buildPhraseSlice(pObj, startRef, endRef) {
+  if (!pObj || !startRef || !endRef) return null;
+  if (Number(startRef.pIndex) !== Number(pObj.pIndex) || Number(endRef.pIndex) !== Number(pObj.pIndex)) return null;
+  var allTokens = collectParagraphTokens(pObj);
+  var idx1 = allTokens.findIndex(function (x) { return x.sIndex === Number(startRef.sIndex) && x.wIndex === Number(startRef.wIndex); });
+  var idx2 = allTokens.findIndex(function (x) { return x.sIndex === Number(endRef.sIndex) && x.wIndex === Number(endRef.wIndex); });
+  if (idx1 === -1 || idx2 === -1 || idx1 === idx2) return null;
+  var start = Math.min(idx1, idx2), end = Math.max(idx1, idx2);
+  var slice = allTokens.slice(start, end + 1);
+  var phraseText = slice.map(function (x) { return x.text; }).join('').replace(/\s+/g, ' ').trim();
+  if (!phraseText || !/[A-Za-z]/.test(phraseText)) return null;
+  return {
+    start: start,
+    end: end,
+    allTokens: allTokens,
+    slice: slice,
+    phraseText: phraseText,
+    firstSentenceIndex: slice[0].sIndex
+  };
+}
+
+function highlightPhraseRange(pIndex, allTokens, start, end, anchorRef) {
+  clearWordSelectionMarks();
+  var firstEl = null;
+  var lastEl = null;
+  var minLeft = Infinity, minTop = Infinity, maxRight = -Infinity, maxBottom = -Infinity;
+  document.querySelectorAll('.er-word[data-p="' + pIndex + '"]').forEach(function (el) {
+    var sIdx = Number(el.dataset.s), wIdx = Number(el.dataset.w);
+    var pos = allTokens.findIndex(function (x) { return x.sIndex === sIdx && x.wIndex === wIdx; });
+    if (pos >= start && pos <= end) {
+      el.classList.add('is-phrase-range');
+      if (anchorRef && sIdx === Number(anchorRef.sIndex) && wIdx === Number(anchorRef.wIndex)) {
+        el.classList.add('is-phrase-anchor');
+      }
+      if (!firstEl) firstEl = el;
+      lastEl = el;
+      if (typeof el.getBoundingClientRect === 'function') {
+        var r = el.getBoundingClientRect();
+        if (r && r.width > 0 && r.height > 0) {
+          if (r.left < minLeft) minLeft = r.left;
+          if (r.top < minTop) minTop = r.top;
+          if (r.right > maxRight) maxRight = r.right;
+          if (r.bottom > maxBottom) maxBottom = r.bottom;
+        }
+      }
+    }
+  });
+  var unionRect = minLeft < Infinity
+    ? { left: minLeft, top: minTop, right: maxRight, bottom: maxBottom, width: maxRight - minLeft, height: maxBottom - minTop }
+    : (firstEl && typeof firstEl.getBoundingClientRect === 'function' ? firstEl.getBoundingClientRect() : null);
+  return { firstEl: firstEl, lastEl: lastEl, unionRect: unionRect };
+}
+
+function findWordAtPoint(clientX, clientY, targetPIndex) {
+  if (typeof document === 'undefined' || typeof document.elementFromPoint !== 'function') return null;
+  var hit = document.elementFromPoint(clientX, clientY);
+  var wordEl = hit && typeof hit.closest === 'function' ? hit.closest('.er-word') : null;
+  if (wordEl && Number(wordEl.dataset.p) === Number(targetPIndex)) return wordEl;
+
+  // 空白或標點間隙平滑補抓：於同行找水平距離 <= 36px 的最近單字
+  var bestEl = null;
+  var bestDist = Infinity;
+  document.querySelectorAll('.er-word[data-p="' + targetPIndex + '"]').forEach(function (el) {
+    if (typeof el.getBoundingClientRect !== 'function') return;
+    var r = el.getBoundingClientRect();
+    if (!r || (r.width === 0 && r.height === 0)) return;
+    if (clientY < r.top - 10 || clientY > r.bottom + 10) return;
+    var dx = clientX < r.left ? (r.left - clientX) : (clientX > r.right ? (clientX - r.right) : 0);
+    if (dx <= 36) {
+      var dy = clientY < r.top ? (r.top - clientY) : (clientY > r.bottom ? (clientY - r.bottom) : 0);
+      var score = dx + dy * 2;
+      if (score < bestDist) {
+        bestDist = score;
+        bestEl = el;
+      }
+    }
+  });
+  return bestEl;
+}
+
+function updatePhraseDragPreview(text, anchorRect, isTouch) {
+  if (typeof document === 'undefined') return;
+  var el = document.getElementById('phraseDragPreview');
+  if (!el) return;
+  if (!text) {
+    el.setAttribute('hidden', '');
+    return;
+  }
+  el.textContent = text;
+  el.removeAttribute('hidden');
+  if (anchorRect && typeof window !== 'undefined') {
+    var vw = window.innerWidth || 390;
+    var vh = window.innerHeight || 700;
+    var pw = el.offsetWidth || Math.min(vw - 24, 220);
+    var ph = el.offsetHeight || 30;
+    var centerX = (anchorRect.left + (anchorRect.right || (anchorRect.left + (anchorRect.width || 0)))) / 2;
+    var left = Math.round(Math.max(12, Math.min(vw - pw - 12, centerX - pw / 2)));
+    var gap = isTouch ? 52 : 36;
+    var top = anchorRect.top > (gap + 24)
+      ? Math.round(anchorRect.top - gap)
+      : Math.round(Math.min(vh - ph - 12, (anchorRect.bottom || anchorRect.top) + 14));
+    el.style.left = left + 'px';
+    el.style.top = top + 'px';
+  }
+}
+
+function hidePhraseDragPreview() {
+  if (typeof document === 'undefined') return;
+  var el = document.getElementById('phraseDragPreview');
+  if (el) el.setAttribute('hidden', '');
+}
+
 function handleReaderContainerTap(e) {
-  var transBtn = e.target.closest('.sent-trans-btn');
+  if (state._suppressWordClickUntil && Date.now() < state._suppressWordClickUntil) return;
+  var transBtn = e.target && typeof e.target.closest === 'function' ? e.target.closest('.sent-trans-btn') : null;
   if (transBtn) { e.preventDefault(); toggleSentenceTranslation(Number(transBtn.dataset.transP), Number(transBtn.dataset.transS)); return; }
-  var wordEl = e.target.closest('.er-word');
+  var wordEl = e.target && typeof e.target.closest === 'function' ? e.target.closest('.er-word') : null;
   if (!wordEl) return;
   var sel = typeof document.getSelection === 'function' ? document.getSelection() : null;
   if (sel && sel.toString().trim().length > 1) return;
@@ -601,29 +770,13 @@ function handlePhraseTap(pIndex, sIndex, wIndex, wordEl) {
   if (a.sIndex === sIndex && a.wIndex === wIndex) { clearPhraseSelection(); return; }
   var pObj = getParagraphObj(pIndex);
   if (!pObj) return;
-  var allTokens = [];
-  pObj.sentences.forEach(function (sent) {
-    sent.tokens.forEach(function (tk) { allTokens.push({ sIndex: sent.sIndex, wIndex: tk.wIndex, text: tk.text }); });
-  });
-  var idx1 = allTokens.findIndex(function (x) { return x.sIndex === a.sIndex && x.wIndex === a.wIndex; });
-  var idx2 = allTokens.findIndex(function (x) { return x.sIndex === sIndex && x.wIndex === wIndex; });
-  if (idx1 === -1 || idx2 === -1) return;
-  var start = Math.min(idx1, idx2), end = Math.max(idx1, idx2);
-  var slice = allTokens.slice(start, end + 1);
-  var phraseText = slice.map(function (x) { return x.text; }).join('').replace(/\s+/g, ' ').trim();
+  var sliceInfo = buildPhraseSlice(pObj, a, { pIndex: pIndex, sIndex: sIndex, wIndex: wIndex });
+  if (!sliceInfo) return;
 
-  clearWordSelectionMarks();
-  var firstRangeEl = null;
-  document.querySelectorAll('.er-word[data-p="' + pIndex + '"]').forEach(function (el) {
-    var pos = allTokens.findIndex(function (x) { return x.sIndex === Number(el.dataset.s) && x.wIndex === Number(el.dataset.w); });
-    if (pos >= start && pos <= end) {
-      el.classList.add('is-phrase-range');
-      if (!firstRangeEl) firstRangeEl = el;
-    }
-  });
+  var hl = highlightPhraseRange(pIndex, sliceInfo.allTokens, sliceInfo.start, sliceInfo.end, null);
   state.phraseAnchor = null; updateReaderModeUI();
-  if (state.prefs.autoSpeakTap) speakText(phraseText);
-  openPhraseLookup(phraseText, pIndex, slice[0].sIndex, firstRangeEl, firstRangeEl ? firstRangeEl.getBoundingClientRect() : null);
+  if (state.prefs.autoSpeakTap) speakText(sliceInfo.phraseText);
+  openPhraseLookup(sliceInfo.phraseText, pIndex, sliceInfo.firstSentenceIndex, hl.firstEl, hl.unionRect);
 }
 
 function extendSelectionFromLookup() {
@@ -645,13 +798,23 @@ function isSplitLookupLayout() {
 }
 
 async function toggleSentenceTranslation(pIndex, sIndex, forceRetry) {
-  var key = pIndex + ':' + sIndex;
+  var pIdx = Number(pIndex);
+  var sIdx = pIdx === -1 ? 0 : Number(sIndex);
+  var key = pIdx + ':' + sIdx;
   if (!forceRetry && state.sentenceTranslations[key] && !state.sentenceTranslations[key].loading) {
     delete state.sentenceTranslations[key]; renderReaderArticle(); return;
   }
-  var pObj = getParagraphObj(pIndex), sObj = getSentenceObj(pIndex, sIndex);
+  var pObj = getParagraphObj(pIdx), sObj = getSentenceObj(pIdx, sIdx);
   if (!pObj || !sObj) return;
-  if (state.prefs.autoSpeakTap) speakText(sObj.text);
+  var sourceText = sObj.text;
+  if (/^\[[^\]]+\]\s+/.test(pObj.text) && pObj.text.length < 180 && sIdx === 0) {
+    sourceText = pObj.text.replace(/^\[[^\]]+\]\s+/, '').trim() || sObj.text;
+  }
+  var contextText = pObj.text;
+  if (pIdx === -1 && state.segmentedParagraphs && state.segmentedParagraphs[0]) {
+    contextText = pObj.text + '\n' + state.segmentedParagraphs[0].text;
+  }
+  if (state.prefs.autoSpeakTap) speakText(sourceText);
 
   var hasApiKey = Boolean((state.aiConfig.apiKey || '').trim());
   var runAi = hasApiKey && (state.prefs.lookupMode !== 'fast_only' || Boolean(forceRetry));
@@ -670,7 +833,7 @@ async function toggleSentenceTranslation(pIndex, sIndex, forceRetry) {
   };
   var fastResult = null;
   var fastPromise = (typeof fetchFastOnlineTranslation === 'function'
-    ? fetchFastOnlineTranslation(sObj.text).catch(function () { return null; })
+    ? fetchFastOnlineTranslation(sourceText).catch(function () { return null; })
     : Promise.resolve(null)
   ).then(function (fRes) {
     fastResult = fRes || null;
@@ -680,7 +843,7 @@ async function toggleSentenceTranslation(pIndex, sIndex, forceRetry) {
       state.sentenceTranslations[key].fastSource = fastResult.source || '線上翻譯';
       state.sentenceTranslations[key].statusText = runAi ? '✨ AI 語法剖析補完中...' : '';
       var box = document.querySelector('.sent-translation-box[data-trans-box="' + key + '"]');
-      if (box) box.outerHTML = renderSentenceTranslationHtml(pIndex, sIndex, state.sentenceTranslations[key]);
+      if (box) box.outerHTML = renderSentenceTranslationHtml(pIdx, sIdx, state.sentenceTranslations[key]);
     }
     return fastResult;
   });
@@ -707,11 +870,11 @@ async function toggleSentenceTranslation(pIndex, sIndex, forceRetry) {
   }
 
   try {
-    var aiPromise = translateSentenceWithAI(sObj.text, pObj.text, function (msg) {
+    var aiPromise = translateSentenceWithAI(sourceText, contextText, function (msg) {
       if (isSameReq() && state.sentenceTranslations[key].loading) {
         state.sentenceTranslations[key].statusText = msg;
         var box = document.querySelector('.sent-translation-box[data-trans-box="' + key + '"]');
-        if (box) box.outerHTML = renderSentenceTranslationHtml(pIndex, sIndex, state.sentenceTranslations[key]);
+        if (box) box.outerHTML = renderSentenceTranslationHtml(pIdx, sIdx, state.sentenceTranslations[key]);
       }
     });
     var aiOut = await aiPromise;
@@ -1229,7 +1392,211 @@ function closeLookupSheet() {
   state.lookupManualPos = null;
   state.lookupDockOverride = null;
   state.lookupDragging = false;
+  hidePhraseDragPreview();
   clearWordSelectionMarks();
+}
+
+var _phraseDragBound = false;
+
+function initWordModePhraseDrag() {
+  if (_phraseDragBound) return;
+  if (typeof document === 'undefined' || typeof window === 'undefined') return;
+  var container = document.getElementById('readerArticleContainer');
+  if (!container || typeof container.addEventListener !== 'function') return;
+  if (typeof window.addEventListener !== 'function') return;
+  _phraseDragBound = true;
+
+  var drag = null;
+
+  function readWordRef(el) {
+    if (!el || !el.dataset) return null;
+    var p = Number(el.dataset.p), s = Number(el.dataset.s), w = Number(el.dataset.w);
+    if (!Number.isFinite(p) || !Number.isFinite(s) || !Number.isFinite(w)) return null;
+    return { pIndex: p, sIndex: s, wIndex: w };
+  }
+
+  function clearDragTimers() {
+    if (drag && drag.holdTimer) {
+      clearTimeout(drag.holdTimer);
+      drag.holdTimer = null;
+    }
+  }
+
+  function cleanupVisuals(preserveMarks) {
+    container.classList.remove('is-phrase-dragging');
+    hidePhraseDragPreview();
+    if (!preserveMarks) clearWordSelectionMarks();
+  }
+
+  function activateDrag(isHold) {
+    if (!drag || drag.active) return;
+    drag.active = true;
+    clearDragTimers();
+    container.classList.add('is-phrase-dragging');
+    try {
+      var sel = typeof document.getSelection === 'function' ? document.getSelection() : null;
+      if (sel && typeof sel.removeAllRanges === 'function') sel.removeAllRanges();
+    } catch (e) {}
+    if (drag.startEl) {
+      clearWordSelectionMarks();
+      drag.startEl.classList.add('is-phrase-anchor');
+    }
+    var startText = drag.startEl ? drag.startEl.textContent.trim() : '';
+    var rect = drag.startEl && typeof drag.startEl.getBoundingClientRect === 'function'
+      ? drag.startEl.getBoundingClientRect() : null;
+    updatePhraseDragPreview(startText ? ('↔ 拖拉選片語：' + startText) : '', rect, drag.pointerType === 'touch');
+    if (isHold && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      try { navigator.vibrate(10); } catch (e) {}
+    }
+  }
+
+  function cancelDrag(preserveMarks) {
+    if (!drag) return;
+    clearDragTimers();
+    cleanupVisuals(Boolean(preserveMarks));
+    drag = null;
+  }
+
+  function updateDragTarget(clientX, clientY) {
+    if (!drag || !drag.active) return;
+    var targetEl = findWordAtPoint(clientX, clientY, drag.startWord.pIndex);
+    if (!targetEl) return;
+    var ref = readWordRef(targetEl);
+    if (!ref || ref.pIndex !== drag.startWord.pIndex) return;
+    if (drag.endWord && drag.endWord.sIndex === ref.sIndex && drag.endWord.wIndex === ref.wIndex) return;
+    drag.endWord = ref;
+
+    var pObj = getParagraphObj(drag.startWord.pIndex);
+    var sliceInfo = pObj ? buildPhraseSlice(pObj, drag.startWord, drag.endWord) : null;
+    if (sliceInfo) {
+      var hl = highlightPhraseRange(drag.startWord.pIndex, sliceInfo.allTokens, sliceInfo.start, sliceInfo.end, drag.startWord);
+      updatePhraseDragPreview('✨ ' + sliceInfo.phraseText, hl.unionRect, drag.pointerType === 'touch');
+    } else {
+      clearWordSelectionMarks();
+      if (drag.startEl) drag.startEl.classList.add('is-phrase-anchor');
+      var wText = drag.startEl ? drag.startEl.textContent.trim() : '';
+      var rect = drag.startEl && typeof drag.startEl.getBoundingClientRect === 'function'
+        ? drag.startEl.getBoundingClientRect() : null;
+      updatePhraseDragPreview(wText ? ('↔ 拖拉選片語：' + wText) : '', rect, drag.pointerType === 'touch');
+    }
+  }
+
+  container.addEventListener('pointerdown', function (e) {
+    if ((state.prefs.mode || 'word') !== 'word') return;
+    if (e.pointerType === 'mouse' && typeof e.button === 'number' && e.button !== 0) return;
+    if (!e.target || typeof e.target.closest !== 'function') return;
+    if (e.target.closest('.sent-trans-btn')) return;
+    var wordEl = e.target.closest('.er-word');
+    if (!wordEl) return;
+    var startRef = readWordRef(wordEl);
+    if (!startRef) return;
+
+    cancelDrag(true);
+    var pointerId = e.pointerId != null ? e.pointerId : 1;
+    drag = {
+      pointerId: pointerId,
+      pointerType: e.pointerType || 'mouse',
+      startX: Number(e.clientX) || 0,
+      startY: Number(e.clientY) || 0,
+      startWord: startRef,
+      endWord: startRef,
+      startEl: wordEl,
+      active: false,
+      holdTimer: null
+    };
+
+    if (drag.pointerType === 'touch') {
+      drag.holdTimer = setTimeout(function () {
+        if (!drag || drag.pointerId !== pointerId || drag.active) return;
+        activateDrag(true);
+      }, 220);
+    }
+  });
+
+  window.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var pointerId = e.pointerId != null ? e.pointerId : 1;
+    if (pointerId !== drag.pointerId) return;
+    var cx = Number(e.clientX) || 0;
+    var cy = Number(e.clientY) || 0;
+    var dx = cx - drag.startX;
+    var dy = cy - drag.startY;
+    var dist = Math.hypot(dx, dy);
+
+    if (!drag.active) {
+      if (drag.pointerType === 'touch') {
+        if (dist >= 10 && Math.abs(dy) > Math.abs(dx) * 1.15) {
+          cancelDrag(true);
+          return;
+        }
+        if (Math.abs(dx) >= 12 && Math.abs(dx) >= Math.abs(dy) * 1.15) {
+          activateDrag(false);
+        }
+      } else {
+        if (dist >= 6) {
+          activateDrag(false);
+        }
+      }
+    }
+
+    if (drag && drag.active) {
+      updateDragTarget(cx, cy);
+    }
+  });
+
+  window.addEventListener('touchmove', function (e) {
+    if (drag && drag.active && e.cancelable && typeof e.preventDefault === 'function') {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  container.addEventListener('contextmenu', function (e) {
+    if ((drag && drag.active) || (state._suppressWordClickUntil && Date.now() < state._suppressWordClickUntil)) {
+      if (typeof e.preventDefault === 'function') e.preventDefault();
+    }
+  });
+
+  window.addEventListener('pointerup', function (e) {
+    if (!drag) return;
+    var pointerId = e.pointerId != null ? e.pointerId : 1;
+    if (pointerId !== drag.pointerId) return;
+
+    var curDrag = drag;
+    clearDragTimers();
+    drag = null;
+    container.classList.remove('is-phrase-dragging');
+    hidePhraseDragPreview();
+
+    if (!curDrag.active) return;
+
+    state._suppressWordClickUntil = Date.now() + 400;
+    if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+      var finalTarget = findWordAtPoint(e.clientX, e.clientY, curDrag.startWord.pIndex);
+      var finalRef = readWordRef(finalTarget);
+      if (finalRef && finalRef.pIndex === curDrag.startWord.pIndex) {
+        curDrag.endWord = finalRef;
+      }
+    }
+
+    var pObj = getParagraphObj(curDrag.startWord.pIndex);
+    var sliceInfo = pObj ? buildPhraseSlice(pObj, curDrag.startWord, curDrag.endWord) : null;
+    if (sliceInfo) {
+      var hl = highlightPhraseRange(curDrag.startWord.pIndex, sliceInfo.allTokens, sliceInfo.start, sliceInfo.end, null);
+      if (state.prefs.autoSpeakTap || state.prefs.autoSpeakSelection) speakText(sliceInfo.phraseText);
+      openPhraseLookup(sliceInfo.phraseText, curDrag.startWord.pIndex, sliceInfo.firstSentenceIndex, hl.firstEl, hl.unionRect);
+    } else if (curDrag.startEl) {
+      var rawWord = curDrag.startEl.textContent.trim();
+      if (state.prefs.autoSpeakTap) speakText(rawWord);
+      openWordLookup(rawWord, curDrag.startWord.pIndex, curDrag.startWord.sIndex, curDrag.startWord.wIndex, curDrag.startEl);
+    }
+  });
+
+  window.addEventListener('pointercancel', function (e) {
+    if (!drag) return;
+    var pointerId = e.pointerId != null ? e.pointerId : 1;
+    if (pointerId !== drag.pointerId) return;
+    cancelDrag(false);
+  });
 }
 
 function initLookupDrag() {
@@ -1301,7 +1668,9 @@ function initLookupDrag() {
 
 function initLookupAutoDismiss() {
   initLookupDrag();
+  initWordModePhraseDrag();
   document.addEventListener('click', function (e) {
+    if (state._suppressWordClickUntil && Date.now() < state._suppressWordClickUntil) return;
     if (isSplitLookupLayout()) return;
     var sheet = document.getElementById('lookupSheet');
     if (!sheet || !sheet.classList.contains('is-open')) return;
