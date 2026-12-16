@@ -29,6 +29,16 @@
     completed: 4,
     not_planned: 4,
   };
+  const DEEP_LINK_ALLOWED_APPS = new Set([
+    'LifeSchedule',
+    'WordChecking',
+    'MathChecking',
+    'Vault',
+    'EnglishReader',
+    'Homepage',
+    'XMWT06Bridge',
+    'Other',
+  ]);
 
   function escapeHtml(str) {
     return String(str ?? '')
@@ -983,6 +993,12 @@
       return this.getAttribute('data-app') || 'Other';
     }
 
+    get effectiveAppVersion() {
+      const ext = (this.getAttribute('data-external-version') || '').trim();
+      if (ext) return ext;
+      return typeof window.APP_VERSION === 'string' ? window.APP_VERSION : 'unknown';
+    }
+
     get endpoint() {
       const override = safeStorageGet(STORAGE_ENDPOINT_OVERRIDE_KEY, '').trim();
       const attr = (this.getAttribute('data-endpoint') || '').trim();
@@ -1054,8 +1070,7 @@
     }
 
     _updateContextLine() {
-      const ver = typeof window.APP_VERSION === 'string' ? window.APP_VERSION : 'dev';
-      this.$contextLine.textContent = `${this.appName} • ${ver}`;
+      this.$contextLine.textContent = `${this.appName} • ${this.effectiveAppVersion || 'dev'}`;
     }
 
     _bindEvents() {
@@ -1173,18 +1188,27 @@
       });
     }
 
-    openModal() {
+    openModal(preferredTab) {
       this._visibleCount = TICKETS_PAGE_SIZE;
       this._updateContextLine();
       this._setStatus('', '');
-      const hasUnread = loadTickets().some((t) => t.unread);
-      if (hasUnread) {
+      if (preferredTab === 'submit') {
+        this._switchTab('submit');
+      } else if (preferredTab === 'history') {
         this._switchTab('history');
         this._markAllRead();
         this._renderTicketList();
         this._refreshTickets(false);
       } else {
-        this._switchTab('submit');
+        const hasUnread = loadTickets().some((t) => t.unread);
+        if (hasUnread) {
+          this._switchTab('history');
+          this._markAllRead();
+          this._renderTicketList();
+          this._refreshTickets(false);
+        } else {
+          this._switchTab('submit');
+        }
       }
       if (!this.$dialog.open) {
         this.$dialog.showModal();
@@ -1278,6 +1302,11 @@
       this._setStatus('', '');
 
       try {
+        const isExternalContext =
+          this.hasAttribute('data-external-version') || this.hasAttribute('data-deep-link');
+        const pageUrl = isExternalContext
+          ? `${window.location.origin}${window.location.pathname}?feedback=${encodeURIComponent(this.appName)}`
+          : `${window.location.origin}${window.location.pathname}`;
         const res = await fetch(`${endpoint}/api/feedback`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -1286,8 +1315,8 @@
             type: this._selectedType,
             title,
             message,
-            appVersion: typeof window.APP_VERSION === 'string' ? window.APP_VERSION : 'unknown',
-            pageUrl: `${window.location.origin}${window.location.pathname}`,
+            appVersion: this.effectiveAppVersion,
+            pageUrl,
             viewport: `${window.innerWidth}x${window.innerHeight}`,
             website: this.$website.value,
           }),
@@ -1602,17 +1631,51 @@
   };
 
   // 自動掛載：讀取引入本檔的 <script data-app="..." data-position="..." data-endpoint="...">
+  // 若網址帶有 ?feedback=<AppName>&ver=<Version>，則自動切換身分並開啟回饋視窗（供離線 App 外開使用）
   const currentScript = document.currentScript;
   function mountWidget() {
     if (document.querySelector('weber-feedback')) return;
     const el = document.createElement('weber-feedback');
-    const app = currentScript?.getAttribute('data-app') || 'Other';
+    let app = currentScript?.getAttribute('data-app') || 'Other';
     const position = currentScript?.getAttribute('data-position') || 'bottom-left';
     const endpoint = currentScript?.getAttribute('data-endpoint') || '';
+
+    let autoOpenTab = '';
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const reqApp = (params.get('feedback') || '').trim();
+      if (reqApp && DEEP_LINK_ALLOWED_APPS.has(reqApp)) {
+        app = reqApp;
+        el.setAttribute('data-deep-link', '1');
+        const rawVer = params.get('ver') || params.get('appVersion') || '';
+        const safeVer = rawVer.replace(/[\u0000-\u001F\u007F]+/g, ' ').trim().slice(0, 64);
+        if (safeVer) {
+          el.setAttribute('data-external-version', safeVer);
+        }
+        const reqTab = (params.get('tab') || '').trim().toLowerCase();
+        autoOpenTab = reqTab === 'history' ? 'history' : 'submit';
+
+        params.delete('feedback');
+        params.delete('ver');
+        params.delete('appVersion');
+        params.delete('tab');
+        const nextSearch = params.toString();
+        const cleanUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}${window.location.hash || ''}`;
+        if (typeof window.history?.replaceState === 'function') {
+          window.history.replaceState(null, '', cleanUrl);
+        }
+      }
+    } catch {
+      // 忽略網址參數解析異常
+    }
+
     el.setAttribute('data-app', app);
     el.setAttribute('data-position', position);
     if (endpoint) el.setAttribute('data-endpoint', endpoint);
     document.body.appendChild(el);
+    if (autoOpenTab) {
+      requestAnimationFrame(() => el.openModal(autoOpenTab));
+    }
   }
 
   if (document.readyState === 'loading') {
