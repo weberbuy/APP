@@ -1,10 +1,240 @@
 {
-  "updatedAt": "2026-12-15T19:37:04Z",
+  "updatedAt": "2026-12-16T11:47:05Z",
   "editions": [
     {
       "id": "tech",
       "name": "TLDR Tech",
       "issues": [
+        {
+          "date": "2026-12-16",
+          "issueUrl": "https://tldr.tech/tech/2026-12-16",
+          "items": [
+            {
+              "id": "tech-2026-12-16-0",
+              "section": "Top Stories",
+              "title": "What's hiding beneath your token costs? (Sponsor)",
+              "readTime": "",
+              "url": "https://www.crusoe.ai/ai-tokenomics?utm_source=newsletter_sponsor&utm_medium=newsletter&utm_campaign=pl_both_aw_tokenomics&utm_content=header_whats_hiding_beneath&utm_term=2026-12-16_tldr",
+              "summary": "Most teams evaluate inference options based on visible, easily comparable metrics. The real savings sit below the surface, in the energy, infrastructure, and software that decide your cost per token. Efficient, reliable AI factories help you optimize your AI tokenomics for the agentic era, when tokens per task can jump 10 to 100x.\n\nExplore the inference iceberg to:\n\nUnderstand new metrics that drive value per dollar\n\nFind hidden efficiency gains across your stack\n\nSee how Crusoe and NVIDIA collaborate to optimize every token\n\nDive in to learn more.",
+              "paragraphs": [
+                "Most teams evaluate inference options based on visible, easily comparable metrics. The real savings sit below the surface, in the energy, infrastructure, and software that decide your cost per token. Efficient, reliable AI factories help you optimize your AI tokenomics for the agentic era, when tokens per task can jump 10 to 100x.",
+                "Explore the inference iceberg to:",
+                "Understand new metrics that drive value per dollar",
+                "Find hidden efficiency gains across your stack",
+                "See how Crusoe and NVIDIA collaborate to optimize every token",
+                "Dive in to learn more."
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "tech-2026-12-16-1",
+              "section": "Big Tech & Startups",
+              "title": "Anthropic CEO Spending More Time on AI Lab's Biology Work (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-15/anthropic-ceo-amodei-spending-more-time-on-ai-lab-s-biology-work?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NzQwNDA4MSwiZXhwIjoxNzk4MDA4ODgxLCJhcnRpY2xlSWQiOiJUUTNFWTVLR0lGUjMwMCIsImJjb25uZWN0SWQiOiI2NTc1NjkyN0UwMkM0N0MwQkQ0MDNEQTJGMEUyNzIyMyJ9.DxHFZL13sjsp4nhAPYGKim2A4Au-cILJODUmE9uU_7E&utm_source=tldrnewsletter",
+              "summary": "Anthropic CEO Dario Amodei has become very involved in the company's efforts to make AI more useful for biology research. He now spends much of his time on Anthropic's nascent scientific work. Amodei is a trained biophysicist who believes that AI technology is at a point where it can actually make progress on biology. The company's investment in the field has the potential to show the benefits of AI at a time when the public is increasingly focused on risks.",
+              "paragraphs": [
+                "Anthropic CEO Dario Amodei has become very involved in the company's efforts to make AI more useful for biology research. He now spends much of his time on Anthropic's nascent scientific work. Amodei is a trained biophysicist who believes that AI technology is at a point where it can actually make progress on biology. The company's investment in the field has the potential to show the benefits of AI at a time when the public is increasingly focused on risks."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-16-2",
+              "section": "Big Tech & Startups",
+              "title": "A Hack At $20 Billion AI Startup Mercor Hit Both OpenAI And Google (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://www.forbes.com/sites/richardnieva/2026/12/15/mercor-hack-google-openai/?utm_source=tldrnewsletter",
+              "summary": "Mercor was hit with a major hack last month that may have affected prominent customers. The nature of the hack is unclear, and it is unknown what data was breached. The incident may have caused Google to pause its work with the data labeling startup. Meta suspended its work with Mercor after Mercor experienced a severe security breach in March - the social networking giant has yet to resume its work with the startup.",
+              "paragraphs": [
+                "Mercor was hit with a major hack last month that may have affected prominent customers. The nature of the hack is unclear, and it is unknown what data was breached. The incident may have caused Google to pause its work with the data labeling startup. Meta suspended its work with Mercor after Mercor experienced a severe security breach in March - the social networking giant has yet to resume its work with the startup."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-16-3",
+              "section": "Science & Futuristic Technology",
+              "title": "Boston Dynamics' Next Big Bet Goes Beyond ‘Spot' to Humanoids (8 minute read)",
+              "readTime": "8 min",
+              "url": "https://www.bloomberg.com/news/features/2026-12-15/inside-boston-dynamics-ceo-s-push-for-commercial-humanoids?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NzQwNDA3NSwiZXhwIjoxNzk4MDA4ODc1LCJhcnRpY2xlSWQiOiJUUTNBV1dSMjRVOEcwMCIsImJjb25uZWN0SWQiOiI2NTc1NjkyN0UwMkM0N0MwQkQ0MDNEQTJGMEUyNzIyMyJ9.78R6kHcFAkzBqqBoQ-cQSynXLqrl77eKHK6xlOX9XIc&utm_source=tldrnewsletter",
+              "summary": "Boston Dynamics CEO Robert Playter retired in February after three decades with the firm. Rohit Prasad, the company's new CEO, faces many challenges, including the departure of the company's chief operating officer and chief strategy officer, stiffening competition in humanoids, and the growing threat of Chinese robotics manufacturers. Getting Atlas, the company's humanoid robot, out of the lab and into factories at scale will be one of Prasad's biggest challenges. Prasad wants Atlas deployed at large in factories, and he is accelerating the timeline so Boston Dynamics can get there before everyone else.",
+              "paragraphs": [
+                "Boston Dynamics CEO Robert Playter retired in February after three decades with the firm. Rohit Prasad, the company's new CEO, faces many challenges, including the departure of the company's chief operating officer and chief strategy officer, stiffening competition in humanoids, and the growing threat of Chinese robotics manufacturers. Getting Atlas, the company's humanoid robot, out of the lab and into factories at scale will be one of Prasad's biggest challenges. Prasad wants Atlas deployed at large in factories, and he is accelerating the timeline so Boston Dynamics can get there before everyone else."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-16-4",
+              "section": "Science & Futuristic Technology",
+              "title": "New Design Means Reflect Orbital's Space Mirror Will Fly Closer to Earth (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://www.pcmag.com/news/new-design-means-reflect-orbitals-space-mirror-will-fly-closer-to-earth?utm_source=tldrnewsletter",
+              "summary": "Reflect Orbital's space mirror satellite, designed to reflect sunlight after dark, has been redesigned to orbit even closer to Earth. The project continues to face concerns that it could pose a safety hazard at night. Reflect Orbital received regulatory clearance from US authorities to launch its Earendil-1 satellite in July despite pushback from astronomers and environmental groups. It plans to launch 50,000 space mirror satellites by 2035 to provide 5-kilometer-wide or larger spots of sunlight after dark.",
+              "paragraphs": [
+                "Reflect Orbital's space mirror satellite, designed to reflect sunlight after dark, has been redesigned to orbit even closer to Earth. The project continues to face concerns that it could pose a safety hazard at night. Reflect Orbital received regulatory clearance from US authorities to launch its Earendil-1 satellite in July despite pushback from astronomers and environmental groups. It plans to launch 50,000 space mirror satellites by 2035 to provide 5-kilometer-wide or larger spots of sunlight after dark."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-16-5",
+              "section": "Programming, Design & Data Science",
+              "title": "Tech founders: Build a connected wealth strategy (Sponsor)",
+              "readTime": "",
+              "url": "https://privatebank.jpmorgan.com/nam/en/who-we-serve/ipo-planning-for-employees?utm_source=jpmwm-email-tldr&utm_medium=con-tldrflagship1216-dir-site&utm_campaign=us-en-pbcore-acq&utm_content=email-ipo-tldrflagship1216-v1",
+              "summary": "Big decisions work better as a connected strategy, not isolated choices. When equity, liquidity, taxes, and investing are viewed together, you can sequence moves and understand tradeoffs.\n\nJ.P. Morgan Private Bank helps bring perspective and revisit priorities as life evolves. Bring your questions—we'll help you consider what comes next—now.\n\nStart a conversation with J.P. Morgan Private Bank",
+              "paragraphs": [
+                "Big decisions work better as a connected strategy, not isolated choices. When equity, liquidity, taxes, and investing are viewed together, you can sequence moves and understand tradeoffs.",
+                "J.P. Morgan Private Bank helps bring perspective and revisit priorities as life evolves. Bring your questions—we'll help you consider what comes next—now.",
+                "Start a conversation with J.P. Morgan Private Bank"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "tech-2026-12-16-6",
+              "section": "Programming, Design & Data Science",
+              "title": "Introducing Nanocode 1.0: Frontier harness for durable agents (9 minute read)",
+              "readTime": "9 min",
+              "url": "https://www.paradigm.xyz/writing/nanocode?utm_source=tldrnewsletter",
+              "summary": "Nanocode is a durable agent harness for running frontier agents in the cloud. It is competitive with each lab's own frontier harness while outperforming existing harnesses by orders of magnitude on durability, resource usage, and cost. Nanocode ships native backends for Codex, Claude, Antigravity, and Pi. Everything in Nanocode 1.0 is now open source.",
+              "paragraphs": [
+                "Nanocode is a durable agent harness for running frontier agents in the cloud. It is competitive with each lab's own frontier harness while outperforming existing harnesses by orders of magnitude on durability, resource usage, and cost. Nanocode ships native backends for Codex, Claude, Antigravity, and Pi. Everything in Nanocode 1.0 is now open source."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-16-7",
+              "section": "Programming, Design & Data Science",
+              "title": "Pull request artifacts are now in public preview (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://blog.github.com/changelog/2026-12-15-pull-request-artifacts-public-preview/?utm_source=tldrnewsletter",
+              "summary": "GitHub now has a dedicated Artifacts tab for people, apps, and agents to attach interactive evidence about a change. Artifacts are Markdown or HTML attachments that live on a pull request. Each artifact can be tied to a specific commit to help developers understand a change. Agents can read artifacts to investigate regressions, suggest improvements, or confirm fixes.",
+              "paragraphs": [
+                "GitHub now has a dedicated Artifacts tab for people, apps, and agents to attach interactive evidence about a change. Artifacts are Markdown or HTML attachments that live on a pull request. Each artifact can be tied to a specific commit to help developers understand a change. Agents can read artifacts to investigate regressions, suggest improvements, or confirm fixes."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-16-8",
+              "section": "Miscellaneous",
+              "title": "OpenAI pitches new federal, global AI agencies (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://www.axios.com/2026/12/15/exclusive-openai-pitches-new-federal-global-ai-agencies?utm_source=tldrnewsletter",
+              "summary": "OpenAI has pitched a new AI-focused federal agency to Congress and the Trump administration. The company says the agency's mission would be to make sure people around the world will benefit from AI while remaining in control of it. The proposed body would help create the basis for international standards. If approved, the federal agency would set clear limits on AI capabilities, implement safety checkpoints for advancing beyond these limits, inspect AI development directly or through independent experts, and require companies that can't meet its standards to address the risks before moving ahead.",
+              "paragraphs": [
+                "OpenAI has pitched a new AI-focused federal agency to Congress and the Trump administration. The company says the agency's mission would be to make sure people around the world will benefit from AI while remaining in control of it. The proposed body would help create the basis for international standards. If approved, the federal agency would set clear limits on AI capabilities, implement safety checkpoints for advancing beyond these limits, inspect AI development directly or through independent experts, and require companies that can't meet its standards to address the risks before moving ahead."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-16-9",
+              "section": "Miscellaneous",
+              "title": "My 2027 AI Prediction: Old Drugs, New Breakthrough Treatments (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://marginalrevolution.com/marginalrevolution/2026/12/my-2027-ai-prediction-old-drugs-new-breakthrough-treatments.html?utm_source=tldrnewsletter",
+              "summary": "AI will discover an important treatment next year, probably for cancer, through a use for an old drug or a combination of drugs. A new drug can't happen by next year because it takes years for new drugs to pass through all of the required FDA trials. Once a drug has been approved for one use, it can be used for any use. Drug repurposing plays to AI's strengths.",
+              "paragraphs": [
+                "AI will discover an important treatment next year, probably for cancer, through a use for an old drug or a combination of drugs. A new drug can't happen by next year because it takes years for new drugs to pass through all of the required FDA trials. Once a drug has been approved for one use, it can be used for any use. Drug repurposing plays to AI's strengths."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-16-10",
+              "section": "Quick Links",
+              "title": "Catch functional bugs with agentic QA, before your users do. (Sponsor)",
+              "readTime": "",
+              "url": "https://www.coderabbit.ai/verify?utm_source=tldr&utm_medium=sponsorship&utm_campaign=tldr_q426_q127&utm_content=20261216_tldr_quicklinks",
+              "summary": "CodeRabbit Verify runs browser tests on user journeys your PR could affect. Debug failures with recordings, screenshots, and logs, then ask your coding agent to fix them. Try CodeRabbit Verify.",
+              "paragraphs": [
+                "CodeRabbit Verify runs browser tests on user journeys your PR could affect. Debug failures with recordings, screenshots, and logs, then ask your coding agent to fix them. Try CodeRabbit Verify."
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "tech-2026-12-16-11",
+              "section": "Quick Links",
+              "title": "AI agents are doing the holiday shopping. Can they buy from you? (Sponsor)",
+              "readTime": "",
+              "url": "https://zeroclick.ai/?utm_source=tldr&utm_medium=sponsored&utm_campaign=tldr121626&utm_content=holiday&utm_id=dm5x5jgjjv&sp=bRwgdOrhp0BjYoyXRn2ehFZW",
+              "summary": "Black Friday week saw AI agent checkout traffic rise 517%. ZeroClick's Agent Storefront lets them buy from you. $0 to set up, and no subscription fees.\n\nGet Started For Free",
+              "paragraphs": [
+                "Black Friday week saw AI agent checkout traffic rise 517%. ZeroClick's Agent Storefront lets them buy from you. $0 to set up, and no subscription fees.",
+                "Get Started For Free"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "tech-2026-12-16-12",
+              "section": "Quick Links",
+              "title": "Who Crippled the Modern Web? A Whodunit Down the Stack (19 minute read)",
+              "readTime": "19 min",
+              "url": "https://petros-papatheodorou.dev/writing/nak/who-crippled-the-modern-web/?utm_source=tldrnewsletter",
+              "summary": "Browsing feels slower, heavier, and more exhausting than ever.",
+              "paragraphs": [
+                "Browsing feels slower, heavier, and more exhausting than ever."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-16-13",
+              "section": "Quick Links",
+              "title": "Wikipedia's AI woes: Hardware demand triples costs, while scraping strains servers (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://arstechnica.com/gadgets/2026/12/wikipedia-publishers-hardware-costs-tripled-as-ai-data-centers-drive-up-prices/?utm_source=tldrnewsletter",
+              "summary": "One of the main strategies the nonprofit organization has taken to pay for costs is to get major tech companies, such as Microsoft, Meta, and Amazon, to pay directly for high-volume data access to content that may be used for training large language models.",
+              "paragraphs": [
+                "One of the main strategies the nonprofit organization has taken to pay for costs is to get major tech companies, such as Microsoft, Meta, and Amazon, to pay directly for high-volume data access to content that may be used for training large language models."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-16-14",
+              "section": "Quick Links",
+              "title": "openpilot 1.0: Release Notes (8 minute read)",
+              "readTime": "8 min",
+              "url": "https://blog.comma.ai/1.0release/?utm_source=tldrnewsletter",
+              "summary": "openpilot can stop for red lights, slow down for curves, and pick appropriate scene-based speeds.",
+              "paragraphs": [
+                "openpilot can stop for red lights, slow down for curves, and pick appropriate scene-based speeds."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-16-15",
+              "section": "Quick Links",
+              "title": "Inside Microsoft's AI Agent Platform (26 minute read)",
+              "readTime": "26 min",
+              "url": "https://blog.bytebytego.com/p/inside-microsofts-ai-agent-platform?utm_source=tldrnewsletter",
+              "summary": "Microsoft's AI act platform runs more than a million sandboxes every day.",
+              "paragraphs": [
+                "Microsoft's AI act platform runs more than a million sandboxes every day."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-16-16",
+              "section": "Quick Links",
+              "title": "GitHub Noodles is in technical preview (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://blog.github.com/changelog/2026-12-15-github-noodles-in-technical-preview/?utm_source=tldrnewsletter",
+              "summary": "GitHub Noodles turns ideas into shared plans, decisions, and prototypes.",
+              "paragraphs": [
+                "GitHub Noodles turns ideas into shared plans, decisions, and prototypes."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-16-17",
+              "section": "Quick Links",
+              "title": "Peak Nvidia? (11 minute read)",
+              "readTime": "11 min",
+              "url": "https://newsletter.chipstrat.com/p/peak-nvidia?utm_source=tldrnewsletter",
+              "summary": "Jensen Huang is back, but the tailwinds that brought the company to where it is have dissipated.",
+              "paragraphs": [
+                "Jensen Huang is back, but the tailwinds that brought the company to where it is have dissipated."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
         {
           "date": "2026-12-15",
           "issueUrl": "https://tldr.tech/tech/2026-12-15",
@@ -455,233 +685,6 @@
               "summary": "Alzheimer's research has a well-documented record of unreliable work.",
               "paragraphs": [
                 "Alzheimer's research has a well-documented record of unreliable work."
-              ],
-              "isSponsor": false
-            }
-          ]
-        },
-        {
-          "date": "2026-12-11",
-          "issueUrl": "https://tldr.tech/tech/2026-12-11",
-          "items": [
-            {
-              "id": "tech-2026-12-11-0",
-              "section": "Top Stories",
-              "title": "Run, observe, curate, improve, and evaluate models and agents, all in one place. (Sponsor)",
-              "readTime": "",
-              "url": "https://www.coreweave.com/products/coreweave-forge?utm_source=tldr&utm_medium=cpc&utm_campaign=q4_namer_trust&utm_content=12-11-26&utm_term=newsletter",
-              "summary": "Most teams run the same basic cycle: serve a model or agent, watch what it does, turn that signal into data, improve the system, and evaluate the new version.\n\nThe problem? They're building with tools that were never built to work well together. Lots of copy-paste. Lots of “Hey, did you share that spreadsheet?” Lots of hoping it works.\n\nCoreWeave Forge connects the tools and workflows behind AI development, so every trace, evaluation, and iteration helps make the next version better.\n\nStart building with Forge",
-              "paragraphs": [
-                "Most teams run the same basic cycle: serve a model or agent, watch what it does, turn that signal into data, improve the system, and evaluate the new version.",
-                "The problem? They're building with tools that were never built to work well together. Lots of copy-paste. Lots of “Hey, did you share that spreadsheet?” Lots of hoping it works.",
-                "CoreWeave Forge connects the tools and workflows behind AI development, so every trace, evaluation, and iteration helps make the next version better.",
-                "Start building with Forge"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-11-1",
-              "section": "Big Tech & Startups",
-              "title": "Huang Is Turning Nvidia Into World's Gatekeeper of AI Computing (7 minute read)",
-              "readTime": "7 min",
-              "url": "https://www.bloomberg.com/news/articles/2026-12-10/nvidia-says-it-will-control-where-chips-are-used-keep-ownership?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njk2ODcwNiwiZXhwIjoxNzk3NTczNTA2LCJhcnRpY2xlSWQiOiJUUFVEQklUM0JaTVkwMCIsImJjb25uZWN0SWQiOiI2NTc1NjkyN0UwMkM0N0MwQkQ0MDNEQTJGMEUyNzIyMyJ9.lzqDOOtyiRk_Nvbr-ePlAPnELBwmz9h7p4fsNFl2IRY&utm_source=tldrnewsletter",
-              "summary": "Nvidia CEO Jensen Huang has announced plans to change the way the company does business. The company will now retain ownership of computers supplied to overseas cloud providers. It plans to perform periodic physical inspections to ensure its systems are located in the right place. This will position Nvidia as a major owner, financier, and operator of an extensive network of AI infrastructure. The new rules will not apply to hyperscalers.",
-              "paragraphs": [
-                "Nvidia CEO Jensen Huang has announced plans to change the way the company does business. The company will now retain ownership of computers supplied to overseas cloud providers. It plans to perform periodic physical inspections to ensure its systems are located in the right place. This will position Nvidia as a major owner, financier, and operator of an extensive network of AI infrastructure. The new rules will not apply to hyperscalers."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-11-2",
-              "section": "Big Tech & Startups",
-              "title": "Amazon Plans ‘Slew' of Mobile Devices for Alexa Agent Starting in 2027 (7 minute read)",
-              "readTime": "7 min",
-              "url": "https://www.bloomberg.com/news/articles/2026-12-10/amazon-plans-slew-of-mobile-devices-for-alexa-agent-starting-in-2027?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njk2ODcxNiwiZXhwIjoxNzk3NTczNTE2LCJhcnRpY2xlSWQiOiJUUFJJVDhOM04wQkwwMCIsImJjb25uZWN0SWQiOiI2NTc1NjkyN0UwMkM0N0MwQkQ0MDNEQTJGMEUyNzIyMyJ9.FbW_w0FJ-fUu7tgCGOMSvI_uRVERjoveLUB6U8FO-tQ&utm_source=tldrnewsletter",
-              "summary": "Amazon plans to take its more agent-like version of the Alexa assistant beyond the home and establish a new hardware ecosystem. The company's hardware unit is planning a whole slew of new devices over the coming years, including mobile AI gadgets. The tech industry is broadly pushing for hardware built around AI agents. OpenAI, Meta, and Apple also have agent-based products in development.",
-              "paragraphs": [
-                "Amazon plans to take its more agent-like version of the Alexa assistant beyond the home and establish a new hardware ecosystem. The company's hardware unit is planning a whole slew of new devices over the coming years, including mobile AI gadgets. The tech industry is broadly pushing for hardware built around AI agents. OpenAI, Meta, and Apple also have agent-based products in development."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-11-3",
-              "section": "Science & Futuristic Technology",
-              "title": "Brain Perception Decoder (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://aidemos.atmeta.com/brain-perception-decoder?utm_source=tldrnewsletter",
-              "summary": "The Brain Perception Decoder is a multimodal architecture that reconstructs continuous videos, sounds, and language from up to 30 seconds of functional magnetic resonance imaging records. While it is imperfect, it is able to reconstruct the gist of movie scenes. The model shows that generative decoding is a viable way to decipher brain signals. It could possibly be used to identify the extent to which coma patients represent their surroundings.",
-              "paragraphs": [
-                "The Brain Perception Decoder is a multimodal architecture that reconstructs continuous videos, sounds, and language from up to 30 seconds of functional magnetic resonance imaging records. While it is imperfect, it is able to reconstruct the gist of movie scenes. The model shows that generative decoding is a viable way to decipher brain signals. It could possibly be used to identify the extent to which coma patients represent their surroundings."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-11-4",
-              "section": "Science & Futuristic Technology",
-              "title": "Against “Against ‘Against Handover'” (33 minute read)",
-              "readTime": "33 min",
-              "url": "https://asteriskmag.com/issues/16/against-against-against-handover?utm_source=tldrnewsletter",
-              "summary": "Humans should not hand off all control to very capable AIs. At a minimum, this means that humans do not permanently or irrevocably delegate power over most or all important societal questions to AIs. The question is what level of power-sharing with AIs would be most optimal. Human-AI cooperation is the best way forward.",
-              "paragraphs": [
-                "Humans should not hand off all control to very capable AIs. At a minimum, this means that humans do not permanently or irrevocably delegate power over most or all important societal questions to AIs. The question is what level of power-sharing with AIs would be most optimal. Human-AI cooperation is the best way forward."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-11-5",
-              "section": "Programming, Design & Data Science",
-              "title": "Apply to join: Microsoft US Partner Launchpad (Sponsor)",
-              "readTime": "",
-              "url": "https://www.microsoft.com/en-us/partnerlaunchpad/?utm_source=TLDR&utm_medium=newsletter&utm_campaign=USPartnerApplications",
-              "summary": "For emerging and growth-stage AI software companies, this 12-week engagement delivers hands-on guidance from Microsoft and NVIDIA, go-to-market and co-sell support, and more.\n\nLearn more about the Launchpad journey, what's required, and how it works. Applications close December 31. Find out whether your organization qualifies and apply now.\n\nApply now",
-              "paragraphs": [
-                "For emerging and growth-stage AI software companies, this 12-week engagement delivers hands-on guidance from Microsoft and NVIDIA, go-to-market and co-sell support, and more.",
-                "Learn more about the Launchpad journey, what's required, and how it works. Applications close December 31. Find out whether your organization qualifies and apply now.",
-                "Apply now"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-11-6",
-              "section": "Programming, Design & Data Science",
-              "title": "Software factories should have a low output volume (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://www.seangoedecke.com/software-factories-should-have-a-low-output-volume/?utm_source=tldrnewsletter",
-              "summary": "Software factories are agentic systems that automate the entire software engineering loop. Proponents of this idea believe that software engineers will become the maintainers of these factories rather than doing any of the actual coding or bug fixing. The goal of these software factories should not be to produce billions of lines of code every month. The ideal software factory should produce a low number of high-quality PRs.",
-              "paragraphs": [
-                "Software factories are agentic systems that automate the entire software engineering loop. Proponents of this idea believe that software engineers will become the maintainers of these factories rather than doing any of the actual coding or bug fixing. The goal of these software factories should not be to produce billions of lines of code every month. The ideal software factory should produce a low number of high-quality PRs."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-11-7",
-              "section": "Programming, Design & Data Science",
-              "title": "Visualizing code helps a lot (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://www.robimoller.com/blog/article/2026/12/visualizing-code-helps-a-lot?utm_source=tldrnewsletter",
-              "summary": "Atlas is a Claude Code plugin that visualizes codebases as boxes that users can open in place and see what changed. It is useful for seeing where changes sit within the overall system architecture. Atlas can show the commits involved in a session. It displays multi-commit sessions as containers and relationships, with much more context.",
-              "paragraphs": [
-                "Atlas is a Claude Code plugin that visualizes codebases as boxes that users can open in place and see what changed. It is useful for seeing where changes sit within the overall system architecture. Atlas can show the commits involved in a session. It displays multi-commit sessions as containers and relationships, with much more context."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-11-8",
-              "section": "Miscellaneous",
-              "title": "Dario Amodei Is TIME's 2026 Person of the Year (56 minute read)",
-              "readTime": "56 min",
-              "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/?utm_source=tldrnewsletter",
-              "summary": "Dario Amodei, 43, is a reluctant businessman who leads one of the world's fastest-growing companies. Depending on who you talk to, Amodei is either AI's most responsible leader, the industry's biggest hypocrite, humanity's savior, or the world's most dangerous man. This article presents a portrait of Amodei based on dozens of hours of interviews with more than 40 people.",
-              "paragraphs": [
-                "Dario Amodei, 43, is a reluctant businessman who leads one of the world's fastest-growing companies. Depending on who you talk to, Amodei is either AI's most responsible leader, the industry's biggest hypocrite, humanity's savior, or the world's most dangerous man. This article presents a portrait of Amodei based on dozens of hours of interviews with more than 40 people."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-11-9",
-              "section": "Miscellaneous",
-              "title": "How do you make a compute future? (11 minute read)",
-              "readTime": "11 min",
-              "url": "https://sfcompute.com/news/how-do-you-make-a-compute-future#how-do-you-make-a-compute-future?utm_source=tldrnewsletter",
-              "summary": "The standard path in the compute finance space is cash settlement, which doesn't work because the vast majority of data is for single-node machines. Multi-node supercomputers are completely different hardware. One option to make a cash-settled future is to build a spot market or auction house for large, multi-node GPU clusters. The data from this market could be used to build an index against which you could settle a future.",
-              "paragraphs": [
-                "The standard path in the compute finance space is cash settlement, which doesn't work because the vast majority of data is for single-node machines. Multi-node supercomputers are completely different hardware. One option to make a cash-settled future is to build a spot market or auction house for large, multi-node GPU clusters. The data from this market could be used to build an index against which you could settle a future."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-11-10",
-              "section": "Quick Links",
-              "title": "How much work does your AI spend buy? (Sponsor)",
-              "readTime": "",
-              "url": "https://devin.ai/paid/ai-efficiency-report?utm_source=tldr&utm_medium=paid_email&utm_campaign=ai_efficiency_report&utm_content=flagship_quick_links&utm_term=dec_2026-12-11_tldr",
-              "summary": "Cognition's report shows how to set usage caps by productive engineering hours per dollar. Get the report.",
-              "paragraphs": [
-                "Cognition's report shows how to set usage caps by productive engineering hours per dollar. Get the report."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-11-11",
-              "section": "Quick Links",
-              "title": "From Task Driven Agents to Goal Driven Agent Teams (Sponsor)",
-              "readTime": "",
-              "url": "https://tldr.tech/blog/task-driven-to-goal-driven-agents-azure",
-              "summary": "A single agent handles clear tasks well. When you hand it a big goal, it can fall apart. Learn how a coordinator agent plans the work, hands tasks to specialist agents, and keeps going until the goal is met. Read the article here.",
-              "paragraphs": [
-                "A single agent handles clear tasks well. When you hand it a big goal, it can fall apart. Learn how a coordinator agent plans the work, hands tasks to specialist agents, and keeps going until the goal is met. Read the article here."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-11-12",
-              "section": "Quick Links",
-              "title": "Attention (Really) Is All You Need (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://nickalexander.org/attention-really-is-all-you-need.html?utm_source=tldrnewsletter",
-              "summary": "Focused human attention, the most powerful force in the world, is at an all-time low.",
-              "paragraphs": [
-                "Focused human attention, the most powerful force in the world, is at an all-time low."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-11-13",
-              "section": "Quick Links",
-              "title": "Eric Schmidt bought a nearly bankrupt rocket company—now it has a $7 billion backlog (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://arstechnica.com/space/2026/12/two-years-after-a-near-death-experience-relativity-space-is-roaring-back-to-life/?utm_source=tldrnewsletter",
-              "summary": "Relativity Space was on the brink of bankruptcy two years ago - now its customer backlog exceeds $7 billion, which is remarkable for a rocket company that has yet to put a satellite into orbit.",
-              "paragraphs": [
-                "Relativity Space was on the brink of bankruptcy two years ago - now its customer backlog exceeds $7 billion, which is remarkable for a rocket company that has yet to put a satellite into orbit."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-11-14",
-              "section": "Quick Links",
-              "title": "Browser Automation as a Code Optimization Problem (17 minute read)",
-              "readTime": "17 min",
-              "url": "https://builders.ramp.com/post/browser-automation-as-a-code-optimization-problem?utm_source=tldrnewsletter",
-              "summary": "Browser automation is a problem where a code-based approach yields a quick return on investment.",
-              "paragraphs": [
-                "Browser automation is a problem where a code-based approach yields a quick return on investment."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-11-15",
-              "section": "Quick Links",
-              "title": "The Strait of Hormuz of Software (9 minute read)",
-              "readTime": "9 min",
-              "url": "https://grandimam.net/posts/the-strait-of-hormuz-of-software/?utm_source=tldrnewsletter",
-              "summary": "What now limits an organization is how much work still has to pass through a human before the next thing can happen.",
-              "paragraphs": [
-                "What now limits an organization is how much work still has to pass through a human before the next thing can happen."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-11-16",
-              "section": "Quick Links",
-              "title": "The Leverage Compiler: What The Diamond Age Got Right About the AI Divide (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://cloudnetworking.pro/the-leverage-compiler-what-the-diamond-age-got-right-about-the-ai-divide/?utm_source=tldrnewsletter",
-              "summary": "The aristocracy wins if frontier capabilities stay locked behind meters controlled by a few.",
-              "paragraphs": [
-                "The aristocracy wins if frontier capabilities stay locked behind meters controlled by a few."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-11-17",
-              "section": "Quick Links",
-              "title": "YouTube Enters Audiobook Market to Take on Spotify, Amazon (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://www.bloomberg.com/news/articles/2026-12-10/youtube-enters-audiobook-market-to-take-on-spotify-amazon?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njk2ODc0MSwiZXhwIjoxNzk3NTczNTQxLCJhcnRpY2xlSWQiOiJUUFNSNDNLSkg2VjcwMCIsImJjb25uZWN0SWQiOiI2NTc1NjkyN0UwMkM0N0MwQkQ0MDNEQTJGMEUyNzIyMyJ9.fNmErVAYcsn3IDPQ2Nn90ygUvfRAqM0Lsj97CpN-oeA&utm_source=tldrnewsletter",
-              "summary": "YouTube has launched a dedicated landing page for books that highlights user-generated videos about titles they enjoyed, reviews, and more, as well as free audiobooks.",
-              "paragraphs": [
-                "YouTube has launched a dedicated landing page for books that highlights user-generated videos about titles they enjoyed, reviews, and more, as well as free audiobooks."
               ],
               "isSponsor": false
             }
@@ -3490,24 +3493,24 @@
             {
               "id": "founders-2026-12-15-14",
               "section": "Quick Links",
-              "title": "2027 predictions (28 minute read)",
-              "readTime": "28 min",
-              "url": "https://www.growth-memo.com/p/2027-predictions?utm_source=tldrfounders",
-              "summary": "Just because AI can do something doesn't mean we want it to, and just because we want it to doesn't mean tech companies will let it.",
-              "paragraphs": [
-                "Just because AI can do something doesn't mean we want it to, and just because we want it to doesn't mean tech companies will let it."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-15-15",
-              "section": "Quick Links",
               "title": "What I learnt about startup marketing from three 0 to 1 journeys (5 minute read)",
               "readTime": "5 min",
               "url": "https://thecmojournal.substack.com/p/what-i-learnt-about-startup-marketing?utm_source=tldrfounders",
               "summary": "Positioning will make or break you, building a brand early is non-negotiable, bring as much clarity as possible, fix the marketing-sales channel, and invest in every single marketing channel.",
               "paragraphs": [
                 "Positioning will make or break you, building a brand early is non-negotiable, bring as much clarity as possible, fix the marketing-sales channel, and invest in every single marketing channel."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-15-15",
+              "section": "Quick Links",
+              "title": "2027 predictions (28 minute read)",
+              "readTime": "28 min",
+              "url": "https://www.growth-memo.com/p/2027-predictions?utm_source=tldrfounders",
+              "summary": "Just because AI can do something doesn't mean we want it to, and just because we want it to doesn't mean tech companies will let it.",
+              "paragraphs": [
+                "Just because AI can do something doesn't mean we want it to, and just because we want it to doesn't mean tech companies will let it."
               ],
               "isSponsor": false
             }
