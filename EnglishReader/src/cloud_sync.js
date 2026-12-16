@@ -100,7 +100,7 @@ function buildErCloudPayload() {
   return {
     app: 'EnglishReader',
     schemaVersion: 1,
-    version: (typeof window !== 'undefined' && window.APP_VERSION) || 'v1.7.0',
+    version: (typeof window !== 'undefined' && window.APP_VERSION) || 'v1.7.1',
     updatedAt: Date.now(),
     articles: Array.isArray(state.articles) ? state.articles.slice(0, 60) : [],
     readArticleIds: Array.isArray(state.readArticleIds) ? state.readArticleIds.slice(0, 500) : [],

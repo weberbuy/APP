@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'weber-englishreader-pwa-';
-const CACHE_NAME = 'weber-englishreader-pwa-v1.7.0-r1';
+const CACHE_NAME = 'weber-englishreader-pwa-v1.7.1-r1';
 const PRECACHE_URLS = [
   './EnglishReader.html',
   './manifest.json',
@@ -42,16 +42,19 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
 
+  const isTldrFeed = url.pathname.endsWith('/data/tldr_feed.json');
+  const cacheKey = isTldrFeed ? new Request(url.origin + url.pathname) : req;
+
   // Network-First：確保線上取得最新版本與每日 TLDR 更新，離線時自動回退快取
   event.respondWith(
     fetch(req)
       .then((res) => {
         if (res && res.status === 200) {
           const clone = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {});
+          caches.open(CACHE_NAME).then((c) => c.put(cacheKey, clone)).catch(() => {});
         }
         return res;
       })
-      .catch(() => caches.match(req))
+      .catch(() => caches.match(cacheKey))
   );
 });

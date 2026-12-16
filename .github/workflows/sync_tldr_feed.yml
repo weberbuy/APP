@@ -2,10 +2,16 @@ name: Sync TLDR Daily Feed
 
 on:
   schedule:
-    # Mon-Fri 14:23 UTC (22:23 Asia/Taipei) & Tue-Sat 00:17 UTC (08:17 Asia/Taipei)
+    # 備援排程（主力改由 Cloudflare Worker weber-tldr-cron 準時呼叫 workflow_dispatch 觸發）
+    # Mon-Fri 14:23 UTC (22:23 Asia/Taipei), 19:37 UTC (03:37 Asia/Taipei) & Tue-Sat 00:17 UTC (08:17 Asia/Taipei)
     - cron: '23 14 * * 1-5'
+    - cron: '37 19 * * 1-5'
     - cron: '17 0 * * 2-6'
   workflow_dispatch:
+
+concurrency:
+  group: sync-tldr-daily-feed
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -34,6 +40,7 @@ jobs:
 
           if ! git diff --staged --quiet; then
             git commit -m "chore(EnglishReader): auto-sync TLDR daily feed"
+            git pull --rebase origin main
             git push origin main
           else
             echo "No TLDR feed updates to commit."

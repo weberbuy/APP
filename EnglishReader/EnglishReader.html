@@ -247,6 +247,12 @@
     }
     .edition-pill[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
     .tldr-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .tldr-toolbar button, .tldr-toolbar select, .tldr-toolbar .checkbox-pill { min-height: 40px; }
+    @media (pointer: coarse) {
+      .tldr-toolbar button, .tldr-toolbar select, .tldr-toolbar .checkbox-pill { min-height: 44px; }
+    }
+    button[aria-disabled="true"] { opacity: 0.72; cursor: wait; }
+    .section-header .field-hint { min-width: 0; overflow-wrap: break-word; }
     .select-input, .text-input, .text-area {
       min-height: 40px; min-width: 0; max-width: 100%; padding: 8px 12px; border-radius: 10px;
       border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-size: 0.9rem;
@@ -576,7 +582,7 @@
         <a href="../index.html" class="icon-btn" title="返回 Weber Workspace" aria-label="返回 Weber Workspace"><span aria-hidden="true">←</span></a>
         <div class="brand-title-wrap">
           <h1 class="brand-title">EnglishReader</h1>
-          <span class="version-pill" id="appVersionBadge">v1.7.0</span>
+          <span class="version-pill" id="appVersionBadge">v1.7.1</span>
         </div>
       </div>
 
@@ -639,6 +645,9 @@
             <input type="checkbox" id="tldrSponsorToggle" onchange="onTldrSponsorChange()" />
             <span>顯示贊助項目</span>
           </label>
+          <button type="button" class="btn-secondary" id="refreshTldrBtn" onclick="refreshTldrFeedManual()" aria-label="刷新書架（重新整理 TLDR 電子報）">
+            <span aria-hidden="true">🔄</span><span>刷新書架</span>
+          </button>
           <button type="button" class="btn-primary" id="openWholeIssueBtn" onclick="openWholeTldrIssue()">📖 整期合併點讀</button>
         </div>
 
@@ -934,7 +943,7 @@
 
   <div id="toastBanner" class="toast-banner" hidden role="status" aria-live="polite"></div>
 
-  <script>window.APP_VERSION = 'v1.7.0 (2026-12-13)';</script>
+  <script>window.APP_VERSION = 'v1.7.1 (2026-12-16)';</script>
   <script src="./src/core.js"></script>
   <script src="./src/tts.js"></script>
   <script src="./src/ai.js"></script>

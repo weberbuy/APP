@@ -9,6 +9,7 @@ and local environments without extra dependencies.
 
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import html
 import json
@@ -332,16 +333,68 @@ def build_feed() -> dict:
     }
 
 
-def main() -> int:
-    feed = build_feed()
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(
+def load_existing_feed(path: Path) -> dict | None:
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else None
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def canonical_editions_signature(editions: list[dict]) -> str:
+    return json.dumps(
+        editions,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+
+
+def write_feed_if_changed(
+    feed: dict,
+    output_path: Path = OUTPUT_PATH,
+    force: bool = False,
+) -> bool:
+    existing = None if force else load_existing_feed(output_path)
+    if existing is not None and isinstance(existing.get("editions"), list):
+        if canonical_editions_signature(existing["editions"]) == canonical_editions_signature(
+            feed.get("editions", [])
+        ):
+            prev_updated = existing.get("updatedAt", "unknown")
+            print(
+                f"[SKIP] No TLDR content changes detected; keeping existing {output_path} "
+                f"(updatedAt={prev_updated})"
+            )
+            return False
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(
         json.dumps(feed, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    total_issues = sum(len(ed["issues"]) for ed in feed["editions"])
-    total_items = sum(len(iss["items"]) for ed in feed["editions"] for iss in ed["issues"])
-    print(f"[DONE] Wrote {OUTPUT_PATH} ({len(feed['editions'])} editions, {total_issues} issues, {total_items} items)")
+    return True
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Sync TLDR daily editions for EnglishReader.")
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Write tldr_feed.json and refresh updatedAt even when editions content is unchanged.",
+    )
+    args = parser.parse_args(argv)
+
+    feed = build_feed()
+    written = write_feed_if_changed(feed, OUTPUT_PATH, force=args.force)
+    if written:
+        total_issues = sum(len(ed["issues"]) for ed in feed["editions"])
+        total_items = sum(len(iss["items"]) for ed in feed["editions"] for iss in ed["issues"])
+        print(
+            f"[DONE] Wrote {OUTPUT_PATH} ({len(feed['editions'])} editions, "
+            f"{total_issues} issues, {total_items} items)"
+        )
     return 0
 
 

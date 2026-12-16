@@ -1,16 +1,120 @@
 // =========================================================================
 // 4. TLDR 每日書架、站內載入全文與匯入文章
 // =========================================================================
-async function loadTldrFeed() {
+var lastTldrCheckAt = 0;
+var isRefreshingTldr = false;
+var _tldrVisibilityBound = false;
+
+function formatTldrSyncTime(isoStr) {
+  if (!isoStr) return '';
+  var d = new Date(isoStr);
+  if (Number.isNaN(d.getTime())) return String(isoStr).slice(0, 10);
   try {
-    var res = await fetch('./data/tldr_feed.json', { cache: 'no-cache' });
+    return new Intl.DateTimeFormat('zh-TW', {
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    }).format(d);
+  } catch (e) {
+    return String(isoStr).slice(0, 10);
+  }
+}
+
+function getLatestTldrIssueDate(feed) {
+  var editions = (feed && Array.isArray(feed.editions)) ? feed.editions : [];
+  var latest = '';
+  for (var i = 0; i < editions.length; i++) {
+    var issues = Array.isArray(editions[i].issues) ? editions[i].issues : [];
+    for (var j = 0; j < issues.length; j++) {
+      var d = issues[j] && issues[j].date ? String(issues[j].date) : '';
+      if (d && d > latest) latest = d;
+    }
+  }
+  return latest;
+}
+
+async function loadTldrFeed(options) {
+  var force = Boolean(options && options.force);
+  var prevUpdatedAt = (state.tldrFeed && state.tldrFeed.updatedAt) || '';
+  var prevLatestDate = getLatestTldrIssueDate(state.tldrFeed);
+  var ok = false;
+  var changed = false;
+  try {
+    var url = force ? ('./data/tldr_feed.json?t=' + Date.now()) : './data/tldr_feed.json';
+    var res = await fetch(url, { cache: force ? 'reload' : 'no-cache' });
     if (res && res.ok) {
       var data = await res.json();
-      if (data && Array.isArray(data.editions) && data.editions.length > 0) state.tldrFeed = data;
+      if (data && Array.isArray(data.editions) && data.editions.length > 0) {
+        var nextLatestDate = getLatestTldrIssueDate(data);
+        var nextUpdatedAt = data.updatedAt || '';
+        changed = Boolean(
+          (nextLatestDate && nextLatestDate !== prevLatestDate) ||
+          (nextUpdatedAt && nextUpdatedAt !== prevUpdatedAt)
+        );
+        var prevActiveEd = getActiveEdition();
+        var prevNewestInEd = (prevActiveEd && Array.isArray(prevActiveEd.issues) && prevActiveEd.issues[0])
+          ? prevActiveEd.issues[0].date : '';
+        var wasViewingNewest = !state.activeIssueDate || state.activeIssueDate === prevNewestInEd;
+
+        state.tldrFeed = data;
+        lastTldrCheckAt = Date.now();
+        ok = true;
+
+        var nextActiveEd = getActiveEdition();
+        var nextNewestInEd = (nextActiveEd && Array.isArray(nextActiveEd.issues) && nextActiveEd.issues[0])
+          ? nextActiveEd.issues[0].date : '';
+        if (wasViewingNewest && nextNewestInEd && nextNewestInEd !== prevNewestInEd) {
+          state.activeIssueDate = '';
+        }
+      }
     }
   } catch (e) {}
   renderTldrBookshelf();
+  return {
+    ok: ok,
+    changed: changed,
+    latestDate: getLatestTldrIssueDate(state.tldrFeed),
+    updatedAt: (state.tldrFeed && state.tldrFeed.updatedAt) || ''
+  };
 }
+
+async function refreshTldrFeedManual() {
+  if (isRefreshingTldr) return;
+  isRefreshingTldr = true;
+  var btn = typeof document !== 'undefined' ? document.getElementById('refreshTldrBtn') : null;
+  var labelSpan = btn ? btn.querySelector('span:last-child') : null;
+  if (btn) btn.setAttribute('aria-disabled', 'true');
+  if (labelSpan) labelSpan.textContent = '更新中...';
+  try {
+    var res = await loadTldrFeed({ force: true });
+    if (typeof showToast === 'function') {
+      if (res.ok && res.changed) {
+        showToast('✅ 已更新 TLDR 書架（最新期數 ' + (res.latestDate || '最新') + '）');
+      } else if (res.ok) {
+        showToast('已是最新期數（' + (res.latestDate || '無') + '；TLDR 美國週一至週五出刊）');
+      } else {
+        showToast('⚠️ 無法連線取得最新期數，目前顯示快取內容');
+      }
+    }
+  } finally {
+    isRefreshingTldr = false;
+    if (btn) btn.setAttribute('aria-disabled', 'false');
+    if (labelSpan) labelSpan.textContent = '刷新書架';
+  }
+}
+
+if (typeof document !== 'undefined' && typeof document.addEventListener === 'function' && !_tldrVisibilityBound) {
+  _tldrVisibilityBound = true;
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible' || isRefreshingTldr) return;
+    if (Date.now() - lastTldrCheckAt > 30 * 60 * 1000) {
+      loadTldrFeed({ force: false });
+    }
+  });
+}
+
 function getActiveEdition() {
   var eds = (state.tldrFeed && state.tldrFeed.editions) || [];
   return eds.find(function (e) { return e.id === state.activeEditionId; }) || eds[0] || null;
@@ -27,7 +131,14 @@ function renderTldrBookshelf() {
   var listEl = document.getElementById('tldrFeedList');
   var updatedEl = document.getElementById('tldrUpdatedLabel');
   if (!strip || !sel || !listEl) return;
-  if (updatedEl && state.tldrFeed.updatedAt) updatedEl.textContent = '更新於 ' + state.tldrFeed.updatedAt.slice(0, 10);
+
+  var latestDate = getLatestTldrIssueDate(state.tldrFeed);
+  var syncText = formatTldrSyncTime(state.tldrFeed && state.tldrFeed.updatedAt);
+  var statusParts = [];
+  if (latestDate) statusParts.push('最新 ' + latestDate);
+  if (syncText) statusParts.push('同步 ' + syncText);
+  var statusPrefix = statusParts.join(' · ');
+  if (updatedEl && statusPrefix) updatedEl.textContent = statusPrefix + '（平日出刊）';
 
   var editions = state.tldrFeed.editions || [];
   var activeEd = getActiveEdition();
@@ -51,15 +162,15 @@ function renderTldrBookshelf() {
 
   var visible = filterTldrItems(activeIssue.items, state.showSponsors);
   if (!visible.length) {
-    if (updatedEl && state.tldrFeed.updatedAt) updatedEl.textContent = '更新於 ' + state.tldrFeed.updatedAt.slice(0, 10);
+    if (updatedEl && statusPrefix) updatedEl.textContent = statusPrefix + '（平日出刊）';
     listEl.innerHTML = '<div class="card empty-state">此期無非贊助文章，可勾選「顯示贊助項目」查看全部。</div>';
     return;
   }
   var readFn = typeof isArticleRead === 'function' ? isArticleRead : function () { return false; };
   var unreadCount = visible.filter(function (it) { return !readFn('tldr_' + it.id); }).length;
   if (updatedEl) {
-    var baseDate = state.tldrFeed.updatedAt ? '更新於 ' + state.tldrFeed.updatedAt.slice(0, 10) + ' · ' : '';
-    updatedEl.textContent = baseDate + '未讀 ' + unreadCount + ' / ' + visible.length + ' 則';
+    var prefix = statusPrefix ? (statusPrefix + ' · ') : '';
+    updatedEl.textContent = prefix + '未讀 ' + unreadCount + ' / ' + visible.length + '（平日出刊）';
   }
   var sortedVisible = visible.slice().sort(function (a, b) {
     var aRead = readFn('tldr_' + a.id) ? 1 : 0;
