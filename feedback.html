@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0F766E">
+  <title>意見回饋 · Weber Workspace</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('weber_theme');
+        var valid = (saved === 'dark' || saved === 'light') ? saved : null;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = valid || 'light dark';
+        var prefersDark = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = valid ? valid === 'dark' : prefersDark;
+        document.documentElement.classList.toggle('dark', isDark);
+        if (valid === 'light') document.documentElement.classList.add('light');
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.content = isDark ? '#0F172A' : '#F4F7F9';
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #F4F7F9;
+      --card: #FFFFFF;
+      --card-muted: #F8FAFC;
+      --border: #E2E8F0;
+      --text: #111827;
+      --text-sub: #4B5563;
+      --primary: #0F766E;
+      --primary-hover: #0D5C56;
+      --primary-soft: rgba(15, 118, 110, 0.12);
+      --danger: #B91C1C;
+      --danger-soft: rgba(185, 28, 28, 0.1);
+      --success: #15803D;
+      --success-soft: rgba(21, 128, 61, 0.12);
+      --warn: #B45309;
+      --warn-soft: rgba(180, 83, 9, 0.12);
+    }
+
+    html.dark {
+      color-scheme: dark;
+      --bg: #0F172A;
+      --card: #1E293B;
+      --card-muted: #0B1220;
+      --border: #334155;
+      --text: #F1F5F9;
+      --text-sub: #94A3B8;
+      --primary: #2DD4BF;
+      --primary-hover: #5EEAD4;
+      --primary-soft: rgba(45, 212, 191, 0.16);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --success: #4ADE80;
+      --success-soft: rgba(74, 222, 128, 0.14);
+      --warn: #FBBF24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not(.light) {
+        color-scheme: dark;
+        --bg: #0F172A;
+        --card: #1E293B;
+        --card-muted: #0B1220;
+        --border: #334155;
+        --text: #F1F5F9;
+        --text-sub: #94A3B8;
+        --primary: #2DD4BF;
+        --primary-hover: #5EEAD4;
+        --primary-soft: rgba(45, 212, 191, 0.16);
+        --danger: #F87171;
+        --danger-soft: rgba(248, 113, 113, 0.14);
+        --success: #4ADE80;
+        --success-soft: rgba(74, 222, 128, 0.14);
+        --warn: #FBBF24;
+        --warn-soft: rgba(251, 191, 36, 0.14);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      line-height: 1.5;
+      padding: 12px 14px 28px;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .header-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .header-context {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      word-break: break-word;
+    }
+
+    .btn-back-app {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--primary);
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-back-app:hover {
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+      background: var(--card-muted);
+    }
+
+    .tab-btn {
+      min-height: 48px;
+      border: 0;
+      background: transparent;
+      color: var(--text-sub);
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: var(--card);
+    }
+
+    .panel {
+      padding: 16px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .notice {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--text);
+      font-size: 0.84rem;
+      margin-bottom: 16px;
+    }
+
+    fieldset.type-fieldset {
+      border: 0;
+      margin: 0 0 18px;
+      padding: 0;
+    }
+
+    fieldset.type-fieldset legend {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      padding: 0;
+    }
+
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      clip-path: inset(50%);
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      border: 0;
+      white-space: nowrap;
+    }
+
+    .type-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-muted);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      text-align: center;
+    }
+
+    input[name="type"]:checked + .type-pill {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    input[name="type"]:focus-visible + .type-pill,
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .required-mark {
+      color: var(--danger);
+    }
+
+    .input,
+    .textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-muted);
+      color: var(--text);
+      font: inherit;
+      font-size: max(1rem, 1em);
+    }
+
+    .textarea {
+      min-height: 128px;
+      resize: vertical;
+    }
+
+    .input[aria-invalid="true"],
+    .textarea[aria-invalid="true"] {
+      border-color: var(--danger);
+    }
+
+    .field-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
+    .field-error {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--danger);
+      min-height: 1.2em;
+    }
+
+    .status-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .status-box[data-kind="error"] {
+      display: block;
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .status-box[data-kind="info"] {
+      display: block;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    html.dark .btn-primary {
+      color: #042F2E;
+    }
+
+    .btn-secondary {
+      background: var(--card-muted);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .success-box {
+      text-align: center;
+      padding: 8px 4px;
+    }
+
+    .success-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin-bottom: 10px;
+    }
+
+    .success-title {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .success-desc {
+      margin: 0 0 18px;
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
+
+    .success-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .history-hint {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+    }
+
+    .btn-refresh {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-muted);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ticket-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ticket-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--card-muted);
+    }
+
+    .ticket-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ticket-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .ticket-status {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .ticket-status[data-state="completed"] {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .ticket-summary {
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-bottom: 4px;
+    }
+
+    .ticket-message {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .ticket-reply {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    @media (max-width: 380px) {
+      .type-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1 class="header-title">💬 意見回饋</h1>
+        <p class="header-context" id="contextLine">XMWT06Bridge</p>
+      </div>
+      <a class="btn-back-app" id="headerBackBtn" href="#" hidden>← 返回 App</a>
+    </header>
+
+    <main class="card">
+      <div class="tabs" role="tablist" aria-label="回饋功能頁籤">
+        <button type="button" class="tab-btn" id="tabSubmit" role="tab" aria-selected="true" aria-controls="panelSubmit">✍️ 送出意見</button>
+        <button type="button" class="tab-btn" id="tabHistory" role="tab" aria-selected="false" aria-controls="panelHistory">📬 回饋紀錄</button>
+      </div>
+
+      <section id="panelSubmit" class="panel" role="tabpanel" aria-labelledby="tabSubmit">
+        <div id="formContainer">
+          <div class="notice">
+            🔒 免登入即可匿名提交，僅附帶 App 名稱與版本號，絕不存取手錶 MAC、健康數據或聯絡人。
+          </div>
+
+          <form id="fbForm" method="POST" action="https://weber-feedback.weberbuy.workers.dev/api/feedback" novalidate>
+            <fieldset class="type-fieldset">
+              <legend>回饋類型</legend>
+              <div class="type-grid">
+                <div>
+                  <input class="visually-hidden" type="radio" id="typeBug" name="type" value="bug" checked>
+                  <label class="type-pill" for="typeBug">🐛 Bug</label>
+                </div>
+                <div>
+                  <input class="visually-hidden" type="radio" id="typeFeature" name="type" value="feature">
+                  <label class="type-pill" for="typeFeature">💡 建議</label>
+                </div>
+                <div>
+                  <input class="visually-hidden" type="radio" id="typeUx" name="type" value="ux">
+                  <label class="type-pill" for="typeUx">✨ 體驗</label>
+                </div>
+                <div>
+                  <input class="visually-hidden" type="radio" id="typeOther" name="type" value="other">
+                  <label class="type-pill" for="typeOther">💬 其他</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="fbSummary">簡短標題（選填）</label>
+              <input id="fbSummary" name="title" class="input" type="text" maxlength="100" enterkeyhint="next" placeholder="例如：運動紀錄建議新增匯出按鈕">
+            </div>
+
+            <div class="field">
+              <label for="fbMessage">詳細說明 <span class="required-mark" aria-hidden="true">*</span></label>
+              <textarea id="fbMessage" name="message" class="textarea" maxlength="2000" required aria-describedby="fbMessageError fbCharCount" enterkeyhint="done" placeholder="請描述遇到的問題、機型狀況，或想許願的功能..."></textarea>
+              <div class="field-meta">
+                <span>草稿會自動暫存於瀏覽器本機</span>
+                <span id="fbCharCount">0 / 2000</span>
+              </div>
+              <div id="fbMessageError" class="field-error" role="alert"></div>
+            </div>
+
+            <input id="fbWebsite" class="hp-field" type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true">
+
+            <div id="statusMsg" class="status-box" role="status" aria-live="polite"></div>
+
+            <div class="actions">
+              <button type="button" class="btn btn-secondary" id="cancelBtn">取消並返回</button>
+              <button type="submit" class="btn btn-primary" id="submitBtn">送出回饋</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="successCard" class="success-box" hidden>
+          <div class="success-badge" id="successTicketBadge">FB-XXXXXX</div>
+          <h2 class="success-title">感謝你！回饋已成功送出</h2>
+          <p class="success-desc">你之後可隨時點開「回饋紀錄」分頁查看開發者進度與回覆。</p>
+          <div class="success-actions">
+            <button type="button" class="btn btn-primary" id="doneReturnBtn">✅ 完成並返回 XMWT06Bridge</button>
+            <div class="actions">
+              <button type="button" class="btn btn-secondary" id="anotherBtn">再寫一筆</button>
+              <button type="button" class="btn btn-secondary" id="viewHistoryBtn">查看紀錄</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="panelHistory" class="panel" role="tabpanel" aria-labelledby="tabHistory" hidden>
+        <div class="history-toolbar">
+          <span class="history-hint">已儲存的本機回饋編號與雲端狀態</span>
+          <button type="button" class="btn-refresh" id="refreshBtn">🔄 重新整理</button>
+        </div>
+        <div id="ticketList" class="ticket-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function initStandaloneFeedback() {
+      const DEFAULT_ENDPOINT = 'https://weber-feedback.weberbuy.workers.dev';
+      const ALLOWED_APPS = new Set([
+        'XMWT06Bridge',
+        'LifeSchedule',
+        'WordChecking',
+        'MathChecking',
+        'Vault',
+        'EnglishReader',
+        'Homepage',
+        'Other',
+      ]);
+      const ALLOWED_RETURN_URI = 'xmwt06bridge://feedback-done';
+      const STORAGE_TICKETS_KEY = 'weber_feedback_tickets_v1';
+      const STORAGE_DRAFT_PREFIX = 'weber_feedback_draft_v1';
+      const STATUS_LABELS = {
+        new: '已受理（待處理）',
+        triaged: '已分類檢視',
+        'in-progress': '修改處理中',
+        completed: '已完成並回覆',
+        not_planned: '評估結案',
+      };
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeGet(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val === null ? fallback : val;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function safeSet(key, val) {
+        try {
+          localStorage.setItem(key, val);
+        } catch {}
+      }
+
+      function loadTickets() {
+        try {
+          const parsed = JSON.parse(safeGet(STORAGE_TICKETS_KEY, '[]'));
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveTickets(list) {
+        const trimmed = list.slice(0, 50);
+        safeSet(STORAGE_TICKETS_KEY, JSON.stringify(trimmed));
+        return trimmed;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const reqApp = (params.get('app') || params.get('feedback') || 'XMWT06Bridge').trim();
+      const appName = ALLOWED_APPS.has(reqApp) ? reqApp : 'XMWT06Bridge';
+      const rawVer = params.get('ver') || params.get('appVersion') || 'unknown';
+      const appVersion = rawVer.replace(/[\u0000-\u001F\u007F]+/g, ' ').trim().slice(0, 64) || 'unknown';
+      const rawReturn = (params.get('return') || '').trim();
+      const returnUri = rawReturn === ALLOWED_RETURN_URI ? ALLOWED_RETURN_URI : '';
+      const initialTab = (params.get('tab') || '').trim().toLowerCase() === 'history' ? 'history' : 'submit';
+
+      const contextLine = document.getElementById('contextLine');
+      const headerBackBtn = document.getElementById('headerBackBtn');
+      const tabSubmit = document.getElementById('tabSubmit');
+      const tabHistory = document.getElementById('tabHistory');
+      const panelSubmit = document.getElementById('panelSubmit');
+      const panelHistory = document.getElementById('panelHistory');
+      const formContainer = document.getElementById('formContainer');
+      const successCard = document.getElementById('successCard');
+      const successTicketBadge = document.getElementById('successTicketBadge');
+      const form = document.getElementById('fbForm');
+      const summaryEl = document.getElementById('fbSummary');
+      const messageEl = document.getElementById('fbMessage');
+      const messageErrEl = document.getElementById('fbMessageError');
+      const charCountEl = document.getElementById('fbCharCount');
+      const websiteEl = document.getElementById('fbWebsite');
+      const statusMsgEl = document.getElementById('statusMsg');
+      const submitBtn = document.getElementById('submitBtn');
+      const cancelBtn = document.getElementById('cancelBtn');
+      const doneReturnBtn = document.getElementById('doneReturnBtn');
+      const anotherBtn = document.getElementById('anotherBtn');
+      const viewHistoryBtn = document.getElementById('viewHistoryBtn');
+      const refreshBtn = document.getElementById('refreshBtn');
+      const ticketListEl = document.getElementById('ticketList');
+
+      contextLine.textContent = `${appName} • ${appVersion}`;
+      if (returnUri) {
+        headerBackBtn.hidden = false;
+        headerBackBtn.href = returnUri;
+        doneReturnBtn.textContent = `✅ 完成並返回 ${appName}`;
+      } else {
+        cancelBtn.textContent = '取消';
+        doneReturnBtn.textContent = '完成';
+      }
+
+      const draftKey = `${STORAGE_DRAFT_PREFIX}_${appName}`;
+      let messageTouched = false;
+      let submitting = false;
+
+      function getSelectedType() {
+        const checked = form.querySelector('input[name="type"]:checked');
+        return checked ? checked.value : 'bug';
+      }
+
+      function saveDraft() {
+        safeSet(draftKey, JSON.stringify({
+          type: getSelectedType(),
+          summary: summaryEl.value,
+          message: messageEl.value,
+        }));
+      }
+
+      function restoreDraft() {
+        try {
+          const d = JSON.parse(safeGet(draftKey, 'null'));
+          if (!d || typeof d !== 'object') return;
+          if (d.type) {
+            const radio = form.querySelector(`input[name="type"][value="${d.type}"]`);
+            if (radio) radio.checked = true;
+          }
+          if (typeof d.summary === 'string') summaryEl.value = d.summary;
+          if (typeof d.message === 'string') {
+            messageEl.value = d.message;
+            charCountEl.textContent = `${d.message.length} / 2000`;
+          }
+        } catch {}
+      }
+
+      function clearDraft() {
+        try {
+          localStorage.removeItem(draftKey);
+        } catch {}
+      }
+
+      function setStatus(text, kind) {
+        statusMsgEl.textContent = text;
+        if (kind) statusMsgEl.setAttribute('data-kind', kind);
+        else statusMsgEl.removeAttribute('data-kind');
+      }
+
+      function validateMessage(showError) {
+        const val = messageEl.value.trim();
+        if (val.length < 3) {
+          if (showError) {
+            messageEl.setAttribute('aria-invalid', 'true');
+            messageErrEl.textContent = '請至少輸入 3 個字的詳細說明。';
+          }
+          return false;
+        }
+        messageEl.removeAttribute('aria-invalid');
+        messageErrEl.textContent = '';
+        return true;
+      }
+
+      function returnToApp(submitted) {
+        if (returnUri) {
+          window.location.href = submitted ? `${returnUri}?submitted=1` : returnUri;
+          return;
+        }
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.close();
+        }
+      }
+
+      function switchTab(tab) {
+        const isSubmit = tab === 'submit';
+        tabSubmit.setAttribute('aria-selected', isSubmit ? 'true' : 'false');
+        tabHistory.setAttribute('aria-selected', isSubmit ? 'false' : 'true');
+        panelSubmit.hidden = !isSubmit;
+        panelHistory.hidden = isSubmit;
+        if (!isSubmit) {
+          renderTickets();
+          refreshTickets();
+        }
+      }
+
+      function renderTickets() {
+        const all = loadTickets();
+        if (all.length === 0) {
+          ticketListEl.innerHTML = '<div class="ticket-message">目前尚無本機回饋紀錄。</div>';
+          return;
+        }
+        ticketListEl.innerHTML = all.map((t) => {
+          const stLabel = STATUS_LABELS[t.status] || t.status || '處理中';
+          const stateAttr = (t.status === 'completed' || t.status === 'not_planned') ? 'completed' : 'open';
+          const replyHtml = t.reply
+            ? `<div class="ticket-reply">💬 開發者回覆：\n${escapeHtml(t.reply)}</div>`
+            : '';
+          return `
+            <article class="ticket-card">
+              <div class="ticket-head">
+                <span class="ticket-id">${escapeHtml(t.ticketId)} · ${escapeHtml(t.app || 'App')}</span>
+                <span class="ticket-status" data-state="${stateAttr}">${escapeHtml(stLabel)}</span>
+              </div>
+              <div class="ticket-summary">${escapeHtml(t.summary || '（無標題）')}</div>
+              ${t.message ? `<div class="ticket-message">${escapeHtml(t.message)}</div>` : ''}
+              ${replyHtml}
+            </article>
+          `;
+        }).join('');
+      }
+
+      async function refreshTickets() {
+        const list = loadTickets();
+        if (list.length === 0) return;
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = '查詢中...';
+        let changed = false;
+        const targets = list.slice(0, 10);
+        for (const t of targets) {
+          try {
+            const res = await fetch(`${DEFAULT_ENDPOINT}/api/feedback/${encodeURIComponent(t.ticketId)}?includeMessage=1`);
+            if (!res.ok) continue;
+            const data = await res.json();
+            if (!data || !data.ok) continue;
+            if (data.status && data.status !== t.status) {
+              t.status = data.status;
+              changed = true;
+            }
+            if (data.reply && data.reply !== t.reply) {
+              t.reply = data.reply;
+              t.repliedAt = data.repliedAt || t.repliedAt;
+              changed = true;
+            }
+            if (data.message && !t.message) {
+              t.message = data.message;
+              changed = true;
+            }
+          } catch {}
+        }
+        if (changed) saveTickets(list);
+        renderTickets();
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = '🔄 重新整理';
+      }
+
+      form.querySelectorAll('input[name="type"]').forEach((el) => {
+        el.addEventListener('change', saveDraft);
+      });
+      summaryEl.addEventListener('input', saveDraft);
+      messageEl.addEventListener('input', () => {
+        messageTouched = true;
+        charCountEl.textContent = `${messageEl.value.length} / 2000`;
+        if (messageEl.value.trim().length >= 3) {
+          messageEl.removeAttribute('aria-invalid');
+          messageErrEl.textContent = '';
+        }
+        saveDraft();
+      });
+      messageEl.addEventListener('blur', () => {
+        if (messageTouched) validateMessage(true);
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (submitting) return;
+        if (!validateMessage(true)) {
+          messageEl.focus();
+          return;
+        }
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          setStatus('目前處於離線狀態，草稿已保留，恢復連線後即可送出。', 'error');
+          return;
+        }
+
+        submitting = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = '送出中...';
+        setStatus('', '');
+
+        try {
+          const title = summaryEl.value.trim();
+          const message = messageEl.value.trim();
+          const fbType = getSelectedType();
+          const res = await fetch(`${DEFAULT_ENDPOINT}/api/feedback`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              app: appName,
+              type: fbType,
+              title,
+              message,
+              appVersion,
+              pageUrl: `${window.location.origin}${window.location.pathname}?app=${encodeURIComponent(appName)}`,
+              viewport: `${window.innerWidth}x${window.innerHeight}`,
+              website: websiteEl.value,
+            }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || `送出失敗（HTTP ${res.status}）`);
+          }
+
+          const list = loadTickets();
+          list.unshift({
+            ticketId: data.ticketId,
+            app: appName,
+            type: fbType,
+            summary: title || message.split('\n')[0].slice(0, 60),
+            message,
+            createdAt: data.createdAt || new Date().toISOString(),
+            status: 'new',
+            reply: null,
+            repliedAt: null,
+            lastCheckedAt: Date.now(),
+            unread: false,
+            readAt: 0,
+          });
+          saveTickets(list);
+          summaryEl.value = '';
+          messageEl.value = '';
+          charCountEl.textContent = '0 / 2000';
+          messageTouched = false;
+          clearDraft();
+
+          successTicketBadge.textContent = data.ticketId;
+          formContainer.hidden = true;
+          successCard.hidden = false;
+        } catch (err) {
+          setStatus(err?.message || '送出失敗，請稍後再試（草稿已保留）。', 'error');
+        } finally {
+          submitting = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = '送出回饋';
+        }
+      });
+
+      cancelBtn.addEventListener('click', () => returnToApp(false));
+      headerBackBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        returnToApp(false);
+      });
+      doneReturnBtn.addEventListener('click', () => returnToApp(true));
+      anotherBtn.addEventListener('click', () => {
+        successCard.hidden = true;
+        formContainer.hidden = false;
+        setStatus('', '');
+        messageEl.focus();
+      });
+      viewHistoryBtn.addEventListener('click', () => switchTab('history'));
+      tabSubmit.addEventListener('click', () => switchTab('submit'));
+      tabHistory.addEventListener('click', () => switchTab('history'));
+      refreshBtn.addEventListener('click', refreshTickets);
+
+      restoreDraft();
+      if (initialTab === 'history') {
+        switchTab('history');
+      }
+    })();
+  </script>
+</body>
+</html>

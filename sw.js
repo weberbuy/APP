@@ -1,9 +1,10 @@
 // Weber Workspace Homepage PWA Service Worker (Network-First for Homepage Shell, Cache-Fallback for Offline)
 const HOMEPAGE_CACHE_PREFIX = 'weber-homepage-pwa-';
-const HOMEPAGE_CACHE_NAME = 'weber-homepage-pwa-v1.5.1';
+const HOMEPAGE_CACHE_NAME = 'weber-homepage-pwa-v1.5.2';
 const HOMEPAGE_CORE_ASSETS = [
   './',
   './index.html',
+  './feedback.html',
   './privacy.html',
   './manifest.json',
   './icons/icon-192.png',
