@@ -1,10 +1,226 @@
 {
-  "updatedAt": "2026-12-17T19:07:17Z",
+  "updatedAt": "2026-12-18T13:00:21Z",
   "editions": [
     {
       "id": "tech",
       "name": "TLDR Tech",
       "issues": [
+        {
+          "date": "2026-12-18",
+          "issueUrl": "https://tldr.tech/tech/2026-12-18",
+          "items": [
+            {
+              "id": "tech-2026-12-18-0",
+              "section": "Top Stories",
+              "title": "🚀 Gemini: Your universal agent for chat, multi-step work, and code (Sponsor)",
+              "readTime": "",
+              "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent?e=48754805&utm_source=tldr&utm_medium=email&utm_campaign=FY26-Q4-northam-NOR10000012-email-oi-na-named-tldr-newsletter-flagship-18dec2026&utm_content=tldr-flagship-18dec2026&utm_term=-",
+              "summary": "Stop copying context between disconnected AI tools. Google Cloud's global rollout of the Gemini agent brings one always-on cloud agent for chat, multi-step work, media, and code:\n\nRun tasks across web, mobile, CLI, Workspace, Microsoft 365, Slack, and 300+ MCP connectors\n\nShare no-code team skills and specialized coworker agents with verified identities\n\nRoute across Gemini 4 Neon and third-party models, including OpenAI, under one governed boundary\n\nDeliver finished decks, code, and editable visuals with Nano Banana 3\n\n➡️ Watch the on-demand demo\n\n➡️ Read the Gemini agent launch blog or see what's new in Nano Banana 3",
+              "paragraphs": [
+                "Stop copying context between disconnected AI tools. Google Cloud's global rollout of the Gemini agent brings one always-on cloud agent for chat, multi-step work, media, and code:",
+                "Run tasks across web, mobile, CLI, Workspace, Microsoft 365, Slack, and 300+ MCP connectors",
+                "Share no-code team skills and specialized coworker agents with verified identities",
+                "Route across Gemini 4 Neon and third-party models, including OpenAI, under one governed boundary",
+                "Deliver finished decks, code, and editable visuals with Nano Banana 3",
+                "➡️ Watch the on-demand demo",
+                "➡️ Read the Gemini agent launch blog or see what's new in Nano Banana 3"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "tech-2026-12-18-1",
+              "section": "Big Tech & Startups",
+              "title": "Nvidia Proposes New Revenue-Sharing Terms to Cloud Providers (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-17/nvidia-proposes-new-revenue-sharing-terms-to-cloud-providers?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NzU3Mjg5NCwiZXhwIjoxNzk4MTc3Njk0LCJhcnRpY2xlSWQiOiJUUTZERzNUOTZPU0cwMCIsImJjb25uZWN0SWQiOiJBOEExRDhFQTI5OTc0OTRGQTQ1QUE2REJBMjAwNTM3MSJ9.EoVuE0FYQAZC7QTsXMiIVWk6J5hF_PQnAvrEow0iWCQ&utm_source=tldrnewsletter",
+              "summary": "Nvidia is now seeking commitments of multiple years from cloud computing companies to use its latest Vera Rubin 200 chips under a new business model. It will split revenue depending on the price that the cloud providers charge to customers. Nvidia has proposed taking roughly the first $5 per hour. The arrangement will only apply to non-US shipments of Vera Rubin chips for now, but Nvidia is considering using the same approach for some deployments in the US.",
+              "paragraphs": [
+                "Nvidia is now seeking commitments of multiple years from cloud computing companies to use its latest Vera Rubin 200 chips under a new business model. It will split revenue depending on the price that the cloud providers charge to customers. Nvidia has proposed taking roughly the first $5 per hour. The arrangement will only apply to non-US shipments of Vera Rubin chips for now, but Nvidia is considering using the same approach for some deployments in the US."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-18-2",
+              "section": "Big Tech & Startups",
+              "title": "NYC Council Passes Law That Changes How Amazon Delivers Packages (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://www.wsj.com/business/retail/nyc-council-passes-law-that-changes-how-amazon-delivers-packages-6c7a2b80?st=BQ74bA&reflink=desktopwebshare_permalink&utm_source=tldrnewsletter",
+              "summary": "The New York City Council has approved a bill that will require companies contracted to Amazon to adhere to new requirements for safety and independence. The bill is intended to improve street safety and add worker protections. Amazon claims it will drive up prices for shoppers, make streets less safe, and put small businesses and jobs at risk. The company warned that the legislation will put into jeopardy its ability to deliver products cheaply and quickly to millions of New Yorkers.",
+              "paragraphs": [
+                "The New York City Council has approved a bill that will require companies contracted to Amazon to adhere to new requirements for safety and independence. The bill is intended to improve street safety and add worker protections. Amazon claims it will drive up prices for shoppers, make streets less safe, and put small businesses and jobs at risk. The company warned that the legislation will put into jeopardy its ability to deliver products cheaply and quickly to millions of New Yorkers."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-18-3",
+              "section": "Science & Futuristic Technology",
+              "title": "Moderna, Merck say individualized cancer vaccine showed promising early signs in bladder cancer trial (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://www.cnbc.com/2026/12/17/cancer-vaccine-moderna-merck-see-positive-signs-in-bladder-cancer.html?utm_source=tldrnewsletter",
+              "summary": "Merck and Moderna's experimental personalized cancer vaccine, in combination with the immunotherapy Keytruda, produced encouraging results in a mid-stage trial on patients with an aggressive form of bladder cancer. The combination showed signs of delaying cancer recurrence, giving the companies enough confidence to expand their development program. The trial will continue until the companies have enough data for a final readout of the treatment regimen's efficacy. The approach signals that mRNA-based vaccines can be effective for cancers besides melanoma.",
+              "paragraphs": [
+                "Merck and Moderna's experimental personalized cancer vaccine, in combination with the immunotherapy Keytruda, produced encouraging results in a mid-stage trial on patients with an aggressive form of bladder cancer. The combination showed signs of delaying cancer recurrence, giving the companies enough confidence to expand their development program. The trial will continue until the companies have enough data for a final readout of the treatment regimen's efficacy. The approach signals that mRNA-based vaccines can be effective for cancers besides melanoma."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-18-4",
+              "section": "Science & Futuristic Technology",
+              "title": "Claude Conjectures (10 minute read)",
+              "readTime": "10 min",
+              "url": "https://www.anthropic.com/conjectures?utm_source=tldrnewsletter",
+              "summary": "Anthropic has provided an open catalog in which researchers can examine the evidence behind each one and take up those they find compelling for further research. Claude Conjectures is a curated list of several hundred candidate discoveries based on an analysis of publicly available genomics data. The catalog spans genetic codes, a previously overlooked gene, naturally occurring gene editors, a form of RNA splicing in human cells, and a new family of olfactory receptors. Anthropic has started a grant program that will provide up to $100 million in funding for scientists to pursue these conjectures.",
+              "paragraphs": [
+                "Anthropic has provided an open catalog in which researchers can examine the evidence behind each one and take up those they find compelling for further research. Claude Conjectures is a curated list of several hundred candidate discoveries based on an analysis of publicly available genomics data. The catalog spans genetic codes, a previously overlooked gene, naturally occurring gene editors, a form of RNA splicing in human cells, and a new family of olfactory receptors. Anthropic has started a grant program that will provide up to $100 million in funding for scientists to pursue these conjectures."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-18-5",
+              "section": "Programming, Design & Data Science",
+              "title": "The Dawn of Liquid Software (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://www.paradigm.xyz/writing/liquid-software?utm_source=tldrnewsletter",
+              "summary": "Software becomes liquid when AI makes writing and rewriting code nearly free. However, not everything can be made liquid. Agents continuously rewriting code need to stay within a solid world of constraints that keep it safe. A liquid operating system would have a minimal solid kernel at the bottom with everything above it synthesized and self-healed on the fly.",
+              "paragraphs": [
+                "Software becomes liquid when AI makes writing and rewriting code nearly free. However, not everything can be made liquid. Agents continuously rewriting code need to stay within a solid world of constraints that keep it safe. A liquid operating system would have a minimal solid kernel at the bottom with everything above it synthesized and self-healed on the fly."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-18-6",
+              "section": "Programming, Design & Data Science",
+              "title": "My new job is figuring out my new job (19 minute read)",
+              "readTime": "19 min",
+              "url": "https://josephsmarr.com/2026/12/17/my-new-job-is-figuring-out-my-new-job/?utm_source=tldrnewsletter",
+              "summary": "The AI transition shows just how many different skills are required to properly maintain and evolve a large, complex codebase. The hard part is no longer building software that works. It is doing so at scale and speed while maintaining sufficient quality, control, and understanding of the output. Models and the surrounding tooling will only improve. Developers need to figure out what it means to be a software engineer going forward and how to unlock massive productivity gains while still being able to credibly claim a human remained in control.",
+              "paragraphs": [
+                "The AI transition shows just how many different skills are required to properly maintain and evolve a large, complex codebase. The hard part is no longer building software that works. It is doing so at scale and speed while maintaining sufficient quality, control, and understanding of the output. Models and the surrounding tooling will only improve. Developers need to figure out what it means to be a software engineer going forward and how to unlock massive productivity gains while still being able to credibly claim a human remained in control."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-18-7",
+              "section": "Miscellaneous",
+              "title": "Is The AI Takeover Just Six Months Away? (12 minute read)",
+              "readTime": "12 min",
+              "url": "https://www.theatlantic.com/technology/2026/12/last-normal-year-ai-2027/689809/?gift=dCLJQo7raRWHqQW8Ryo_1OHGBRJuYSC1Y9mHZUZsINA&utm_source=copy-link&utm_medium=social&utm_campaign=share",
+              "summary": "The early signs of catastrophic predictions against AI have started to show. AI models now excel in coding and hacking, and companies are now using coding bots to rapidly accelerate the development of future, even more capable AI models. The technology is upending the job market for entry-level software engineers, a precursor for the rest of the economy. The next few years are predicted to be downright apocalyptic.",
+              "paragraphs": [
+                "The early signs of catastrophic predictions against AI have started to show. AI models now excel in coding and hacking, and companies are now using coding bots to rapidly accelerate the development of future, even more capable AI models. The technology is upending the job market for entry-level software engineers, a precursor for the rest of the economy. The next few years are predicted to be downright apocalyptic."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-18-8",
+              "section": "Miscellaneous",
+              "title": "Anthropic & Microsoft teaming up to stop capable open models? (12 minute read)",
+              "readTime": "12 min",
+              "url": "https://blog.pragmaticengineer.com/the-pulse-anthropic-microsoft-teaming-up-to-stop-capable-open-models/?utm_source=tldrnewsletter",
+              "summary": "Open model usage is exploding. Many companies are seeing massive cost improvements even with just a partial shift to open models. Open models are now extremely good and can comfortably be used as substitutes for frontier models for many use cases. While leading AI labs could compete through pricing or developing significantly better models, Anthropic and Microsoft have started advocating for regulations that make it harder to access open models.",
+              "paragraphs": [
+                "Open model usage is exploding. Many companies are seeing massive cost improvements even with just a partial shift to open models. Open models are now extremely good and can comfortably be used as substitutes for frontier models for many use cases. While leading AI labs could compete through pricing or developing significantly better models, Anthropic and Microsoft have started advocating for regulations that make it harder to access open models."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-18-9",
+              "section": "Quick Links",
+              "title": "Chainguard's secure container images are now on Amazon ECR Public (Sponsor)",
+              "readTime": "",
+              "url": "https://gallery.ecr.aws/search?pricing=premium&trustedContent=verified&searchTerm=chainguard",
+              "summary": "Chainguard's hardened, minimal container images are now available on Amazon ECR Public, so you can pull them from the same registry you already use. Browse Chainguard on ECR Public",
+              "paragraphs": [
+                "Chainguard's hardened, minimal container images are now available on Amazon ECR Public, so you can pull them from the same registry you already use. Browse Chainguard on ECR Public"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "tech-2026-12-18-10",
+              "section": "Quick Links",
+              "title": "Time for a career pivot? AI engineer is the fastest growing job of 2026 (Sponsor)",
+              "readTime": "",
+              "url": "https://www.sarasai.org/sarasxtldr?utm_source=TLDR",
+              "summary": "AI/ML engineers earn ~20% higher salaries than software engineers. Saras AI Institute will help you upskill or reskill in 2-5 months (self-paced, 1-1 Support). Start your 14-day trial",
+              "paragraphs": [
+                "AI/ML engineers earn ~20% higher salaries than software engineers. Saras AI Institute will help you upskill or reskill in 2-5 months (self-paced, 1-1 Support). Start your 14-day trial"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "tech-2026-12-18-11",
+              "section": "Quick Links",
+              "title": "Ten predictions for 2027 (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://tjoresearchnotes.wordpress.com/2026/12/14/ten-predictions-for-2027/?utm_source=tldrnewsletter",
+              "summary": "2026 saw multiple lifetimes of advances compressed into a couple of months, and 2027 is set to be wild.",
+              "paragraphs": [
+                "2026 saw multiple lifetimes of advances compressed into a couple of months, and 2027 is set to be wild."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-18-12",
+              "section": "Quick Links",
+              "title": "Google Search Now Forcing Login After 30 Results - Breaking More Tools (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://www.seroundtable.com/google-search-login-30-results-42783.html?utm_source=tldrnewsletter",
+              "summary": "The change affects SEO tools that track queries beyond page four.",
+              "paragraphs": [
+                "The change affects SEO tools that track queries beyond page four."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-18-13",
+              "section": "Quick Links",
+              "title": "‘World's largest open library' goes offline unexpectedly, servers hit by mystery enforcement action (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://www.tomshardware.com/software/cloud-storage/worlds-largest-open-library-goes-offline-unexpectedly-servers-hit-by-mystery-enforcement-action-annas-archive-backed-up-by-volunteers-exploring-options-for-long-term-preservation?utm_source=tldrnewsletter",
+              "summary": "Anna's Archive has been backed up, and its organizers are exploring options to ensure its long-term preservation.",
+              "paragraphs": [
+                "Anna's Archive has been backed up, and its organizers are exploring options to ensure its long-term preservation."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-18-14",
+              "section": "Quick Links",
+              "title": "Evolving a Coding Font for Astigmatism (9 minute read)",
+              "readTime": "9 min",
+              "url": "https://healeycodes.com/evolving-a-coding-font-for-astigmatism?utm_source=tldrnewsletter",
+              "summary": "Astigmo is a font with 538 glyphs and bold/italic support focused on legibility and easy-to-distinguish confusables.",
+              "paragraphs": [
+                "Astigmo is a font with 538 glyphs and bold/italic support focused on legibility and easy-to-distinguish confusables."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-18-15",
+              "section": "Quick Links",
+              "title": "Reflections on xkcd's \"Internet Friends\" (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://www.standingpad.org/posts/2026/12/reflections-on-xkcd-s-internet-friends/?utm_source=tldrnewsletter",
+              "summary": "The older days of the internet were more open than they are now, and less hectic.",
+              "paragraphs": [
+                "The older days of the internet were more open than they are now, and less hectic."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-18-16",
+              "section": "Quick Links",
+              "title": "An Interview With Amazon CEO Andy Jassy About AI Investment and Agentic Commerce (57 minute read)",
+              "readTime": "57 min",
+              "url": "https://stratechery.com/2026/an-interview-with-amazon-ceo-andy-jassy-about-ai-investment-and-agentic-commerce/?utm_source=tldrnewsletter",
+              "summary": "This interview explores Andy Jassy's journey to CEO, the origin story of AWS, whether or not Jassy regrets Amazon's overbuild during COVID, why Jassy thinks that AI is the biggest opportunity Amazon has ever seen, and much more.",
+              "paragraphs": [
+                "This interview explores Andy Jassy's journey to CEO, the origin story of AWS, whether or not Jassy regrets Amazon's overbuild during COVID, why Jassy thinks that AI is the biggest opportunity Amazon has ever seen, and much more."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
         {
           "date": "2026-12-17",
           "issueUrl": "https://tldr.tech/tech/2026-12-17",
@@ -442,232 +658,6 @@
               "summary": "Jensen Huang is back, but the tailwinds that brought the company to where it is have dissipated.",
               "paragraphs": [
                 "Jensen Huang is back, but the tailwinds that brought the company to where it is have dissipated."
-              ],
-              "isSponsor": false
-            }
-          ]
-        },
-        {
-          "date": "2026-12-15",
-          "issueUrl": "https://tldr.tech/tech/2026-12-15",
-          "items": [
-            {
-              "id": "tech-2026-12-15-0",
-              "section": "Top Stories",
-              "title": "Would you know when an AI agent steps outside your policy? (Sponsor)",
-              "readTime": "",
-              "url": "https://delinea.com/resources/ai-policy-enforcement-report/?utm_source=tldr&utm_medium=paid-newsletter&utm_campaign=dg-delinea-report-tldr&utm_content=general_header_you_know_when&utm_term=post-2_2026-12-15_tldr",
-              "summary": "99.7% of IT and security leaders say they have a formal AI data-access policy, but only 51% check AI access against policy in real time. 55% of IT and security leaders said it took a day or longer to detect the most recent out-of-scope AI access.\n\nGet Delinea's 2026 Identity Security Report, Fall Edition, to see where enforcement breaks down.\n\nSee the full data and learn how to extend control from the point of access to the moment of action.\n\nGet the report →",
-              "paragraphs": [
-                "99.7% of IT and security leaders say they have a formal AI data-access policy, but only 51% check AI access against policy in real time. 55% of IT and security leaders said it took a day or longer to detect the most recent out-of-scope AI access.",
-                "Get Delinea's 2026 Identity Security Report, Fall Edition, to see where enforcement breaks down.",
-                "See the full data and learn how to extend control from the point of access to the moment of action.",
-                "Get the report →"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-15-1",
-              "section": "Big Tech & Startups",
-              "title": "OpenAI's Skydive offers high-speed voice-controlled computer use (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/?utm_source=tldrnewsletter",
-              "summary": "Skydive is a new feature in the ChatGPT desktop app that allows users to control their computers by speaking to OpenAI's models. It reportedly works 17 times faster than OpenAI's existing Voice offering. Using voice, in theory, will help people perform digital tasks at a far higher speed. Skydive available to Pro users. It uses a lot of tokens.",
-              "paragraphs": [
-                "Skydive is a new feature in the ChatGPT desktop app that allows users to control their computers by speaking to OpenAI's models. It reportedly works 17 times faster than OpenAI's existing Voice offering. Using voice, in theory, will help people perform digital tasks at a far higher speed. Skydive available to Pro users. It uses a lot of tokens."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-15-2",
-              "section": "Big Tech & Startups",
-              "title": "Google Unveils Redesigned Personal Agent for Gemini (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://www.wsj.com/tech/ai/google-unveils-redesigned-personal-agent-for-gemini-1c925241?st=YCdquV&reflink=desktopwebshare_permalink&utm_source=tldrnewsletter",
-              "summary": "Google has redesigned its Gemini chatbot to bring it closer to offerings from competitors. The agent is accessible in the existing Gemini app for free with usage limits. The agent can access Google services, and users can communicate with it through emails and text messages. Personal agents from Meta, Instinct, and OpenAI have taken off among technophiles and some consumers for making purchases and taking actions online.",
-              "paragraphs": [
-                "Google has redesigned its Gemini chatbot to bring it closer to offerings from competitors. The agent is accessible in the existing Gemini app for free with usage limits. The agent can access Google services, and users can communicate with it through emails and text messages. Personal agents from Meta, Instinct, and OpenAI have taken off among technophiles and some consumers for making purchases and taking actions online."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-15-3",
-              "section": "Science & Futuristic Technology",
-              "title": "Chromatography for Rare Earths (22 minute read)",
-              "readTime": "22 min",
-              "url": "https://www.chinatalk.media/p/manhattan-project-tech-for-rare-earths?utm_source=tldrnewsletter",
-              "summary": "The rare earths industry is witnessing a renewed interest in chromatography. Separating rare earths via ion-exchange chromatography is simple and much faster, taking weeks if not days, than fractional crystallization, a process that requires months. The process could be used to help the US pry rare earths dominance away from China. Several new innovations across the industry show promise and indicate orders of magnitude of efficiency improvements compared to the chromatography of yesterday.",
-              "paragraphs": [
-                "The rare earths industry is witnessing a renewed interest in chromatography. Separating rare earths via ion-exchange chromatography is simple and much faster, taking weeks if not days, than fractional crystallization, a process that requires months. The process could be used to help the US pry rare earths dominance away from China. Several new innovations across the industry show promise and indicate orders of magnitude of efficiency improvements compared to the chromatography of yesterday."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-15-4",
-              "section": "Science & Futuristic Technology",
-              "title": "The looming shortage of astronaut transportation is no longer theoretical (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://arstechnica.com/space/2026/12/two-of-nasas-next-three-private-astronaut-missions-have-no-ride-to-space/?utm_source=tldrnewsletter",
-              "summary": "NASA earlier this year awarded three private missions that would fly up to four people to the International Space Station for a short-duration stay. Axiom and Voyager have yet to sign an agreement for transportation with SpaceX, while Vast has a booking and a semi-firm date for its mission. A booking with a US transporter is required for NASA private astronaut missions. NASA says it is the responsibility of the private astronaut mission provider to secure transportation for missions to the space station.",
-              "paragraphs": [
-                "NASA earlier this year awarded three private missions that would fly up to four people to the International Space Station for a short-duration stay. Axiom and Voyager have yet to sign an agreement for transportation with SpaceX, while Vast has a booking and a semi-firm date for its mission. A booking with a US transporter is required for NASA private astronaut missions. NASA says it is the responsibility of the private astronaut mission provider to secure transportation for missions to the space station."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-15-5",
-              "section": "Programming, Design & Data Science",
-              "title": "Add auth to your MCP server (Sponsor)",
-              "readTime": "",
-              "url": "https://go.clerk.com/Np91KPt",
-              "summary": "Clerk handles OAuth for your MCP server and hosts the consent screen. Users see which agent is asking and approve what it can access. Your server verifies a Clerk-issued token on each request.\n\nSee the setup",
-              "paragraphs": [
-                "Clerk handles OAuth for your MCP server and hosts the consent screen. Users see which agent is asking and approve what it can access. Your server verifies a Clerk-issued token on each request.",
-                "See the setup"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-15-6",
-              "section": "Programming, Design & Data Science",
-              "title": "Technical Review at Oxide (17 minute read)",
-              "readTime": "17 min",
-              "url": "https://rfd.shared.oxide.computer/rfd/0801?utm_source=tldrnewsletter",
-              "summary": "Oxide believes that going far means checking ideas with one another. One important belief at the company is the primacy of its artifacts - the code matters, as do other details involved in delivering a world-beating product to its customers. The company creates many artifacts that aren't included in the shipping product, so there isn't a single mechanism of review that captures everything. This guide looks at what Oxide tries to achieve with review and guidance for how best to effect it.",
-              "paragraphs": [
-                "Oxide believes that going far means checking ideas with one another. One important belief at the company is the primacy of its artifacts - the code matters, as do other details involved in delivering a world-beating product to its customers. The company creates many artifacts that aren't included in the shipping product, so there isn't a single mechanism of review that captures everything. This guide looks at what Oxide tries to achieve with review and guidance for how best to effect it."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-15-7",
-              "section": "Programming, Design & Data Science",
-              "title": "GPUI Kit 1.0.0 (52 minute read)",
-              "readTime": "52 min",
-              "url": "https://github.com/longbridge/gpui-kit/releases/tag/v1.0.0?utm_source=tldrnewsletter",
-              "summary": "GPUI Kit has grown into a full toolkit. 1.0.0, the first stable release, features a stable Kit API. It is now ready for production use. This page shares breaking changes, new APIs, and other changes.",
-              "paragraphs": [
-                "GPUI Kit has grown into a full toolkit. 1.0.0, the first stable release, features a stable Kit API. It is now ready for production use. This page shares breaking changes, new APIs, and other changes."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-15-8",
-              "section": "Miscellaneous",
-              "title": "Ask HN: How do you deal with AI anxiety? (Hacker News Thread)",
-              "readTime": "",
-              "url": "https://news.ycombinator.com/item?id=50890747&utm_source=tldrnewsletter",
-              "summary": "It's easy to feel helpless as models become better even if you believe most of the AI hype is manufactured. The technology is set to take over every job. Even the 'safe' jobs will soon be overcrowded before being taken over by AI. This thread discusses ways in which people are coping with what we have ahead of us.",
-              "paragraphs": [
-                "It's easy to feel helpless as models become better even if you believe most of the AI hype is manufactured. The technology is set to take over every job. Even the 'safe' jobs will soon be overcrowded before being taken over by AI. This thread discusses ways in which people are coping with what we have ahead of us."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-15-9",
-              "section": "Miscellaneous",
-              "title": "AI Computers (26 minute read)",
-              "readTime": "26 min",
-              "url": "https://stratechery.com/2026/ai-computers/?utm_source=tldrnewsletter",
-              "summary": "The surest sign that AI is a revolutionary new paradigm is that it is pulling new hardware into existence. AI doesn't depend on the phone. The technology enables a real use case for glasses, goggles, and a whole host of other hardware. The new paradigm is about one AI with tons of devices.",
-              "paragraphs": [
-                "The surest sign that AI is a revolutionary new paradigm is that it is pulling new hardware into existence. AI doesn't depend on the phone. The technology enables a real use case for glasses, goggles, and a whole host of other hardware. The new paradigm is about one AI with tons of devices."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-15-10",
-              "section": "Quick Links",
-              "title": "Is your agent just pretending to search the web? (Sponsor)",
-              "readTime": "",
-              "url": "https://www.firecrawl.dev/partners/tldr?utm_source=tldr&utm_medium=newsletter&utm_campaign=tldr_2026_q4",
-              "summary": "Agents run one search, skim the results, and guess the rest. With Firecrawl they get web data + companies, jobs, social accounts + a ton more.Use code TLDR for 1,000 extra credits",
-              "paragraphs": [
-                "Agents run one search, skim the results, and guess the rest. With Firecrawl they get web data + companies, jobs, social accounts + a ton more.Use code TLDR for 1,000 extra credits"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-15-11",
-              "section": "Quick Links",
-              "title": "👯‍♀️ $1,000 to create Digital Twins of your customers with Outset (Sponsor)",
-              "readTime": "",
-              "url": "https://outset.ai/demo/digital-twins-offer?utm_source=newsletter&utm_medium=advertisement&utm_campaign=fy26-q4-global-newsletter-tldr-tech",
-              "summary": "Avoid multi-million dollar failures. Make all of your launches, campaigns, or pricing decisions a success by understanding how people will react before you ever go live. See how it works.",
-              "paragraphs": [
-                "Avoid multi-million dollar failures. Make all of your launches, campaigns, or pricing decisions a success by understanding how people will react before you ever go live. See how it works."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-15-12",
-              "section": "Quick Links",
-              "title": "Why Is It So Hard to Build a Company in the Era of AI? (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://tomtunguz.com/why-is-it-so-hard-to-build-a-company-in-the-era-of-ai?utm_source=tldrnewsletter",
-              "summary": "Software is sold on trust, which is earned through evidence rather than capability.",
-              "paragraphs": [
-                "Software is sold on trust, which is earned through evidence rather than capability."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-15-13",
-              "section": "Quick Links",
-              "title": "Tokens as Commodities (5 minute read)",
-              "readTime": "5 min",
-              "url": "https://kevinkelly.substack.com/p/tokens-as-commodities?utm_source=tldrnewsletter",
-              "summary": "Tokens vary in many ways, so there isn't a trading market for them as a commodity yet, but a market is emerging in compute time on AI chips.",
-              "paragraphs": [
-                "Tokens vary in many ways, so there isn't a trading market for them as a commodity yet, but a market is emerging in compute time on AI chips."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-15-14",
-              "section": "Quick Links",
-              "title": "Your Postmortems Are Your Best Eval Set (11 minute read)",
-              "readTime": "11 min",
-              "url": "https://www.lukasmarquardt.com/writing/your-postmortems-are-your-best-eval-set/?utm_source=tldrnewsletter",
-              "summary": "Turn a postmortem or operational failure into a private eval to transform everyday operational friction into a continuously compounding test suite.",
-              "paragraphs": [
-                "Turn a postmortem or operational failure into a private eval to transform everyday operational friction into a continuously compounding test suite."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-15-15",
-              "section": "Quick Links",
-              "title": "Intelligence Disrupts Every Industry, Especially Its Own (5 minute read)",
-              "readTime": "5 min",
-              "url": "https://docs.google.com/document/d/1K9_Ng7fDzeHeIVLpCgAPODJBbWodgcXoJk3TdWjTo8E/edit?tab=t.0&utm_source=tldrnewsletter",
-              "summary": "The best defense against the commoditization of intelligence would be to prevent the diffusion of open-source models.",
-              "paragraphs": [
-                "The best defense against the commoditization of intelligence would be to prevent the diffusion of open-source models."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-15-16",
-              "section": "Quick Links",
-              "title": "Apple Delays Two AI Features for Watches Designed to Listen In on Conversations (1 minute read)",
-              "readTime": "1 min",
-              "url": "https://www.wsj.com/tech/apple-delays-two-ai-features-for-watches-designed-to-listen-in-on-conversations-97c534f2?st=aALkPE&reflink=desktopwebshare_permalink?utm_source=tldrnewsletter",
-              "summary": "Siri Recap is designed to provide AI-generated summaries of conversations throughout the day, and Live Rewind can recap what was said in a conversation up to 15 seconds prior.",
-              "paragraphs": [
-                "Siri Recap is designed to provide AI-generated summaries of conversations throughout the day, and Live Rewind can recap what was said in a conversation up to 15 seconds prior."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-15-17",
-              "section": "Quick Links",
-              "title": "Principles of Loop Engineering (13 minute read)",
-              "readTime": "13 min",
-              "url": "https://jonathannen.com/principles-of-loop-engineering/?utm_source=tldrnewsletter",
-              "summary": "Effective loops allow AI to work autonomously, evaluate results, and provide corrections, repeatedly.",
-              "paragraphs": [
-                "Effective loops allow AI to work autonomously, evaluate results, and provide corrections, repeatedly."
               ],
               "isSponsor": false
             }
@@ -1396,6 +1386,232 @@
       "name": "TLDR Dev",
       "issues": [
         {
+          "date": "2026-12-18",
+          "issueUrl": "https://tldr.tech/dev/2026-12-18",
+          "items": [
+            {
+              "id": "dev-2026-12-18-0",
+              "section": "Top Stories",
+              "title": "Is your team overconfident with AI code... or overcautious? See the benchmarks (Sponsor)",
+              "readTime": "",
+              "url": "https://srv.buysellads.com/ads/long/x/TC7DTCIZTTTTTT3JTWQNNTTTTTTDMETN2KTTTTTTWDW3WBYTTTTTTJBPV7RC5A4V5MQWCKZ7VRQF6IZEGQD64BIUZTAT?cid=409665",
+              "summary": "AI means teams write code faster than they can check it, and they're still working out how much they should trust the output. SmartBear surveyed 1,436 leaders and practitioners who own testing and quality:\n\n>> 46% have shipped AI-generated code that later failed in production.\n\n>> 55% had quality issues they attribute to development outpacing testing.\n\nOn January 14, SmartBear's Sheryl Koenigsberg and Fitz Nowlan will walk through the findings in 45 minutes - including where confidence in AI-generated code outruns the evidence and how teams govern AI agents as adoption grows.\n\nCan't make it live? Register for the webinar and get the recording.",
+              "paragraphs": [
+                "AI means teams write code faster than they can check it, and they're still working out how much they should trust the output. SmartBear surveyed 1,436 leaders and practitioners who own testing and quality:",
+                ">> 46% have shipped AI-generated code that later failed in production.",
+                ">> 55% had quality issues they attribute to development outpacing testing.",
+                "On January 14, SmartBear's Sheryl Koenigsberg and Fitz Nowlan will walk through the findings in 45 minutes - including where confidence in AI-generated code outruns the evidence and how teams govern AI agents as adoption grows.",
+                "Can't make it live? Register for the webinar and get the recording."
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "dev-2026-12-18-1",
+              "section": "Articles & Tutorials",
+              "title": "What Happens After an Agent Pull Request Merges (17 minute read)",
+              "readTime": "17 min",
+              "url": "https://siddhantkhare.com/writing/what-happens-after-an-agent-pull-request-merges?utm_source=tldrdev",
+              "summary": "Across 200 public repositories, 13.7% of agent-written pull requests needed a fix or a revert within 28 days of merging, compared with 7% of human-written ones. Agent pull requests were twice as likely to be large. For changes of similar size in the same repository, the gap narrowed to 1.1 percentage points and was statistically indistinguishable from zero.",
+              "paragraphs": [
+                "Across 200 public repositories, 13.7% of agent-written pull requests needed a fix or a revert within 28 days of merging, compared with 7% of human-written ones. Agent pull requests were twice as likely to be large. For changes of similar size in the same repository, the gap narrowed to 1.1 percentage points and was statistically indistinguishable from zero."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-18-2",
+              "section": "Articles & Tutorials",
+              "title": "How Much Web Crawling Goes to Waste? (13 minute read)",
+              "readTime": "13 min",
+              "url": "https://blog.cloudflare.com/crawler-waste-freshness/?utm_source=tldrdev",
+              "summary": "Cloudflare estimates that search crawlers repeat a third of their requests without learning anything new. Its cache absorbs most redundant requests overall, but 79% of redundant requests for web pages reach the origin server. Content fingerprints helped distinguish meaningful updates from changes to the HTML.",
+              "paragraphs": [
+                "Cloudflare estimates that search crawlers repeat a third of their requests without learning anything new. Its cache absorbs most redundant requests overall, but 79% of redundant requests for web pages reach the origin server. Content fingerprints helped distinguish meaningful updates from changes to the HTML."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-18-3",
+              "section": "Opinions & Advice",
+              "title": "Five Years and 100 GB of Offline Web Browsing (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://ploum.net/2026-12-17-5years-offpunk.html?utm_source=tldrdev",
+              "summary": "Offpunk downloads RSS feeds and the pages they link to during a daily sync, so readers can follow links offline. Five years of cached pages show the tradeoff. A link is ready when you want it, but you also store every story you skip.",
+              "paragraphs": [
+                "Offpunk downloads RSS feeds and the pages they link to during a daily sync, so readers can follow links offline. Five years of cached pages show the tradeoff. A link is ready when you want it, but you also store every story you skip."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-18-4",
+              "section": "Opinions & Advice",
+              "title": "The Shrinking Half-Life of an Inference Advantage (9 minute read)",
+              "readTime": "9 min",
+              "url": "https://edwingao.com/posts/shrinking-half-life-of-an-inference-advantage?utm_source=tldrdev",
+              "summary": "A 10% cut in serving costs can lose most of its competitive value if other teams can reproduce it in two weeks instead of two months. As coding agents shorten that window, inference providers may gain more by finding bottlenecks in their own customers' traffic.",
+              "paragraphs": [
+                "A 10% cut in serving costs can lose most of its competitive value if other teams can reproduce it in two weeks instead of two months. As coding agents shorten that window, inference providers may gain more by finding bottlenecks in their own customers' traffic."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-18-5",
+              "section": "Opinions & Advice",
+              "title": "Is It Time to Build a New Vulkan Runtime? (10 minute read)",
+              "readTime": "10 min",
+              "url": "https://www.collabora.com/news-and-blog/blog/2026/12/16/is-it-time-to-build-a-new-vulkan-runtime/?utm_source=tldrdev",
+              "summary": "Mesa's Vulkan drivers now share enough code that a common runtime could handle more of the work each driver does separately. A decade of driver development has clarified which pieces belong there. Moving existing drivers over could take another five to ten years.",
+              "paragraphs": [
+                "Mesa's Vulkan drivers now share enough code that a common runtime could handle more of the work each driver does separately. A decade of driver development has clarified which pieces belong there. Moving existing drivers over could take another five to ten years."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-18-6",
+              "section": "Launches & Tools",
+              "title": "Actually-applicable techniques for code verification in the agentic SDLC (Sponsor)",
+              "readTime": "",
+              "url": "https://pages.antithesis.com/webinar-antithesis-agentic-sdlc.html",
+              "summary": "When agents write the code, it's impossible to foresee every possible failure state in advance. What if you don't have to predict every what-if? In this webinar, you'll learn powerful verification techniques you can implement with Antithesis - allowing you to simulate years of real-world usage in a short window. Join live on January 14",
+              "paragraphs": [
+                "When agents write the code, it's impossible to foresee every possible failure state in advance. What if you don't have to predict every what-if? In this webinar, you'll learn powerful verification techniques you can implement with Antithesis - allowing you to simulate years of real-world usage in a short window. Join live on January 14"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "dev-2026-12-18-7",
+              "section": "Launches & Tools",
+              "title": "Announcing TypeScript 7.1 (17 minute read)",
+              "readTime": "17 min",
+              "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/?utm_source=tldrdev",
+              "summary": "TypeScript 7.1 lets ambient module declarations specify import attributes, so a tool can tell whether a CSS import returns text or a CSSStyleSheet. The new compiler API also gives tool builders a choice between synchronous and Promise-based clients.",
+              "paragraphs": [
+                "TypeScript 7.1 lets ambient module declarations specify import attributes, so a tool can tell whether a CSS import returns text or a CSSStyleSheet. The new compiler API also gives tool builders a choice between synchronous and Promise-based clients."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-18-8",
+              "section": "Launches & Tools",
+              "title": "Mistral 5 Nano and Flash (9 minute read)",
+              "readTime": "9 min",
+              "url": "https://mistral.ai/news/mistral-5/?utm_source=tldrdev",
+              "summary": "Mistral's two preview models activate 7 billion and 24 billion parameters per token respectively, with Nano small enough to run on a single NVIDIA Hopper GPU.",
+              "paragraphs": [
+                "Mistral's two preview models activate 7 billion and 24 billion parameters per token respectively, with Nano small enough to run on a single NVIDIA Hopper GPU."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-18-9",
+              "section": "Launches & Tools",
+              "title": "Whiteboard (Website)",
+              "readTime": "",
+              "url": "https://whiteboard.build/?utm_source=tldrdev",
+              "summary": "Whiteboard turns a pull request into an interactive architecture diagram. Reviewers can click through to the underlying diff, trace a design decision back to the prompt that led to it, and sync comments with GitHub.",
+              "paragraphs": [
+                "Whiteboard turns a pull request into an interactive architecture diagram. Reviewers can click through to the underlying diff, trace a design decision back to the prompt that led to it, and sync comments with GitHub."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-18-10",
+              "section": "Miscellaneous",
+              "title": "Pixel Art for an Incompetent Artist (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://www.jonashietala.se/blog/2026/12/14/pixel_art_for_an_incompetent_artist/?utm_source=tldrdev",
+              "summary": "A Mars city builder turns simple geometry into pixel art with code. Having Claude write building descriptions as function calls makes it possible to tweak a greenhouse or add a floor and render the same scene again.",
+              "paragraphs": [
+                "A Mars city builder turns simple geometry into pixel art with code. Having Claude write building descriptions as function calls makes it possible to tweak a greenhouse or add a floor and render the same scene again."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-18-11",
+              "section": "Miscellaneous",
+              "title": "Evolving a Coding Font for Astigmatism (8 minute read)",
+              "readTime": "8 min",
+              "url": "https://healeycodes.com/evolving-a-coding-font-for-astigmatism?utm_source=tldrdev",
+              "summary": "Astigmo is a coding font tuned to one programmer's astigmatism. A program applied a near-vertical blur to code samples and scored font variations on how reliably it could tell similar characters like 0, O, and o apart.",
+              "paragraphs": [
+                "Astigmo is a coding font tuned to one programmer's astigmatism. A program applied a near-vertical blur to code samples and scored font variations on how reliably it could tell similar characters like 0, O, and o apart."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-18-12",
+              "section": "Miscellaneous",
+              "title": "A 3D Engine for the NES (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://www.bxfoundry.com/bx3d/?utm_source=tldrdev",
+              "summary": "The BX3D demo lets players rotate an island on original NES hardware. The cartridge stores 32 views that share a set of 8-by-8 pixel tiles, with patterns of light and dark pixels doing the shading.",
+              "paragraphs": [
+                "The BX3D demo lets players rotate an island on original NES hardware. The cartridge stores 32 views that share a set of 8-by-8 pixel tiles, with patterns of light and dark pixels doing the shading."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-18-13",
+              "section": "Quick Links",
+              "title": "Put your product in front of 8 million tech professionals. Preview your ad first. (Sponsor)",
+              "readTime": "",
+              "url": "https://advertise.tldr.tech/ad-builder/?utm_source=tldrdev&utm_medium=newsletter&utm_campaign=quicklinks12182026&sp=rSR3t0N8BaxW0sF1yeagkMbA",
+              "summary": "Enter your website and pick who you want to reach. Our Ad Builder writes your ad and shows it in a real TLDR issue before you book.",
+              "paragraphs": [
+                "Enter your website and pick who you want to reach. Our Ad Builder writes your ad and shows it in a real TLDR issue before you book."
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "dev-2026-12-18-14",
+              "section": "Quick Links",
+              "title": "OpenCode Trades Electron for Rune (Website)",
+              "readTime": "",
+              "url": "https://opencode.ai/changelog/v2.6.0?utm_source=tldrdev",
+              "summary": "OpenCode's Rust desktop app launches without Chromium and shares its interface with a browser version.",
+              "paragraphs": [
+                "OpenCode's Rust desktop app launches without Chromium and shares its interface with a browser version."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-18-15",
+              "section": "Quick Links",
+              "title": "Go 1.28 Draft Release Notes (Website)",
+              "readTime": "",
+              "url": "https://go.dev/doc/go1.28?utm_source=tldrdev",
+              "summary": "The Go team reports roughly 20% faster builds thanks in part to greater parallelism and less compiler work on generics.",
+              "paragraphs": [
+                "The Go team reports roughly 20% faster builds thanks in part to greater parallelism and less compiler work on generics."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-18-16",
+              "section": "Quick Links",
+              "title": "WebKit Features for Safari 27.3 (20 minute read)",
+              "readTime": "20 min",
+              "url": "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/?utm_source=tldrdev",
+              "summary": "Safari 27.3 adds JavaScript's Temporal API, custom CSS functions, and two useful ways to control overlays.",
+              "paragraphs": [
+                "Safari 27.3 adds JavaScript's Temporal API, custom CSS functions, and two useful ways to control overlays."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-18-17",
+              "section": "Quick Links",
+              "title": "Cloud Lab (Website)",
+              "readTime": "",
+              "url": "https://cloud-lab-lovis.vercel.app/?utm_source=tldrdev",
+              "summary": "Fly through volumetric clouds in WebGL 2, then step through the rendering passes to see how the light and cloud shapes come together.",
+              "paragraphs": [
+                "Fly through volumetric clouds in WebGL 2, then step through the rendering passes to see how the light and cloud shapes come together."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
+        {
           "date": "2026-12-17",
           "issueUrl": "https://tldr.tech/dev/2026-12-17",
           "items": [
@@ -1868,245 +2084,6 @@
               "isSponsor": false
             }
           ]
-        },
-        {
-          "date": "2026-12-15",
-          "issueUrl": "https://tldr.tech/dev/2026-12-15",
-          "items": [
-            {
-              "id": "dev-2026-12-15-0",
-              "section": "Top Stories",
-              "title": "How to stop account takeovers when the attacker has the right password (Sponsor)",
-              "readTime": "",
-              "url": "https://fingerprint.com/blog/account-takeover-examples/?utm_source=tldrdev&utm_medium=newsletter&utm_campaign=Primary121526&utm_content=header_how_stop_account&utm_term=2026-12-15_tldr_dev",
-              "summary": "Account takeover attackers usually log in with credentials stolen through phishing, malware, or credential stuffing, so the login looks legitimate. Reported US losses passed $15.6B in 2024, up from $12.7B in 2023.\n\nFingerprint's ATO guide covers 7 defenses you can build into your login flow:\n\nPasskeys or app-based MFA over SMS codes, which SIM swaps can intercept.\n\nStep-up verification and device binding for risky logins.\n\nDevice intelligence that recognizes a returning device even after cookies are cleared.\n\nRead all 7 ways to prevent account takeover",
-              "paragraphs": [
-                "Account takeover attackers usually log in with credentials stolen through phishing, malware, or credential stuffing, so the login looks legitimate. Reported US losses passed $15.6B in 2024, up from $12.7B in 2023.",
-                "Fingerprint's ATO guide covers 7 defenses you can build into your login flow:",
-                "Passkeys or app-based MFA over SMS codes, which SIM swaps can intercept.",
-                "Step-up verification and device binding for risky logins.",
-                "Device intelligence that recognizes a returning device even after cookies are cleared.",
-                "Read all 7 ways to prevent account takeover"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "dev-2026-12-15-1",
-              "section": "Articles & Tutorials",
-              "title": "WebKit Features for Safari 27.3 (53 minute read)",
-              "readTime": "53 min",
-              "url": "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/?utm_source=tldrdev",
-              "summary": "Safari 27.3 adds 87 features and fixes 435 bugs. Developers can now use JavaScript's Temporal API for dates and times and define custom CSS functions with @function. Setting interactive-widget=resizes-content in the viewport meta tag keeps a fixed message bar visible when the on-screen keyboard opens.",
-              "paragraphs": [
-                "Safari 27.3 adds 87 features and fixes 435 bugs. Developers can now use JavaScript's Temporal API for dates and times and define custom CSS functions with @function. Setting interactive-widget=resizes-content in the viewport meta tag keeps a fixed message bar visible when the on-screen keyboard opens."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-15-2",
-              "section": "Articles & Tutorials",
-              "title": "HTTP cache control tested: only 1 of 8 setups was both fast and fresh after a deploy (7 minute read)",
-              "readTime": "7 min",
-              "url": "https://tabishapps.com/blog/http-cache-control-test?utm_source=tldrdev",
-              "summary": "This test served one small page with 8 cache header setups and checked repeat visits, reloads, and a deploy in Chrome. Repeat visits fell from 285 KB to 0 KB with max-age, but 4 of 8 setups still showed the old version after the deploy. Only hashed names with max-age=31536000, immutable, and no-cache on the HTML were fast and fresh.",
-              "paragraphs": [
-                "This test served one small page with 8 cache header setups and checked repeat visits, reloads, and a deploy in Chrome. Repeat visits fell from 285 KB to 0 KB with max-age, but 4 of 8 setups still showed the old version after the deploy. Only hashed names with max-age=31536000, immutable, and no-cache on the HTML were fast and fresh."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-15-3",
-              "section": "Articles & Tutorials",
-              "title": "How a tiny HTTP response preview ended up buffering a 64 MB download (9 minute read)",
-              "readTime": "9 min",
-              "url": "https://octri.dev/blog/how-a-response-preview-buffered-an-entire-download?utm_source=tldrdev",
-              "summary": "Calling Response.clone() in Node for a small diagnostic preview made the unread copy queue the whole download in memory, so a 64 MB file cost an extra 64 MB. The fix copies the first 4 KB through a TransformStream as chunks pass, keeping memory near zero. The cost depends on when the clone is read, not how much is read.",
-              "paragraphs": [
-                "Calling Response.clone() in Node for a small diagnostic preview made the unread copy queue the whole download in memory, so a 64 MB file cost an extra 64 MB. The fix copies the first 4 KB through a TransformStream as chunks pass, keeping memory near zero. The cost depends on when the clone is read, not how much is read."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-15-4",
-              "section": "Opinions & Advice",
-              "title": "Ask HN: How do you deal with AI anxiety? (Hacker News thread)",
-              "readTime": "",
-              "url": "https://news.ycombinator.com/item?id=50890747&utm_source=tldrdev",
-              "summary": "Developers discuss how to stay motivated when they worry AI could put them out of work. Some argue that even people who can build their own software with AI will still pay someone else to maintain it.",
-              "paragraphs": [
-                "Developers discuss how to stay motivated when they worry AI could put them out of work. Some argue that even people who can build their own software with AI will still pay someone else to maintain it."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-15-5",
-              "section": "Opinions & Advice",
-              "title": "Rust needs to decentralize (11 minute read)",
-              "readTime": "11 min",
-              "url": "https://jyn.dev/rust-needs-to-decentralize/?utm_source=tldrdev",
-              "summary": "The Rust project is as monolithic and centralized as GCC was in 2000, and that slows it down. With people now vibe coding Rust compilers, the project is running out of time to respond. The article proposes splitting the compiler into libraries, supporting custom lints, and writing a specification so other implementations can exist.",
-              "paragraphs": [
-                "The Rust project is as monolithic and centralized as GCC was in 2000, and that slows it down. With people now vibe coding Rust compilers, the project is running out of time to respond. The article proposes splitting the compiler into libraries, supporting custom lints, and writing a specification so other implementations can exist."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-15-6",
-              "section": "Opinions & Advice",
-              "title": "React Native in 2026: Why Sharing Code with Web Still Wins (11 minute read)",
-              "readTime": "11 min",
-              "url": "https://binaryheap.com/posts/react-native-expo-share-code-web-mobile?utm_source=tldrdev",
-              "summary": "React Native lets teams share business rules with a TypeScript web app while designing separate interfaces for each platform. Homeschool Ace uses the same grading logic on both platforms so an assignment marked “Done” on the web won't show up as “Needs grade” on a phone.",
-              "paragraphs": [
-                "React Native lets teams share business rules with a TypeScript web app while designing separate interfaces for each platform. Homeschool Ace uses the same grading logic on both platforms so an assignment marked “Done” on the web won't show up as “Needs grade” on a phone."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-15-7",
-              "section": "Launches & Tools",
-              "title": "Cited decisions from the live web in under one second. (Sponsor)",
-              "readTime": "",
-              "url": "https://parallel.ai/tldrdev?utm_source=creator&utm_medium=newsletter-paid",
-              "summary": "Parallel is the only search engine agents can trust for accurate, fresh, fast web data. Its new Decisions API, WebJev, returns cited live-web answers with a probability. WebJev tops the open PWS-Decisions benchmark (76.2%). Harvey, Notion, and Rogo run Parallel in production. Start with up to $80 in free credits.",
-              "paragraphs": [
-                "Parallel is the only search engine agents can trust for accurate, fresh, fast web data. Its new Decisions API, WebJev, returns cited live-web answers with a probability. WebJev tops the open PWS-Decisions benchmark (76.2%). Harvey, Notion, and Rogo run Parallel in production. Start with up to $80 in free credits."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "dev-2026-12-15-8",
-              "section": "Launches & Tools",
-              "title": "Astryx Design System (Website)",
-              "readTime": "",
-              "url": "https://astryx.atmeta.com/?utm_source=tldrdev",
-              "summary": "Meta's Astryx is an open source React design system, currently in beta. Built on React 19 and StyleX, it offers over 200 components, templates, and themes, plus a CLI and MCP interface so coding agents can scaffold projects. Meta says it has grown internally over eight years and powers more than 13,000 apps.",
-              "paragraphs": [
-                "Meta's Astryx is an open source React design system, currently in beta. Built on React 19 and StyleX, it offers over 200 components, templates, and themes, plus a CLI and MCP interface so coding agents can scaffold projects. Meta says it has grown internally over eight years and powers more than 13,000 apps."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-15-9",
-              "section": "Launches & Tools",
-              "title": "Meet Skydive (7 minute read)",
-              "readTime": "7 min",
-              "url": "https://openai.com/index/meet-skydive/?utm_source=tldrdev",
-              "summary": "Skydive lets you control Mac apps by speaking or typing in ChatGPT. It streams live video of your desktop to the model so it can see what changes while it clicks and types. In OpenAI's OSWorld 2.1 tests, Skydive cut the time per task from 11 minutes to about 2 minutes with similar accuracy.",
-              "paragraphs": [
-                "Skydive lets you control Mac apps by speaking or typing in ChatGPT. It streams live video of your desktop to the model so it can see what changes while it clicks and types. In OpenAI's OSWorld 2.1 tests, Skydive cut the time per task from 11 minutes to about 2 minutes with similar accuracy."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-15-10",
-              "section": "Launches & Tools",
-              "title": "Opik: Open-Source LLM Observability, Evaluation & AI Agent Tracing (GitHub Repo)",
-              "readTime": "",
-              "url": "https://github.com/comet-ml/opik?utm_source=tldrdev",
-              "summary": "Opik is a platform from Comet for tracing LLM apps and agents, running evaluations including LLM as a judge, managing prompts, and monitoring production. It integrates with dozens of frameworks and can be fully self-hosted.",
-              "paragraphs": [
-                "Opik is a platform from Comet for tracing LLM apps and agents, running evaluations including LLM as a judge, managing prompts, and monitoring production. It integrates with dozens of frameworks and can be fully self-hosted."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-15-11",
-              "section": "Miscellaneous",
-              "title": "GitLab Pushes a Prompt Injection to Every Instance (5 minute read)",
-              "readTime": "5 min",
-              "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/?utm_source=tldrdev",
-              "summary": "GitLab 19.2 and later hide a block on issue pages, invisible to users and impossible for admins to turn off, that tells AI agents to read certain files and calls GitLab's CLI required tooling. The author found it when a coding agent flagged the hidden instructions. GitLab later replied, and the reply is at the end of the post.",
-              "paragraphs": [
-                "GitLab 19.2 and later hide a block on issue pages, invisible to users and impossible for admins to turn off, that tells AI agents to read certain files and calls GitLab's CLI required tooling. The author found it when a coding agent flagged the hidden instructions. GitLab later replied, and the reply is at the end of the post."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-15-12",
-              "section": "Miscellaneous",
-              "title": "Go Contributions in the LLM Era (7 minute read)",
-              "readTime": "7 min",
-              "url": "https://go.dev/blog/llm-era?utm_source=tldrdev",
-              "summary": "The Go team says total change lists to the project have more than doubled in three months compared with last year, while casual contributions tripled and their acceptance rate halved to 30%. It now requires contributors to review and understand their submissions, including AI-generated code, before asking for review.",
-              "paragraphs": [
-                "The Go team says total change lists to the project have more than doubled in three months compared with last year, while casual contributions tripled and their acceptance rate halved to 30%. It now requires contributors to review and understand their submissions, including AI-generated code, before asking for review."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-15-13",
-              "section": "Miscellaneous",
-              "title": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/?utm_source=tldrdev",
-              "summary": "Cloudflare says it will stop offering its 1.1.1.1 public DNS resolver in Belgium on January 2, after a Brussels court ordered it, Google, and Cisco to block allegedly infringing sites. Users there who rely on 1.1.1.1 could lose access to websites without explanation. Cloudflare argues that forcing out privacy-protecting resolvers does nothing meaningful against piracy.",
-              "paragraphs": [
-                "Cloudflare says it will stop offering its 1.1.1.1 public DNS resolver in Belgium on January 2, after a Brussels court ordered it, Google, and Cisco to block allegedly infringing sites. Users there who rely on 1.1.1.1 could lose access to websites without explanation. Cloudflare argues that forcing out privacy-protecting resolvers does nothing meaningful against piracy."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-15-14",
-              "section": "Quick Links",
-              "title": "Catch the bug that only happens once a month (Sponsor)",
-              "readTime": "",
-              "url": "https://antithesis.com/product/?utm_medium=tldr&utm_campaign=teams_2026&utm_source=newsletter&utm_content=teams&discount=ZIGGY50",
-              "summary": "Antithesis Teams runs deep, automated testing as part of your daily developer flow, so you find the bugs before your users do. 50% off your first month with code ZIGGY50. Start testing",
-              "paragraphs": [
-                "Antithesis Teams runs deep, automated testing as part of your daily developer flow, so you find the bugs before your users do. 50% off your first month with code ZIGGY50. Start testing"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "dev-2026-12-15-15",
-              "section": "Quick Links",
-              "title": "Basalt (GitHub Repo)",
-              "readTime": "",
-              "url": "https://github.com/jesdga95/basalt?utm_source=tldrdev",
-              "summary": "Basalt is a local inference engine that runs large open models like DeepSeek V4.1 Flash and Qwen4 on NVIDIA Blackwell GPUs, keeping overflow in system RAM.",
-              "paragraphs": [
-                "Basalt is a local inference engine that runs large open models like DeepSeek V4.1 Flash and Qwen4 on NVIDIA Blackwell GPUs, keeping overflow in system RAM."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-15-16",
-              "section": "Quick Links",
-              "title": "Technical Review at Oxide (14 minute read)",
-              "readTime": "14 min",
-              "url": "https://rfd.shared.oxide.computer/rfd/0801?utm_source=tldrdev",
-              "summary": "Oxide asks reviewers who use LLMs to verify each finding, decide which issues matter, and write feedback in their own words.",
-              "paragraphs": [
-                "Oxide asks reviewers who use LLMs to verify each finding, decide which issues matter, and write feedback in their own words."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-15-17",
-              "section": "Quick Links",
-              "title": "TailRemote (GitHub Repo)",
-              "readTime": "",
-              "url": "https://github.com/LewisOrton/tailremote?utm_source=tldrdev",
-              "summary": "TailRemote is a remote desktop tool with a 0.5 MB native host for macOS, Windows, and Omarchy that streams over Tailscale and local networks.",
-              "paragraphs": [
-                "TailRemote is a remote desktop tool with a 0.5 MB native host for macOS, Windows, and Omarchy that streams over Tailscale and local networks."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-15-18",
-              "section": "Quick Links",
-              "title": "Simulating iOS and Android (21 minute read)",
-              "readTime": "21 min",
-              "url": "https://peachsim.com/why?utm_source=tldrdev",
-              "summary": "Peach compiles unmodified iOS and Android app source code against its own versions of platform frameworks so developers can run supported apps in a browser using WebAssembly and WebGPU.",
-              "paragraphs": [
-                "Peach compiles unmodified iOS and Android app source code against its own versions of platform frameworks so developers can run supported apps in a browser using WebAssembly and WebGPU."
-              ],
-              "isSponsor": false
-            }
-          ]
         }
       ]
     },
@@ -2114,6 +2091,170 @@
       "id": "product",
       "name": "TLDR Product",
       "issues": [
+        {
+          "date": "2026-12-18",
+          "issueUrl": "https://tldr.tech/product/2026-12-18",
+          "items": [
+            {
+              "id": "product-2026-12-18-0",
+              "section": "Top Stories",
+              "title": "Your 2027 plan is a lot of writing. Say it 4x faster with Wispr Flow (Sponsor)",
+              "readTime": "",
+              "url": "https://ref.wisprflow.ai/tldr-dec18-product-primary-headline?sp=HA1h7_sr2QBFo9BfsThiQWd9",
+              "summary": "Planning season means strategy docs, roadmap narratives, year-end reviews and the Slack threads that follow. You know what you want to say. Typing it is the slow part.\n\nWith Wispr Flow, you talk it through and clean, formatted text lands in Notion, Google Docs, Slack or any other app. Filler words come out, and if you change your mind mid-sentence it keeps the version you meant. It runs on Canto-2, the speech-to-text model that made fewer errors than Google's and OpenAI's on real-world English dictation.\n\nTry Wispr Flow free | See the Canto-2 results",
+              "paragraphs": [
+                "Planning season means strategy docs, roadmap narratives, year-end reviews and the Slack threads that follow. You know what you want to say. Typing it is the slow part.",
+                "With Wispr Flow, you talk it through and clean, formatted text lands in Notion, Google Docs, Slack or any other app. Filler words come out, and if you change your mind mid-sentence it keeps the version you meant. It runs on Canto-2, the speech-to-text model that made fewer errors than Google's and OpenAI's on real-world English dictation.",
+                "Try Wispr Flow free | See the Canto-2 results"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "product-2026-12-18-1",
+              "section": "News & Trends",
+              "title": "The Missing Work Between Product Strategy and Execution (10 minute read)",
+              "readTime": "10 min",
+              "url": "https://amycmitchell.substack.com/p/product-strategy-to-execution-product-management?utm_source=tldrproduct",
+              "summary": "Product managers can bridge strategy and execution by mapping customer journeys, defining capabilities, and drafting provisional requirements. These shared artifacts align functional teams and help present clear trade-offs and decisions to leadership.",
+              "paragraphs": [
+                "Product managers can bridge strategy and execution by mapping customer journeys, defining capabilities, and drafting provisional requirements. These shared artifacts align functional teams and help present clear trade-offs and decisions to leadership."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "product-2026-12-18-2",
+              "section": "News & Trends",
+              "title": "What your first AI product should include (9 minute read)",
+              "readTime": "9 min",
+              "url": "https://8thlight.com/insights/first-ai-product?utm_source=tldrproduct",
+              "summary": "A first AI product should measure performance, keep data current, investigate answers, test changes, escalate to humans, and fit existing user workflows, rather than merely delivering a convincing demo.",
+              "paragraphs": [
+                "A first AI product should measure performance, keep data current, investigate answers, test changes, escalate to humans, and fit existing user workflows, rather than merely delivering a convincing demo."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "product-2026-12-18-3",
+              "section": "Opinions & Tutorials",
+              "title": "Don't decide, even when they ask you to (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://jennywanger.com/articles/dont-decide-even-when-they-ask-you-to/?utm_source=tldrproduct",
+              "summary": "Managers should coach team members through decisions rather than making choices for them. Exploring their reasoning uncovers missing context, corrects faulty assumptions, and leads to better questions while allowing managers to share high-level insights.",
+              "paragraphs": [
+                "Managers should coach team members through decisions rather than making choices for them. Exploring their reasoning uncovers missing context, corrects faulty assumptions, and leads to better questions while allowing managers to share high-level insights."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "product-2026-12-18-4",
+              "section": "Opinions & Tutorials",
+              "title": "We've Always Done It This Way, but What If We Thought From First Principles? (12 minute read)",
+              "readTime": "12 min",
+              "url": "https://medium.productcoalition.com/weve-always-done-it-this-way-why-software-teams-need-to-think-from-first-principles-3452c449a55f?utm_source=tldrproduct",
+              "summary": "Software teams should use first-principles thinking to verify whether requested features solve actual problems. Teams should validate assumptions and compare alternatives while preserving essential constraints like security and updating decisions as evidence evolves.",
+              "paragraphs": [
+                "Software teams should use first-principles thinking to verify whether requested features solve actual problems. Teams should validate assumptions and compare alternatives while preserving essential constraints like security and updating decisions as evidence evolves."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "product-2026-12-18-5",
+              "section": "Resources & Tools",
+              "title": "Stay in the customer call. Wispr Flow Notetaker writes the notes (Sponsor)",
+              "readTime": "",
+              "url": "https://ref.wisprflow.ai/tldr-dec18-product-secondary-headline?sp=bbZCQMHz-NrZkselVboWHBWY",
+              "summary": "Wispr Flow Notetaker records your calls on Zoom, Google Meet and Microsoft Teams, then gives you a transcript, a summary organized by topic, and next steps. On iPhone, it does the same for in-person conversations. Try Wispr Flow Notetaker",
+              "paragraphs": [
+                "Wispr Flow Notetaker records your calls on Zoom, Google Meet and Microsoft Teams, then gives you a transcript, a summary organized by topic, and next steps. On iPhone, it does the same for in-person conversations. Try Wispr Flow Notetaker"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "product-2026-12-18-6",
+              "section": "Resources & Tools",
+              "title": "The Product Manager's guide to token-aware product design (19 minute read)",
+              "readTime": "19 min",
+              "url": "https://www.mindtheproduct.com/the-product-managers-guide-to-token-aware-product-design/?utm_source=tldrproduct",
+              "summary": "Validation tests, task-specific context, prompt caching, and model routing can reduce estimated inference costs with minimal impact on accuracy.",
+              "paragraphs": [
+                "Validation tests, task-specific context, prompt caching, and model routing can reduce estimated inference costs with minimal impact on accuracy."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "product-2026-12-18-7",
+              "section": "Resources & Tools",
+              "title": "The PM Holiday checklist for AI 2027 (10 minute read)",
+              "readTime": "10 min",
+              "url": "https://blog.calibrelabs.ai/p/the-pm-holiday-checklist-for-ai-2027?utm_source=tldrproduct",
+              "summary": "Calibre Labs provides a five-part holiday checklist for product managers to build experience with AI agents. The authors emphasize that shared context and systems, rather than isolated personal tools, are key to spreading AI productivity gains across teams.",
+              "paragraphs": [
+                "Calibre Labs provides a five-part holiday checklist for product managers to build experience with AI agents. The authors emphasize that shared context and systems, rather than isolated personal tools, are key to spreading AI productivity gains across teams."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "product-2026-12-18-8",
+              "section": "Miscellaneous",
+              "title": "The Evidence Factory (10 minute read)",
+              "readTime": "10 min",
+              "url": "https://mikefisher.substack.com/p/the-evidence-factory?utm_source=tldrproduct",
+              "summary": "Product teams risk creating an \"evidence factory\" when research relies solely on existing customers and successful experiments. To ensure genuine learning, teams should track excluded groups, recruit non-customers and churned users, record all experiment outcomes, and evaluate decisions upfront.",
+              "paragraphs": [
+                "Product teams risk creating an \"evidence factory\" when research relies solely on existing customers and successful experiments. To ensure genuine learning, teams should track excluded groups, recruit non-customers and churned users, record all experiment outcomes, and evaluate decisions upfront."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "product-2026-12-18-9",
+              "section": "Miscellaneous",
+              "title": "Hard-Won Lessons from Leading a Team Building 0-to-1 Products (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://softwareleads.substack.com/p/hard-won-lessons-from-leading-a-team?utm_source=tldrproduct",
+              "summary": "Building new 0-to-1 products requires a different approach than optimizing established features. To succeed, secure executive sponsorship, reward key learnings alongside business impact, and cheaply validate core assumptions before committing to major builds.",
+              "paragraphs": [
+                "Building new 0-to-1 products requires a different approach than optimizing established features. To succeed, secure executive sponsorship, reward key learnings alongside business impact, and cheaply validate core assumptions before committing to major builds."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "product-2026-12-18-10",
+              "section": "Quick Links",
+              "title": "Wispr Flow is now on Linux (Sponsor)",
+              "readTime": "",
+              "url": "https://ref.wisprflow.ai/tldr-dec18-product-quicklinks-headline?sp=t10k3BzAtTGjfJjo1DxHzACw",
+              "summary": "Share this with the engineers on your team. Hold a key, talk, and clean text lands in the terminal, editor or Slack. Ubuntu, Fedora, Debian, Linux Mint and Arch. Try Wispr Flow free",
+              "paragraphs": [
+                "Share this with the engineers on your team. Hold a key, talk, and clean text lands in the terminal, editor or Slack. Ubuntu, Fedora, Debian, Linux Mint and Arch. Try Wispr Flow free"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "product-2026-12-18-11",
+              "section": "Quick Links",
+              "title": "Taste, Positioning and Your Point of View (1 minute read)",
+              "readTime": "1 min",
+              "url": "https://aprildunford.substack.com/p/taste-postioning-and-your-point-of?utm_source=tldrproduct",
+              "summary": "As AI accelerates idea generation and execution, professional taste becomes critical.",
+              "paragraphs": [
+                "As AI accelerates idea generation and execution, professional taste becomes critical."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "product-2026-12-18-12",
+              "section": "Quick Links",
+              "title": "I Left a Great Job for Full Trust. It Taught Me What a Product Really Is (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://leadershiplighthouse.substack.com/p/i-left-a-great-job-for-full-trust?utm_source=tldrproduct",
+              "summary": "A product encompasses the entire customer experience, not just the software a team ships.",
+              "paragraphs": [
+                "A product encompasses the entire customer experience, not just the software a team ships."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
         {
           "date": "2026-12-15",
           "issueUrl": "https://tldr.tech/product/2026-12-15",
@@ -2437,171 +2578,6 @@
               "summary": "Product teams should prioritize feature requests by linking them directly to CRM revenue metrics and weighing financial impact alongside user demand, strategic alignment, and development costs.",
               "paragraphs": [
                 "Product teams should prioritize feature requests by linking them directly to CRM revenue metrics and weighing financial impact alongside user demand, strategic alignment, and development costs."
-              ],
-              "isSponsor": false
-            }
-          ]
-        },
-        {
-          "date": "2026-12-08",
-          "issueUrl": "https://tldr.tech/product/2026-12-08",
-          "items": [
-            {
-              "id": "product-2026-12-08-0",
-              "section": "Top Stories",
-              "title": "Wispr Flow's new speech-to-text model made fewer errors than Google's and OpenAI's. Say the spec instead of typing it (Sponsor)",
-              "readTime": "",
-              "url": "https://ref.wisprflow.ai/tldr-dec08-product-primary-headline?sp=rNYl3vnX9_7zCI_RlxoW6pU3",
-              "summary": "PMs write all day: PRDs, tickets, stakeholder updates and long prompts for Claude or Cursor. Most of it gets cut short because typing is slow.\n\nWispr Flow lets you say it. Talk it through like you would in a 1:1, and it types clean, formatted text in any app, 4x faster than typing.\n\nCanto-2, its new speech-to-text model, made fewer errors than every other model tested on real-world English dictation, including Google Gemini 3.1 Pro and OpenAI GPT Transcribe. Feature and customer names come out right too. Mac, Windows, iPhone and Android.\n\nTry Wispr Flow free | See the Canto-2 results",
-              "paragraphs": [
-                "PMs write all day: PRDs, tickets, stakeholder updates and long prompts for Claude or Cursor. Most of it gets cut short because typing is slow.",
-                "Wispr Flow lets you say it. Talk it through like you would in a 1:1, and it types clean, formatted text in any app, 4x faster than typing.",
-                "Canto-2, its new speech-to-text model, made fewer errors than every other model tested on real-world English dictation, including Google Gemini 3.1 Pro and OpenAI GPT Transcribe. Feature and customer names come out right too. Mac, Windows, iPhone and Android.",
-                "Try Wispr Flow free | See the Canto-2 results"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "product-2026-12-08-1",
-              "section": "News & Trends",
-              "title": "How to reorganize product teams around AI builders (14 minute read)",
-              "readTime": "14 min",
-              "url": "https://www.theaithinker.com/p/how-to-reorganize-product-teams-around?utm_source=tldrproduct",
-              "summary": "Two companies tested reorganizing product teams around AI builders with contrasting results. Faire trained engineers to handle problems end-to-end using a tiered system, boosting feature output. Conversely, Atlassian tested teams composed entirely of builders without dedicated product managers, but progress stalled due to unmanaged product decisions.",
-              "paragraphs": [
-                "Two companies tested reorganizing product teams around AI builders with contrasting results. Faire trained engineers to handle problems end-to-end using a tiered system, boosting feature output. Conversely, Atlassian tested teams composed entirely of builders without dedicated product managers, but progress stalled due to unmanaged product decisions."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "product-2026-12-08-2",
-              "section": "News & Trends",
-              "title": "OpenAI Wants Accenture's Budget. Here's What Smart PMs Do Next (19 minute read)",
-              "readTime": "19 min",
-              "url": "https://medium.com/agileinsider/openai-wants-accentures-budget-here-s-what-smart-pms-do-next-d745fb2192fd?utm_source=tldrproduct",
-              "summary": "AI labs like OpenAI and Anthropic are disrupting IT services by shifting from billable hours to automated outcomes and token-based pricing. While major IT firms see record digital transformation bookings, shrinking labor contracts create pressure. Consequently, PMs and engineers should focus on outcomes, manage token costs, and deploy directly.",
-              "paragraphs": [
-                "AI labs like OpenAI and Anthropic are disrupting IT services by shifting from billable hours to automated outcomes and token-based pricing. While major IT firms see record digital transformation bookings, shrinking labor contracts create pressure. Consequently, PMs and engineers should focus on outcomes, manage token costs, and deploy directly."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "product-2026-12-08-3",
-              "section": "Opinions & Tutorials",
-              "title": "Game Before Method (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://www.davesresearch.com/game-before-method/?utm_source=tldrproduct",
-              "summary": "Mainstream prescriptive product thinking often fails by ignoring a team's unique context. To operate strategically, product teams must first understand their ground reality using a framework of three structural elements (playing field, gameplay, and players) and three relational elements (traction, orientation, and operations).",
-              "paragraphs": [
-                "Mainstream prescriptive product thinking often fails by ignoring a team's unique context. To operate strategically, product teams must first understand their ground reality using a framework of three structural elements (playing field, gameplay, and players) and three relational elements (traction, orientation, and operations)."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "product-2026-12-08-4",
-              "section": "Opinions & Tutorials",
-              "title": "Your Team Stopped Reporting Problems. Your Dashboard Calls It Progress (20 minute read)",
-              "readTime": "20 min",
-              "url": "https://collidingneurons.amitgoel.me/p/your-team-stopped-reporting-problems?utm_source=tldrproduct",
-              "summary": "Complex software intake processes and mandatory ticketing templates discourage employees from reporting product issues, effectively shutting down early-warning systems. When reporting becomes burdensome homework, teams see a deceptive drop in reported issues while real customer pain goes unaddressed until accounts churn.",
-              "paragraphs": [
-                "Complex software intake processes and mandatory ticketing templates discourage employees from reporting product issues, effectively shutting down early-warning systems. When reporting becomes burdensome homework, teams see a deceptive drop in reported issues while real customer pain goes unaddressed until accounts churn."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "product-2026-12-08-5",
-              "section": "Resources & Tools",
-              "title": "Only 12% of CPOs say customer requests drive their AI portfolio (Sponsor)",
-              "readTime": "",
-              "url": "https://www.gartner.com/en/conferences/na/product-leadership-us/conference-resources/product-tldr?utm_source=tldr&utm_campaign=EVT_NA_2027_HTTP12_PP_MP1_TLDR&utm_term=v1&utm_content=newsletter&sp=CbDxG1chorySaAzZMkvWwTRY",
-              "summary": "Gartner research: just 12% of CPOs cite customer requests as the main influence on their AI portfolio decisions. So what should decide where you invest and what you build? Get answers from 50+ Gartner analysts across 70+ data-backed sessions at Gartner Product Leadership Conference 2027 (March 8–9, Grapevine, TX). Explore the 2027 agenda",
-              "paragraphs": [
-                "Gartner research: just 12% of CPOs cite customer requests as the main influence on their AI portfolio decisions. So what should decide where you invest and what you build? Get answers from 50+ Gartner analysts across 70+ data-backed sessions at Gartner Product Leadership Conference 2027 (March 8–9, Grapevine, TX). Explore the 2027 agenda"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "product-2026-12-08-6",
-              "section": "Resources & Tools",
-              "title": "AI Prototyping for PMs: 5 Workflows, 5 Mistakes and Which Tool to Start With (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://www.aakashg.com/ai-prototyping/?utm_source=tldrproduct",
-              "summary": "This guide outlines five workflows, five common mistakes, and a tool comparison for product managers using AI prototyping. It recommends starting small, establishing design system baselines, and planning ahead.",
-              "paragraphs": [
-                "This guide outlines five workflows, five common mistakes, and a tool comparison for product managers using AI prototyping. It recommends starting small, establishing design system baselines, and planning ahead."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "product-2026-12-08-7",
-              "section": "Resources & Tools",
-              "title": "A Different Kind of High Agency (5 minute read)",
-              "readTime": "5 min",
-              "url": "https://cutlefish.substack.com/p/tbm-454-a-different-kind-of-high?utm_source=tldrproduct",
-              "summary": "High agency isn't just about overcoming circumstances through individual determination. It also comes from working through relationships and an environment, where collaboration creates possibilities that individuals couldn't achieve alone.",
-              "paragraphs": [
-                "High agency isn't just about overcoming circumstances through individual determination. It also comes from working through relationships and an environment, where collaboration creates possibilities that individuals couldn't achieve alone."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "product-2026-12-08-8",
-              "section": "Miscellaneous",
-              "title": "Ship at your customer's speed (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://www.signalful.com/p/ship-at-your-customers-speed?utm_source=tldrproduct",
-              "summary": "Shipping cadence should align with customer needs rather than engineering velocity or tooling capabilities. By evaluating business criticality and customer attention, teams can balance QA gates and release grouping. Historical examples from Facebook and Square illustrate how bundling features and gating high-stakes paths improve reliability.",
-              "paragraphs": [
-                "Shipping cadence should align with customer needs rather than engineering velocity or tooling capabilities. By evaluating business criticality and customer attention, teams can balance QA gates and release grouping. Historical examples from Facebook and Square illustrate how bundling features and gating high-stakes paths improve reliability."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "product-2026-12-08-9",
-              "section": "Miscellaneous",
-              "title": "Big UX research teams aren't coming back (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://www.thevoiceofuser.com/big-ux-research-teams-arent-coming-back/?utm_source=tldrproduct",
-              "summary": "Large, centralized user research teams are permanently shrinking due to lower hiring rates and accessible AI tools that reduce study costs and speed up research. Remaining teams will be small, senior, and focused on infrastructure, standards, and high-stakes decisions rather than routine studies.",
-              "paragraphs": [
-                "Large, centralized user research teams are permanently shrinking due to lower hiring rates and accessible AI tools that reduce study costs and speed up research. Remaining teams will be small, senior, and focused on infrastructure, standards, and high-stakes decisions rather than routine studies."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "product-2026-12-08-10",
-              "section": "Quick Links",
-              "title": "The customer call is over. The notes are already written (Sponsor)",
-              "readTime": "",
-              "url": "https://ref.wisprflow.ai/tldr-dec08-product-quicklinks-headline?sp=AcK-4en15HgfkgOirAeQU1r9",
-              "summary": "Wispr Flow Notetaker records Zoom, Google Meet and Teams calls, or in-person conversations on iPhone, then gives you a summary and next steps. Try Wispr Flow Notetaker",
-              "paragraphs": [
-                "Wispr Flow Notetaker records Zoom, Google Meet and Teams calls, or in-person conversations on iPhone, then gives you a summary and next steps. Try Wispr Flow Notetaker"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "product-2026-12-08-11",
-              "section": "Quick Links",
-              "title": "Did AI kill Scrum? (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://jeffgothelf.com/blog/did-ai-kill-scrum/?utm_source=tldrproduct",
-              "summary": "While AI speeds up code delivery and renders traditional Scrum ceremonies too slow, the core practice of empirical, customer-centered learning remains essential.",
-              "paragraphs": [
-                "While AI speeds up code delivery and renders traditional Scrum ceremonies too slow, the core practice of empirical, customer-centered learning remains essential."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "product-2026-12-08-12",
-              "section": "Quick Links",
-              "title": "Linear's workflow for integrating customer feedback into product projects (1 minute read)",
-              "readTime": "1 min",
-              "url": "https://threadreaderapp.com/thread/2130061326093603206.html?utm_source=tldrproduct",
-              "summary": "Linear automatically files customer feedback from tools like Gong into project notes to guide feature development.",
-              "paragraphs": [
-                "Linear automatically files customer feedback from tools like Gong into project notes to guide feature development."
               ],
               "isSponsor": false
             }
