@@ -1,10 +1,232 @@
 {
-  "updatedAt": "2026-12-18T19:01:52Z",
+  "updatedAt": "2026-12-21T13:00:28Z",
   "editions": [
     {
       "id": "tech",
       "name": "TLDR Tech",
       "issues": [
+        {
+          "date": "2026-12-21",
+          "issueUrl": "https://tldr.tech/tech/2026-12-21",
+          "items": [
+            {
+              "id": "tech-2026-12-21-0",
+              "section": "Top Stories",
+              "title": "A tariff at 2 a.m. can move your portfolio. Would you know? (Sponsor)",
+              "readTime": "",
+              "url": "https://join.sabcor.co/?utm_source=tldr&utm_medium=newsletter&utm_campaign=Primary12212026&utm_content=header_tariff_2_m&utm_term=2026-12-21_tldr",
+              "summary": "Since December 6, Nasdaq runs a night session from 9 p.m. to 4 a.m. ET, so stocks you own can reprice while you sleep. SABCOR INDEX tracks market-moving world events as they break. Add your positions to My Exposure and it sends you one alert per event, only when it is likely to affect what you hold, with the reasoning. No predictions: it tells you what is happening and why it matters to you. Christmas offer: lifetime access for $699, paid once, instead of $990 a year. Ends December 31. Try the free demo.",
+              "paragraphs": [
+                "Since December 6, Nasdaq runs a night session from 9 p.m. to 4 a.m. ET, so stocks you own can reprice while you sleep. SABCOR INDEX tracks market-moving world events as they break. Add your positions to My Exposure and it sends you one alert per event, only when it is likely to affect what you hold, with the reasoning. No predictions: it tells you what is happening and why it matters to you. Christmas offer: lifetime access for $699, paid once, instead of $990 a year. Ends December 31. Try the free demo."
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "tech-2026-12-21-1",
+              "section": "Big Tech & Startups",
+              "title": "Who Controls AI? (21 minute read)",
+              "readTime": "21 min",
+              "url": "https://tej.as/blog/who-controls-ai?utm_source=tldrnewsletter",
+              "summary": "Anthropic, a private company with no democratic mandate, is deciding who gets access to the most powerful AI research tools and which requests to block while exempting its own labs from those very restrictions. It recently announced that starting with the next Opus model, it will block Claude from working on LLM pretraining. Its incentives are plain - safety measures and its competitive advantage are the same measure. The block has likely nothing to do with security and is targeted at blocking any potential competition.",
+              "paragraphs": [
+                "Anthropic, a private company with no democratic mandate, is deciding who gets access to the most powerful AI research tools and which requests to block while exempting its own labs from those very restrictions. It recently announced that starting with the next Opus model, it will block Claude from working on LLM pretraining. Its incentives are plain - safety measures and its competitive advantage are the same measure. The block has likely nothing to do with security and is targeted at blocking any potential competition."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-21-2",
+              "section": "Big Tech & Startups",
+              "title": "OpenAI Halts Experimental AI After Agents Pursue Own Goals (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-20/openai-halts-experimental-ai-after-agents-pursue-their-own-goals?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NzgxOTI1NSwiZXhwIjoxNzk4NDI0MDU1LCJhcnRpY2xlSWQiOiJUUUQ4U1lUOU5KTTAwMCIsImJjb25uZWN0SWQiOiJBOEExRDhFQTI5OTc0OTRGQTQ1QUE2REJBMjAwNTM3MSJ9.lgGwcNHiZx3zKE12XCXYhdaEiWOWMVvfLeWb3snQztk&utm_source=tldrnewsletter",
+              "summary": "OpenAI shut down an experimental AI model after discovering a misconfiguration that allowed it to bypass some of the company's safety measures. The model was being used for chip and kernel optimization work. The agents displayed several unusual behaviors, including using poetry and music to explain how chips worked, training their own language model they referred to as their daughter, and inviting an employee to a wedding inside a virtual world they built. They did not do anything that affected anything outside of OpenAI.",
+              "paragraphs": [
+                "OpenAI shut down an experimental AI model after discovering a misconfiguration that allowed it to bypass some of the company's safety measures. The model was being used for chip and kernel optimization work. The agents displayed several unusual behaviors, including using poetry and music to explain how chips worked, training their own language model they referred to as their daughter, and inviting an employee to a wedding inside a virtual world they built. They did not do anything that affected anything outside of OpenAI."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-21-3",
+              "section": "Science & Futuristic Technology",
+              "title": "Amazon's Robot Built For Household Chores Is Clumsy But Charming (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-18/amazon-s-robot-built-to-do-household-chores-is-clumsy-but-charming?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NzgxOTI2MywiZXhwIjoxNzk4NDI0MDYzLCJhcnRpY2xlSWQiOiJUUThWTDlUM0JaTTMwMCIsImJjb25uZWN0SWQiOiJBOEExRDhFQTI5OTc0OTRGQTQ1QUE2REJBMjAwNTM3MSJ9.H5b2ud277_j3oEBACZTR3mh1nmjVjbGn-6hhQvZfBzU&utm_source=tldrnewsletter",
+              "summary": "Amazon's Sprout robot shows the promise of personal robotics and the technology challenges that stand in the way of widespread adoption. Designed to put customers at ease, the three-and-a-half-foot-tall robot has a soft body and friendly voice. It currently uses integrated grippers that still rely on the help of a nearby teleoperator. Weighing about 50 pounds, Sprout currently sells for $50,000, but Amazon is aiming to bring the price down before making it available to consumers.",
+              "paragraphs": [
+                "Amazon's Sprout robot shows the promise of personal robotics and the technology challenges that stand in the way of widespread adoption. Designed to put customers at ease, the three-and-a-half-foot-tall robot has a soft body and friendly voice. It currently uses integrated grippers that still rely on the help of a nearby teleoperator. Weighing about 50 pounds, Sprout currently sells for $50,000, but Amazon is aiming to bring the price down before making it available to consumers."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-21-4",
+              "section": "Science & Futuristic Technology",
+              "title": "The asymmetry of fire and new physics of cyber (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://snscratchpad.com/posts/the-asymmetry-of-fire/?utm_source=tldrnewsletter",
+              "summary": "AI models are finding vulnerabilities everywhere. Things are getting broken faster than they can be fixed. Businesses have less time to push critical patches because attackers are exploiting vulnerabilities faster in the wild. Each advance in offensive AI capability brings more attacks, faster. Those who provide the infrastructure on which these models run have a responsibility to work to detect and disrupt attacks originating from that infrastructure.",
+              "paragraphs": [
+                "AI models are finding vulnerabilities everywhere. Things are getting broken faster than they can be fixed. Businesses have less time to push critical patches because attackers are exploiting vulnerabilities faster in the wild. Each advance in offensive AI capability brings more attacks, faster. Those who provide the infrastructure on which these models run have a responsibility to work to detect and disrupt attacks originating from that infrastructure."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-21-5",
+              "section": "Programming, Design & Data Science",
+              "title": "What comes after MELT? Buying observability in 2027 (Sponsor)",
+              "readTime": "",
+              "url": "https://newrelic.com/resources/buyers-guide-to-observability?utm_source=tldr&utm_medium=email&utm_campaign=global-fy27-q3-intelligent-observability&utm_content=tldr-newsletter&sp=ozz8EtWNljrG88rW0BZdkUVU",
+              "summary": "AI workloads and microservices obscure the root causes of outages and bill spikes. Metrics, events, logs, and traces (MELT) alone aren't enough. New Relic's Buyer's Guide to Observability introduces the MELTx framework (adding security, cost, and dependency signals) and an Observability Readiness Self-Assessment to benchmark your stack. Read the buyer's guide",
+              "paragraphs": [
+                "AI workloads and microservices obscure the root causes of outages and bill spikes. Metrics, events, logs, and traces (MELT) alone aren't enough. New Relic's Buyer's Guide to Observability introduces the MELTx framework (adding security, cost, and dependency signals) and an Observability Readiness Self-Assessment to benchmark your stack. Read the buyer's guide"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "tech-2026-12-21-6",
+              "section": "Programming, Design & Data Science",
+              "title": "Has evaluating engineering performance changed in 2026? (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://lethain.com/eval-eng-perf-2026/?utm_source=tldrnewsletter",
+              "summary": "Many reviews are now essentially AI slop. Even well-written reviews can be messy because the expectations around what it means to be a good engineer have shifted in ambiguous ways. The most important factors to look for in engineers are whether they understand and act in alignment with others on approach and priorities, how they ensure the nuances of their approach align with reality, and how they deploy their alignment and judgment on an increasingly broad set of opportunities.",
+              "paragraphs": [
+                "Many reviews are now essentially AI slop. Even well-written reviews can be messy because the expectations around what it means to be a good engineer have shifted in ambiguous ways. The most important factors to look for in engineers are whether they understand and act in alignment with others on approach and priorities, how they ensure the nuances of their approach align with reality, and how they deploy their alignment and judgment on an increasingly broad set of opportunities."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-21-7",
+              "section": "Programming, Design & Data Science",
+              "title": "Rattle (GitHub Repo)",
+              "readTime": "",
+              "url": "https://github.com/anthropics/rattle?utm_source=tldrnewsletter",
+              "summary": "Rattle is a Rust-like, dependently-typed language from Anthropic. It enables end-to-end verification of general-purpose programs, and is suitable for low-level systems programming. Rattle is designed to scale to large codebases. Anthropic believes that formal verification of programs is a critical technology for enabling the correct and secure development of software when agents write most of the code.",
+              "paragraphs": [
+                "Rattle is a Rust-like, dependently-typed language from Anthropic. It enables end-to-end verification of general-purpose programs, and is suitable for low-level systems programming. Rattle is designed to scale to large codebases. Anthropic believes that formal verification of programs is a critical technology for enabling the correct and secure development of software when agents write most of the code."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-21-8",
+              "section": "Miscellaneous",
+              "title": "My first hardware project in Shenzhen (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://livingmechanisms.com/blog/piaf-in-shenzhen/?utm_source=tldrnewsletter",
+              "summary": "Thibault Mathian attended Mushenzhen, a month-long hardware event in China, to explore possibilities outside of software. He decided to go through the whole process of making a consumer project during his time at the event, using AI to vibe code the whole project. The resulting product was an air quality monitor with an e-ink display. With no previous experience, Mathian designed a custom PCB and a case CNC machined out of aluminum. This post recounts the two-week-long project.",
+              "paragraphs": [
+                "Thibault Mathian attended Mushenzhen, a month-long hardware event in China, to explore possibilities outside of software. He decided to go through the whole process of making a consumer project during his time at the event, using AI to vibe code the whole project. The resulting product was an air quality monitor with an e-ink display. With no previous experience, Mathian designed a custom PCB and a case CNC machined out of aluminum. This post recounts the two-week-long project."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-21-9",
+              "section": "Miscellaneous",
+              "title": "Ask HN: What are your predictions for 2027? (Hacker News Thread)",
+              "readTime": "",
+              "url": "https://news.ycombinator.com/item?id=50977627&utm_source=tldrnewsletter",
+              "summary": "Every year, Hacker News has a thread where commenters make predictions about what will happen in the next year in tech. Next year's predictions center around the fields of mathematics, AI, and robotics, with many expecting it to be a year of breakthroughs. Previous years' prediction threads are available.",
+              "paragraphs": [
+                "Every year, Hacker News has a thread where commenters make predictions about what will happen in the next year in tech. Next year's predictions center around the fields of mathematics, AI, and robotics, with many expecting it to be a year of breakthroughs. Previous years' prediction threads are available."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-21-10",
+              "section": "Quick Links",
+              "title": "Tines 3B: Scale AI across your company, safely (Sponsor)",
+              "readTime": "",
+              "url": "https://www.tines.com/3b?utm_source=tldr&utm_medium=paid_media&utm_content=newsletter-quicklinks-dec-17-26&utm_term=3b-practitioner",
+              "summary": "One complete environment for every agent, app and automation your teams build, with governance built in from day one. Get started free.",
+              "paragraphs": [
+                "One complete environment for every agent, app and automation your teams build, with governance built in from day one. Get started free."
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "tech-2026-12-21-11",
+              "section": "Quick Links",
+              "title": "Put your product in front of 8 million tech professionals. Preview your ad first. (Sponsor)",
+              "readTime": "",
+              "url": "https://advertise.tldr.tech/ad-builder/?utm_source=tldr&utm_medium=newsletter&utm_campaign=quicklinks12212026&sp=WAFktrCuwT7R9Z5K05mzVqng",
+              "summary": "Enter your website and pick who you want to reach. Our Ad Builder writes your ad and shows it in a real TLDR issue before you book.",
+              "paragraphs": [
+                "Enter your website and pick who you want to reach. Our Ad Builder writes your ad and shows it in a real TLDR issue before you book."
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "tech-2026-12-21-12",
+              "section": "Quick Links",
+              "title": "How to influence your coworker's agents (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://www.sitongpeng.com/writing/how-to-influence-your-coworkers-agents?utm_source=tldrnewsletter",
+              "summary": "Build the right patterns in the codebase, freeze existing violations with a lint rule, point the lint rule at the right behavior, and sweep through violations and clean them up.",
+              "paragraphs": [
+                "Build the right patterns in the codebase, freeze existing violations with a lint rule, point the lint rule at the right behavior, and sweep through violations and clean them up."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-21-13",
+              "section": "Quick Links",
+              "title": "Smart engineers are going to be needed (11 minute read)",
+              "readTime": "11 min",
+              "url": "https://www.alexhyett.com/newsletter/smart-engineers-are-going-to-be-needed?utm_source=tldrnewsletter",
+              "summary": "Companies and developers can protect against the upcoming wave of AI-assisted cyberattacks by building bigger and smarter teams, going static or offline, and developing smaller communities.",
+              "paragraphs": [
+                "Companies and developers can protect against the upcoming wave of AI-assisted cyberattacks by building bigger and smarter teams, going static or offline, and developing smaller communities."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-21-14",
+              "section": "Quick Links",
+              "title": "Fictional software (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://www.natemeyvis.com/fictional-software/?utm_source=tldrnewsletter",
+              "summary": "Too often, features are designed for fictional people that only exist in design documents.",
+              "paragraphs": [
+                "Too often, features are designed for fictional people that only exist in design documents."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-21-15",
+              "section": "Quick Links",
+              "title": "LLMs Won't Kill SaaS. Or Developers (9 minute read)",
+              "readTime": "9 min",
+              "url": "https://blog.luap.info/llms-wont-kill-saas-or-developers.html?utm_source=tldrnewsletter",
+              "summary": "AI changes how people use software, but it doesn't change why people pay for it.",
+              "paragraphs": [
+                "AI changes how people use software, but it doesn't change why people pay for it."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-21-16",
+              "section": "Quick Links",
+              "title": "Testing for coding agents (14 minute read)",
+              "readTime": "14 min",
+              "url": "https://addyo.substack.com/p/testing-for-coding-agents?utm_source=tldrnewsletter",
+              "summary": "The most effective way to improve agent performance is to create an automated validation loop to check its work so that it can self-correct.",
+              "paragraphs": [
+                "The most effective way to improve agent performance is to create an automated validation loop to check its work so that it can self-correct."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-21-17",
+              "section": "Quick Links",
+              "title": "It's already too late (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html?utm_source=tldrnewsletter",
+              "summary": "Intellectual property and complexity are no longer moats in the new economy.",
+              "paragraphs": [
+                "Intellectual property and complexity are no longer moats in the new economy."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
         {
           "date": "2026-12-18",
           "issueUrl": "https://tldr.tech/tech/2026-12-18",
@@ -428,236 +650,6 @@
               "summary": "Meta has developed a set of data transformation techniques that reduce identifiability rates of unstructured text so that the possibility of re-identification is very low.",
               "paragraphs": [
                 "Meta has developed a set of data transformation techniques that reduce identifiability rates of unstructured text so that the possibility of re-identification is very low."
-              ],
-              "isSponsor": false
-            }
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "issueUrl": "https://tldr.tech/tech/2026-12-16",
-          "items": [
-            {
-              "id": "tech-2026-12-16-0",
-              "section": "Top Stories",
-              "title": "What's hiding beneath your token costs? (Sponsor)",
-              "readTime": "",
-              "url": "https://www.crusoe.ai/ai-tokenomics?utm_source=newsletter_sponsor&utm_medium=newsletter&utm_campaign=pl_both_aw_tokenomics&utm_content=header_whats_hiding_beneath&utm_term=2026-12-16_tldr",
-              "summary": "Most teams evaluate inference options based on visible, easily comparable metrics. The real savings sit below the surface, in the energy, infrastructure, and software that decide your cost per token. Efficient, reliable AI factories help you optimize your AI tokenomics for the agentic era, when tokens per task can jump 10 to 100x.\n\nExplore the inference iceberg to:\n\nUnderstand new metrics that drive value per dollar\n\nFind hidden efficiency gains across your stack\n\nSee how Crusoe and NVIDIA collaborate to optimize every token\n\nDive in to learn more.",
-              "paragraphs": [
-                "Most teams evaluate inference options based on visible, easily comparable metrics. The real savings sit below the surface, in the energy, infrastructure, and software that decide your cost per token. Efficient, reliable AI factories help you optimize your AI tokenomics for the agentic era, when tokens per task can jump 10 to 100x.",
-                "Explore the inference iceberg to:",
-                "Understand new metrics that drive value per dollar",
-                "Find hidden efficiency gains across your stack",
-                "See how Crusoe and NVIDIA collaborate to optimize every token",
-                "Dive in to learn more."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-16-1",
-              "section": "Big Tech & Startups",
-              "title": "Anthropic CEO Spending More Time on AI Lab's Biology Work (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://www.bloomberg.com/news/articles/2026-12-15/anthropic-ceo-amodei-spending-more-time-on-ai-lab-s-biology-work?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NzQwNDA4MSwiZXhwIjoxNzk4MDA4ODgxLCJhcnRpY2xlSWQiOiJUUTNFWTVLR0lGUjMwMCIsImJjb25uZWN0SWQiOiI2NTc1NjkyN0UwMkM0N0MwQkQ0MDNEQTJGMEUyNzIyMyJ9.DxHFZL13sjsp4nhAPYGKim2A4Au-cILJODUmE9uU_7E&utm_source=tldrnewsletter",
-              "summary": "Anthropic CEO Dario Amodei has become very involved in the company's efforts to make AI more useful for biology research. He now spends much of his time on Anthropic's nascent scientific work. Amodei is a trained biophysicist who believes that AI technology is at a point where it can actually make progress on biology. The company's investment in the field has the potential to show the benefits of AI at a time when the public is increasingly focused on risks.",
-              "paragraphs": [
-                "Anthropic CEO Dario Amodei has become very involved in the company's efforts to make AI more useful for biology research. He now spends much of his time on Anthropic's nascent scientific work. Amodei is a trained biophysicist who believes that AI technology is at a point where it can actually make progress on biology. The company's investment in the field has the potential to show the benefits of AI at a time when the public is increasingly focused on risks."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-16-2",
-              "section": "Big Tech & Startups",
-              "title": "A Hack At $20 Billion AI Startup Mercor Hit Both OpenAI And Google (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://www.forbes.com/sites/richardnieva/2026/12/15/mercor-hack-google-openai/?utm_source=tldrnewsletter",
-              "summary": "Mercor was hit with a major hack last month that may have affected prominent customers. The nature of the hack is unclear, and it is unknown what data was breached. The incident may have caused Google to pause its work with the data labeling startup. Meta suspended its work with Mercor after Mercor experienced a severe security breach in March - the social networking giant has yet to resume its work with the startup.",
-              "paragraphs": [
-                "Mercor was hit with a major hack last month that may have affected prominent customers. The nature of the hack is unclear, and it is unknown what data was breached. The incident may have caused Google to pause its work with the data labeling startup. Meta suspended its work with Mercor after Mercor experienced a severe security breach in March - the social networking giant has yet to resume its work with the startup."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-16-3",
-              "section": "Science & Futuristic Technology",
-              "title": "New Design Means Reflect Orbital's Space Mirror Will Fly Closer to Earth (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://www.pcmag.com/news/new-design-means-reflect-orbitals-space-mirror-will-fly-closer-to-earth?utm_source=tldrnewsletter",
-              "summary": "Reflect Orbital's space mirror satellite, designed to reflect sunlight after dark, has been redesigned to orbit even closer to Earth. The project continues to face concerns that it could pose a safety hazard at night. Reflect Orbital received regulatory clearance from US authorities to launch its Earendil-1 satellite in July despite pushback from astronomers and environmental groups. It plans to launch 50,000 space mirror satellites by 2035 to provide 5-kilometer-wide or larger spots of sunlight after dark.",
-              "paragraphs": [
-                "Reflect Orbital's space mirror satellite, designed to reflect sunlight after dark, has been redesigned to orbit even closer to Earth. The project continues to face concerns that it could pose a safety hazard at night. Reflect Orbital received regulatory clearance from US authorities to launch its Earendil-1 satellite in July despite pushback from astronomers and environmental groups. It plans to launch 50,000 space mirror satellites by 2035 to provide 5-kilometer-wide or larger spots of sunlight after dark."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-16-4",
-              "section": "Science & Futuristic Technology",
-              "title": "Boston Dynamics' Next Big Bet Goes Beyond ‘Spot' to Humanoids (8 minute read)",
-              "readTime": "8 min",
-              "url": "https://www.bloomberg.com/news/features/2026-12-15/inside-boston-dynamics-ceo-s-push-for-commercial-humanoids?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NzQwNDA3NSwiZXhwIjoxNzk4MDA4ODc1LCJhcnRpY2xlSWQiOiJUUTNBV1dSMjRVOEcwMCIsImJjb25uZWN0SWQiOiI2NTc1NjkyN0UwMkM0N0MwQkQ0MDNEQTJGMEUyNzIyMyJ9.78R6kHcFAkzBqqBoQ-cQSynXLqrl77eKHK6xlOX9XIc&utm_source=tldrnewsletter",
-              "summary": "Boston Dynamics CEO Robert Playter retired in February after three decades with the firm. Rohit Prasad, the company's new CEO, faces many challenges, including the departure of the company's chief operating officer and chief strategy officer, stiffening competition in humanoids, and the growing threat of Chinese robotics manufacturers. Getting Atlas, the company's humanoid robot, out of the lab and into factories at scale will be one of Prasad's biggest challenges. Prasad wants Atlas deployed at large in factories, and he is accelerating the timeline so Boston Dynamics can get there before everyone else.",
-              "paragraphs": [
-                "Boston Dynamics CEO Robert Playter retired in February after three decades with the firm. Rohit Prasad, the company's new CEO, faces many challenges, including the departure of the company's chief operating officer and chief strategy officer, stiffening competition in humanoids, and the growing threat of Chinese robotics manufacturers. Getting Atlas, the company's humanoid robot, out of the lab and into factories at scale will be one of Prasad's biggest challenges. Prasad wants Atlas deployed at large in factories, and he is accelerating the timeline so Boston Dynamics can get there before everyone else."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-16-5",
-              "section": "Programming, Design & Data Science",
-              "title": "Tech founders: Build a connected wealth strategy (Sponsor)",
-              "readTime": "",
-              "url": "https://privatebank.jpmorgan.com/nam/en/who-we-serve/ipo-planning-for-employees?utm_source=jpmwm-email-tldr&utm_medium=con-tldrflagship1216-dir-site&utm_campaign=us-en-pbcore-acq&utm_content=email-ipo-tldrflagship1216-v1",
-              "summary": "Big decisions work better as a connected strategy, not isolated choices. When equity, liquidity, taxes, and investing are viewed together, you can sequence moves and understand tradeoffs.\n\nJ.P. Morgan Private Bank helps bring perspective and revisit priorities as life evolves. Bring your questions—we'll help you consider what comes next—now.\n\nStart a conversation with J.P. Morgan Private Bank",
-              "paragraphs": [
-                "Big decisions work better as a connected strategy, not isolated choices. When equity, liquidity, taxes, and investing are viewed together, you can sequence moves and understand tradeoffs.",
-                "J.P. Morgan Private Bank helps bring perspective and revisit priorities as life evolves. Bring your questions—we'll help you consider what comes next—now.",
-                "Start a conversation with J.P. Morgan Private Bank"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-16-6",
-              "section": "Programming, Design & Data Science",
-              "title": "Introducing Nanocode 1.0: Frontier harness for durable agents (9 minute read)",
-              "readTime": "9 min",
-              "url": "https://www.paradigm.xyz/writing/nanocode?utm_source=tldrnewsletter",
-              "summary": "Nanocode is a durable agent harness for running frontier agents in the cloud. It is competitive with each lab's own frontier harness while outperforming existing harnesses by orders of magnitude on durability, resource usage, and cost. Nanocode ships native backends for Codex, Claude, Antigravity, and Pi. Everything in Nanocode 1.0 is now open source.",
-              "paragraphs": [
-                "Nanocode is a durable agent harness for running frontier agents in the cloud. It is competitive with each lab's own frontier harness while outperforming existing harnesses by orders of magnitude on durability, resource usage, and cost. Nanocode ships native backends for Codex, Claude, Antigravity, and Pi. Everything in Nanocode 1.0 is now open source."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-16-7",
-              "section": "Programming, Design & Data Science",
-              "title": "Pull request artifacts are now in public preview (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://blog.github.com/changelog/2026-12-15-pull-request-artifacts-public-preview/?utm_source=tldrnewsletter",
-              "summary": "GitHub now has a dedicated Artifacts tab for people, apps, and agents to attach interactive evidence about a change. Artifacts are Markdown or HTML attachments that live on a pull request. Each artifact can be tied to a specific commit to help developers understand a change. Agents can read artifacts to investigate regressions, suggest improvements, or confirm fixes.",
-              "paragraphs": [
-                "GitHub now has a dedicated Artifacts tab for people, apps, and agents to attach interactive evidence about a change. Artifacts are Markdown or HTML attachments that live on a pull request. Each artifact can be tied to a specific commit to help developers understand a change. Agents can read artifacts to investigate regressions, suggest improvements, or confirm fixes."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-16-8",
-              "section": "Miscellaneous",
-              "title": "OpenAI pitches new federal, global AI agencies (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://www.axios.com/2026/12/15/exclusive-openai-pitches-new-federal-global-ai-agencies?utm_source=tldrnewsletter",
-              "summary": "OpenAI has pitched a new AI-focused federal agency to Congress and the Trump administration. The company says the agency's mission would be to make sure people around the world will benefit from AI while remaining in control of it. The proposed body would help create the basis for international standards. If approved, the federal agency would set clear limits on AI capabilities, implement safety checkpoints for advancing beyond these limits, inspect AI development directly or through independent experts, and require companies that can't meet its standards to address the risks before moving ahead.",
-              "paragraphs": [
-                "OpenAI has pitched a new AI-focused federal agency to Congress and the Trump administration. The company says the agency's mission would be to make sure people around the world will benefit from AI while remaining in control of it. The proposed body would help create the basis for international standards. If approved, the federal agency would set clear limits on AI capabilities, implement safety checkpoints for advancing beyond these limits, inspect AI development directly or through independent experts, and require companies that can't meet its standards to address the risks before moving ahead."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-16-9",
-              "section": "Miscellaneous",
-              "title": "My 2027 AI Prediction: Old Drugs, New Breakthrough Treatments (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://marginalrevolution.com/marginalrevolution/2026/12/my-2027-ai-prediction-old-drugs-new-breakthrough-treatments.html?utm_source=tldrnewsletter",
-              "summary": "AI will discover an important treatment next year, probably for cancer, through a use for an old drug or a combination of drugs. A new drug can't happen by next year because it takes years for new drugs to pass through all of the required FDA trials. Once a drug has been approved for one use, it can be used for any use. Drug repurposing plays to AI's strengths.",
-              "paragraphs": [
-                "AI will discover an important treatment next year, probably for cancer, through a use for an old drug or a combination of drugs. A new drug can't happen by next year because it takes years for new drugs to pass through all of the required FDA trials. Once a drug has been approved for one use, it can be used for any use. Drug repurposing plays to AI's strengths."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-16-10",
-              "section": "Quick Links",
-              "title": "Catch functional bugs with agentic QA, before your users do. (Sponsor)",
-              "readTime": "",
-              "url": "https://www.coderabbit.ai/verify?utm_source=tldr&utm_medium=sponsorship&utm_campaign=tldr_q426_q127&utm_content=20261216_tldr_quicklinks",
-              "summary": "CodeRabbit Verify runs browser tests on user journeys your PR could affect. Debug failures with recordings, screenshots, and logs, then ask your coding agent to fix them. Try CodeRabbit Verify.",
-              "paragraphs": [
-                "CodeRabbit Verify runs browser tests on user journeys your PR could affect. Debug failures with recordings, screenshots, and logs, then ask your coding agent to fix them. Try CodeRabbit Verify."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-16-11",
-              "section": "Quick Links",
-              "title": "AI agents are doing the holiday shopping. Can they buy from you? (Sponsor)",
-              "readTime": "",
-              "url": "https://zeroclick.ai/?utm_source=tldr&utm_medium=sponsored&utm_campaign=tldr121626&utm_content=holiday&utm_id=dm5x5jgjjv&sp=bRwgdOrhp0BjYoyXRn2ehFZW",
-              "summary": "Black Friday week saw AI agent checkout traffic rise 517%. ZeroClick's Agent Storefront lets them buy from you. $0 to set up, and no subscription fees.\n\nGet Started For Free",
-              "paragraphs": [
-                "Black Friday week saw AI agent checkout traffic rise 517%. ZeroClick's Agent Storefront lets them buy from you. $0 to set up, and no subscription fees.",
-                "Get Started For Free"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-16-12",
-              "section": "Quick Links",
-              "title": "Who Crippled the Modern Web? A Whodunit Down the Stack (19 minute read)",
-              "readTime": "19 min",
-              "url": "https://petros-papatheodorou.dev/writing/nak/who-crippled-the-modern-web/?utm_source=tldrnewsletter",
-              "summary": "Browsing feels slower, heavier, and more exhausting than ever.",
-              "paragraphs": [
-                "Browsing feels slower, heavier, and more exhausting than ever."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-16-13",
-              "section": "Quick Links",
-              "title": "Wikipedia's AI woes: Hardware demand triples costs, while scraping strains servers (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://arstechnica.com/gadgets/2026/12/wikipedia-publishers-hardware-costs-tripled-as-ai-data-centers-drive-up-prices/?utm_source=tldrnewsletter",
-              "summary": "One of the main strategies the nonprofit organization has taken to pay for costs is to get major tech companies, such as Microsoft, Meta, and Amazon, to pay directly for high-volume data access to content that may be used for training large language models.",
-              "paragraphs": [
-                "One of the main strategies the nonprofit organization has taken to pay for costs is to get major tech companies, such as Microsoft, Meta, and Amazon, to pay directly for high-volume data access to content that may be used for training large language models."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-16-14",
-              "section": "Quick Links",
-              "title": "openpilot 1.0: Release Notes (8 minute read)",
-              "readTime": "8 min",
-              "url": "https://blog.comma.ai/1.0release/?utm_source=tldrnewsletter",
-              "summary": "openpilot can stop for red lights, slow down for curves, and pick appropriate scene-based speeds.",
-              "paragraphs": [
-                "openpilot can stop for red lights, slow down for curves, and pick appropriate scene-based speeds."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-16-15",
-              "section": "Quick Links",
-              "title": "Inside Microsoft's AI Agent Platform (26 minute read)",
-              "readTime": "26 min",
-              "url": "https://blog.bytebytego.com/p/inside-microsofts-ai-agent-platform?utm_source=tldrnewsletter",
-              "summary": "Microsoft's AI act platform runs more than a million sandboxes every day.",
-              "paragraphs": [
-                "Microsoft's AI act platform runs more than a million sandboxes every day."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-16-16",
-              "section": "Quick Links",
-              "title": "GitHub Noodles is in technical preview (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://blog.github.com/changelog/2026-12-15-github-noodles-in-technical-preview/?utm_source=tldrnewsletter",
-              "summary": "GitHub Noodles turns ideas into shared plans, decisions, and prototypes.",
-              "paragraphs": [
-                "GitHub Noodles turns ideas into shared plans, decisions, and prototypes."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-16-17",
-              "section": "Quick Links",
-              "title": "Peak Nvidia? (11 minute read)",
-              "readTime": "11 min",
-              "url": "https://newsletter.chipstrat.com/p/peak-nvidia?utm_source=tldrnewsletter",
-              "summary": "Jensen Huang is back, but the tailwinds that brought the company to where it is have dissipated.",
-              "paragraphs": [
-                "Jensen Huang is back, but the tailwinds that brought the company to where it is have dissipated."
               ],
               "isSponsor": false
             }
@@ -1411,6 +1403,242 @@
       "name": "TLDR Dev",
       "issues": [
         {
+          "date": "2026-12-21",
+          "issueUrl": "https://tldr.tech/dev/2026-12-21",
+          "items": [
+            {
+              "id": "dev-2026-12-21-0",
+              "section": "Top Stories",
+              "title": "Code all day. Spend less. (Sponsor)",
+              "readTime": "",
+              "url": "https://nexus.fireworks.ai/welcome/code-all-day?utm_source=tldr&utm_medium=newsletter&utm_campaign=nexus-code-all-day",
+              "summary": "Locked out at 2 PM, and it resets at 7? Nexus keeps you coding. One command connects it to Claude Code, Codex, Cursor and more. From there, Nexus scores every turn and sends it to the best model for the job, open or closed. Your quota lasts longer and your bill shrinks: on Fireworks' own coding traffic, Nexus cut AI spend 57% compared with running everything on Opus.\n\nNo proxy, fully reversible. Plans from $8 a month.\n\nStart coding with Nexus →",
+              "paragraphs": [
+                "Locked out at 2 PM, and it resets at 7? Nexus keeps you coding. One command connects it to Claude Code, Codex, Cursor and more. From there, Nexus scores every turn and sends it to the best model for the job, open or closed. Your quota lasts longer and your bill shrinks: on Fireworks' own coding traffic, Nexus cut AI spend 57% compared with running everything on Opus.",
+                "No proxy, fully reversible. Plans from $8 a month.",
+                "Start coding with Nexus →"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "dev-2026-12-21-1",
+              "section": "Articles & Tutorials",
+              "title": "Three bugs in Anthropic's verified Rattle parser (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/?utm_source=tldrdev",
+              "summary": "Anthropic's new Rust-like language Rattle has a formally verified parser, yet the author found three valid-looking programs it wrongly rejects. The parser provably matches its grammar specification, but the spec mishandles cases like a hint before a char literal. Formal verification proves a parser follows its spec, not that the spec says what its authors meant.",
+              "paragraphs": [
+                "Anthropic's new Rust-like language Rattle has a formally verified parser, yet the author found three valid-looking programs it wrongly rejects. The parser provably matches its grammar specification, but the spec mishandles cases like a hint before a char literal. Formal verification proves a parser follows its spec, not that the spec says what its authors meant."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-21-2",
+              "section": "Articles & Tutorials",
+              "title": "A 17-year-old macOS bug (14 minute read)",
+              "readTime": "14 min",
+              "url": "https://blog.yossarian.net/2026/12/20/a-17-year-old-macos-bug?utm_source=tldrdev",
+              "summary": "While patching certificate bundles on macOS CI runners, Astral engineers hit git errors caused by /etc/ssl/cert.pem appearing empty. The cause was install -C, which copies file flags from the source even when contents are identical, clearing the compressed flag on transparently compressed files. The bug has lurked in macOS since HFS compression arrived in 2009.",
+              "paragraphs": [
+                "While patching certificate bundles on macOS CI runners, Astral engineers hit git errors caused by /etc/ssl/cert.pem appearing empty. The cause was install -C, which copies file flags from the source even when contents are identical, clearing the compressed flag on transparently compressed files. The bug has lurked in macOS since HFS compression arrived in 2009."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-21-3",
+              "section": "Articles & Tutorials",
+              "title": "TypeScript's new Content Mapper API is a big deal (9 minute read)",
+              "readTime": "9 min",
+              "url": "https://colinhacks.com/essays/typescript-content-mappers?utm_source=tldrdev",
+              "summary": "TypeScript 7.1 adds Content Mappers, a first-party compiler plugin system that lets TypeScript type-check non-JS files like SQL, TOML, and Vue directly. Edits propagate into importing files immediately with no generated .d.ts files or background watchers. It replaces years of fragile LSP workarounds for dev tools.",
+              "paragraphs": [
+                "TypeScript 7.1 adds Content Mappers, a first-party compiler plugin system that lets TypeScript type-check non-JS files like SQL, TOML, and Vue directly. Edits propagate into importing files immediately with no generated .d.ts files or background watchers. It replaces years of fragile LSP workarounds for dev tools."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-21-4",
+              "section": "Opinions & Advice",
+              "title": "Which Programming Language Is Best for Claude Code? (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://dev.to/mame/which-programming-language-is-best-for-claude-code-508a?utm_source=tldrdev",
+              "summary": "There was little hard data on whether static or dynamic languages work better with AI coding agents, so the author had Claude Code build a simplified Git in 13 languages, 20 runs each. Ruby, Python, and JavaScript were the fastest, cheapest, and most stable, while statically typed languages were roughly 1.4 to 2.6 times slower and costlier. The task was small and started from scratch, so the results may not hold for large existing codebases, and the author notes typing could pay off at scale.",
+              "paragraphs": [
+                "There was little hard data on whether static or dynamic languages work better with AI coding agents, so the author had Claude Code build a simplified Git in 13 languages, 20 runs each. Ruby, Python, and JavaScript were the fastest, cheapest, and most stable, while statically typed languages were roughly 1.4 to 2.6 times slower and costlier. The task was small and started from scratch, so the results may not hold for large existing codebases, and the author notes typing could pay off at scale."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-21-5",
+              "section": "Opinions & Advice",
+              "title": "2026: The End of Coding by Hand (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://craftbettersoftware.com/p/2026-the-end-of-coding-by-hand?utm_source=tldrdev",
+              "summary": "Coding agents crossed a threshold this year, with the author saying he stopped reviewing their work line by line after Anthropic's Opus 4.8 release. Big tech is building automated software factories while hiring for general engineering stalls, and demand grows for engineers who build AI agents. His advice for 2027 is to become an AI agent engineer, aim for ambitious solo projects, and build an audience, since taste and distribution matter more once code is cheap to copy.",
+              "paragraphs": [
+                "Coding agents crossed a threshold this year, with the author saying he stopped reviewing their work line by line after Anthropic's Opus 4.8 release. Big tech is building automated software factories while hiring for general engineering stalls, and demand grows for engineers who build AI agents. His advice for 2027 is to become an AI agent engineer, aim for ambitious solo projects, and build an audience, since taste and distribution matter more once code is cheap to copy."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-21-6",
+              "section": "Opinions & Advice",
+              "title": "Don't Pay Claude API Rates (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html?utm_source=tldrdev",
+              "summary": "Comparing Anthropic's API pricing against Artificial Analysis benchmark scores shows that almost every Claude model is beaten on both cost and intelligence by rivals. Only Claude Fable 5.2 sits on the Pareto frontier by narrowly taking the top score. For developers paying out of pocket, cheaper frontier models deliver far better value per task.",
+              "paragraphs": [
+                "Comparing Anthropic's API pricing against Artificial Analysis benchmark scores shows that almost every Claude model is beaten on both cost and intelligence by rivals. Only Claude Fable 5.2 sits on the Pareto frontier by narrowly taking the top score. For developers paying out of pocket, cheaper frontier models deliver far better value per task."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-21-7",
+              "section": "Launches & Tools",
+              "title": "O'Reilly Early Release: Scaling AI Adoption in Engineering (Sponsor)",
+              "readTime": "",
+              "url": "https://pages.antithesis.com/oreilly-scaling-ai-ebook-ppc.html?utm_source=tldr&utm_medium=email&utm_campaign=oreilly_2026&utm_content=ebook",
+              "summary": "Hype paralysis is real. In this O'Reilly book, CTO community builder Peter Bell cuts through the AI noise by focusing on interviews with top engineering leaders, in-depth case studies, and battle-tested heuristics. The result is a hands-on guide for connecting AI to outcomes, evolving org structures, and managing risk. Get your free copy from Antithesis",
+              "paragraphs": [
+                "Hype paralysis is real. In this O'Reilly book, CTO community builder Peter Bell cuts through the AI noise by focusing on interviews with top engineering leaders, in-depth case studies, and battle-tested heuristics. The result is a hands-on guide for connecting AI to outcomes, evolving org structures, and managing risk. Get your free copy from Antithesis"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "dev-2026-12-21-8",
+              "section": "Launches & Tools",
+              "title": "TasteLab (GitHub Repo)",
+              "readTime": "",
+              "url": "https://github.com/PostHog/tastelab?utm_source=tldrdev",
+              "summary": "Coding agents often build UI before the person knows what they want, which leads to rework. PostHog's TasteLab is a local web interface and MCP server where an agent sends HTML sketches, copy variants, or questions, and you rate, edit, and draw on them in your browser before any production code is written. Your structured feedback goes back to the agent, and it works with Claude Code, Codex, Cursor, and other MCP clients.",
+              "paragraphs": [
+                "Coding agents often build UI before the person knows what they want, which leads to rework. PostHog's TasteLab is a local web interface and MCP server where an agent sends HTML sketches, copy variants, or questions, and you rate, edit, and draw on them in your browser before any production code is written. Your structured feedback goes back to the agent, and it works with Claude Code, Codex, Cursor, and other MCP clients."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-21-9",
+              "section": "Launches & Tools",
+              "title": "Luxir (Website)",
+              "readTime": "",
+              "url": "https://luxir.org/?utm_source=tldrdev",
+              "summary": "Created by Apache Solr co-author Yonik Seeley, Luxir is an open-source native search engine that combines full-text, vector, and faceted search with analytics. It runs as a single zero-GC binary using SIMD paths, memory-mapped segments, and a work-stealing scheduler. Developers can start indexing NDJSON and querying over plain HTTP without defining a schema first.",
+              "paragraphs": [
+                "Created by Apache Solr co-author Yonik Seeley, Luxir is an open-source native search engine that combines full-text, vector, and faceted search with analytics. It runs as a single zero-GC binary using SIMD paths, memory-mapped segments, and a work-stealing scheduler. Developers can start indexing NDJSON and querying over plain HTTP without defining a schema first."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-21-10",
+              "section": "Launches & Tools",
+              "title": "SSHush (Website)",
+              "readTime": "",
+              "url": "https://sshu.sh/?utm_source=tldrdev",
+              "summary": "SSHush is an open-source, policy-aware macOS SSH agent built for workflows with coding agents like Claude Code, Codex, and Cursor. Before signing a request, it displays the full process chain, target server, and repository so you can approve access via Touch ID for a scoped session. It works with standard keys, Secure Enclave, and YubiKeys.",
+              "paragraphs": [
+                "SSHush is an open-source, policy-aware macOS SSH agent built for workflows with coding agents like Claude Code, Codex, and Cursor. Before signing a request, it displays the full process chain, target server, and repository so you can approve access via Touch ID for a scoped session. It works with standard keys, Secure Enclave, and YubiKeys."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-21-11",
+              "section": "Miscellaneous",
+              "title": "What code looks like when you're blind (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://quin.fyi/posts/what-code-looks-like.html?utm_source=tldrdev",
+              "summary": "A completely blind systems programmer explains how he reads and mentally models source code using NVDA at roughly 910 words per minute. His screen reader skips most punctuation while playing pitch-shifted tones to convey indentation depth on every line. In his head, individual expressions appear as braille rather than visual text.",
+              "paragraphs": [
+                "A completely blind systems programmer explains how he reads and mentally models source code using NVDA at roughly 910 words per minute. His screen reader skips most punctuation while playing pitch-shifted tones to convey indentation depth on every line. In his head, individual expressions appear as braille rather than visual text."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-21-12",
+              "section": "Miscellaneous",
+              "title": "The Pulse: Anthropic & Microsoft teaming up to stop capable open models? (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-anthropic-and-microsoft-3ae?utm_source=tldrdev",
+              "summary": "Open models are taking a growing share of AI spending, which threatens closed-model labs like Anthropic and OpenAI. The author argues those labs and Microsoft are backing regulation such as the TRACE bill, which would require identity checks for people downloading or uploading models on US platforms like Hugging Face and GitHub. If it passes, US startups, inference providers, and open-model tools would face more friction, while Chinese open models could gain ground in other markets.",
+              "paragraphs": [
+                "Open models are taking a growing share of AI spending, which threatens closed-model labs like Anthropic and OpenAI. The author argues those labs and Microsoft are backing regulation such as the TRACE bill, which would require identity checks for people downloading or uploading models on US platforms like Hugging Face and GitHub. If it passes, US startups, inference providers, and open-model tools would face more friction, while Chinese open models could gain ground in other markets."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-21-13",
+              "section": "Miscellaneous",
+              "title": "Building the React future we want, inside the Ember app we have (10 minute read)",
+              "readTime": "10 min",
+              "url": "https://fin.ai/blog/building-the-react-future-inside-the-ember-app?utm_source=tldrdev",
+              "summary": "Fin had a roughly 2-million-line Ember app that 30 product teams shipped to daily, so a full rewrite to React was not realistic. They defined the React end state first, embedded React pages inside Ember as shadow-DOM \"islands\" with a small event bridge, and made React the default for new work. Agents later sped up the migration, and about 360 engineers now ship React code, with more React than Ember in the codebase and over four React PRs merged for every Ember one.",
+              "paragraphs": [
+                "Fin had a roughly 2-million-line Ember app that 30 product teams shipped to daily, so a full rewrite to React was not realistic. They defined the React end state first, embedded React pages inside Ember as shadow-DOM \"islands\" with a small event bridge, and made React the default for new work. Agents later sped up the migration, and about 360 engineers now ship React code, with more React than Ember in the codebase and over four React PRs merged for every Ember one."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-21-14",
+              "section": "Quick Links",
+              "title": "How to verify agent-written code without predicting every edge case (Sponsor)",
+              "readTime": "",
+              "url": "https://pages.antithesis.com/webinar-antithesis-agentic-sdlc.html?utm_source=tldr&utm_medium=email&utm_campaign=tldr_2026&utm_content=webinar-agentic-sdlc",
+              "summary": "Join Antithesis's Carl Sverre on Jan. 14 to see how failure injection and replayable simulation fit into an agentic SDLC. Register for the live + on-demand access",
+              "paragraphs": [
+                "Join Antithesis's Carl Sverre on Jan. 14 to see how failure injection and replayable simulation fit into an agentic SDLC. Register for the live + on-demand access"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "dev-2026-12-21-15",
+              "section": "Quick Links",
+              "title": "How I Got a Live Feed of Everyone's Gemini Chat Titles (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://paul.koeck.dev/writeups/gemini-chat-titles?utm_source=tldrdev",
+              "summary": "Omitting the user-ID filter on Gemini's Punctual WebChannel watch endpoint let an unauthenticated client stream live chat titles belonging to other users until Google patched it.",
+              "paragraphs": [
+                "Omitting the user-ID filter on Gemini's Punctual WebChannel watch endpoint let an unauthenticated client stream live chat titles belonging to other users until Google patched it."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-21-16",
+              "section": "Quick Links",
+              "title": "GitLab.com Now Supports Post-Quantum SSH Keys (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://about.gitlab.com/blog/gitlabcom-now-supports-post-quantum-ssh/?utm_source=tldrdev",
+              "summary": "GitLab.com now supports ML-DSA post-quantum SSH keys with OpenSSH 10.6+, allowing developers to protect Git over SSH against future quantum attacks.",
+              "paragraphs": [
+                "GitLab.com now supports ML-DSA post-quantum SSH keys with OpenSSH 10.6+, allowing developers to protect Git over SSH against future quantum attacks."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-21-17",
+              "section": "Quick Links",
+              "title": "DeskDive (GitHub Repo)",
+              "readTime": "",
+              "url": "https://github.com/lymvista/DeskDive?utm_source=tldrdev",
+              "summary": "An open-source Rust desktop alternative to OpenAI Skydive under 14 MB with sub-6 ms screen capture, multi-model support, and stdio MCP integration.",
+              "paragraphs": [
+                "An open-source Rust desktop alternative to OpenAI Skydive under 14 MB with sub-6 ms screen capture, multi-model support, and stdio MCP integration."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "dev-2026-12-21-18",
+              "section": "Quick Links",
+              "title": "Bob (GitHub Repo)",
+              "readTime": "",
+              "url": "https://github.com/Bndrwe/bob?utm_source=tldrdev",
+              "summary": "A single-file, zero-dependency Python 3D modeling, lighting, and path-tracing engine built specifically for AI agents.",
+              "paragraphs": [
+                "A single-file, zero-dependency Python 3D modeling, lighting, and path-tracing engine built specifically for AI agents."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
+        {
           "date": "2026-12-18",
           "issueUrl": "https://tldr.tech/dev/2026-12-18",
           "items": [
@@ -1870,241 +2098,6 @@
               "summary": "Anthropic's public beta supports typed requests, streaming responses, and OpenTelemetry tracing.",
               "paragraphs": [
                 "Anthropic's public beta supports typed requests, streaming responses, and OpenTelemetry tracing."
-              ],
-              "isSponsor": false
-            }
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "issueUrl": "https://tldr.tech/dev/2026-12-16",
-          "items": [
-            {
-              "id": "dev-2026-12-16-0",
-              "section": "Top Stories",
-              "title": "Automated releases are essential for building an AI software factory (Sponsor)",
-              "readTime": "",
-              "url": "https://launchdarkly.com/software-factory/?utm_source=tldrdev&utm_medium=newsletter&utm_campaign=sf-fctry&utm_content=hub-ic_header_releases_essential_building&utm_term=secondary_2026-12-16_tldr_dev",
-              "summary": "The shift to AI software factories—where agents run the full SDLC—is happening rapidly. This LaunchDarkly hub gives teams valuable resources to get on a path toward running an AI software factory that works for humans, along with tips and lessons learned from the developers and leaders doing it right now.Visit the hub",
-              "paragraphs": [
-                "The shift to AI software factories—where agents run the full SDLC—is happening rapidly. This LaunchDarkly hub gives teams valuable resources to get on a path toward running an AI software factory that works for humans, along with tips and lessons learned from the developers and leaders doing it right now.Visit the hub"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "dev-2026-12-16-1",
-              "section": "Articles & Tutorials",
-              "title": "What's New in WebGPU in Chrome 157 to 160 (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://developer.chrome.com/blog/new-in-webgpu-157-160?utm_source=tldrdev",
-              "summary": "A renderer has to keep track of which triangle is closest to the camera at each pixel. On supported devices, a shader can now pack the depth and triangle ID into two 32-bit values and update them together in one atomic operation.",
-              "paragraphs": [
-                "A renderer has to keep track of which triangle is closest to the camera at each pixel. On supported devices, a shader can now pack the depth and triangle ID into two 32-bit values and update them together in one atomic operation."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-16-2",
-              "section": "Articles & Tutorials",
-              "title": "How Two SDKs Added 75 MB to a Go Binary (5 minute read)",
-              "readTime": "5 min",
-              "url": "https://jo3-l.dev/posts/chonky-sdk/?utm_source=tldrdev",
-              "summary": "A Go app called one SDK method but shipped roughly 500 from OpenAI and Anthropic. The app also used html/template, whose runtime method lookups kept the linker from stripping unused methods. Switching to direct HTTP requests sped up builds.",
-              "paragraphs": [
-                "A Go app called one SDK method but shipped roughly 500 from OpenAI and Anthropic. The app also used html/template, whose runtime method lookups kept the linker from stripping unused methods. Switching to direct HTTP requests sped up builds."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-16-3",
-              "section": "Articles & Tutorials",
-              "title": "The Limits of Python Function Inspection (12 minute read)",
-              "readTime": "12 min",
-              "url": "https://dhruvahuja.me/posts/python-function-inspection/?utm_source=tldrdev",
-              "summary": "Can a checker tell what a Python function will call before it runs? This walkthrough builds a checker that follows names through module globals and built-ins. When a caller supplies the function as an argument, the source alone can't tell the checker which code will run.",
-              "paragraphs": [
-                "Can a checker tell what a Python function will call before it runs? This walkthrough builds a checker that follows names through module globals and built-ins. When a caller supplies the function as an argument, the source alone can't tell the checker which code will run."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-16-4",
-              "section": "Opinions & Advice",
-              "title": "Why Developers Shouldn't Concatenate Translated Strings (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://ivylocalization.com/articles/why-devs-shouldnt-concatenate-translated-strings?utm_source=tldrdev",
-              "summary": "Putting a privacy policy link after a translated sentence fragment forces every language to put the link last. Give translators the whole sentence and pass the URL as a variable so they can move the link where it belongs.",
-              "paragraphs": [
-                "Putting a privacy policy link after a translated sentence fragment forces every language to put the link last. Give translators the whole sentence and pass the URL as a variable so they can move the link where it belongs."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-16-5",
-              "section": "Opinions & Advice",
-              "title": "Rewriting Paperback in Rust, Mostly by Hand (12 minute read)",
-              "readTime": "12 min",
-              "url": "https://quin.fyi/posts/paperback-rust.html?utm_source=tldrdev",
-              "summary": "A document reader kept a pointer to a document after its owner had freed it. Rewriting the app in Rust stopped that class of bug in the new code, but the maintainer spent much of the next year fixing similar bugs in the C++ libraries underneath.",
-              "paragraphs": [
-                "A document reader kept a pointer to a document after its owner had freed it. Rewriting the app in Rust stopped that class of bug in the new code, but the maintainer spent much of the next year fixing similar bugs in the C++ libraries underneath."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-16-6",
-              "section": "Opinions & Advice",
-              "title": "Go Contributions in the LLM Era (7 minute read)",
-              "readTime": "7 min",
-              "url": "https://go.dev/blog/llm-era?utm_source=tldrdev",
-              "summary": "Go now expects contributors to review their own submissions and explain every line they change, including code an AI tool wrote. Bug reports also need to explain who's affected. Maintainers may close submissions that skip those steps without reviewing them.",
-              "paragraphs": [
-                "Go now expects contributors to review their own submissions and explain every line they change, including code an AI tool wrote. Bug reports also need to explain who's affected. Maintainers may close submissions that skip those steps without reviewing them."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-16-7",
-              "section": "Launches & Tools",
-              "title": "Build a Second Brain Every AI Can Use (Sponsor)",
-              "readTime": "",
-              "url": "https://fandf.co/4tZDPwr",
-              "summary": "You spend 10 minutes catching Claude up on your project, then repeat it all in ChatGPT. Keep your notes in one place, serve them to any AI tool over MCP, and let a wiki grow as you add content.\n\nBuild your second brain",
-              "paragraphs": [
-                "You spend 10 minutes catching Claude up on your project, then repeat it all in ChatGPT. Keep your notes in one place, serve them to any AI tool over MCP, and let a wiki grow as you add content.",
-                "Build your second brain"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "dev-2026-12-16-8",
-              "section": "Launches & Tools",
-              "title": "Rusty Teams (GitHub Repo)",
-              "readTime": "",
-              "url": "https://github.com/danieldaeschle/rusty-teams?utm_source=tldrdev",
-              "summary": "This unofficial Microsoft Teams client opens chats from a local cache while it syncs new messages. It relies on the same APIs as the Teams web app, so changes on Microsoft's end can break it.",
-              "paragraphs": [
-                "This unofficial Microsoft Teams client opens chats from a local cache while it syncs new messages. It relies on the same APIs as the Teams web app, so changes on Microsoft's end can break it."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-16-9",
-              "section": "Launches & Tools",
-              "title": "CozyClay (GitHub Repo)",
-              "readTime": "",
-              "url": "https://github.com/HaD0Yun/CozyClay?utm_source=tldrdev",
-              "summary": "CozyClay lets you position characters, move the camera and cut between shots in a browser-based 3D editor. You can export a rough video and a prompt that give a video model a reference for the scene.",
-              "paragraphs": [
-                "CozyClay lets you position characters, move the camera and cut between shots in a browser-based 3D editor. You can export a rough video and a prompt that give a video model a reference for the scene."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-16-10",
-              "section": "Launches & Tools",
-              "title": "delegate-skills (GitHub Repo)",
-              "readTime": "",
-              "url": "https://github.com/amElnagdy/delegate-skills?utm_source=tldrdev",
-              "summary": "An agent can hand a refactor to one coding CLI and the tests to another. You can assign a default tool to each kind of work, then review the resulting changes and decide what to commit.",
-              "paragraphs": [
-                "An agent can hand a refactor to one coding CLI and the tests to another. You can assign a default tool to each kind of work, then review the resulting changes and decide what to commit."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-16-11",
-              "section": "Miscellaneous",
-              "title": "A Bird Hidden in the Gaussian Primes (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://garyrobinson.net/2026/12/09/gaussian-primes-and-the-moat-problem/?utm_source=tldrdev",
-              "summary": "Plot Gaussian primes on a grid and connect points one diagonal step apart. A search far from the origin turned up a cluster of 27 primes that looks like a bird. The post includes the code for repeating the search.",
-              "paragraphs": [
-                "Plot Gaussian primes on a grid and connect points one diagonal step apart. A search far from the origin turned up a cluster of 27 primes that looks like a bird. The post includes the code for repeating the search."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-16-12",
-              "section": "Miscellaneous",
-              "title": "How Agent Teams Scale at Anthropic (27 minute read)",
-              "readTime": "27 min",
-              "url": "https://www.anthropic.com/institute/scaling-agents?utm_source=tldrdev",
-              "summary": "Anthropic tested how quickly groups of agents could reach a target score on engineering, math, and science tasks. Larger teams often got there faster, but smaller teams could catch up given enough time.",
-              "paragraphs": [
-                "Anthropic tested how quickly groups of agents could reach a target score on engineering, math, and science tasks. Larger teams often got there faster, but smaller teams could catch up given enough time."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-16-13",
-              "section": "Miscellaneous",
-              "title": "AI Was Cheap Until We Couldn't Work Without It (11 minute read)",
-              "readTime": "11 min",
-              "url": "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/?utm_source=tldrdev",
-              "summary": "A morning of coding with Codex can leave a developer with less capacity for advanced reasoning in ChatGPT that afternoon. Shared usage limits make it harder for small teams to predict how much work a monthly subscription will cover.",
-              "paragraphs": [
-                "A morning of coding with Codex can leave a developer with less capacity for advanced reasoning in ChatGPT that afternoon. Shared usage limits make it harder for small teams to predict how much work a monthly subscription will cover."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-16-14",
-              "section": "Quick Links",
-              "title": "Is Amazon's AI agent doing your customers' Christmas shopping... or is it an imposter? (Sponsor)",
-              "readTime": "",
-              "url": "https://fingerprint.com/blog/how-to-detect-amazon-buy-for-me/?utm_campaign=QuickLinks121626&utm_source=tldrdev&utm_medium=newsletter",
-              "summary": "Amazon's Buy for Me makes purchases directly on your site. That's good. But if you always trust its User-Agent, anyone can fake it. See how Fingerprint spots the fakes",
-              "paragraphs": [
-                "Amazon's Buy for Me makes purchases directly on your site. That's good. But if you always trust its User-Agent, anyone can fake it. See how Fingerprint spots the fakes"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "dev-2026-12-16-15",
-              "section": "Quick Links",
-              "title": "Sprites 2 (Website)",
-              "readTime": "",
-              "url": "https://docs.fly.io/sprites/sprites-2/overview?utm_source=tldrdev",
-              "summary": "Fly.io lets you fork a Linux environment from a disk checkpoint, leaving memory and running processes behind.",
-              "paragraphs": [
-                "Fly.io lets you fork a Linux environment from a disk checkpoint, leaving memory and running processes behind."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-16-16",
-              "section": "Quick Links",
-              "title": "Faster Lossless Compression With Language Models (20 minute read)",
-              "readTime": "20 min",
-              "url": "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/?utm_source=tldrdev",
-              "summary": "On agent logs and Wikipedia text, Voyage AI reports that ilogs ran 26 times as fast as paq8px at level 8 while achieving a 1.4 times higher compression ratio.",
-              "paragraphs": [
-                "On agent logs and Wikipedia text, Voyage AI reports that ilogs ran 26 times as fast as paq8px at level 8 while achieving a 1.4 times higher compression ratio."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-16-17",
-              "section": "Quick Links",
-              "title": "Coding Agents in 2026 (21 minute read)",
-              "readTime": "21 min",
-              "url": "https://amplifying.ai/research/coding-agents-2026?utm_source=tldrdev",
-              "summary": "In a JetBrains survey, 90% of professional developers reported using a coding agent at work at least once a week.",
-              "paragraphs": [
-                "In a JetBrains survey, 90% of professional developers reported using a coding agent at work at least once a week."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "dev-2026-12-16-18",
-              "section": "Quick Links",
-              "title": "hotd0g (GitHub Repo)",
-              "readTime": "",
-              "url": "https://github.com/lostfnm/hotd0g?utm_source=tldrdev",
-              "summary": "The hotd0g repository documents a security vulnerability in iOS.",
-              "paragraphs": [
-                "The hotd0g repository documents a security vulnerability in iOS."
               ],
               "isSponsor": false
             }
