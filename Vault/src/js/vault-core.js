@@ -1,7 +1,7 @@
     // ============================================================
     // 🔐 Weber Vault 前端核心邏輯 (WBVLT1 與雙軌同步引擎)
     // ============================================================
-    window.APP_VERSION = 'v1.4.0 (2026-12-13)';
+    window.APP_VERSION = 'v1.5.0 (2026-12-20)';
     const VAULT_MAGIC_STR = 'WBVLT1';
     const VAULT_FORMAT_ID = 'weber_vault_v1';
     const VAULT_VERSION = 1;
@@ -32,6 +32,8 @@
     let _passModalCallback = null;
     let _activePreviewUrl = null;
     let _dupModalResolver = null;
+    let _renameFolderTargetPath = '';
+    let _isRenamingVaultFolder = false;
 
     let _decryptedLocalVaultSecrets = null;
     function safeLsGet(k, fallback = '') {
@@ -60,6 +62,16 @@
       if (!a) return b;
       if (!b) return a;
       return `${a}/${b}`;
+    }
+
+    function replaceVaultFolderPrefix(folderPath, oldPrefix, newPrefix) {
+      const norm = normalizeVaultFolderPath(folderPath);
+      const oldP = normalizeVaultFolderPath(oldPrefix);
+      const newP = normalizeVaultFolderPath(newPrefix);
+      if (!oldP || !norm) return norm;
+      if (norm === oldP) return newP;
+      if (norm.startsWith(`${oldP}/`)) return `${newP}${norm.slice(oldP.length)}`;
+      return norm;
     }
 
     // 加密儲存與讀取自訂虛擬資料夾清單（即使查看 localStorage 也無法得知資料夾名稱）
@@ -1456,6 +1468,78 @@
       throw new Error('找不到可用的儲存來源');
     }
 
+    // 共用 WBVLT1 Header Metadata 重封裝並更新雙軌雲端（保留原始內容明文並以新 IV/AAD 重新加密封裝）
+    async function rewrapVaultItemFolder(item, targetFolder) {
+      const fileName = item.fileName;
+      const flags = getEffectiveVaultTrackFlags();
+      const { unified, hasPi, hasGas } = flags;
+
+      const oldContainer = await fetchContainerBytesSmart(item);
+      const { header, bodyCipherBytes } = parseWbvltContainer(oldContainer);
+      const metadata = await decryptHeaderMetadata(header, _memoryPassphrase);
+      metadata.folderPath = targetFolder;
+
+      const saltBytes = b64ToBytes(header.kdf.salt);
+      const newMetaIv = window.crypto.getRandomValues(new Uint8Array(12));
+      const aesKey = await deriveAesKey(_memoryPassphrase, saltBytes, header.kdf.iterations);
+
+      const updatedHeader = JSON.parse(JSON.stringify(header));
+      updatedHeader.metaCipher.iv = bytesToB64(newMetaIv);
+      const metaPlainBytes = new TextEncoder().encode(JSON.stringify(metadata));
+      const metaCipherBuf = await window.crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv: newMetaIv, additionalData: buildMetaAAD(updatedHeader), tagLength: 128 },
+        aesKey,
+        metaPlainBytes
+      );
+      updatedHeader.metaCipher.ciphertext = bytesToB64(new Uint8Array(metaCipherBuf));
+
+      // 因為 Body AAD 綁定了 metaCiphertext，需以同一把金鑰重新封裝 Body Ciphertext
+      const plainBuf = await window.crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: b64ToBytes(header.bodyCipher.iv), additionalData: buildBodyAAD(header), tagLength: 128 },
+        aesKey,
+        bodyCipherBytes
+      );
+      const newBodyIv = window.crypto.getRandomValues(new Uint8Array(12));
+      updatedHeader.bodyCipher.iv = bytesToB64(newBodyIv);
+      const newBodyCipherBuf = await window.crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv: newBodyIv, additionalData: buildBodyAAD(updatedHeader), tagLength: 128 },
+        aesKey,
+        new Uint8Array(plainBuf)
+      );
+
+      const headerBytes = new TextEncoder().encode(JSON.stringify(updatedHeader));
+      const newBodyBytes = new Uint8Array(newBodyCipherBuf);
+      const newContainer = new Uint8Array(10 + headerBytes.byteLength + newBodyBytes.byteLength);
+      for (let i = 0; i < 6; i++) newContainer[i] = VAULT_MAGIC_STR.charCodeAt(i);
+      new DataView(newContainer.buffer).setUint32(6, headerBytes.byteLength, false);
+      newContainer.set(headerBytes, 10);
+      newContainer.set(newBodyBytes, 10 + headerBytes.byteLength);
+
+      // 先刪除舊容器再寫入同名容器（或雙軌更新）
+      if (unified && window.WeberCloudStorage) {
+        if (hasPi && item.onPi) {
+          await window.WeberCloudStorage.oracle.vaultDelete(fileName);
+          await window.WeberCloudStorage.oracle.vaultUpload(fileName, newContainer);
+        }
+        if (hasGas && item.onGas) {
+          await window.WeberCloudStorage.gdrive.vaultDelete(item.driveFileId || fileName);
+          await window.WeberCloudStorage.gdrive.vaultUpload(fileName, newContainer);
+        }
+      } else {
+        if (hasPi && item.onPi) {
+          await deleteWbvltFromPi(fileName);
+          await uploadWbvltToPi(fileName, newContainer);
+        }
+        if (hasGas && item.onGas) {
+          await deleteWbvltFromGas(fileName);
+          await uploadWbvltToGas(fileName, newContainer, updatedHeader);
+        }
+      }
+      if (item.decryptedMeta) {
+        item.decryptedMeta.folderPath = targetFolder;
+      }
+    }
+
     // 修改已上傳檔案的加密虛擬資料夾（僅重新封裝 WBVLT1 Header Metadata，保留原本 Body 密文，並採 Copy-on-Write 替換）
     async function moveVaultItemFolderPrompt(fileName) {
       const item = _vaultItems.find(x => x.fileName === fileName);
@@ -1473,72 +1557,9 @@
       const targetFolder = normalizeVaultFolderPath(rawNew);
       if (targetFolder === currentFolder) return;
 
-      const flags = getEffectiveVaultTrackFlags();
-      const { unified, hasPi, hasGas } = flags;
       try {
         showToast(`⏳ 正在更新加密標頭並移動至「${targetFolder || '根目錄'}」...`, 'info');
-        const oldContainer = await fetchContainerBytesSmart(item);
-        const { header, bodyCipherBytes } = parseWbvltContainer(oldContainer);
-        const metadata = await decryptHeaderMetadata(header, _memoryPassphrase);
-        metadata.folderPath = targetFolder;
-
-        const saltBytes = b64ToBytes(header.kdf.salt);
-        const newMetaIv = window.crypto.getRandomValues(new Uint8Array(12));
-        const aesKey = await deriveAesKey(_memoryPassphrase, saltBytes, header.kdf.iterations);
-
-        const updatedHeader = JSON.parse(JSON.stringify(header));
-        updatedHeader.metaCipher.iv = bytesToB64(newMetaIv);
-        const metaPlainBytes = new TextEncoder().encode(JSON.stringify(metadata));
-        const metaCipherBuf = await window.crypto.subtle.encrypt(
-          { name: 'AES-GCM', iv: newMetaIv, additionalData: buildMetaAAD(updatedHeader), tagLength: 128 },
-          aesKey,
-          metaPlainBytes
-        );
-        updatedHeader.metaCipher.ciphertext = bytesToB64(new Uint8Array(metaCipherBuf));
-
-        // 因為 Body AAD 綁定了 metaCiphertext，需以同一把金鑰重新封裝 Body Ciphertext
-        const plainBuf = await window.crypto.subtle.decrypt(
-          { name: 'AES-GCM', iv: b64ToBytes(header.bodyCipher.iv), additionalData: buildBodyAAD(header), tagLength: 128 },
-          aesKey,
-          bodyCipherBytes
-        );
-        const newBodyIv = window.crypto.getRandomValues(new Uint8Array(12));
-        updatedHeader.bodyCipher.iv = bytesToB64(newBodyIv);
-        const newBodyCipherBuf = await window.crypto.subtle.encrypt(
-          { name: 'AES-GCM', iv: newBodyIv, additionalData: buildBodyAAD(updatedHeader), tagLength: 128 },
-          aesKey,
-          new Uint8Array(plainBuf)
-        );
-
-        const headerBytes = new TextEncoder().encode(JSON.stringify(updatedHeader));
-        const newBodyBytes = new Uint8Array(newBodyCipherBuf);
-        const newContainer = new Uint8Array(10 + headerBytes.byteLength + newBodyBytes.byteLength);
-        for (let i = 0; i < 6; i++) newContainer[i] = VAULT_MAGIC_STR.charCodeAt(i);
-        new DataView(newContainer.buffer).setUint32(6, headerBytes.byteLength, false);
-        newContainer.set(headerBytes, 10);
-        newContainer.set(newBodyBytes, 10 + headerBytes.byteLength);
-
-        // 先刪除舊容器再寫入同名容器（或雙軌更新）
-        if (unified && window.WeberCloudStorage) {
-          if (hasPi && item.onPi) {
-            await window.WeberCloudStorage.oracle.vaultDelete(fileName);
-            await window.WeberCloudStorage.oracle.vaultUpload(fileName, newContainer);
-          }
-          if (hasGas && item.onGas) {
-            await window.WeberCloudStorage.gdrive.vaultDelete(item.driveFileId || fileName);
-            await window.WeberCloudStorage.gdrive.vaultUpload(fileName, newContainer);
-          }
-        } else {
-          if (hasPi && item.onPi) {
-            await deleteWbvltFromPi(fileName);
-            await uploadWbvltToPi(fileName, newContainer);
-          }
-          if (hasGas && item.onGas) {
-            await deleteWbvltFromGas(fileName);
-            await uploadWbvltToGas(fileName, newContainer, updatedHeader);
-          }
-        }
-
+        await rewrapVaultItemFolder(item, targetFolder);
         if (targetFolder) {
           _customFolders.add(targetFolder);
           await saveEncryptedCustomFolders(_memoryPassphrase);
@@ -1549,6 +1570,265 @@
         showToast(`❌ 移動資料夾失敗：${e.message}`, 'error');
       }
     }
+
+    function openRenameFolderModal(folderPath, e) {
+      if (e) e.stopPropagation();
+      if (!_memoryPassphrase) {
+        openPassphraseModal(() => openRenameFolderModal(folderPath));
+        showToast('💡 請先解鎖主通行碼以修改加密資料夾名稱', 'info');
+        return;
+      }
+      const target = normalizeVaultFolderPath(folderPath);
+      if (!target) return;
+      _renameFolderTargetPath = target;
+
+      const parts = target.split('/');
+      const oldLeaf = parts[parts.length - 1];
+      const parentPath = parts.slice(0, -1).join('/');
+
+      const dialog = document.getElementById('renameFolderModal');
+      const curPathEl = document.getElementById('renameFolderCurrentPath');
+      const parentHintEl = document.getElementById('renameFolderParentHint');
+      const inputEl = document.getElementById('renameFolderInput');
+      const errEl = document.getElementById('renameFolderError');
+      const progBox = document.getElementById('renameFolderProgressBox');
+      const submitBtn = document.getElementById('renameFolderSubmitBtn');
+      const cancelBtn = document.getElementById('renameFolderCancelBtn');
+      if (!dialog || !inputEl) return;
+
+      if (curPathEl) curPathEl.textContent = `📁 ${target}`;
+      if (parentHintEl) parentHintEl.textContent = parentPath ? `上層路徑：${parentPath}/` : '上層路徑：根目錄 (/)';
+      inputEl.value = oldLeaf;
+      inputEl.disabled = false;
+      if (submitBtn) submitBtn.disabled = false;
+      if (cancelBtn) cancelBtn.disabled = false;
+      if (errEl) { errEl.textContent = ''; errEl.classList.add('hidden'); }
+      if (progBox) progBox.classList.add('hidden');
+
+      updateRenameFolderPreview();
+
+      if (typeof dialog.showModal === 'function') {
+        if (!dialog.open) dialog.showModal();
+      } else {
+        dialog.setAttribute('open', 'open');
+      }
+      setTimeout(() => {
+        inputEl.focus();
+        inputEl.select();
+      }, 20);
+    }
+
+    function closeRenameFolderModal() {
+      if (_isRenamingVaultFolder) return;
+      const dialog = document.getElementById('renameFolderModal');
+      if (!dialog) return;
+      if (typeof dialog.close === 'function') {
+        if (dialog.open) dialog.close();
+      } else {
+        dialog.removeAttribute('open');
+      }
+    }
+
+    function updateRenameFolderPreview() {
+      const target = _renameFolderTargetPath;
+      if (!target) return;
+      const inputEl = document.getElementById('renameFolderInput');
+      const impactEl = document.getElementById('renameFolderImpactBox');
+      const errEl = document.getElementById('renameFolderError');
+      if (!inputEl || !impactEl) return;
+
+      const raw = (inputEl.value || '').trim();
+      const parts = target.split('/');
+      const parentPath = parts.slice(0, -1).join('/');
+
+      const affectedCount = _vaultItems.filter(it => {
+        if (!it.decryptedMeta) return false;
+        const fp = normalizeVaultFolderPath(it.decryptedMeta.folderPath);
+        return fp === target || fp.startsWith(`${target}/`);
+      }).length;
+      const undecryptedCount = _vaultItems.filter(it => !it.decryptedMeta).length;
+
+      let validationMsg = '';
+      let mergeWarning = '';
+      if (raw.includes('/') || raw.includes('\\')) {
+        validationMsg = '資料夾名稱不可包含斜線「/」或「\\」';
+      } else if (raw) {
+        const cleanLeaf = normalizeVaultFolderPath(raw);
+        if (cleanLeaf && !cleanLeaf.includes('/')) {
+          const newFullPath = joinVaultFolderPath(parentPath, cleanLeaf);
+          if (newFullPath !== target && getAllKnownVaultFolders().includes(newFullPath)) {
+            mergeWarning = `⚠️ 目標資料夾「${newFullPath}」已存在，送出後將合併其中檔案與子資料夾。`;
+          }
+        }
+      }
+
+      if (errEl) {
+        if (validationMsg) {
+          errEl.textContent = validationMsg;
+          errEl.classList.remove('hidden');
+        } else {
+          errEl.textContent = '';
+          errEl.classList.add('hidden');
+        }
+      }
+
+      const lines = [];
+      if (affectedCount === 0) {
+        lines.push('此為空資料夾（或目前無已解密檔案），僅會更新加密資料夾清單。');
+      } else {
+        lines.push(`將自動重新封裝 <strong>${affectedCount}</strong> 個加密檔案（含子資料夾）的加密標頭，並同步更新雲端副本。`);
+      }
+      if (undecryptedCount > 0) {
+        lines.push(`<span class="text-amber-700 dark:text-amber-300">ℹ️ 另有 ${undecryptedCount} 個檔案尚未解密，本次不會更動。</span>`);
+      }
+      if (mergeWarning) {
+        lines.push(`<span class="text-amber-800 dark:text-amber-200 font-bold">${escapeHtml(mergeWarning)}</span>`);
+      }
+      impactEl.innerHTML = lines.join('<br>');
+    }
+
+    async function submitRenameFolderModal(e) {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      if (_isRenamingVaultFolder) return;
+      const oldFullPath = normalizeVaultFolderPath(_renameFolderTargetPath);
+      if (!oldFullPath || !_memoryPassphrase) return;
+
+      const inputEl = document.getElementById('renameFolderInput');
+      const errEl = document.getElementById('renameFolderError');
+      const progBox = document.getElementById('renameFolderProgressBox');
+      const progText = document.getElementById('renameFolderProgressText');
+      const submitBtn = document.getElementById('renameFolderSubmitBtn');
+      const cancelBtn = document.getElementById('renameFolderCancelBtn');
+      if (!inputEl) return;
+
+      const raw = (inputEl.value || '').trim();
+      const showErr = (msg) => {
+        if (errEl) { errEl.textContent = msg; errEl.classList.remove('hidden'); }
+      };
+      if (!raw) { showErr('請輸入新的資料夾名稱'); return; }
+      if (raw.includes('/') || raw.includes('\\')) { showErr('資料夾名稱不可包含斜線「/」或「\\」'); return; }
+      const cleanLeaf = normalizeVaultFolderPath(raw);
+      if (!cleanLeaf || cleanLeaf.includes('/')) { showErr('請輸入有效的資料夾名稱'); return; }
+
+      const parts = oldFullPath.split('/');
+      const parentPath = parts.slice(0, -1).join('/');
+      const newFullPath = joinVaultFolderPath(parentPath, cleanLeaf);
+      if (newFullPath === oldFullPath) {
+        closeRenameFolderModal();
+        return;
+      }
+
+      if (getAllKnownVaultFolders().includes(newFullPath)) {
+        const ok = window.confirm(`資料夾「${newFullPath}」已存在，確定要將「${oldFullPath}」內的檔案與子資料夾合併過去嗎？`);
+        if (!ok) return;
+      }
+
+      const affected = _vaultItems.filter(it => {
+        if (!it.decryptedMeta) return false;
+        const fp = normalizeVaultFolderPath(it.decryptedMeta.folderPath);
+        return fp === oldFullPath || fp.startsWith(`${oldFullPath}/`);
+      });
+
+      _isRenamingVaultFolder = true;
+      inputEl.disabled = true;
+      if (submitBtn) submitBtn.disabled = true;
+      if (cancelBtn) cancelBtn.disabled = true;
+      if (errEl) { errEl.textContent = ''; errEl.classList.add('hidden'); }
+      if (progBox && affected.length > 0) progBox.classList.remove('hidden');
+
+      let successCount = 0;
+      const failList = [];
+      for (let i = 0; i < affected.length; i++) {
+        const item = affected[i];
+        const origName = (item.decryptedMeta && item.decryptedMeta.originalName) || item.fileName;
+        if (progText) progText.textContent = `⏳ 正在重新封裝加密標頭 (${i + 1}/${affected.length})：${origName}`;
+        const nextItemFolder = replaceVaultFolderPrefix(item.decryptedMeta.folderPath, oldFullPath, newFullPath);
+        try {
+          await rewrapVaultItemFolder(item, nextItemFolder);
+          successCount++;
+        } catch (err) {
+          failList.push(`${origName}: ${err.message || err}`);
+        }
+      }
+
+      // 更新本機加密自訂資料夾清單（含子資料夾前綴）
+      const nextCustom = new Set();
+      for (const f of _customFolders) {
+        const norm = normalizeVaultFolderPath(f);
+        if (!norm) continue;
+        nextCustom.add(replaceVaultFolderPrefix(norm, oldFullPath, newFullPath));
+      }
+      nextCustom.add(newFullPath);
+      _customFolders = nextCustom;
+      await saveEncryptedCustomFolders(_memoryPassphrase);
+
+      if (_currentFolderPath === oldFullPath || _currentFolderPath.startsWith(`${oldFullPath}/`)) {
+        _currentFolderPath = replaceVaultFolderPrefix(_currentFolderPath, oldFullPath, newFullPath);
+      }
+      const uploadInput = document.getElementById('uploadFolderPath');
+      if (uploadInput) {
+        const upNorm = normalizeVaultFolderPath(uploadInput.value);
+        if (upNorm === oldFullPath || upNorm.startsWith(`${oldFullPath}/`)) {
+          uploadInput.value = replaceVaultFolderPrefix(upNorm, oldFullPath, newFullPath);
+        }
+      }
+      updateFolderDatalistUI();
+
+      _isRenamingVaultFolder = false;
+      inputEl.disabled = false;
+      if (submitBtn) submitBtn.disabled = false;
+      if (cancelBtn) cancelBtn.disabled = false;
+      if (progBox) progBox.classList.add('hidden');
+      closeRenameFolderModal();
+
+      if (affected.length > 0) {
+        await refreshVaultList();
+      } else {
+        renderVaultList();
+      }
+
+      if (failList.length > 0) {
+        showToast(`⚠️ 資料夾已更名為「${newFullPath}」，但有 ${failList.length} 個檔案更新失敗（成功 ${successCount} 個）`, 'error');
+      } else if (affected.length > 0) {
+        showToast(`✅ 已將資料夾更名為「${newFullPath}」並更新 ${successCount} 個加密檔案`, 'success');
+      } else {
+        showToast(`✅ 已將空資料夾更名為「${newFullPath}」`, 'success');
+      }
+    }
+
+    // 綁定 renameFolderModal 點擊背景關閉與 IME 安全 Enter 防護
+    (function initRenameFolderDialog() {
+      const attach = () => {
+        const dialog = document.getElementById('renameFolderModal');
+        const inputEl = document.getElementById('renameFolderInput');
+        const formEl = document.getElementById('renameFolderForm');
+        if (!dialog || dialog.dataset.vtBound === '1') return;
+        dialog.dataset.vtBound = '1';
+        dialog.addEventListener('click', (ev) => {
+          if (ev.target === dialog && !_isRenamingVaultFolder) {
+            closeRenameFolderModal();
+          }
+        });
+        dialog.addEventListener('cancel', (ev) => {
+          if (_isRenamingVaultFolder) ev.preventDefault();
+        });
+        if (inputEl && formEl) {
+          inputEl.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter') {
+              ev.preventDefault();
+              if (ev.isComposing || ev.keyCode === 229) return;
+              if (typeof formEl.requestSubmit === 'function') formEl.requestSubmit();
+              else submitRenameFolderModal(ev);
+            }
+          });
+        }
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', attach);
+      } else {
+        attach();
+      }
+    })();
 
     async function decryptAndDownloadItem(fileName, previewMode = false, options = {}) {
       const item = _vaultItems.find(x => x.fileName === fileName);
@@ -1663,6 +1943,11 @@
         html += `<span class="ml-1 text-[11px] font-mono px-2 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">🔍 平鋪檢視全部檔案</span>`;
       }
       bc.innerHTML = html;
+      const renameCurBtn = document.getElementById('renameCurrentFolderBtn');
+      if (renameCurBtn) {
+        const showRename = Boolean(_currentFolderPath && _memoryPassphrase && !_isFlatViewMode);
+        renameCurBtn.classList.toggle('hidden', !showRename);
+      }
     }
 
     function renderVaultList() {
@@ -1745,7 +2030,7 @@
       }
 
       const folderCardsHtml = childFolders.map(fd => `
-        <div onclick="navigateToVaultFolder('${escapeJs(fd.fullPath)}')" class="p-3.5 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/60 hover:border-amber-400 dark:hover:border-amber-600 cursor-pointer transition-all flex items-center justify-between">
+        <div onclick="navigateToVaultFolder('${escapeJs(fd.fullPath)}')" class="p-3.5 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/60 hover:border-amber-400 dark:hover:border-amber-600 cursor-pointer transition-all flex items-center justify-between gap-2">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
               <i class="fa-solid fa-folder text-lg"></i>
@@ -1755,9 +2040,12 @@
               <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400">加密子資料夾 · 包含 ${fd.fileCount} 個加密檔案</div>
             </div>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="openRenameFolderModal('${escapeJs(fd.fullPath)}', event)" class="min-h-[32px] min-w-[32px] px-2 py-1 rounded-lg text-xs text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100/80 dark:hover:bg-indigo-950/60 transition-all inline-flex items-center justify-center" title="重新命名此加密資料夾" aria-label="重新命名資料夾 ${escapeHtml(fd.name)}">
+              <i class="fa-solid fa-pen"></i>
+            </button>
             ${fd.fileCount === 0 ? `
-              <button type="button" onclick="deleteEmptyCustomFolder('${escapeJs(fd.fullPath)}', event)" class="px-2.5 py-1 rounded-lg text-xs text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-all" title="移除此空資料夾">
+              <button type="button" onclick="deleteEmptyCustomFolder('${escapeJs(fd.fullPath)}', event)" class="min-h-[32px] min-w-[32px] px-2 py-1 rounded-lg text-xs text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-all inline-flex items-center justify-center" title="移除此空資料夾" aria-label="移除空資料夾 ${escapeHtml(fd.name)}">
                 <i class="fa-solid fa-trash-can"></i>
               </button>
             ` : ''}

@@ -75,6 +75,25 @@
       color: #ffffff;
       text-decoration: underline;
     }
+    dialog.vt-modal {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      margin: auto;
+      color: inherit;
+      max-width: calc(100vw - 1.5rem);
+      max-height: calc(100dvh - 1.5rem);
+      overflow: visible;
+    }
+    dialog.vt-modal:modal {
+      overscroll-behavior: contain;
+    }
+    dialog.vt-modal::backdrop {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
   </style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
@@ -124,7 +143,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Weber Vault 私人加密雲端保險箱</h1>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60 font-bold" id="appVersionBadge">v1.4.0 · WBVLT1</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60 font-bold" id="appVersionBadge">v1.5.0 · WBVLT1</span>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               瀏覽器端 PBKDF2 (600,000 次) + AES-256-GCM 零知識加密 · 檔名與內容雙重隱匿 · 🍓 私人伺服器 + ☁️ Google Drive 雙軌自癒備份
@@ -353,6 +372,10 @@
               <button type="button" id="newTextFileBtn" onclick="openNewTextFileModal()" class="min-h-[32px] px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/70 transition-all flex items-center gap-1" title="在當前資料夾新建加密純文字檔或筆記">
                 <i class="fa-solid fa-file-pen text-emerald-500"></i>
                 <span>新增文字檔</span>
+              </button>
+              <button type="button" id="renameCurrentFolderBtn" onclick="openRenameFolderModal(_currentFolderPath)" class="hidden min-h-[32px] px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/70 transition-all flex items-center gap-1" title="重新命名目前所在加密資料夾">
+                <i class="fa-solid fa-pen text-indigo-500"></i>
+                <span>重新命名</span>
               </button>
               <button type="button" onclick="createNewVaultFolderPrompt()" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70 transition-all flex items-center gap-1" title="在當前位置新增加密虛擬資料夾">
                 <i class="fa-solid fa-folder-plus text-amber-500"></i>
@@ -722,6 +745,46 @@
       </div>
     </div>
   </div>
+
+  <!-- ================= Modal：重新命名加密資料夾 ================= -->
+  <dialog id="renameFolderModal" class="vt-modal" aria-labelledby="renameFolderModalTitle">
+    <div class="bg-white dark:bg-slate-900 w-[min(92vw,28rem)] rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[calc(100dvh-2rem)] overflow-y-auto space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="renameFolderModalTitle" class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <i class="fa-solid fa-pen-to-square text-indigo-500"></i>
+          <span>重新命名加密資料夾</span>
+        </h3>
+        <button type="button" onclick="closeRenameFolderModal()" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" aria-label="關閉">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 text-xs space-y-1">
+        <div class="font-bold text-slate-700 dark:text-slate-200 break-all" id="renameFolderCurrentPath">📁 —</div>
+        <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400" id="renameFolderParentHint">上層路徑：根目錄 (/)</div>
+      </div>
+
+      <form id="renameFolderForm" onsubmit="submitRenameFolderModal(event)" class="space-y-3.5">
+        <div>
+          <label for="renameFolderInput" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">新資料夾名稱（僅修改此層名稱，不可包含「/」）</label>
+          <input type="text" id="renameFolderInput" required autocomplete="off" oninput="updateRenameFolderPreview()" placeholder="請輸入新資料夾名稱..." class="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div id="renameFolderImpactBox" class="p-3 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-800/60 text-[11px] text-indigo-950 dark:text-indigo-200 leading-relaxed"></div>
+
+        <div id="renameFolderProgressBox" class="hidden p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs font-bold text-amber-900 dark:text-amber-200">
+          <span id="renameFolderProgressText">⏳ 正在重新封裝加密標頭...</span>
+        </div>
+
+        <p id="renameFolderError" class="hidden text-xs text-rose-600 dark:text-rose-400 font-bold" role="alert"></p>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <button type="button" id="renameFolderCancelBtn" onclick="closeRenameFolderModal()" class="min-h-[36px] px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">取消</button>
+          <button type="submit" id="renameFolderSubmitBtn" class="min-h-[36px] px-5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md transition-all">儲存新名稱</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
 
   <!-- Toast 通知容器 -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 max-w-sm"></div>
