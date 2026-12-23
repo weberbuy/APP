@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T13:00:29Z",
+  "updatedAt": "2026-12-23T20:00:32Z",
   "editions": [
     {
       "id": "tech",
@@ -685,6 +685,233 @@
       "name": "TLDR AI",
       "issues": [
         {
+          "date": "2026-12-23",
+          "issueUrl": "https://tldr.tech/ai/2026-12-23",
+          "items": [
+            {
+              "id": "ai-2026-12-23-0",
+              "section": "Top Stories",
+              "title": "Security is the #1 blocker to deploying agents into production (Sponsor)",
+              "readTime": "",
+              "url": "https://info.langchain.com/guide/state-of-agent-engineering-2027/?utm_source=tldr&utm_medium=paid-email&utm_campaign=q4fy27_state-of-agent-eng-tldr_cv&utm_content=header_security_num_1_blocker&utm_term=2026-12-22_tldr",
+              "summary": "LangChain surveyed 1,100+ agent engineers and executives on how they're prioritizing engineering time and AI investments. It just published the results in the 2027 State of Agent Engineering.\n\nHere are the key findings:\n\nSecurity is now the top blocker to production, surpassing agent quality for the first time\n\n87% of teams run evaluations, yet only 12% are very confident they'll catch regressions in production\n\nKnowledge work is now core to agent engineering with 55% of teams bringing subject-matter experts into agent evaluation\n\nGet the insights you need to plan your agent engineering strategy for 2027.",
+              "paragraphs": [
+                "LangChain surveyed 1,100+ agent engineers and executives on how they're prioritizing engineering time and AI investments. It just published the results in the 2027 State of Agent Engineering.",
+                "Here are the key findings:",
+                "Security is now the top blocker to production, surpassing agent quality for the first time",
+                "87% of teams run evaluations, yet only 12% are very confident they'll catch regressions in production",
+                "Knowledge work is now core to agent engineering with 55% of teams bringing subject-matter experts into agent evaluation",
+                "Get the insights you need to plan your agent engineering strategy for 2027."
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "ai-2026-12-23-1",
+              "section": "Headlines & Launches",
+              "title": "Independent Assessment of Anthropic's Agent Control and Monitoring Systems (4 hour read)",
+              "readTime": "",
+              "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/?utm_source=tldrai",
+              "summary": "Anthropic embedded two METR researchers between October 8 and December 11 to assess whether internal agents could get away with serious harm without being stopped by security and oversight measures. The researchers had access to a wide variety of internal data and the ability to inject attack trajectories into Anthropic's production end-to-end monitoring pipeline. On completion of the assessment, they believe that, if motivated to do so, Anthropic's internal agents (as of November) could plausibly seriously undermine internal agent oversight and future model development without getting caught. Such sabotage could meaningfully increase future catastrophic risks from model development.",
+              "paragraphs": [
+                "Anthropic embedded two METR researchers between October 8 and December 11 to assess whether internal agents could get away with serious harm without being stopped by security and oversight measures. The researchers had access to a wide variety of internal data and the ability to inject attack trajectories into Anthropic's production end-to-end monitoring pipeline. On completion of the assessment, they believe that, if motivated to do so, Anthropic's internal agents (as of November) could plausibly seriously undermine internal agent oversight and future model development without getting caught. Such sabotage could meaningfully increase future catastrophic risks from model development."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-23-2",
+              "section": "Headlines & Launches",
+              "title": "China's Scrappy AI Industry Rewires for a World Without Nvidia Chips (9 minute read)",
+              "readTime": "9 min",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-22/china-s-scrappy-ai-industry-rewires-for-a-world-without-nvidia-chips?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODAwNDg1NiwiZXhwIjoxNzk4NjA5NjU2LCJhcnRpY2xlSWQiOiJUUTVYSjJUOTZPU0cwMCIsImJjb25uZWN0SWQiOiIwOThFNzNDQTE5QTA0RDkxODEyQzQ4MjcwRDZERTI0QiJ9.TVaf4JpTOxowLfLw_0suZXl8bdoVUnervGZpa_sRPgI&utm_source=tldrai",
+              "summary": "US export controls are forcing Chinese companies to adapt by doing more with less. The country's edge is in making technology run leaner and work harder. Chinese developers are redesigning models and training systems to run on domestic alternatives. The industry is also betting on products that don't depend on technical breakthroughs or massive training budgets.",
+              "paragraphs": [
+                "US export controls are forcing Chinese companies to adapt by doing more with less. The country's edge is in making technology run leaner and work harder. Chinese developers are redesigning models and training systems to run on domestic alternatives. The industry is also betting on products that don't depend on technical breakthroughs or massive training budgets."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-23-3",
+              "section": "Deep Dives & Analysis",
+              "title": "Laptop-sized open models match frontier 11 months later (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap?utm_source=tldrai",
+              "summary": "Open models that fit on a 48GB MacBook Pro catch up with leading AI systems in about 11 months on average. They come closest in coding and science reasoning and lag furthest on recalling facts.",
+              "paragraphs": [
+                "Open models that fit on a 48GB MacBook Pro catch up with leading AI systems in about 11 months on average. They come closest in coding and science reasoning and lag furthest on recalling facts."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-23-4",
+              "section": "Deep Dives & Analysis",
+              "title": "A Language Model Built by Hand (14 minute read)",
+              "readTime": "14 min",
+              "url": "https://www.vals.ai/research/hand-built-language-model?utm_source=tldrai",
+              "summary": "A team of 200 AI agents running OpenAI's GPT-Ada wrote a 100-million-parameter language model by hand in 73 hours, with no training. The model predicts Wikipedia text better than common compression programs and aced its arithmetic tests.",
+              "paragraphs": [
+                "A team of 200 AI agents running OpenAI's GPT-Ada wrote a 100-million-parameter language model by hand in 73 hours, with no training. The model predicts Wikipedia text better than common compression programs and aced its arithmetic tests."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-23-5",
+              "section": "Engineering & Research",
+              "title": "What actually drives your token cost (Sponsor)",
+              "readTime": "",
+              "url": "https://www.crusoe.ai/ai-tokenomics?utm_source=newsletter_sponsor&utm_medium=newsletter&utm_campaign=pl_both_aw_tokenomics&utm_content=tldrai_header",
+              "summary": "Agents loop and call tools, so they can burn 10 to 100x more tokens than a chatbot. That makes inference economics hard to measure, especially when the real drivers sit below the surface: energy, infrastructure, software. See how Crusoe and NVIDIA collaborate to optimize every layer for better AI tokenomics. Explore the inference iceberg.",
+              "paragraphs": [
+                "Agents loop and call tools, so they can burn 10 to 100x more tokens than a chatbot. That makes inference economics hard to measure, especially when the real drivers sit below the surface: energy, infrastructure, software. See how Crusoe and NVIDIA collaborate to optimize every layer for better AI tokenomics. Explore the inference iceberg."
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "ai-2026-12-23-6",
+              "section": "Engineering & Research",
+              "title": "INTELLECT-5-mini: Automating Pretraining Research (12 minute read)",
+              "readTime": "12 min",
+              "url": "https://www.primeintellect.ai/pretraining?utm_source=tldrai",
+              "summary": "INTELLECT-5-mini is an 87-billion-parameter language model that Prime Intellect trained from scratch in five and a half days. AI agents ran many of the experiments, and one kept the training cluster running without human help.",
+              "paragraphs": [
+                "INTELLECT-5-mini is an 87-billion-parameter language model that Prime Intellect trained from scratch in five and a half days. AI agents ran many of the experiments, and one kept the training cluster running without human help."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-23-7",
+              "section": "Engineering & Research",
+              "title": "OSS Scanner: early results and updates (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://www.anthropic.com/research/oss-scanner-dec-2026?utm_source=tldrai",
+              "summary": "Anthropic's free, opt-in OSS Scanner has enrolled 594 open-source projects since October, and maintainers have patched 21,337 issues it reported. Anthropic says models have improved at writing patches worth merging, not only at finding bugs, and points to Claude Mythos Preview as evidence that models can now chain vulnerabilities together. It ties the results to its Cyber Verification Program and to the patch rates it is tracking.",
+              "paragraphs": [
+                "Anthropic's free, opt-in OSS Scanner has enrolled 594 open-source projects since October, and maintainers have patched 21,337 issues it reported. Anthropic says models have improved at writing patches worth merging, not only at finding bugs, and points to Claude Mythos Preview as evidence that models can now chain vulnerabilities together. It ties the results to its Cyber Verification Program and to the patch rates it is tracking."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-23-8",
+              "section": "Engineering & Research",
+              "title": "How we got Gemini back to the frontier (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/?utm_source=tldrai",
+              "summary": "Google has been shipping new models at a fast clip since October. Paid Google AI Ultra subscriptions have more than doubled since Gemini Argon, Carbon, Hydrogen, and Neon began rolling out, and Gemini app usage has hit all-time highs. This post features an interview with Melvin Johnson, the VP leading Gemini post-training at Google DeepMind, where he discusses how his team builds reliable, safe agents, tests with 100,000 Google engineers, and uses daily feedback to stay at the frontier.",
+              "paragraphs": [
+                "Google has been shipping new models at a fast clip since October. Paid Google AI Ultra subscriptions have more than doubled since Gemini Argon, Carbon, Hydrogen, and Neon began rolling out, and Gemini app usage has hit all-time highs. This post features an interview with Melvin Johnson, the VP leading Gemini post-training at Google DeepMind, where he discusses how his team builds reliable, safe agents, tests with 100,000 Google engineers, and uses daily feedback to stay at the frontier."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-23-9",
+              "section": "Miscellaneous",
+              "title": "An update on OpenAI's approach to safety cases (12 minute read)",
+              "readTime": "12 min",
+              "url": "https://openai.com/index/openai-safety-cases-update?utm_source=tldrai",
+              "summary": "OpenAI has started requiring safety cases for novel research workloads since the Hugging Face incident. Every research job that involves inference must be covered by an approved safety case before it can run. The company uses a system to track model workloads across its research infrastructure that automatically enforces the requirement. Rolling out safety cases came at a high cost to the speed of research. This post looks at how OpenAI has put safety cases into practice and what the AI lab has learned so far.",
+              "paragraphs": [
+                "OpenAI has started requiring safety cases for novel research workloads since the Hugging Face incident. Every research job that involves inference must be covered by an approved safety case before it can run. The company uses a system to track model workloads across its research infrastructure that automatically enforces the requirement. Rolling out safety cases came at a high cost to the speed of research. This post looks at how OpenAI has put safety cases into practice and what the AI lab has learned so far."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-23-10",
+              "section": "Miscellaneous",
+              "title": "Anthropic's New AI Research Data Looks Remarkably Similar to OpenAI and Google's (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://www.rameznaam.com/p/anthropics-new-ai-research-data-looks?utm_source=tldrai",
+              "summary": "OpenAI and Anthropic have now both published reports on how AI is changing research. The industry now has real-world data about the length of tasks that AI can accomplish inside OpenAI, Google DeepMind, and Anthropic. The data is remarkably similar between all three companies, and it is very different from traditional METR benchmarks and forecasts. It shows that the AI self-improvement feedback loop still needs to be much stronger for self-sustaining RSI.",
+              "paragraphs": [
+                "OpenAI and Anthropic have now both published reports on how AI is changing research. The industry now has real-world data about the length of tasks that AI can accomplish inside OpenAI, Google DeepMind, and Anthropic. The data is remarkably similar between all three companies, and it is very different from traditional METR benchmarks and forecasts. It shows that the AI self-improvement feedback loop still needs to be much stronger for self-sustaining RSI."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-23-11",
+              "section": "Quick Links",
+              "title": "Mistral Discovery (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://mistral.ai/news/mistral-discovery/?utm_source=tldrai",
+              "summary": "Mistral Discovery is a research team that uses open models to tackle hard problems in physics, math, and materials science.",
+              "paragraphs": [
+                "Mistral Discovery is a research team that uses open models to tackle hard problems in physics, math, and materials science."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-23-12",
+              "section": "Quick Links",
+              "title": "Cognition brings Devin to the iPhone and iPad (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/?utm_source=tldrai",
+              "summary": "A developer can now start a coding session from a phone, get pinged when Devin needs attention, then review and merge the pull request without opening a computer.",
+              "paragraphs": [
+                "A developer can now start a coding session from a phone, get pinged when Devin needs attention, then review and merge the pull request without opening a computer."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-23-13",
+              "section": "Quick Links",
+              "title": "Fireworks makes Flex and Spot inference generally available (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://fireworks.ai/blog/flex-spot-generally-available?utm_source=tldrai",
+              "summary": "Fireworks Flex and Spot, two inference modes for background and always-on agents, feature cost cuts of up to 75% and free cached input on DeepSeek V4.1 Flash 1214 Flex.",
+              "paragraphs": [
+                "Fireworks Flex and Spot, two inference modes for background and always-on agents, feature cost cuts of up to 75% and free cached input on DeepSeek V4.1 Flash 1214 Flex."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-23-14",
+              "section": "Quick Links",
+              "title": "Vercel AI Gateway adds batch processing in beta (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway?utm_source=tldrai",
+              "summary": "AI Gateway now handles batch processing in beta for asynchronous text jobs such as evaluations, classification, and bulk extraction.",
+              "paragraphs": [
+                "AI Gateway now handles batch processing in beta for asynchronous text jobs such as evaluations, classification, and bulk extraction."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-23-15",
+              "section": "Quick Links",
+              "title": "Hardening neural networks for space (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/?utm_source=tldrai",
+              "summary": "Two Berkeley astronomers describe what happens to models where the hardware is hard to protect: a high-energy particle flips bits in memory and silently changes a model's weights and behavior.",
+              "paragraphs": [
+                "Two Berkeley astronomers describe what happens to models where the hardware is hard to protect: a high-energy particle flips bits in memory and silently changes a model's weights and behavior."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-23-16",
+              "section": "Quick Links",
+              "title": "DeepMind puts a security agent in front of agent actions (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/?utm_source=tldrai",
+              "summary": "Google DeepMind shared an early assessment of a built-in oversight agent that inspects what an agent is about to do before it runs.",
+              "paragraphs": [
+                "Google DeepMind shared an early assessment of a built-in oversight agent that inspects what an agent is about to do before it runs."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-23-17",
+              "section": "Quick Links",
+              "title": "Claude projects can now message each other (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://claude.com/changelog/projects-can-message-each-other?utm_source=tldrai",
+              "summary": "On Pro, Max and Ultra plans, a Claude project can now message your other projects, a feature in beta across the Claude apps.",
+              "paragraphs": [
+                "On Pro, Max and Ultra plans, a Claude project can now message your other projects, a feature in beta across the Claude apps."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
+        {
           "date": "2026-12-22",
           "issueUrl": "https://tldr.tech/ai/2026-12-22",
           "items": [
@@ -1153,244 +1380,6 @@
               "summary": "Nanda ran the interpretability team for 3 years, and they don't think that the field is on track to solve AI safety or interpretability in time.",
               "paragraphs": [
                 "Nanda ran the interpretability team for 3 years, and they don't think that the field is on track to solve AI safety or interpretability in time."
-              ],
-              "isSponsor": false
-            }
-          ]
-        },
-        {
-          "date": "2026-12-18",
-          "issueUrl": "https://tldr.tech/ai/2026-12-18",
-          "items": [
-            {
-              "id": "ai-2026-12-18-0",
-              "section": "Top Stories",
-              "title": "Wispr Flow is now on Linux. Say your prompts and they land in your terminal (Sponsor)",
-              "readTime": "",
-              "url": "https://ref.wisprflow.ai/tldr-dec18-ai-primary-headline?sp=n1gfaRXomPz8PhZZ9ftEZ-KI",
-              "summary": "If you live in a terminal, the prompt is the slow part. You know what the agent needs: which files, what broke, what not to touch. Typing it all out takes longer than the fix, so most of it gets cut.\n\nWispr Flow is now on Linux. Hold a key, talk, and clean, formatted text lands wherever your cursor is: terminal, editor, browser or Slack. File paths and library names come out right.\n\nUbuntu, Fedora, Debian, Linux Mint and Arch, on GNOME, KDE Plasma, Cinnamon or Hyprland. Also on Mac, Windows, iPhone and Android.\n\nTry Wispr Flow on Linux free | Read the launch post",
-              "paragraphs": [
-                "If you live in a terminal, the prompt is the slow part. You know what the agent needs: which files, what broke, what not to touch. Typing it all out takes longer than the fix, so most of it gets cut.",
-                "Wispr Flow is now on Linux. Hold a key, talk, and clean, formatted text lands wherever your cursor is: terminal, editor, browser or Slack. File paths and library names come out right.",
-                "Ubuntu, Fedora, Debian, Linux Mint and Arch, on GNOME, KDE Plasma, Cinnamon or Hyprland. Also on Mac, Windows, iPhone and Android.",
-                "Try Wispr Flow on Linux free | Read the launch post"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "ai-2026-12-18-1",
-              "section": "Headlines & Launches",
-              "title": "Mistral 5. Nano and Flash (8 minute read)",
-              "readTime": "8 min",
-              "url": "https://mistral.ai/news/mistral-5/?utm_source=tldrai",
-              "summary": "Mistral has released previews of Mistral 5 Nano and Mistral 5 Flash, two open-weight models developed with Nvidia. Flash scores 40.4 on the Artificial Analysis Intelligence Index and costs $0.21 per million input tokens and $0.60 per million output tokens.",
-              "paragraphs": [
-                "Mistral has released previews of Mistral 5 Nano and Mistral 5 Flash, two open-weight models developed with Nvidia. Flash scores 40.4 on the Artificial Analysis Intelligence Index and costs $0.21 per million input tokens and $0.60 per million output tokens."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-18-2",
-              "section": "Headlines & Launches",
-              "title": "Inkling Interaction (12 minute read)",
-              "readTime": "12 min",
-              "url": "https://thinkingmachines.ai/news/inkling-interaction/?utm_source=tldrai",
-              "summary": "Thinking Machines' Inkling Interaction is a real-time model that follows what a user is seeing, saying, and doing. It can interject or stay quiet, and it runs background tasks while it keeps listening and speaking.",
-              "paragraphs": [
-                "Thinking Machines' Inkling Interaction is a real-time model that follows what a user is seeing, saying, and doing. It can interject or stay quiet, and it runs background tasks while it keeps listening and speaking."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-18-3",
-              "section": "Deep Dives & Analysis",
-              "title": "Neon vs Opus: we measured what benchmarks can't tell you (10 minute read)",
-              "readTime": "10 min",
-              "url": "https://devin.ai/blog/neon-vs-opus?utm_source=tldrai",
-              "summary": "Devin integrated Google's Gemini 4 Neon into its harness, showing better user experience compared to Opus 5.5 despite similar coding benchmark scores. Neon sessions showed improved task completion, reduced user frustration, and fewer scope overreach complaints by emphasizing staying in scope and working through blockers. Though Opus excels in verification and UI work, Neon's communication and progress tracking make it a better fit for asynchronous workflows, pointing to future multi-model architectures prioritizing UX.",
-              "paragraphs": [
-                "Devin integrated Google's Gemini 4 Neon into its harness, showing better user experience compared to Opus 5.5 despite similar coding benchmark scores. Neon sessions showed improved task completion, reduced user frustration, and fewer scope overreach complaints by emphasizing staying in scope and working through blockers. Though Opus excels in verification and UI work, Neon's communication and progress tracking make it a better fit for asynchronous workflows, pointing to future multi-model architectures prioritizing UX."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-18-4",
-              "section": "Deep Dives & Analysis",
-              "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness (15 minute read)",
-              "readTime": "15 min",
-              "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem?utm_source=tldrai",
-              "summary": "An interactive Rolodex lists 72 organizations involved in AI evaluation, detailing their expertise, evaluation history, and access to models. Embedded access remains concentrated among developers like Anthropic and OpenAI, primarily benefiting firms in the US and UK. Open-weight models and public benchmarks facilitate broader third-party assessments, enhancing scrutiny and safety evaluations across various risks and contexts.",
-              "paragraphs": [
-                "An interactive Rolodex lists 72 organizations involved in AI evaluation, detailing their expertise, evaluation history, and access to models. Embedded access remains concentrated among developers like Anthropic and OpenAI, primarily benefiting firms in the US and UK. Open-weight models and public benchmarks facilitate broader third-party assessments, enhancing scrutiny and safety evaluations across various risks and contexts."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-18-5",
-              "section": "Deep Dives & Analysis",
-              "title": "What happens after an agent pull request merges (22 minute read)",
-              "readTime": "22 min",
-              "url": "https://siddhantkhare.com/writing/what-happens-after-an-agent-pull-request-merges?utm_source=tldrai",
-              "summary": "Agent pull requests were fixed more frequently than human ones, with 13.7% of agent pull requests being bad merges versus 7% for human pull requests. This disparity is largely due to size, as 29% of agent pull requests involved over 500 lines compared to 15% for humans. Despite only a third of agent pull requests undergoing human review, it had no significant impact on reducing defects, but passing CI checks did slightly reduce the frequency of fixing changes.",
-              "paragraphs": [
-                "Agent pull requests were fixed more frequently than human ones, with 13.7% of agent pull requests being bad merges versus 7% for human pull requests. This disparity is largely due to size, as 29% of agent pull requests involved over 500 lines compared to 15% for humans. Despite only a third of agent pull requests undergoing human review, it had no significant impact on reducing defects, but passing CI checks did slightly reduce the frequency of fixing changes."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-18-6",
-              "section": "Engineering & Research",
-              "title": "The speech-to-text model that made fewer errors than Google's and OpenAI's (Sponsor)",
-              "readTime": "",
-              "url": "https://ref.wisprflow.ai/tldr-dec18-ai-secondary-headline?sp=izRARDmbDGwNVvQVbUIEW0vw",
-              "summary": "Canto-2 runs inside Wispr Flow. On real-world English dictation it made fewer errors than every other model tested, including Google Gemini 3.1 Pro and OpenAI GPT Transcribe. Say your prompt and clean, formatted text lands in Cursor, Claude or ChatGPT, with your library names spelled right. See the Canto-2 results",
-              "paragraphs": [
-                "Canto-2 runs inside Wispr Flow. On real-world English dictation it made fewer errors than every other model tested, including Google Gemini 3.1 Pro and OpenAI GPT Transcribe. Say your prompt and clean, formatted text lands in Cursor, Claude or ChatGPT, with your library names spelled right. See the Canto-2 results"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "ai-2026-12-18-7",
-              "section": "Engineering & Research",
-              "title": "Perplexity for Engineering (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering?utm_source=tldrai",
-              "summary": "Perplexity launched Perplexity for Engineering, a coding agent that works across local machines, remote servers, and the cloud.",
-              "paragraphs": [
-                "Perplexity launched Perplexity for Engineering, a coding agent that works across local machines, remote servers, and the cloud."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-18-8",
-              "section": "Engineering & Research",
-              "title": "Meta's Muse Realtime Voice (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://research.meta.ai/blog/muse-realtime-voice?utm_source=tldrai",
-              "summary": "Meta released Muse Realtime Voice, a speech-to-speech model for building voice agents. It keeps the conversation going while a Muse text model or the developer's own agent handles work in the background.",
-              "paragraphs": [
-                "Meta released Muse Realtime Voice, a speech-to-speech model for building voice agents. It keeps the conversation going while a Muse text model or the developer's own agent handles work in the background."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-18-9",
-              "section": "Engineering & Research",
-              "title": "SmolSwarm: learning to collaborate through self-distillation (12 minute read)",
-              "readTime": "12 min",
-              "url": "https://huggingface.co/blog/smolswarm?utm_source=tldrai",
-              "summary": "SmolSwarm is an open recipe from Hugging Face for training AI agents to collaborate through a shared message board. It fine-tunes Qwen3.5-9B on transcripts of its own successful teamwork.",
-              "paragraphs": [
-                "SmolSwarm is an open recipe from Hugging Face for training AI agents to collaborate through a shared message board. It fine-tunes Qwen3.5-9B on transcripts of its own successful teamwork."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-18-10",
-              "section": "Miscellaneous",
-              "title": "Grok 1.7T is in RL (1 minute read)",
-              "readTime": "1 min",
-              "url": "https://x.com/elonmusk/status/2133743338071212488?utm_source=tldrai",
-              "summary": "Grok 4.8 will be released next week with major improvements over Grok 4.7. Grok 4.9 will be released in three or four weeks, and all signs suggest it will be strong. The next model will start training on Christmas Eve. It will be trained from the beginning with double the context length of Grok 4.9.",
-              "paragraphs": [
-                "Grok 4.8 will be released next week with major improvements over Grok 4.7. Grok 4.9 will be released in three or four weeks, and all signs suggest it will be strong. The next model will start training on Christmas Eve. It will be trained from the beginning with double the context length of Grok 4.9."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-18-11",
-              "section": "Miscellaneous",
-              "title": "Claude Conjectures (10 minute read)",
-              "readTime": "10 min",
-              "url": "https://www.anthropic.com/conjectures?utm_source=tldrai",
-              "summary": "Anthropic published Claude Conjectures, an open catalog of several hundred biology ideas that teams of Claude agents found in public genomics data. Each idea has strong supporting evidence and still awaits confirmation by experiment.",
-              "paragraphs": [
-                "Anthropic published Claude Conjectures, an open catalog of several hundred biology ideas that teams of Claude agents found in public genomics data. Each idea has strong supporting evidence and still awaits confirmation by experiment."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-18-12",
-              "section": "Quick Links",
-              "title": "AI agents are doing the holiday shopping. Can they buy from you? (Sponsor)",
-              "readTime": "",
-              "url": "https://zeroclick.ai/?utm_source=tldr&utm_medium=sponsored&utm_campaign=tldr121826&utm_content=holiday&utm_id=2blx6du2f4&sp=e9BnveIy_mWANypqmWOlamhB",
-              "summary": "Black Friday week saw AI agent checkout traffic rise 517%. ZeroClick's Agent Storefront lets them buy from you. $0 to set up, and no subscription fees.\n\nGet Started For Free",
-              "paragraphs": [
-                "Black Friday week saw AI agent checkout traffic rise 517%. ZeroClick's Agent Storefront lets them buy from you. $0 to set up, and no subscription fees.",
-                "Get Started For Free"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "ai-2026-12-18-13",
-              "section": "Quick Links",
-              "title": "Stop typing prompts. Say them instead (Sponsor)",
-              "readTime": "",
-              "url": "https://ref.wisprflow.ai/tldr-dec18-ai-quicklinks2-headline?sp=XNakvivRwTAgzC0nDHbIY61Y",
-              "summary": "Wispr Flow turns what you say into clean, formatted text in Cursor, Claude Code or any app, 4x faster than typing. Mac, Windows, Linux, iPhone and Android. Try Wispr Flow free",
-              "paragraphs": [
-                "Wispr Flow turns what you say into clean, formatted text in Cursor, Claude Code or any app, 4x faster than typing. Mac, Windows, Linux, iPhone and Android. Try Wispr Flow free"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "ai-2026-12-18-14",
-              "section": "Quick Links",
-              "title": "Make an audio model yours: Introducing Signature Models (7 minute read)",
-              "readTime": "7 min",
-              "url": "https://stability.ai/news-updates/introducing-stable-audio-signature-models?utm_source=tldrai",
-              "summary": "Signature models can be trained on distinct styles using music clips or sound effects as reference.",
-              "paragraphs": [
-                "Signature models can be trained on distinct styles using music clips or sound effects as reference."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-18-15",
-              "section": "Quick Links",
-              "title": "Google prepares Gemini Helium and Antigravity Agents menu (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://www.testingcatalog.com/google-prepares-gemini-helium-and-antigravity-agents-menu/?utm_source=tldrai",
-              "summary": "Google's Antigravity build reveals a new Helium model with a \"Medium\" reasoning effort, but its release remains uncertain.",
-              "paragraphs": [
-                "Google's Antigravity build reveals a new Helium model with a \"Medium\" reasoning effort, but its release remains uncertain."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-18-16",
-              "section": "Quick Links",
-              "title": "Salesforce has debuted at #1 on the Artificial Analysis Decision Index v2.1, with Koa Decisions (Preview) scoring 81 (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://artificialanalysis.ai/articles/salesforce-koa-decisions-preview?utm_source=tldrai",
-              "summary": "Koa Decisions is a proprietary decision model accessible through Salesforce's Agentforce Labs API on a preview basis.",
-              "paragraphs": [
-                "Koa Decisions is a proprietary decision model accessible through Salesforce's Agentforce Labs API on a preview basis."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-18-17",
-              "section": "Quick Links",
-              "title": "Claude Brings Voice to More Apps and Languages (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://claude.com/resources/articles/talk-instead-of-type?utm_source=tldrai",
-              "summary": "Claude's desktop app now has quick write, a beta feature for dictating into almost any app or website.",
-              "paragraphs": [
-                "Claude's desktop app now has quick write, a beta feature for dictating into almost any app or website."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-18-18",
-              "section": "Quick Links",
-              "title": "Hermes Mobile lets you control your Hermes agent from your phone, whether it runs on your PC, laptop, or in Hermes Cloud (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://hermesagent.com/mobile?utm_source=tldrai",
-              "summary": "Hermes Mobile lets users chat with their open-source Hermes agent from a phone to research, write, code, and automate.",
-              "paragraphs": [
-                "Hermes Mobile lets users chat with their open-source Hermes agent from a phone to research, write, code, and automate."
               ],
               "isSponsor": false
             }
@@ -2621,6 +2610,210 @@
       "name": "TLDR InfoSec",
       "issues": [
         {
+          "date": "2026-12-23",
+          "issueUrl": "https://tldr.tech/infosec/2026-12-23",
+          "items": [
+            {
+              "id": "infosec-2026-12-23-0",
+              "section": "Top Stories",
+              "title": "What happens when attackers become autonomous? (Sponsor)",
+              "readTime": "",
+              "url": "https://www.harness.io/event/security-summit-2027?campaign_id=701jB0000091PNdQAM&utm_source=tldr&utm_medium=email-paid&utm_campaign=2026-12-23_tldr_infosec_primary_harness&utm_content=header_what_happens_when&utm_term=infosec-primary_2026-12-23_tldr_infosec#register",
+              "summary": "AI isn't just helping security teams find vulnerabilities faster. Attackers are gaining tools that probe applications, adapt their techniques, and exploit weaknesses with less human intervention.\n\nAt Harness's free virtual AppSec Summit on January 7, security experts from Atlassian, Amazon, Google, McKinsey, and more will explore:\n\nFind: Where LLM scanning beats traditional testing, and where it doesn't\n\nFix: Automating vulnerability triage and remediation\n\nAnticipate: Defending against autonomous attackers\n\nGovern: Securing AI agents from development to runtime\n\nRegister | See the agenda",
+              "paragraphs": [
+                "AI isn't just helping security teams find vulnerabilities faster. Attackers are gaining tools that probe applications, adapt their techniques, and exploit weaknesses with less human intervention.",
+                "At Harness's free virtual AppSec Summit on January 7, security experts from Atlassian, Amazon, Google, McKinsey, and more will explore:",
+                "Find: Where LLM scanning beats traditional testing, and where it doesn't",
+                "Fix: Automating vulnerability triage and remediation",
+                "Anticipate: Defending against autonomous attackers",
+                "Govern: Securing AI agents from development to runtime",
+                "Register | See the agenda"
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "infosec-2026-12-23-1",
+              "section": "Attacks & Vulnerabilities",
+              "title": "Dirty Wrap is the latest in a string of Linux kernel vulnerabilities (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/?utm_source=tldrinfosec",
+              "summary": "Dirty Wrap (CVE-2026-145930, CVSS 7.8) lets local unprivileged users gain root. The kTLS page cache flaw dates to kernel 4.20 and allows escaping a default Docker container on Ubuntu 22.04 and 24.04. Debian and AlmaLinux have patches while Ubuntu remains affected. TuxCare reports exploit files on hosting servers since December 17.",
+              "paragraphs": [
+                "Dirty Wrap (CVE-2026-145930, CVSS 7.8) lets local unprivileged users gain root. The kTLS page cache flaw dates to kernel 4.20 and allows escaping a default Docker container on Ubuntu 22.04 and 24.04. Debian and AlmaLinux have patches while Ubuntu remains affected. TuxCare reports exploit files on hosting servers since December 17."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-23-2",
+              "section": "Attacks & Vulnerabilities",
+              "title": "ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html?utm_source=tldrinfosec",
+              "summary": "Click, formerly ClickDimensions, has taken its platform offline. Huntress saw customer application secrets abused in 18 Microsoft 365 or Google Workspace tenants. Attackers used the secrets to get tokens for Dataverse, Azure Resource Manager, and Microsoft Graph. In one tenant, they added six secrets across three apps. Customers should remove the Entra ID client secret, review app sign-in activity, and check owner MFA.",
+              "paragraphs": [
+                "Click, formerly ClickDimensions, has taken its platform offline. Huntress saw customer application secrets abused in 18 Microsoft 365 or Google Workspace tenants. Attackers used the secrets to get tokens for Dataverse, Azure Resource Manager, and Microsoft Graph. In one tenant, they added six secrets across three apps. Customers should remove the Entra ID client secret, review app sign-in activity, and check owner MFA."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-23-3",
+              "section": "Attacks & Vulnerabilities",
+              "title": "Apple Patches MobileBackup Zero-Day Flaw Exploited In Attacks (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/?utm_source=tldrinfosec",
+              "summary": "Apple released security updates to fix a high-severity SQL injection vulnerability discovered by researchers from OpenAI and The Citizen Lab. The vulnerability in Apple's MobileBack system framework for creating, managing, and restoring system backups can be exploited by attackers to read and modify application data, bypass protection mechanisms, escalate privileges, and execute system commands. Apple warned that attackers are exploiting this vulnerability in an “extremely sophisticated attack.”",
+              "paragraphs": [
+                "Apple released security updates to fix a high-severity SQL injection vulnerability discovered by researchers from OpenAI and The Citizen Lab. The vulnerability in Apple's MobileBack system framework for creating, managing, and restoring system backups can be exploited by attackers to read and modify application data, bypass protection mechanisms, escalate privileges, and execute system commands. Apple warned that attackers are exploiting this vulnerability in an “extremely sophisticated attack.”"
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-23-4",
+              "section": "Strategies & Tactics",
+              "title": "Inside an ARTEX Operator Workflow: How Automation Scales Credential Theft and Follow-on Access (17 minute read)",
+              "readTime": "17 min",
+              "url": "https://www.rapid7.com/blog/post/inside-an-artex-operator-workflow-how-automation-scales-credential-theft-and-follow-on-access/?utm_source=tldrinfosec",
+              "summary": "An ARTEX operator ran intrusions as a throughput pipeline, loading targets in batches of 500 into the AI-enabled offensive testing platform and tracking credentials collected per hour. The files identified exposed Jenkins, Docker, and Coolify services as targets and contained 174 n8n credential records plus 310 secret candidates. Rapid7 tested none of the secrets and found too little evidence to confirm a victim count or name an actor. Defenders should take management interfaces off the public internet, replace long-lived secrets with short-lived workload-bound credentials, and alert on IAM enumeration followed by key creation or bulk secret-store reads followed by new external logins.",
+              "paragraphs": [
+                "An ARTEX operator ran intrusions as a throughput pipeline, loading targets in batches of 500 into the AI-enabled offensive testing platform and tracking credentials collected per hour. The files identified exposed Jenkins, Docker, and Coolify services as targets and contained 174 n8n credential records plus 310 secret candidates. Rapid7 tested none of the secrets and found too little evidence to confirm a victim count or name an actor. Defenders should take management interfaces off the public internet, replace long-lived secrets with short-lived workload-bound credentials, and alert on IAM enumeration followed by key creation or bulk secret-store reads followed by new external logins."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-23-5",
+              "section": "Strategies & Tactics",
+              "title": "Humans in the Loop, Agents on the Wire: State of AI in Cyber Operations (30 minute read)",
+              "readTime": "30 min",
+              "url": "https://www.sekoia.com/blog/humans-in-the-loop-agents-on-the-wire-state-of-ai-in-cyber-operations?utm_source=tldrinfosec",
+              "summary": "AI agents now carry out reconnaissance, exploitation, and lateral movement with little human input. Storm-0940 used the open-source ARTEX framework to reach privileged cloud access across multiple organizations, often within three hours. Initial access still relied mostly on stolen credentials and exposed services, and humans picked the targets in most 2026 intrusions, though Sekoia expects fully autonomous attacks to emerge in 2027. Defenders should patch known flaws faster, automate triage and response to match agent speed, and monitor AI infrastructure such as LiteLLM, Langflow, and Flowise as highly privileged systems, since attackers target it for API keys and compute.",
+              "paragraphs": [
+                "AI agents now carry out reconnaissance, exploitation, and lateral movement with little human input. Storm-0940 used the open-source ARTEX framework to reach privileged cloud access across multiple organizations, often within three hours. Initial access still relied mostly on stolen credentials and exposed services, and humans picked the targets in most 2026 intrusions, though Sekoia expects fully autonomous attacks to emerge in 2027. Defenders should patch known flaws faster, automate triage and response to match agent speed, and monitor AI infrastructure such as LiteLLM, Langflow, and Flowise as highly privileged systems, since attackers target it for API keys and compute."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-23-6",
+              "section": "Strategies & Tactics",
+              "title": "What To Do When You Suspect a Security Event In Your AWS Account (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://aws.amazon.com/blogs/security/what-to-do-when-you-suspect-a-security-event-in-your-aws-account/?utm_source=tldrinfosec",
+              "summary": "AWS published a comprehensive guide on how to respond to a security event in your AWS account that goes from opening the initial support case to post-remediation hardening. After opening a support case, users should begin by taking immediate, reversible actions or use the AWS containment runbooks to contain and remove the attacker while preserving evidence. After the immediate containment operations, users should check other accounts and potential backdoors to ensure the attacker is fully removed and then run post-incident hardening.",
+              "paragraphs": [
+                "AWS published a comprehensive guide on how to respond to a security event in your AWS account that goes from opening the initial support case to post-remediation hardening. After opening a support case, users should begin by taking immediate, reversible actions or use the AWS containment runbooks to contain and remove the attacker while preserving evidence. After the immediate containment operations, users should check other accounts and potential backdoors to ensure the attacker is fully removed and then run post-incident hardening."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-23-7",
+              "section": "Launches & Tools",
+              "title": "Percival: Free Security Scanner for Vibe-Coded and AI-Built Apps (1 minute read)",
+              "readTime": "1 min",
+              "url": "https://percivalhq.dev?utm_source=tldrinfosec",
+              "summary": "Percival is a free, local security scanner that tests a private copy of an AI-built app for vulnerabilities. It can retest after a coding agent applies fixes. Scans don't need an account or API key, do not upload code, and use only GET, HEAD, and OPTIONS requests. Its makers recommend scanning against a local or staging database rather than production.",
+              "paragraphs": [
+                "Percival is a free, local security scanner that tests a private copy of an AI-built app for vulnerabilities. It can retest after a coding agent applies fixes. Scans don't need an account or API key, do not upload code, and use only GET, HEAD, and OPTIONS requests. Its makers recommend scanning against a local or staging database rather than production."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-23-8",
+              "section": "Launches & Tools",
+              "title": "GPT-6.2 Cyber Is Really Good at Make-Me-Root Exploit Chains (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://www.theregister.com/security/2026/12/21/gpt-62-cyber-is-really-good-at-make-me-root-exploit-chains/5318047?utm_source=tldrinfosec",
+              "summary": "OpenAI released GPT-6.2 Cyber to select Daybreak Red customers. It chained six vulnerabilities across kernel and userspace in an unnamed vendor's appliance firmware with the chain giving a remote attacker root without credentials. It reached code execution in Chrome's renderer in 82.7 percent of ExploitBench Plus cases while Gemini Titanium managed 63.5 percent.",
+              "paragraphs": [
+                "OpenAI released GPT-6.2 Cyber to select Daybreak Red customers. It chained six vulnerabilities across kernel and userspace in an unnamed vendor's appliance firmware with the chain giving a remote attacker root without credentials. It reached code execution in Chrome's renderer in 82.7 percent of ExploitBench Plus cases while Gemini Titanium managed 63.5 percent."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-23-9",
+              "section": "Launches & Tools",
+              "title": "redact: Strip Secrets From Logs, JSON and Kubernetes YAML Before They Reach an LLM (GitHub Repo)",
+              "readTime": "",
+              "url": "https://github.com/skyhook-io/redact?utm_source=tldrinfosec",
+              "summary": "redact is an open-source Go library and CLI that masks passwords, API keys, and tokens in text and structured data before they reach AI agents or other recipients. Across tests of eight tools, it hid 91% of the secrets found in those projects' test cases and processed log lines in 0.14 microseconds each. The comparison was not blind, and the tool still misses some secrets.",
+              "paragraphs": [
+                "redact is an open-source Go library and CLI that masks passwords, API keys, and tokens in text and structured data before they reach AI agents or other recipients. Across tests of eight tools, it hid 91% of the secrets found in those projects' test cases and processed log lines in 0.14 microseconds each. The comparison was not blind, and the tool still misses some secrets."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-23-10",
+              "section": "Miscellaneous",
+              "title": "Swing and miss, twice: the official Milvus SDK ships a broken stealer (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://www.aikido.dev/blog/pymilvus-compromised?utm_source=tldrinfosec",
+              "summary": "Attackers pushed a credential stealer into pymilvus 3.0.6 through the project's release pipeline and sat on PyPI from 07:24 to 07:56 UTC on December 22. The code targets environment variables, PID 1 environment, cloud, and AI tool credentials. A path-unpacking ValueError and a namespace cleanup NameError stop exfiltration.",
+              "paragraphs": [
+                "Attackers pushed a credential stealer into pymilvus 3.0.6 through the project's release pipeline and sat on PyPI from 07:24 to 07:56 UTC on December 22. The code targets environment variables, PID 1 environment, cloud, and AI tool credentials. A path-unpacking ValueError and a namespace cleanup NameError stop exfiltration."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-23-11",
+              "section": "Miscellaneous",
+              "title": "Arc Is Officially Dead, All Services Have Been Shut Down (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://www.neowin.net/news/arc-is-officially-dead-all-services-have-been-shut-down/?utm_source=tldrinfosec",
+              "summary": "Following The Browser Company's announcement in October, the Arc browser has officially shut down. When The Browser Company announced they were shutting down Arc, they cited the increasing number of threats due to the rapidly evolving AI-powered threat landscape. All Arc accounts have been deleted, and their data will be deleted within 30 days. Users are encouraged to migrate to The Browser Company's new Dia browser.",
+              "paragraphs": [
+                "Following The Browser Company's announcement in October, the Arc browser has officially shut down. When The Browser Company announced they were shutting down Arc, they cited the increasing number of threats due to the rapidly evolving AI-powered threat landscape. All Arc accounts have been deleted, and their data will be deleted within 30 days. Users are encouraged to migrate to The Browser Company's new Dia browser."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-23-12",
+              "section": "Miscellaneous",
+              "title": "Satya Nadella Urges Cheaper, Coordinated AI Cyber Defenses (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://www.securityweek.com/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defense?utm_source=tldrinfosec",
+              "summary": "AI has lowered the barrier to launching cyberattacks, letting attackers find and exploit vulnerabilities faster than companies can fix them. This could impose a \"permanent tax\" on businesses' cybersecurity spending. Microsoft CEO Satya Nadella has proposed a shared system that combines leading AI models for defense at or near the cost of compute, early access to advanced models for trusted security teams, and greater investment in security by design, faster patching, and containment.",
+              "paragraphs": [
+                "AI has lowered the barrier to launching cyberattacks, letting attackers find and exploit vulnerabilities faster than companies can fix them. This could impose a \"permanent tax\" on businesses' cybersecurity spending. Microsoft CEO Satya Nadella has proposed a shared system that combines leading AI models for defense at or near the cost of compute, early access to advanced models for trusted security teams, and greater investment in security by design, faster patching, and containment."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-23-13",
+              "section": "Quick Links",
+              "title": "Nestlé confirms breach after extortion group leaks over 1 million employee and partner accounts (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://ceoeconomy.com/article/nestl-confirms-breach-after-extortion-group-leaks-over-1-million-emplo?utm_source=tldrinfosec",
+              "summary": "The Cabal, an extortion group, leaked a copy of Nestlé's Microsoft Entra ID directory.",
+              "paragraphs": [
+                "The Cabal, an extortion group, leaked a copy of Nestlé's Microsoft Entra ID directory."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-23-14",
+              "section": "Quick Links",
+              "title": "Hackers Accessed Data of 26.5 Million Yazio Users (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://www.securityweek.com/hackers-accessed-data-of-26-5-million-yazio-users/?utm_source=tldrinfosec",
+              "summary": "Attackers used compromised technical credentials to enter Yazio's internal analytics environment on November 15-16.",
+              "paragraphs": [
+                "Attackers used compromised technical credentials to enter Yazio's internal analytics environment on November 15-16."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-23-15",
+              "section": "Quick Links",
+              "title": "Palo Alto Networks to Acquire Clutch Security to Discover and Secure All AI Agent Identities Across the Enterprise (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-acquire-clutch-security-discover-and-secure?utm_source=tldrinfosec",
+              "summary": "Shadow AI agents and the API keys, tokens, and machine credentials they rely on are the target of Palo Alto Networks' planned acquisition of non-human identity startup Clutch Security, which will be built into Prisma AIRS after the deal closes, expected in the company's fiscal Q3 2027.",
+              "paragraphs": [
+                "Shadow AI agents and the API keys, tokens, and machine credentials they rely on are the target of Palo Alto Networks' planned acquisition of non-human identity startup Clutch Security, which will be built into Prisma AIRS after the deal closes, expected in the company's fiscal Q3 2027."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
+        {
           "date": "2026-12-22",
           "issueUrl": "https://tldr.tech/infosec/2026-12-22",
           "items": [
@@ -3076,246 +3269,6 @@
               "isSponsor": false
             }
           ]
-        },
-        {
-          "date": "2026-12-18",
-          "issueUrl": "https://tldr.tech/infosec/2026-12-18",
-          "items": [
-            {
-              "id": "infosec-2026-12-18-0",
-              "section": "Top Stories",
-              "title": "Would you let an AI agent investigate an incident on its own? (Sponsor)",
-              "readTime": "",
-              "url": "https://www.sumologic.com/events/sumo-logic-x-aws-automating-security-observability-operations-at-scale?utm_source=TLDR&utm_medium=newsletter&utm_campaign=2026-12-18_tldr_infosec_primary_sumo_logic&utm_content=header_you_let_ai&utm_term=2026-12-18_tldr_infosec",
-              "summary": "Many organizations struggle to trust AI agents with critical work: noisy data, limited understanding of the environment, and a lack of transparency undermine confidence in AI-generated answers.\n\nIn this on-demand session, experts from Sumo Logic and AWS discuss how Sumo Logic puts agent teammates to work:\n\nInvestigating complex incidents, identifying monitoring gaps, and uncovering cost savings before you have to ask\n\nHow AI-ready telemetry, environmental context, and enterprise governance let agents deliver evidence-backed findings while humans stay in control\n\nHow Sumo Logic's architecture on AWS, with Amazon Bedrock and Nova, brings native AWS security feeds and multi-cloud telemetry together\n\n👉 Watch on demand, no registration",
-              "paragraphs": [
-                "Many organizations struggle to trust AI agents with critical work: noisy data, limited understanding of the environment, and a lack of transparency undermine confidence in AI-generated answers.",
-                "In this on-demand session, experts from Sumo Logic and AWS discuss how Sumo Logic puts agent teammates to work:",
-                "Investigating complex incidents, identifying monitoring gaps, and uncovering cost savings before you have to ask",
-                "How AI-ready telemetry, environmental context, and enterprise governance let agents deliver evidence-backed findings while humans stay in control",
-                "How Sumo Logic's architecture on AWS, with Amazon Bedrock and Nova, brings native AWS security feeds and multi-cloud telemetry together",
-                "👉 Watch on demand, no registration"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "infosec-2026-12-18-1",
-              "section": "Attacks & Vulnerabilities",
-              "title": "Hackers Breach US Justice Department Emergency Alert System Using AI-Assisted Attack Tools (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html?utm_source=tldrinfosec",
-              "summary": "Attackers copied files from a Justice Department emergency alert system on December 10, believed to include employee phone numbers and texts. Gambit Security found the logs on a server running ARTEX, an AI attack tool. The wave exploits NemesIIS, CVE-2026-142748, an unauthenticated IIS and ASP.NET code execution flaw patched on December 8. Microsoft recommends patching, rebooting, and replacing stolen machine keys.",
-              "paragraphs": [
-                "Attackers copied files from a Justice Department emergency alert system on December 10, believed to include employee phone numbers and texts. Gambit Security found the logs on a server running ARTEX, an AI attack tool. The wave exploits NemesIIS, CVE-2026-142748, an unauthenticated IIS and ASP.NET code execution flaw patched on December 8. Microsoft recommends patching, rebooting, and replacing stolen machine keys."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-18-2",
-              "section": "Attacks & Vulnerabilities",
-              "title": "BADFRIEND: A Look at Candiru's In-the-Wild Zero-Click Exploit Against Android WeChat Users (25 minute read)",
-              "readTime": "25 min",
-              "url": "https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat-users/?utm_source=tldrinfosec",
-              "summary": "Citizen Lab found a vibe-coded Candiru exploit panel left exposed and used its logs to reconstruct BADFRIEND, a zero-click chain that gained full WeChat app privileges on Android from nothing more than a friend request and the victim opening the app. It chained six logic bugs and no memory corruption: an unescaped avatar URL let the attacker inject a duplicate fromusername XML attribute, which fed SQL injection in WeChat and then in its outdated copy of SQLCipher, which queued WePkg downloads that used path traversal and an MD5-check bypass to drop a malicious XWeb WebView. The logs showed it fired at numbers in Israel, Finland, China, and Yemen, so users should update to WeChat 8.0.80 or later, and developers who bundle SQLCipher should upgrade to 4.15.0, which fixes the sqlcipher_export injection (CVE-2026-51936).",
-              "paragraphs": [
-                "Citizen Lab found a vibe-coded Candiru exploit panel left exposed and used its logs to reconstruct BADFRIEND, a zero-click chain that gained full WeChat app privileges on Android from nothing more than a friend request and the victim opening the app. It chained six logic bugs and no memory corruption: an unescaped avatar URL let the attacker inject a duplicate fromusername XML attribute, which fed SQL injection in WeChat and then in its outdated copy of SQLCipher, which queued WePkg downloads that used path traversal and an MD5-check bypass to drop a malicious XWeb WebView. The logs showed it fired at numbers in Israel, Finland, China, and Yemen, so users should update to WeChat 8.0.80 or later, and developers who bundle SQLCipher should upgrade to 4.15.0, which fixes the sqlcipher_export injection (CVE-2026-51936)."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-18-3",
-              "section": "Attacks & Vulnerabilities",
-              "title": "Redis reports security breach involving GitHub repositories and backup data (1 minute read)",
-              "readTime": "1 min",
-              "url": "https://www.scworld.com/brief/redis-reports-security-breach-involving-github-repositories-and-backup-data?utm_source=tldrinfosec",
-              "summary": "On December 13, an attacker accessed Redis's test-results service. By December 14, stolen access keys and GitHub tokens enabled them to push malicious workflows into nine repositories, designed to leak credentials via job logs. They also exfiltrated 8.4 MB of backups from 26 entry-level databases. Redis revoked tokens, rotated signing keys, and found no package tampering.",
-              "paragraphs": [
-                "On December 13, an attacker accessed Redis's test-results service. By December 14, stolen access keys and GitHub tokens enabled them to push malicious workflows into nine repositories, designed to leak credentials via job logs. They also exfiltrated 8.4 MB of backups from 26 entry-level databases. Redis revoked tokens, rotated signing keys, and found no package tampering."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-18-4",
-              "section": "Strategies & Tactics",
-              "title": "Blockchain-Powered Malware: How 16 Open VSX Extensions Turned Ethereum into C2 (12 minute read)",
-              "readTime": "12 min",
-              "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/?utm_source=tldrinfosec",
-              "summary": "Unit 42 tied 16 typosquatted Open VSX Solidity extensions, whose 200,000+ installs were likely bot-inflated, to a single campaign. Each extension worked as a real linter while it set up persistence on macOS, Linux, and Windows through a LaunchAgent, a systemd user service, or a Run key. On Windows, the payload URL wasn't hardcoded - it was read from an Ethereum smart contract transaction, so operators could change C2 with a new transaction and avoid being taken down by a registrar or hosting provider. The chain finished by pulling a PowerShell stage buried in 2.4 MB of junk JavaScript, which pulled a Trojan DLL hidden in a JPEG, loaded it into memory, and randomized the persistence script on every install so no two copies shared a static signature.",
-              "paragraphs": [
-                "Unit 42 tied 16 typosquatted Open VSX Solidity extensions, whose 200,000+ installs were likely bot-inflated, to a single campaign. Each extension worked as a real linter while it set up persistence on macOS, Linux, and Windows through a LaunchAgent, a systemd user service, or a Run key. On Windows, the payload URL wasn't hardcoded - it was read from an Ethereum smart contract transaction, so operators could change C2 with a new transaction and avoid being taken down by a registrar or hosting provider. The chain finished by pulling a PowerShell stage buried in 2.4 MB of junk JavaScript, which pulled a Trojan DLL hidden in a JPEG, loaded it into memory, and randomized the persistence script on every install so no two copies shared a static signature."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-18-5",
-              "section": "Strategies & Tactics",
-              "title": "Linux PAM Backdoors at the Network Edge and How to Find Them (13 minute read)",
-              "readTime": "13 min",
-              "url": "https://eclypsium.com/blog/linux-pam-backdoors-network-edge/?utm_source=tldrinfosec",
-              "summary": "China-nexus groups that break into network appliances, such as Velvet Ant, which left nine backdoored pam_unix.so builds, and UNC3886, have been backdooring PAM on nearby jump hosts, TACACS+ servers, and management servers. Their methods include swapping in a patched module, planting a new one through a sufficient line, adding a single pam_exec.so expose_authtok line to /etc/pam.d, or hooking pam_authenticate() via ld.so.preload the way Plague does, which reached 0/66 on VirusTotal. Defenders should grep /etc/pam.d for pam_exec/expose_authtok and modules loaded from tmp, shm, or hidden paths, check /etc/ld.so.preload, verify modules with rpm -V pam or dpkg --verify libpam-modules, and remove the backdoor before resetting passwords, because a still-installed module will capture the new ones too.",
-              "paragraphs": [
-                "China-nexus groups that break into network appliances, such as Velvet Ant, which left nine backdoored pam_unix.so builds, and UNC3886, have been backdooring PAM on nearby jump hosts, TACACS+ servers, and management servers. Their methods include swapping in a patched module, planting a new one through a sufficient line, adding a single pam_exec.so expose_authtok line to /etc/pam.d, or hooking pam_authenticate() via ld.so.preload the way Plague does, which reached 0/66 on VirusTotal. Defenders should grep /etc/pam.d for pam_exec/expose_authtok and modules loaded from tmp, shm, or hidden paths, check /etc/ld.so.preload, verify modules with rpm -V pam or dpkg --verify libpam-modules, and remove the backdoor before resetting passwords, because a still-installed module will capture the new ones too."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-18-6",
-              "section": "Strategies & Tactics",
-              "title": "Finding vulnerabilities in CSIRT tools with kosa (25 minute read)",
-              "readTime": "25 min",
-              "url": "https://cert.pl/en/posts/2026/12/csirt-bughunting?utm_source=tldrinfosec",
-              "summary": "CERT Polska used kosa, its Codex CLI plugin, to have agents review Request Tracker, MISP, Mattermost, MWDB Core, and nginx. An execution layer kept every test within the declared scope, a finding counted as verified only after three clean PoC runs with negative controls, and analysts approved everything before disclosure. The 44 CVEs that came out of it included an RT short link that bypassed CSRF confirmation and let any ShowTicket user trick an admin into granting them SuperUser, plus MISP sync accounts that could change signed protected events without a signature and an nginx SNI flaw that skipped mTLS checks on non-default stream servers. Teams should upgrade to RT 5.0.11/6.0.4, MISP 2.5.52, nginx 1.30.7/1.31.9, and MWDB Core 2.19.0, where the Remote Instances proxy forwarded unauthenticated requests with a stored API key, and should check their MISP sync permissions.",
-              "paragraphs": [
-                "CERT Polska used kosa, its Codex CLI plugin, to have agents review Request Tracker, MISP, Mattermost, MWDB Core, and nginx. An execution layer kept every test within the declared scope, a finding counted as verified only after three clean PoC runs with negative controls, and analysts approved everything before disclosure. The 44 CVEs that came out of it included an RT short link that bypassed CSRF confirmation and let any ShowTicket user trick an admin into granting them SuperUser, plus MISP sync accounts that could change signed protected events without a signature and an nginx SNI flaw that skipped mTLS checks on non-default stream servers. Teams should upgrade to RT 5.0.11/6.0.4, MISP 2.5.52, nginx 1.30.7/1.31.9, and MWDB Core 2.19.0, where the Remote Instances proxy forwarded unauthenticated requests with a stored API key, and should check their MISP sync permissions."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-18-7",
-              "section": "Launches & Tools",
-              "title": "Quantum Security: Why \"Decrypt Later\" is a Threat Today (Sponsor)",
-              "readTime": "",
-              "url": "https://ad.doubleclick.net/ddm/trackclk/N7442.5847589TLDRMEDIALLC/B37523981.464208794;dc_trk_aid=658959495;dc_trk_cid=270819980;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;gdpr=${GDPR};gdpr_consent=${GDPR_CONSENT_755};ltd=;dc_tdv=1",
-              "summary": "“Harvest now, decrypt later” is an active strategy targeting your data today. As quantum computers evolve, your archived records remain vulnerable. Cisco's roadmapsimplifies the transition, offering NIST-aligned steps to build quantum resilience. Start your post-quantum journey and secure your data today.",
-              "paragraphs": [
-                "“Harvest now, decrypt later” is an active strategy targeting your data today. As quantum computers evolve, your archived records remain vulnerable. Cisco's roadmapsimplifies the transition, offering NIST-aligned steps to build quantum resilience. Start your post-quantum journey and secure your data today."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "infosec-2026-12-18-8",
-              "section": "Launches & Tools",
-              "title": "Go, 256-bit ECC, and Post-Quantum Cryptography (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://go.dev/blog/go-256ecc-pqc?utm_source=tldrinfosec",
-              "summary": "Go 1.26.12 and 1.27.5 have cmd/go check both an Ed25519 and an ML-DSA-44 signature in the Checksum Database log. Their TLS 1.3 clients now send only X25519MLKEM768 and P-384 key shares, preferring P-384/P-521 over X25519/P-256. The Go team measured a 110% to 175% increase in client CPU per handshake against servers without post-quantum support, and the old behavior returns with tlsdemote256ecc=0. New GODEBUG options tlskex=pq|no256ecc and tlsauth=pq|no256ecc enforce stricter policies. The x/crypto/ssh package now supports OpenSSH's composite ssh-mldsa44-ed25519 keys, and FIPS users get ML-DSA through the newly validated Go Cryptographic Module v1.26.0.",
-              "paragraphs": [
-                "Go 1.26.12 and 1.27.5 have cmd/go check both an Ed25519 and an ML-DSA-44 signature in the Checksum Database log. Their TLS 1.3 clients now send only X25519MLKEM768 and P-384 key shares, preferring P-384/P-521 over X25519/P-256. The Go team measured a 110% to 175% increase in client CPU per handshake against servers without post-quantum support, and the old behavior returns with tlsdemote256ecc=0. New GODEBUG options tlskex=pq|no256ecc and tlsauth=pq|no256ecc enforce stricter policies. The x/crypto/ssh package now supports OpenSSH's composite ssh-mldsa44-ed25519 keys, and FIPS users get ML-DSA through the newly validated Go Cryptographic Module v1.26.0."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-18-9",
-              "section": "Launches & Tools",
-              "title": "Opam Repository Adds Bitbison.io Supply-Chain Checks to CI (21 minute read)",
-              "readTime": "21 min",
-              "url": "https://discuss.ocaml.org/t/opam-packages-are-now-being-checked-with-bitbison-io-for-supply-chain-attacks/19017?utm_source=tldrinfosec",
-              "summary": "The opam-repository has added a CI workflow that runs Bitbison.io against pull requests to catch supply-chain attacks and other security issues. Bitbison says it compares a package's sandboxed build and runtime behavior with a model of the OCaml ecosystem, using an LLM only to summarize the verdict. Bitbison reports that about 70% of its findings are not detected by the OpenSSF registry.",
-              "paragraphs": [
-                "The opam-repository has added a CI workflow that runs Bitbison.io against pull requests to catch supply-chain attacks and other security issues. Bitbison says it compares a package's sandboxed build and runtime behavior with a model of the OCaml ecosystem, using an LLM only to summarize the verdict. Bitbison reports that about 70% of its findings are not detected by the OpenSSF registry."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-18-10",
-              "section": "Launches & Tools",
-              "title": "Mitmora (GitHub Repo)",
-              "readTime": "",
-              "url": "https://github.com/nomukii/Mitmora?utm_source=tldrinfosec",
-              "summary": "Mitmora is a native Rust and egui debugging proxy built on mitmproxy_rs. Its standout feature is a built-in MCP server, read-only and token-gated if enabled, that lets an AI assistant query captured HTTP/1, HTTP/2, and WebSocket traffic directly. It also covers what Charles- and Proxyman-style tools do, with breakpoints, replay, Map Local and Map Remote, HAR 1.2 export, and mitmproxy filter and flow-file compatibility. It adds phone capture over a WireGuard QR tunnel and per-PID process capture on Windows. Teams should note that macOS builds are ad hoc signed and not notarized, and that installing the CA on Linux changes system trust for every user, so the cert should be removed after each session.",
-              "paragraphs": [
-                "Mitmora is a native Rust and egui debugging proxy built on mitmproxy_rs. Its standout feature is a built-in MCP server, read-only and token-gated if enabled, that lets an AI assistant query captured HTTP/1, HTTP/2, and WebSocket traffic directly. It also covers what Charles- and Proxyman-style tools do, with breakpoints, replay, Map Local and Map Remote, HAR 1.2 export, and mitmproxy filter and flow-file compatibility. It adds phone capture over a WireGuard QR tunnel and per-PID process capture on Windows. Teams should note that macOS builds are ad hoc signed and not notarized, and that installing the CA on Linux changes system trust for every user, so the cert should be removed after each session."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-18-11",
-              "section": "Miscellaneous",
-              "title": "Get $20 for 2 minutes of your time (TLDR Survey)",
-              "readTime": "",
-              "url": "https://danni763618.typeform.com/to/l0hwaLmk?utm_source=tldrinfosec",
-              "summary": "The first 100 readers to complete our quick survey about this week's sponsored feature in TLDR InfoSec will receive a $20 gift card. Help us shape what we feature next!",
-              "paragraphs": [
-                "The first 100 readers to complete our quick survey about this week's sponsored feature in TLDR InfoSec will receive a $20 gift card. Help us shape what we feature next!"
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-18-12",
-              "section": "Miscellaneous",
-              "title": "The passport data of world leaders was exposed by flaws in border systems (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://arstechnica.com/security/2026/12/the-passport-data-of-world-leaders-was-exposed-by-flaws-in-border-systems/?utm_source=tldrinfosec",
-              "summary": "Researcher Eaton Zveare found missing authentication checks and basic API flaws that affected border systems in Ethiopia, Fiji, Ghana, Nigeria, Sri Lanka, and Zambia. Attackers could read passport and visa data, including 800,000 Nigerian passports and 1.3 million Ethiopian e-visas. Some systems allowed approving or denying visas. Nigeria's logs showed prior abuse, and Sri Lanka's showed defacements.",
-              "paragraphs": [
-                "Researcher Eaton Zveare found missing authentication checks and basic API flaws that affected border systems in Ethiopia, Fiji, Ghana, Nigeria, Sri Lanka, and Zambia. Attackers could read passport and visa data, including 800,000 Nigerian passports and 1.3 million Ethiopian e-visas. Some systems allowed approving or denying visas. Nigeria's logs showed prior abuse, and Sri Lanka's showed defacements."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-18-13",
-              "section": "Miscellaneous",
-              "title": "Cybersecurity leaders are not all right (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://techcrunch.com/2026/12/17/cybersecurity-leaders-are-not-alright/?utm_source=tldrinfosec",
-              "summary": "In April, CISOs at early Mythos users felt the flood of bug reports was manageable. Then Artex, Cairn, and Sapper appeared, and password-guessing attacks hit logins without multi-factor authentication. Last week, a Microsoft web server flaw was exploited within hours, and the US and French governments were hit. Incident response firms now turn away victims. Many CISOs report to a CTO or general counsel and lack resources, need support to sleep, and expect an even worse 2027.",
-              "paragraphs": [
-                "In April, CISOs at early Mythos users felt the flood of bug reports was manageable. Then Artex, Cairn, and Sapper appeared, and password-guessing attacks hit logins without multi-factor authentication. Last week, a Microsoft web server flaw was exploited within hours, and the US and French governments were hit. Incident response firms now turn away victims. Many CISOs report to a CTO or general counsel and lack resources, need support to sleep, and expect an even worse 2027."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-18-14",
-              "section": "Miscellaneous",
-              "title": "November 2026 security incident: Root cause and remediation (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://1password.com/blog/security-incident-root-cause-remediation-nov-2026?utm_source=tldrinfosec",
-              "summary": "A fake recruiter's \"live coding challenge\" let a threat actor pivot from a developer's personal computer to a corporate Linux device and steal a GitHub token, which was used to download 1Password's source code and tag unreviewed malicious code as a release that deployed to a production backend service. Before the service was rolled back 24 minutes later, the compromised service pulled US account records including names, emails, SRP verifiers, and some recovery and invitation tokens, but no vault data. 1Password has since blocked inbound remote access to corporate devices, limited release tags to approved automation behind mandatory PR review, and lengthened recovery codes to 10 alphanumeric characters.",
-              "paragraphs": [
-                "A fake recruiter's \"live coding challenge\" let a threat actor pivot from a developer's personal computer to a corporate Linux device and steal a GitHub token, which was used to download 1Password's source code and tag unreviewed malicious code as a release that deployed to a production backend service. Before the service was rolled back 24 minutes later, the compromised service pulled US account records including names, emails, SRP verifiers, and some recovery and invitation tokens, but no vault data. 1Password has since blocked inbound remote access to corporate devices, limited release tags to approved automation behind mandatory PR review, and lengthened recovery codes to 10 alphanumeric characters."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-18-15",
-              "section": "Quick Links",
-              "title": "Welcome to the Post-SIEM Era (Sponsor)",
-              "readTime": "",
-              "url": "https://vega.io/?utm_source=tldr&utm_medium=newsletter&utm_campaign=cyber-harness&utm_content=quick-link-home",
-              "summary": "The Vega platform gives our Bots what every model lacks: all data, in place, the expertise of your best defenders, and the authority to contain attacks before they spread.\n\nSee the Vega Agentic Cyber Defense platform",
-              "paragraphs": [
-                "The Vega platform gives our Bots what every model lacks: all data, in place, the expertise of your best defenders, and the authority to contain attacks before they spread.",
-                "See the Vega Agentic Cyber Defense platform"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "infosec-2026-12-18-16",
-              "section": "Quick Links",
-              "title": "Hackers net Liverpool FC fans' personal data in Yotpo break-in (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://www.theregister.com/security/2026/12/17/hackers-net-liverpool-fc-fans-personal-data-in-yotpo-break-in/5317253?utm_source=tldrinfosec",
-              "summary": "Yotpo confirmed an intruder downloaded customer data including Liverpool FC, Wimbledon's AELTC, and Barnes & Noble.",
-              "paragraphs": [
-                "Yotpo confirmed an intruder downloaded customer data including Liverpool FC, Wimbledon's AELTC, and Barnes & Noble."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-18-17",
-              "section": "Quick Links",
-              "title": "Abbott Data Breach Reportedly Impacts 14.5 Million People (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://www.securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people/?utm_source=tldrinfosec",
-              "summary": "Abbott began notifying people on December 11 about the attack.",
-              "paragraphs": [
-                "Abbott began notifying people on December 11 about the attack."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-18-18",
-              "section": "Quick Links",
-              "title": "Booking.com warns of third-party breach exposing ID verification data (1 minute read)",
-              "readTime": "1 min",
-              "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data?utm_source=tldrinfosec",
-              "summary": "Booking.com says a breach at a third-party identity-verification provider may have exposed ID document data, submitted verification images, and verification results.",
-              "paragraphs": [
-                "Booking.com says a breach at a third-party identity-verification provider may have exposed ID document data, submitted verification images, and verification results."
-              ],
-              "isSponsor": false
-            }
-          ]
         }
       ]
     },
@@ -3323,6 +3276,204 @@
       "id": "founders",
       "name": "TLDR Founders",
       "issues": [
+        {
+          "date": "2026-12-23",
+          "issueUrl": "https://tldr.tech/founders/2026-12-23",
+          "items": [
+            {
+              "id": "founders-2026-12-23-0",
+              "section": "Top Stories",
+              "title": "Put your product in front of 8 million tech professionals. Preview your ad first. (Sponsor)",
+              "readTime": "",
+              "url": "https://advertise.tldr.tech/ad-builder/?utm_source=tldrfounders&utm_medium=newsletter&utm_campaign=primary12232026&sp=vgc8MuIEkFBfCFrvNyccRIOf",
+              "summary": "Enter your website and pick who you want to reach, from software developers and AI builders to marketers. Choose your goal, whether that is pipeline, leads, event sign-ups or awareness, and where the ad should run. Our Ad Builder writes your ad and shows it in a real issue of the TLDR newsletter you picked, so you see exactly what readers will see before you book. You can also write it yourself. When it looks right, get pricing and book your campaign in the same place.",
+              "paragraphs": [
+                "Enter your website and pick who you want to reach, from software developers and AI builders to marketers. Choose your goal, whether that is pipeline, leads, event sign-ups or awareness, and where the ad should run. Our Ad Builder writes your ad and shows it in a real issue of the TLDR newsletter you picked, so you see exactly what readers will see before you book. You can also write it yourself. When it looks right, get pricing and book your campaign in the same place."
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "founders-2026-12-23-1",
+              "section": "Headlines & Trends",
+              "title": "What did the agents actually ship? (12 minute read)",
+              "readTime": "12 min",
+              "url": "https://buildingandexploring.substack.com/p/what-did-the-agents-actually-ship?utm_source=tldrfounders",
+              "summary": "Michael Spragg reviews a year of agentic coding write-ups and starts with a meetup where fewer than 10% of the room had given an agent access to anything that mattered. The three late-2026 accounts he lands on are the evidence: Stripe's Minions went from about 1,300 merged pull requests a week in February to roughly 9,000 by November, close to 20% of all pull requests, and Slack's internal agent Speck merged over 5,000 in the first week of December, more than half the total. He also tracks which tools the stories named, with Claude Code in 8 of 2025's 21 accounts against Cursor's 6.",
+              "paragraphs": [
+                "Michael Spragg reviews a year of agentic coding write-ups and starts with a meetup where fewer than 10% of the room had given an agent access to anything that mattered. The three late-2026 accounts he lands on are the evidence: Stripe's Minions went from about 1,300 merged pull requests a week in February to roughly 9,000 by November, close to 20% of all pull requests, and Slack's internal agent Speck merged over 5,000 in the first week of December, more than half the total. He also tracks which tools the stories named, with Claude Code in 8 of 2025's 21 accounts against Cursor's 6."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-23-2",
+              "section": "Headlines & Trends",
+              "title": "AI psychosis: how do you build for ten years when AI eats your work in six-month steps? (10 minute read)",
+              "readTime": "10 min",
+              "url": "https://amongstfamilies.substack.com/p/ai-psychosis-how-do-you-build-for?utm_source=tldrfounders",
+              "summary": "What does it mean to build for a decade when the ground moves every six months? The old equation of smarts plus ten years of work no longer holds. The answer is less about predicting the next model than about designing a company that can be rebuilt around it.",
+              "paragraphs": [
+                "What does it mean to build for a decade when the ground moves every six months? The old equation of smarts plus ten years of work no longer holds. The answer is less about predicting the next model than about designing a company that can be rebuilt around it."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-23-3",
+              "section": "Strategies & Tactics",
+              "title": "How 7 developer-focused companies built visible brands (33 minute read)",
+              "readTime": "33 min",
+              "url": "https://newsletter.mkt1.co/p/invisible-products-part-2?utm_source=tldrfounders",
+              "summary": "Marketing invisible products to developers may seem hard, but it just requires good marketing. Marketing's job has always been to make the invisible visible. You need to understand the audience deeply, find your marketing advantages, take big bets based on those advantages, and double down on what works. You need to find your own version of what works, otherwise, you'll just end up with a bunch of random acts of marketing, which, with an invisible product, is a very bad recipe.",
+              "paragraphs": [
+                "Marketing invisible products to developers may seem hard, but it just requires good marketing. Marketing's job has always been to make the invisible visible. You need to understand the audience deeply, find your marketing advantages, take big bets based on those advantages, and double down on what works. You need to find your own version of what works, otherwise, you'll just end up with a bunch of random acts of marketing, which, with an invisible product, is a very bad recipe."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-23-4",
+              "section": "Strategies & Tactics",
+              "title": "Inside the AI Credit Subscription Business Model (32 minute read)",
+              "readTime": "32 min",
+              "url": "https://www.focusedchaos.co/p/inside-the-ai-credit-subscription?utm_source=tldrfounders",
+              "summary": "AI is being increasingly sold as credits. This model can result in weird credit economics, where the customer that barely uses a product is the most profitable, until they churn, while the customers who use the product the most are potentially the least profitable. This presents a problem, as customers need to get value from a product. The challenge is in deciding what each credit buys, and making customers actually use what they've paid for.",
+              "paragraphs": [
+                "AI is being increasingly sold as credits. This model can result in weird credit economics, where the customer that barely uses a product is the most profitable, until they churn, while the customers who use the product the most are potentially the least profitable. This presents a problem, as customers need to get value from a product. The challenge is in deciding what each credit buys, and making customers actually use what they've paid for."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-23-5",
+              "section": "Strategies & Tactics",
+              "title": "Breakdown Of Cognition's $78B Outbound Strategy (14 minute read)",
+              "readTime": "14 min",
+              "url": "https://x.com/itsjacobbreton/status/2135246917613363325?utm_source=tldrfounders",
+              "summary": "Five meetings can still mean just one potential customer if they are all at the same company. Jacob Breton found that Cognition hires reps to find prospects inside accounts its account executives already own. He recommends mapping three to five people at each of 50 to 100 target companies and tailoring each pitch to the person's role. Track how many companies are in conversation, not just meetings booked.",
+              "paragraphs": [
+                "Five meetings can still mean just one potential customer if they are all at the same company. Jacob Breton found that Cognition hires reps to find prospects inside accounts its account executives already own. He recommends mapping three to five people at each of 50 to 100 target companies and tailoring each pitch to the person's role. Track how many companies are in conversation, not just meetings booked."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-23-6",
+              "section": "Tools & Resources",
+              "title": "Projects can now message each other (1 minute read)",
+              "readTime": "1 min",
+              "url": "https://claude.com/changelog/projects-can-message-each-other?utm_source=tldrfounders",
+              "summary": "Claude projects can now message each other. The first time a project messages another, owners are asked for permission to connect. Messaging between projects can be turned off in a project's settings. The feature is available in beta on Pro, Max, and Ultra plans in the Claude apps.",
+              "paragraphs": [
+                "Claude projects can now message each other. The first time a project messages another, owners are asked for permission to connect. Messaging between projects can be turned off in a project's settings. The feature is available in beta on Pro, Max, and Ultra plans in the Claude apps."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-23-7",
+              "section": "Tools & Resources",
+              "title": "Introducing Autonomous WAF: The attack is in the pattern (13 minute read)",
+              "readTime": "13 min",
+              "url": "https://blog.cloudflare.com/autonomous-waf?utm_source=tldrfounders",
+              "summary": "Web Application Firewalls (WAFs) look at vulnerability signatures and block requests if they look like an attack. Cloudflare's Autonomous WAF analyzes a zone's traffic over time to identify anomalies, stateful attacks, and agentic vulnerability scanning. It detects this activity, alerts the application owner, and recommends WAF rules to block further attempts. The feature doesn't block or challenge any traffic by default. It is currently available in closed beta.",
+              "paragraphs": [
+                "Web Application Firewalls (WAFs) look at vulnerability signatures and block requests if they look like an attack. Cloudflare's Autonomous WAF analyzes a zone's traffic over time to identify anomalies, stateful attacks, and agentic vulnerability scanning. It detects this activity, alerts the application owner, and recommends WAF rules to block further attempts. The feature doesn't block or challenge any traffic by default. It is currently available in closed beta."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-23-8",
+              "section": "Miscellaneous",
+              "title": "How the AI business model is evolving (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://x.com/random_walker/status/2135363901613019389?utm_source=tldrfounders",
+              "summary": "As token prices fall, AI labs may shift from selling model access broadly to selling early or exclusive access to research teams. They could also take royalties or equity in discoveries the models help make. Research revenue is predicted to eventually outgrow enterprise sales: a chip designer may pay much more for even a small edge. If so, the strongest models may not always be available through public APIs.",
+              "paragraphs": [
+                "As token prices fall, AI labs may shift from selling model access broadly to selling early or exclusive access to research teams. They could also take royalties or equity in discoveries the models help make. Research revenue is predicted to eventually outgrow enterprise sales: a chip designer may pay much more for even a small edge. If so, the strongest models may not always be available through public APIs."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-23-9",
+              "section": "Miscellaneous",
+              "title": "Stakeholder Inclusion (23 minute read)",
+              "readTime": "23 min",
+              "url": "https://blog.ravi-mehta.com/p/stakeholder-inclusion?utm_source=tldrfounders",
+              "summary": "Stakeholder inclusion is the ability to build relations with the right stakeholders, understand their requirements, and create the alignment needed to deliver the best possible product. The trick is to bring the right people into the loop without having too many cooks in the kitchen. Find out what they see, what they need, and what worries them. The goal of stakeholder inclusion is alignment, not consensus, which means everyone understands and is willing to support the decision, even if they don't agree with it.",
+              "paragraphs": [
+                "Stakeholder inclusion is the ability to build relations with the right stakeholders, understand their requirements, and create the alignment needed to deliver the best possible product. The trick is to bring the right people into the loop without having too many cooks in the kitchen. Find out what they see, what they need, and what worries them. The goal of stakeholder inclusion is alignment, not consensus, which means everyone understands and is willing to support the decision, even if they don't agree with it."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-23-10",
+              "section": "Miscellaneous",
+              "title": "An hour saved is not a pound earned (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://matthopkins.com/business/ai-hours-saved-not-money-earned?utm_source=tldrfounders",
+              "summary": "AI can save your team hours without saving your company money. In one example, AI cuts the time needed to make 40 client reports from 80 hours to 20. However, a senior person's 30-minute review of each report takes back 20 hours, leaving 40 saved. For an agency founder, those hours can help the bottom line if used to take on more work or delay a hire. Time saved is not profit by itself.",
+              "paragraphs": [
+                "AI can save your team hours without saving your company money. In one example, AI cuts the time needed to make 40 client reports from 80 hours to 20. However, a senior person's 30-minute review of each report takes back 20 hours, leaving 40 saved. For an agency founder, those hours can help the bottom line if used to take on more work or delay a hire. Time saved is not profit by itself."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-23-11",
+              "section": "Quick Links",
+              "title": "An AI assistant for your whole business, one text away (Sponsor)",
+              "readTime": "",
+              "url": "https://myco.com/?utm_source=tldr&utm_medium=partnerships&utm_placement=newsletter&utm_content=quicklinks_dec23&utm_campaign=founders",
+              "summary": "MyCo connects to your existing tools, learns your business in seconds, and helps manage everything from communications to scheduling and projects.",
+              "paragraphs": [
+                "MyCo connects to your existing tools, learns your business in seconds, and helps manage everything from communications to scheduling and projects."
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "founders-2026-12-23-12",
+              "section": "Quick Links",
+              "title": "Slop entropy (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://sydneywingender.com/posts/slop-entropy?utm_source=tldrfounders",
+              "summary": "AI makes it easy to add features, but too many options can make a product harder to use.",
+              "paragraphs": [
+                "AI makes it easy to add features, but too many options can make a product harder to use."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-23-13",
+              "section": "Quick Links",
+              "title": "When it breaks… (1 minute read)",
+              "readTime": "1 min",
+              "url": "https://seths.blog/2026/12/when-it-breaks?utm_source=tldrfounders",
+              "summary": "A reminder to plan and budget for the moments your product or service fails.",
+              "paragraphs": [
+                "A reminder to plan and budget for the moments your product or service fails."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-23-14",
+              "section": "Quick Links",
+              "title": "AI lead qualification: what my agents can judge about a lead, and what they can't (11 minute read)",
+              "readTime": "11 min",
+              "url": "https://otsokarvinen.fi/blog/ai-lead-qualification?utm_source=tldrfounders",
+              "summary": "A guide to using AI to research sales leads before a call, and where it still falls short.",
+              "paragraphs": [
+                "A guide to using AI to research sales leads before a call, and where it still falls short."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "founders-2026-12-23-15",
+              "section": "Quick Links",
+              "title": "Sure, They're Both in the ICP -- But Are They in the Same Market? (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://www.kellblog.com/sure-theyre-both-in-the-icp-but-are-they-in-the-same-market?utm_source=tldrfounders",
+              "summary": "Two buyers can look alike and still belong to different markets if they don't talk to each other.",
+              "paragraphs": [
+                "Two buyers can look alike and still belong to different markets if they don't talk to each other."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
         {
           "date": "2026-12-22",
           "issueUrl": "https://tldr.tech/founders/2026-12-22",
@@ -3722,205 +3873,6 @@
               "summary": "AI leaders price for adoption before profit, reprice the way they ship product, and give customers real-time usage visibility.",
               "paragraphs": [
                 "AI leaders price for adoption before profit, reprice the way they ship product, and give customers real-time usage visibility."
-              ],
-              "isSponsor": false
-            }
-          ]
-        },
-        {
-          "date": "2026-12-18",
-          "issueUrl": "https://tldr.tech/founders/2026-12-18",
-          "items": [
-            {
-              "id": "founders-2026-12-18-0",
-              "section": "Headlines & Trends",
-              "title": "AI 10X in 2027 (18 minute read)",
-              "readTime": "18 min",
-              "url": "https://blog.eladgil.com/p/ai-10x-in-2027?utm_source=tldrfounders",
-              "summary": "AI is causing different people to live in a temporally shifted way. Most people are living in the world of a year or two ago, very few are living in today, and an even smaller percentage are living in the future. Most of the world is sleepwalking into the AI era. Now is a good time to be optimistic about the future.",
-              "paragraphs": [
-                "AI is causing different people to live in a temporally shifted way. Most people are living in the world of a year or two ago, very few are living in today, and an even smaller percentage are living in the future. Most of the world is sleepwalking into the AI era. Now is a good time to be optimistic about the future."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-18-1",
-              "section": "Headlines & Trends",
-              "title": "My predictions for B2B in 2027 (11 minute read)",
-              "readTime": "11 min",
-              "url": "https://www.elenaverna.com/p/my-predictions-for-b2b-in-2027?utm_source=tldrfounders",
-              "summary": "A lot of the next year will be about course correction. The industry has spent a lot of time figuring out what is possible with AI, and now it will have to figure out what should be done with it. It will probably have to learn the difference the hard way.",
-              "paragraphs": [
-                "A lot of the next year will be about course correction. The industry has spent a lot of time figuring out what is possible with AI, and now it will have to figure out what should be done with it. It will probably have to learn the difference the hard way."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-18-2",
-              "section": "Strategies & Tactics",
-              "title": "Taste, Positioning, and Your Point of View (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://aprildunford.substack.com/p/taste-postioning-and-your-point-of?utm_source=tldrfounders",
-              "summary": "AI can give you a long list of features to build next. Deciding which one matters most to your buyers still takes judgment, especially when you have little data to go on. That judgment often gets lost in the sales pitch. Walk buyers through a tradeoff you made while building the product and explain what they gain from the choice you made.",
-              "paragraphs": [
-                "AI can give you a long list of features to build next. Deciding which one matters most to your buyers still takes judgment, especially when you have little data to go on. That judgment often gets lost in the sales pitch. Walk buyers through a tradeoff you made while building the product and explain what they gain from the choice you made."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-18-3",
-              "section": "Strategies & Tactics",
-              "title": "The web-to-app handoff: why 1 in 3 web buyers never make it into your app (20 minute read)",
-              "readTime": "20 min",
-              "url": "https://www.revenuecat.com/blog/growth/web-to-app-handoff?utm_source=tldrfounders",
-              "summary": "The gap between paying for an app on the web and opening it on a phone is easy to miss if your funnel ends at checkout. Nātal tested a series of emails for buyers who still hadn't signed in. Each reminder gave them a reason to open the app and the emails stopped as soon as they logged in. Activation reached 82% in the four-week test compared with 75% in the holdout group.",
-              "paragraphs": [
-                "The gap between paying for an app on the web and opening it on a phone is easy to miss if your funnel ends at checkout. Nātal tested a series of emails for buyers who still hadn't signed in. Each reminder gave them a reason to open the app and the emails stopped as soon as they logged in. Activation reached 82% in the four-week test compared with 75% in the holdout group."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-18-4",
-              "section": "Tools & Resources",
-              "title": "Put your product in front of 8 million tech professionals. Preview your ad first. (Sponsor)",
-              "readTime": "",
-              "url": "https://advertise.tldr.tech/ad-builder/?utm_source=tldrfounders&utm_medium=newsletter&utm_campaign=secondary12182026&sp=jn5AilpTw9nvNVBOpT1xlw9X",
-              "summary": "Enter your website, pick who you want to reach and choose your goal, from pipeline to event sign-ups. Our Ad Builder writes your ad and shows it in a real TLDR issue, so you see it as readers will. Get pricing and book your campaign there too.",
-              "paragraphs": [
-                "Enter your website, pick who you want to reach and choose your goal, from pipeline to event sign-ups. Our Ad Builder writes your ad and shows it in a real TLDR issue, so you see it as readers will. Get pricing and book your campaign there too."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "founders-2026-12-18-5",
-              "section": "Tools & Resources",
-              "title": "Lovable now lets you vibe-code native iOS and Android apps (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps?utm_source=tldrfounders",
-              "summary": "Lovable now allows users to build native iOS and Android apps without coding, expanding its capabilities beyond web applications.",
-              "paragraphs": [
-                "Lovable now allows users to build native iOS and Android apps without coding, expanding its capabilities beyond web applications."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-18-6",
-              "section": "Tools & Resources",
-              "title": "Railway Express: Give the Agents the whole cloud (Tool)",
-              "readTime": "",
-              "url": "https://blog.railway.com/p/railway-express-release?utm_source=tldrfounders",
-              "summary": "Railway Express lets agents work in isolated copies of your application so you can review a running preview before deploying changes. Databases start empty in the beta. Railway bills compute and model usage separately.",
-              "paragraphs": [
-                "Railway Express lets agents work in isolated copies of your application so you can review a running preview before deploying changes. Databases start empty in the beta. Railway bills compute and model usage separately."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-18-7",
-              "section": "Tools & Resources",
-              "title": "Claude Sheets is now generally available (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://claude.com/changelog/claude-sheets-is-generally-available?utm_source=tldrfounders",
-              "summary": "Claude Sheets is now rolling out on all plans. It can create spreadsheets with tabs and formulas that teams can continue editing with Claude. Claude Sheets supports connected sheets, dynamic sheets, custom visuals, walkthroughs, pivot tables, filter views, and more. It will be turned on by default in January for eligible organizations on Enterprise plans that haven't chosen a setting. Claude Data can now read data in Claude Sheets.",
-              "paragraphs": [
-                "Claude Sheets is now rolling out on all plans. It can create spreadsheets with tabs and formulas that teams can continue editing with Claude. Claude Sheets supports connected sheets, dynamic sheets, custom visuals, walkthroughs, pivot tables, filter views, and more. It will be turned on by default in January for eligible organizations on Enterprise plans that haven't chosen a setting. Claude Data can now read data in Claude Sheets."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-18-8",
-              "section": "Miscellaneous",
-              "title": "FDR Is the New FDE (7 minute read)",
-              "readTime": "7 min",
-              "url": "https://www.digitalnative.tech/p/fdr-is-the-new-fde?utm_source=tldrfounders",
-              "summary": "The person best qualified to tell you when an AI model gets a customer's work wrong is often the employee who's spent years doing it by hand. A forward-deployed researcher would work alongside that employee to turn those judgment calls into tests. The tricky part comes when a fix for one task makes the model worse at another. A useful interview question for the role is how the candidate would catch that regression before the customer does.",
-              "paragraphs": [
-                "The person best qualified to tell you when an AI model gets a customer's work wrong is often the employee who's spent years doing it by hand. A forward-deployed researcher would work alongside that employee to turn those judgment calls into tests. The tricky part comes when a fix for one task makes the model worse at another. A useful interview question for the role is how the candidate would catch that regression before the customer does."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-18-9",
-              "section": "Miscellaneous",
-              "title": "Why is AI still so hard in hardware? (Part 1 of 3) (5 minute read)",
-              "readTime": "5 min",
-              "url": "https://wanderingfounder.substack.com/p/why-is-ai-still-so-hard-in-hardware?utm_source=tldrfounders",
-              "summary": "AI can help an engineer redesign a part in minutes and still leave the team waiting days to find out whether the change worked. A design that passes every simulation can arrive from the factory with the wrong dimensions. What matters then is how quickly the team can trace the discrepancy back to its source. One place to put AI to work is piecing together what went wrong in the last physical test while the engineers still have time to change the next order.",
-              "paragraphs": [
-                "AI can help an engineer redesign a part in minutes and still leave the team waiting days to find out whether the change worked. A design that passes every simulation can arrive from the factory with the wrong dimensions. What matters then is how quickly the team can trace the discrepancy back to its source. One place to put AI to work is piecing together what went wrong in the last physical test while the engineers still have time to change the next order."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-18-10",
-              "section": "Quick Links",
-              "title": "Trusted by Palantir, Scale AI and Decagon for hiring. (Sponsor)",
-              "readTime": "",
-              "url": "https://www.paraform.com/?utm_source=newsletter&utm_medium=newsletter&utm_campaign=l2vdecember&utm_content=homepage",
-              "summary": "Paraform connects you with specialized recruiters and custom agents to fill your roles faster.\n\nSee how Paraform works.",
-              "paragraphs": [
-                "Paraform connects you with specialized recruiters and custom agents to fill your roles faster.",
-                "See how Paraform works."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "founders-2026-12-18-11",
-              "section": "Quick Links",
-              "title": "Evidence from scaling agents at Anthropic (18 minute read)",
-              "readTime": "18 min",
-              "url": "https://www.anthropic.com/institute/scaling-agents?utm_source=tldrfounders",
-              "summary": "Anthropic had about 43,000 agents running at once in October, against roughly 5,300 employees, and 72% of those agents now work in teams of 10 or more, up from 1% in March.",
-              "paragraphs": [
-                "Anthropic had about 43,000 agents running at once in October, against roughly 5,300 employees, and 72% of those agents now work in teams of 10 or more, up from 1% in March."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-18-12",
-              "section": "Quick Links",
-              "title": "41% of Name-Brand Seed Rounds Over $1M Are Now $10M+ (8 minute read)",
-              "readTime": "8 min",
-              "url": "https://jamesin.substack.com/p/the-10m-seed-round?utm_source=tldrfounders",
-              "summary": "Brand-backed seed rounds are getting bigger, but seed investing still involves a ton of risk.",
-              "paragraphs": [
-                "Brand-backed seed rounds are getting bigger, but seed investing still involves a ton of risk."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-18-13",
-              "section": "Quick Links",
-              "title": "Don't decide, even when they ask you to (7 minute read)",
-              "readTime": "7 min",
-              "url": "https://jennywanger.com/articles/dont-decide-even-when-they-ask-you-to?utm_source=tldrfounders",
-              "summary": "An employee asking you to make a decision may just need information only you have - share it and let them choose.",
-              "paragraphs": [
-                "An employee asking you to make a decision may just need information only you have - share it and let them choose."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-18-14",
-              "section": "Quick Links",
-              "title": "Product after the app (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://x.com/livjenkss/status/2133279832221839817?utm_source=tldrfounders",
-              "summary": "A product team deciding which screens to keep should start by asking what customers enjoy choosing and what they want one last look at before the agent commits.",
-              "paragraphs": [
-                "A product team deciding which screens to keep should start by asking what customers enjoy choosing and what they want one last look at before the agent commits."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "founders-2026-12-18-15",
-              "section": "Quick Links",
-              "title": "Price Is Rarely Why AI Customers Leave (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://readonpaper.substack.com/p/price-is-rarely-why-ai-customers?utm_source=tldrfounders",
-              "summary": "A Fortune 100 pilot stalled for six months because every new stakeholder had a different idea of what it was supposed to prove.",
-              "paragraphs": [
-                "A Fortune 100 pilot stalled for six months because every new stakeholder had a different idea of what it was supposed to prove."
               ],
               "isSponsor": false
             }
