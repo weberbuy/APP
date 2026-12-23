@@ -21,7 +21,7 @@
     })();
   </script>
   <title>Weber Workspace · 應用入口中心</title>
-  <meta name="description" content="Weber Workspace 集中化應用導航中心，整合目標規劃、英語單字、AI 英文閱讀器、數學題庫與零知識加密保險箱。">
+  <meta name="description" content="Weber Workspace 集中化應用導航中心，整合目標規劃、英語單字、AI 英文閱讀器、數學題庫、零知識加密保險箱與 TIL 技術知識庫。">
   <link rel="manifest" href="./manifest.json">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -118,7 +118,7 @@
               Weber Workspace
             </h1>
             <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
-              v1.5.2 (2026-12-16)
+              v1.6.0 (2026-12-23)
             </span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap items-center gap-2">
@@ -173,7 +173,7 @@
     <!-- 頁尾資訊 -->
     <footer class="mt-12 text-center text-xs text-slate-400 dark:text-slate-600">
       <p>
-        Weber Workspace · <span class="font-mono">v1.5.2</span>
+        Weber Workspace · <span class="font-mono">v1.6.0</span>
         <span aria-hidden="true"> · </span>
         <a href="./privacy.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 underline-offset-2 hover:underline transition-colors">隱私權政策</a>
       </p>
@@ -182,7 +182,7 @@
 
   <!-- JavaScript 邏輯 -->
   <script>
-    window.APP_VERSION = "v1.5.2 (2026-12-16)";
+    window.APP_VERSION = "v1.6.0 (2026-12-23)";
 
     // 站台公開應用清單（由版主維護發布，所有讀者同步檢視）
     const DEFAULT_APPS = [
@@ -235,6 +235,26 @@
         desc: '瀏覽器端 PBKDF2 + AES-256-GCM 零知識加密私人檔案、檔名隱匿與樹莓派＋Google Drive 雙軌自癒備份。',
         badge: 'v1.0.0 · 零知識加密',
         color: 'purple'
+      },
+      {
+        id: 'til-public',
+        name: 'Weber TIL 技術學習知識庫',
+        category: 'learning',
+        icon: 'fa-book-bookmark',
+        url: 'https://weberbuy-til.pages.dev',
+        desc: '公開版個人技術筆記與概念卡片（BLE、Protobuf、Android、CI/CD），支援全文搜尋與雙向連結知識圖譜。',
+        badge: 'Quartz · 公開心得',
+        color: 'sky'
+      },
+      {
+        id: 'til-private',
+        name: 'Weber TIL 私人完整知識庫',
+        category: 'tools',
+        icon: 'fa-lock',
+        url: 'https://weberbuy-til-private.pages.dev',
+        desc: '私人完整版知識庫（含實戰案例卡與草稿區），由 Cloudflare Access 身分驗證保護，僅限本人存取。',
+        badge: 'Access · 私人鎖定',
+        color: 'rose'
       }
     ];
 
