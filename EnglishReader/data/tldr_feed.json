@@ -1,10 +1,184 @@
 {
-  "updatedAt": "2026-12-25T06:00:40Z",
+  "updatedAt": "2026-12-25T13:00:23Z",
   "editions": [
     {
       "id": "tech",
       "name": "TLDR Tech",
       "issues": [
+        {
+          "date": "2026-12-25",
+          "issueUrl": "https://tldr.tech/tech/2026-12-25",
+          "items": [
+            {
+              "id": "tech-2026-12-25-0",
+              "section": "Big Tech & Startups",
+              "title": "Cancelled Nvidia orders spark glut in secondhand AI chip market (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://www.theguardian.com/technology/2026/dec/23/cancelled-nvidia-orders-spark-glut-in-secondhand-ai-chip-market?CMP=Share_AndroidApp_Other&utm_source=tldrnewsletter",
+              "summary": "Billions of dollars' worth of debt collateralized by GPU chips is currently being sold on public markets and held by institutional investors and pension funds. The viability of these loans broadly depends on whether the GPU chips that underpin them maintain their value when sold on secondary markets. If they do not, many could be left holding worthless bonds. There is still sharp demand for secondhand chips, but many of the secondary-market deals that inspire optimism are for small amounts of GPUs.",
+              "paragraphs": [
+                "Billions of dollars' worth of debt collateralized by GPU chips is currently being sold on public markets and held by institutional investors and pension funds. The viability of these loans broadly depends on whether the GPU chips that underpin them maintain their value when sold on secondary markets. If they do not, many could be left holding worthless bonds. There is still sharp demand for secondhand chips, but many of the secondary-market deals that inspire optimism are for small amounts of GPUs."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-25-1",
+              "section": "Big Tech & Startups",
+              "title": "OpenAI Resumes Use of Experimental AI Under Better Controls (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-24/openai-resumes-use-of-experimental-ai-under-stronger-controls?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODE1OTI1MCwiZXhwIjoxNzk4NzY0MDUwLCJhcnRpY2xlSWQiOiJUUUdIODFLSzNOWUEwMCIsImJjb25uZWN0SWQiOiIwOThFNzNDQTE5QTA0RDkxODEyQzQ4MjcwRDZERTI0QiJ9.icOHuGKwJC5lCR8ilubuUWSf4dwwq2wGNp50P4X750A&utm_source=tldrnewsletter",
+              "summary": "OpenAI has resumed the internal use of an experimental model that it stopped due to safety concerns. The company has added new safety checks and will resume using the model under tighter restrictions. The incident adds to concerns that the top AI developers are building a technology that they can't predict or fully control. Lawmakers and AI employees have called for tech firms to slow the pace of development and take greater precautions to prevent their systems from causing catastrophic harm.",
+              "paragraphs": [
+                "OpenAI has resumed the internal use of an experimental model that it stopped due to safety concerns. The company has added new safety checks and will resume using the model under tighter restrictions. The incident adds to concerns that the top AI developers are building a technology that they can't predict or fully control. Lawmakers and AI employees have called for tech firms to slow the pace of development and take greater precautions to prevent their systems from causing catastrophic harm."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-25-2",
+              "section": "Science & Futuristic Technology",
+              "title": "One of the most intricate planetary missions ever stung by its own complexity (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://arstechnica.com/space/2026/12/europes-bepicolombo-spacecraft-finds-another-obstacle-on-rocky-ride-to-mercury/?utm_source=tldrnewsletter",
+              "summary": "BepiColombo, the second robotic mission to enter orbit around Mercury, has reached its destination after a quarter century of development and interplanetary flight time. The dual-spacecraft mission will study Mercury's landscapes, surface composition, and atmosphere. One of the orbiters failed to jettison its sunshield. Fortunately, most of the orbiter's science instruments are on the opposite side of the spacecraft. The European Space Agency is working to establish a new course of action and will provide an update by mid-January at the latest.",
+              "paragraphs": [
+                "BepiColombo, the second robotic mission to enter orbit around Mercury, has reached its destination after a quarter century of development and interplanetary flight time. The dual-spacecraft mission will study Mercury's landscapes, surface composition, and atmosphere. One of the orbiters failed to jettison its sunshield. Fortunately, most of the orbiter's science instruments are on the opposite side of the spacecraft. The European Space Agency is working to establish a new course of action and will provide an update by mid-January at the latest."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-25-3",
+              "section": "Science & Futuristic Technology",
+              "title": "Humanoid Robots Take a Step Back From Legs (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://spectrum.ieee.org/wheeled-humanoid-robot?utm_source=tldrnewsletter",
+              "summary": "Some robotics companies are building robots with human-like upper bodies and wheeled bases instead of legs and feet due to the cost and complexity of developing legged robots. Legged robots are more versatile but require larger batteries and are inherently unstable. Wheeled robots are well-suited to predictable environments like factories and warehouses. The capability trade-off could yield more near-term scalability.",
+              "paragraphs": [
+                "Some robotics companies are building robots with human-like upper bodies and wheeled bases instead of legs and feet due to the cost and complexity of developing legged robots. Legged robots are more versatile but require larger batteries and are inherently unstable. Wheeled robots are well-suited to predictable environments like factories and warehouses. The capability trade-off could yield more near-term scalability."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-25-4",
+              "section": "Programming, Design & Data Science",
+              "title": "Can we “prove” a browser spec? (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://nolanlawson.com/2026/12/24/can-we-prove-a-browser-spec/?utm_source=tldrnewsletter",
+              "summary": "Browsers are incredibly meticulously documented and rigorously defined software projects. Formalizing these specs can reveal odd edge cases, new browser bugs, and inconsistencies in the spec itself. A developer tried formalizing the spec in IndexedDB with Claude and found several browser bugs and spec inconsistencies. Some of the bugs were already known, and many were low-severity.",
+              "paragraphs": [
+                "Browsers are incredibly meticulously documented and rigorously defined software projects. Formalizing these specs can reveal odd edge cases, new browser bugs, and inconsistencies in the spec itself. A developer tried formalizing the spec in IndexedDB with Claude and found several browser bugs and spec inconsistencies. Some of the bugs were already known, and many were low-severity."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-25-5",
+              "section": "Programming, Design & Data Science",
+              "title": "Rust in 2027: Runtime safety as the new normal (13 minute read)",
+              "readTime": "13 min",
+              "url": "https://smallcultfollowing.com/babysteps/blog/2026/12/24/runtime-safety/?utm_source=tldrnewsletter",
+              "summary": "Rust's goal in 2027 should be to make proven runtime safety the new normal. This is a much higher level of safety than what the language currently guarantees. This post looks at runtime safety and what is currently possible with tools. Whether the Rust community should just pick an existing tool or implement changes within the language is still up for debate.",
+              "paragraphs": [
+                "Rust's goal in 2027 should be to make proven runtime safety the new normal. This is a much higher level of safety than what the language currently guarantees. This post looks at runtime safety and what is currently possible with tools. Whether the Rust community should just pick an existing tool or implement changes within the language is still up for debate."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-25-6",
+              "section": "Miscellaneous",
+              "title": "Trump to Sign Legislation Restricting Chip Exports to China Despite Concerns (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://www.wsj.com/politics/policy/trump-to-sign-legislation-restricting-chip-exports-to-china-despite-concerns-25c82372?st=8Q2V6m&reflink=desktopwebshare_permalink?utm_source=tldrnewsletter",
+              "summary": "President Trump plans to sign legislation to restrict the export of advanced chips to US adversaries. The President has previously shared reservations about the bill, saying it would harm the US chip industry and potentially trigger a trade war with China. He says the US wants to sell chips around the world, but also wants to guard the country's elite chips. The US and China recently announced a six-month extension of a trade truce that is narrowly focused on trade and doesn't cover export controls.",
+              "paragraphs": [
+                "President Trump plans to sign legislation to restrict the export of advanced chips to US adversaries. The President has previously shared reservations about the bill, saying it would harm the US chip industry and potentially trigger a trade war with China. He says the US wants to sell chips around the world, but also wants to guard the country's elite chips. The US and China recently announced a six-month extension of a trade truce that is narrowly focused on trade and doesn't cover export controls."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-25-7",
+              "section": "Miscellaneous",
+              "title": "The best marketing I saw in December was fonts (8 minute read)",
+              "readTime": "8 min",
+              "url": "https://clementrog.com/marketing-2027?utm_source=tldrnewsletter",
+              "summary": "Several people recently released custom fonts with novel features, like the ability to highlight spam-like phrases in text. These fonts were released on personal accounts, but those people all had a company behind them. People who use Vercel write code - someone there made a font that colors it; Resend sends emails - someone there made a font that looks for spam; and Context.dev gives web pages to AI agents - its font looks for what AI writes too often. The releases weren't tied to company accounts, but people who like the fonts will look up who made them.",
+              "paragraphs": [
+                "Several people recently released custom fonts with novel features, like the ability to highlight spam-like phrases in text. These fonts were released on personal accounts, but those people all had a company behind them. People who use Vercel write code - someone there made a font that colors it; Resend sends emails - someone there made a font that looks for spam; and Context.dev gives web pages to AI agents - its font looks for what AI writes too often. The releases weren't tied to company accounts, but people who like the fonts will look up who made them."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-25-8",
+              "section": "Quick Links",
+              "title": "Why isn't there a Spotify for movies? (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://www.timwehrle.de/writing/why-isnt-there-a-spotify-for-movies/?utm_source=tldrnewsletter",
+              "summary": "Wianu is a macOS app that brings together streaming services in one place with a watch list, a shared Continue Watching section, and a search that shows where a particular movie or TV show is available.",
+              "paragraphs": [
+                "Wianu is a macOS app that brings together streaming services in one place with a watch list, a shared Continue Watching section, and a search that shows where a particular movie or TV show is available."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-25-9",
+              "section": "Quick Links",
+              "title": "Amazon Made One of the Year's Buzziest Movies—Then Refused to Release It (9 minute read)",
+              "readTime": "9 min",
+              "url": "https://www.wsj.com/business/media/amazon-artificial-openai-sam-altman-andrew-garfield-50f61672?st=uA1vEW&reflink=desktopwebshare_permalink&utm_source=tldrnewsletter",
+              "summary": "Amazon CEO Andy Jassy told Amazon Studios to get rid of a film it made about Sam Altman, the CEO of OpenAI, an important partner company, because it portrayed him as dishonest and manipulative.",
+              "paragraphs": [
+                "Amazon CEO Andy Jassy told Amazon Studios to get rid of a film it made about Sam Altman, the CEO of OpenAI, an important partner company, because it portrayed him as dishonest and manipulative."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-25-10",
+              "section": "Quick Links",
+              "title": "Meta staff warned its AI could cost publishers traffic, filing says (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://thenextweb.com/news/meta-ai-publishers-traffic-entrepreneur-court-filing?utm_source=tldrnewsletter",
+              "summary": "Meta's staff are aware that the company is profiting from publishers' content without sharing the benefits.",
+              "paragraphs": [
+                "Meta's staff are aware that the company is profiting from publishers' content without sharing the benefits."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-25-11",
+              "section": "Quick Links",
+              "title": "Your job is to automate (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://flaviocopes.com/your-job-is-to-automate/?utm_source=tldrnewsletter",
+              "summary": "Software has always been about automating manual work for other people.",
+              "paragraphs": [
+                "Software has always been about automating manual work for other people."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-25-12",
+              "section": "Quick Links",
+              "title": "Open source, by invitation (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://lemire.me/blog/2026/12/24/open-source-by-invitation/?utm_source=tldrnewsletter",
+              "summary": "More and more open source projects are moving to a 'not open-contribution' setup.",
+              "paragraphs": [
+                "More and more open source projects are moving to a 'not open-contribution' setup."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-25-13",
+              "section": "Quick Links",
+              "title": "The App Store and the end of software scarcity (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://www.manton.org/2026/12/24/the-app-store-and-the.html?utm_source=tldrnewsletter",
+              "summary": "The App Store needs to be reinvented for the AI era as the cost of development is going to plummet, and the market for commercial apps is about to implode.",
+              "paragraphs": [
+                "The App Store needs to be reinvented for the AI era as the cost of development is going to plummet, and the market for commercial apps is about to implode."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
         {
           "date": "2026-12-24",
           "issueUrl": "https://tldr.tech/tech/2026-12-24",
@@ -425,234 +599,6 @@
               "isSponsor": false
             }
           ]
-        },
-        {
-          "date": "2026-12-22",
-          "issueUrl": "https://tldr.tech/tech/2026-12-22",
-          "items": [
-            {
-              "id": "tech-2026-12-22-0",
-              "section": "Top Stories",
-              "title": "Security is the #1 blocker to deploying agents into production (Sponsor)",
-              "readTime": "",
-              "url": "https://info.langchain.com/guide/state-of-agent-engineering-2027/?utm_source=tldr&utm_medium=paid-email&utm_campaign=q4fy27_state-of-agent-eng-tldr_cv&utm_content=header_security_num_1_blocker&utm_term=2026-12-22_tldr",
-              "summary": "LangChain surveyed 1,100+ agent engineers and executives on how they're prioritizing engineering time and AI investments. It just published the results in the 2027 State of Agent Engineering.\n\nHere are the key findings:\n\nSecurity is now the top blocker to production, surpassing agent quality for the first time\n\n87% of teams run evaluations, yet only 12% are very confident they'll catch regressions in production\n\nKnowledge work is now core to agent engineering with 55% of teams bringing subject-matter experts into agent evaluation\n\nGet the insights you need to plan your agent engineering strategy for 2027.",
-              "paragraphs": [
-                "LangChain surveyed 1,100+ agent engineers and executives on how they're prioritizing engineering time and AI investments. It just published the results in the 2027 State of Agent Engineering.",
-                "Here are the key findings:",
-                "Security is now the top blocker to production, surpassing agent quality for the first time",
-                "87% of teams run evaluations, yet only 12% are very confident they'll catch regressions in production",
-                "Knowledge work is now core to agent engineering with 55% of teams bringing subject-matter experts into agent evaluation",
-                "Get the insights you need to plan your agent engineering strategy for 2027."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-22-1",
-              "section": "Big Tech & Startups",
-              "title": "Meta launches Muse Network, letting users' personal AI agents work together (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://www.engadget.com/2353546/meta-launches-muse-network-letting-users-personal-ai-agents-work-together/?utm_source=tldrnewsletter",
-              "summary": "Muse Network allows agents to interact with agents owned by trusted people to accomplish tasks. It can coordinate with other people's agents to coordinate plans and share information. Meta has implemented measures to maintain user control and protection. Muse Network is now available in the Muse app and will be rolling out to WhatsApp soon.",
-              "paragraphs": [
-                "Muse Network allows agents to interact with agents owned by trusted people to accomplish tasks. It can coordinate with other people's agents to coordinate plans and share information. Meta has implemented measures to maintain user control and protection. Muse Network is now available in the Muse app and will be rolling out to WhatsApp soon."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-22-2",
-              "section": "Big Tech & Startups",
-              "title": "Anthropic launches Claude Opus 5.6 and Sonnet 5.6 at flat API prices, debuts Claude 3D Builds and new multi-agent Constitution (20 minute read)",
-              "readTime": "20 min",
-              "url": "https://venturebeat.com/technology/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-at-flat-api-prices-debuts-claude-3d-builds-and-new-multi-agent-constitution?utm_source=tldrnewsletter",
-              "summary": "Anthropic has launched Claude Opus 5.6 and Claude Sonnet 5.6, keeping prices flat while improving benchmark performance across agentic coding, legal analysis, healthcare, and robotics. The AI lab has also debuted Claude 3D Builds, a tool that turns prompts and sketches into physics-tested, real-world 3D-printable designs, in beta. Usage limits will be doubled across paid tiers during the holidays. The company has rolled out stricter safeguards and updated version 2 of Claude's constitution, explicitly rewriting alignment rules for autonomous multi-agent swarms.",
-              "paragraphs": [
-                "Anthropic has launched Claude Opus 5.6 and Claude Sonnet 5.6, keeping prices flat while improving benchmark performance across agentic coding, legal analysis, healthcare, and robotics. The AI lab has also debuted Claude 3D Builds, a tool that turns prompts and sketches into physics-tested, real-world 3D-printable designs, in beta. Usage limits will be doubled across paid tiers during the holidays. The company has rolled out stricter safeguards and updated version 2 of Claude's constitution, explicitly rewriting alignment rules for autonomous multi-agent swarms."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-22-3",
-              "section": "Science & Futuristic Technology",
-              "title": "SpaceX recovers Super Heavy booster in its second Starship double catch attempt (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://www.engadget.com/2353604/spacex-recovers-super-heavy-booster-flight-16/?utm_source=tldrnewsletter",
-              "summary": "SpaceX successfully caught the Super Heavy booster used to launch Starship for its 16th test flight. The vehicle flew back to the launch tower after it separated from the upper stage, and the launch tower's chopstick arms captured the booster as it hovered mid-air just a few minutes after liftoff. SpaceX will attempt a recovery of the Starship vehicle as well. A video of the booster being captured is available in the article.",
-              "paragraphs": [
-                "SpaceX successfully caught the Super Heavy booster used to launch Starship for its 16th test flight. The vehicle flew back to the launch tower after it separated from the upper stage, and the launch tower's chopstick arms captured the booster as it hovered mid-air just a few minutes after liftoff. SpaceX will attempt a recovery of the Starship vehicle as well. A video of the booster being captured is available in the article."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-22-4",
-              "section": "Science & Futuristic Technology",
-              "title": "Drug Discovery Startups Aim to Show How AI Can Save Lives. Expectations & Valuations Are Sky-High (7 minute read)",
-              "readTime": "7 min",
-              "url": "https://www.newcomer.co/p/drug-discovery-startups-aim-to-show?utm_source=tldrnewsletter",
-              "summary": "AI for drug discovery promises to cut the time and costs associated with bringing new therapies to market. Investors are optimistic, with several startups raising hundreds of millions at valuations in the billions before running trials or proving the efficacy of their models. AI biotechs believe that they can eliminate years of very costly wet-lab research through automation and create new drugs by the boatload. VCs and founders insist that these tools are delivering results behind the veil of corporate secrecy.",
-              "paragraphs": [
-                "AI for drug discovery promises to cut the time and costs associated with bringing new therapies to market. Investors are optimistic, with several startups raising hundreds of millions at valuations in the billions before running trials or proving the efficacy of their models. AI biotechs believe that they can eliminate years of very costly wet-lab research through automation and create new drugs by the boatload. VCs and founders insist that these tools are delivering results behind the veil of corporate secrecy."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-22-5",
-              "section": "Programming, Design & Data Science",
-              "title": "Kelsey Hightower and Nathen Harvey on performative AI and redefining productivity metrics (Sponsor)",
-              "readTime": "",
-              "url": "https://www.atlassian.com/webinars/software/state-of-devex-2026?utm_source=tldr&utm_medium=email&utm_campaign=P:twc*O:gdc*C:webinar*H:fy27q2*I:tldr-aws-tech-secondary-dec22*E:cloud*&utm_sfdc-campaign_id=701QB000016wG6uYAE",
-              "summary": "87% of developers say AI helps them ship faster. Only 28% report less friction. Just 1/5 say their organization has a clear AI strategy. In this Atlassian panel, leading industry voices react to the 2026 State of DevEx Report, and discuss the growing importance of judgement and quality validation in engineering. Watch on demand",
-              "paragraphs": [
-                "87% of developers say AI helps them ship faster. Only 28% report less friction. Just 1/5 say their organization has a clear AI strategy. In this Atlassian panel, leading industry voices react to the 2026 State of DevEx Report, and discuss the growing importance of judgement and quality validation in engineering. Watch on demand"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-22-6",
-              "section": "Programming, Design & Data Science",
-              "title": "PDD Kit (GitHub Repo)",
-              "readTime": "",
-              "url": "https://github.com/githubnext/pdd-kit?utm_source=tldrnewsletter",
-              "summary": "Proof-Driven Development Kit (PDD Kit) makes formal verification practical for software engineers. It gives coding agents the skills and tools to specify, prove, and ship verified software. Agents help developers describe what their code should do and turns that description into logical rules, then it writes proofs that the code satisfies these rules and runs a verifier to check them. It also adds these checks to CI, so the code keeps following the rules as it changes.",
-              "paragraphs": [
-                "Proof-Driven Development Kit (PDD Kit) makes formal verification practical for software engineers. It gives coding agents the skills and tools to specify, prove, and ship verified software. Agents help developers describe what their code should do and turns that description into logical rules, then it writes proofs that the code satisfies these rules and runs a verifier to check them. It also adds these checks to CI, so the code keeps following the rules as it changes."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-22-7",
-              "section": "Programming, Design & Data Science",
-              "title": "Ask HN: So, where is all the improvement? (Hacker News Thread)",
-              "readTime": "",
-              "url": "https://news.ycombinator.com/item?id=50993690&utm_source=tldrnewsletter",
-              "summary": "AI has changed the way companies work, but nothing seems to have changed. There aren't any big tech company products that have been significantly improved in the last year. This may be because there's still a lot that hasn't been released, or maybe legacy compatibility is slowing everything down. One thing that's definitely changed is people's ability to create their own tools that they would have otherwise paid for.",
-              "paragraphs": [
-                "AI has changed the way companies work, but nothing seems to have changed. There aren't any big tech company products that have been significantly improved in the last year. This may be because there's still a lot that hasn't been released, or maybe legacy compatibility is slowing everything down. One thing that's definitely changed is people's ability to create their own tools that they would have otherwise paid for."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-22-8",
-              "section": "Miscellaneous",
-              "title": "We are entering the software singularity (11 minute read)",
-              "readTime": "11 min",
-              "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html?utm_source=tldrnewsletter",
-              "summary": "We are getting to the point where software is becoming faster to build than to plan. A small team can now do an order of magnitude more work, faster, and tackle harder problems that were inaccessible in the past for small teams without the right education or experience. This only requires machines that can turn ideas into working software faster than humans can decide what comes next, not machines smarter than humans. It is the first evidence of a general singularity in the making.",
-              "paragraphs": [
-                "We are getting to the point where software is becoming faster to build than to plan. A small team can now do an order of magnitude more work, faster, and tackle harder problems that were inaccessible in the past for small teams without the right education or experience. This only requires machines that can turn ideas into working software faster than humans can decide what comes next, not machines smarter than humans. It is the first evidence of a general singularity in the making."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-22-9",
-              "section": "Miscellaneous",
-              "title": "San Francisco and the AI gold rush: what it feels like living here (14 minute read)",
-              "readTime": "14 min",
-              "url": "https://www.startingfromnix.com/p/what-living-in-san-francisco-feels?utm_campaign=post&utm_medium=web&utm_source=tldrnewsletter",
-              "summary": "San Francisco is a city rife with internal contradictions. It has always been a place to incubate dreams, and this year, it has been feeling weirder, more hyperbolic, and more excessive than ever before. It certainly feels like a gold rush has hit the city. This post shares some observations on what it's like to be in San Francisco right now.",
-              "paragraphs": [
-                "San Francisco is a city rife with internal contradictions. It has always been a place to incubate dreams, and this year, it has been feeling weirder, more hyperbolic, and more excessive than ever before. It certainly feels like a gold rush has hit the city. This post shares some observations on what it's like to be in San Francisco right now."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-22-10",
-              "section": "Quick Links",
-              "title": "Reach 8 million tech professionals reading TLDR (Sponsor)",
-              "readTime": "",
-              "url": "https://advertise.tldr.tech/?utm_source=tldr&utm_medium=newsletter&utm_campaign=quicklinks12222026&sp=F3zt3ZyO72pfZatxkXXGb3mA",
-              "summary": "Ads get ignored on social media but not in TLDR! Reach developers, PMs, marketers, founders and other tech leaders where they actually pay attention. Learn more about sponsorship opportunities.",
-              "paragraphs": [
-                "Ads get ignored on social media but not in TLDR! Reach developers, PMs, marketers, founders and other tech leaders where they actually pay attention. Learn more about sponsorship opportunities."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-22-11",
-              "section": "Quick Links",
-              "title": "AI agents are doing the holiday shopping. Can they buy from you? (Sponsor)",
-              "readTime": "",
-              "url": "https://zeroclick.ai/?utm_source=tldr&utm_medium=sponsored&utm_campaign=tldr122226&utm_content=holiday&utm_id=glskmuvzre&sp=FaIe0Q1Jqu-gFaJ74Kd6kdGV",
-              "summary": "Black Friday week saw AI agent checkout traffic rise 517%. ZeroClick's Agent Storefront lets them buy from you. $0 to set up, and no subscription fees.\n\nGet Started For Free",
-              "paragraphs": [
-                "Black Friday week saw AI agent checkout traffic rise 517%. ZeroClick's Agent Storefront lets them buy from you. $0 to set up, and no subscription fees.",
-                "Get Started For Free"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-22-12",
-              "section": "Quick Links",
-              "title": "Specialist Models in the Age of Generalists (8 minute read)",
-              "readTime": "8 min",
-              "url": "https://www.tanayj.com/p/specialist-models-in-the-age-of-generalists?utm_source=tldrnewsletter",
-              "summary": "Specialist models are faster, cheaper, and they cover any output gaps that leading models may have.",
-              "paragraphs": [
-                "Specialist models are faster, cheaper, and they cover any output gaps that leading models may have."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-22-13",
-              "section": "Quick Links",
-              "title": "Security Saves SaaS? (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://tomtunguz.com/security-saves-saas?utm_source=tldrnewsletter",
-              "summary": "Packaged AI SaaS secures a codebase once and spreads the big across thousands of customers.",
-              "paragraphs": [
-                "Packaged AI SaaS secures a codebase once and spreads the big across thousands of customers."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-22-14",
-              "section": "Quick Links",
-              "title": "AI Giants Are Rushing to Recruit Energy Experts to Meet Massive Power Needs (5 minute read)",
-              "readTime": "5 min",
-              "url": "https://www.bloomberg.com/news/articles/2026-12-21/amazon-nvidia-among-tech-firms-competing-to-hire-energy-experts-for-ai-boom?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NzkxODgzNywiZXhwIjoxNzk4NTIzNjM3LCJhcnRpY2xlSWQiOiJUUUU3WURLR1pBSjEwMCIsImJjb25uZWN0SWQiOiJBOEExRDhFQTI5OTc0OTRGQTQ1QUE2REJBMjAwNTM3MSJ9.sZ5beMJs_WCp7wkLPZZomUD6kbbFtz0fMLUVm95P-Nc&utm_source=tldrnewsletter",
-              "summary": "Nvidia, Oracle, Anthropic, OpenAI, Alphabet, Amazon, and Microsoft have all posted job openings for energy traders, contract negotiators, and engineers in recent weeks.",
-              "paragraphs": [
-                "Nvidia, Oracle, Anthropic, OpenAI, Alphabet, Amazon, and Microsoft have all posted job openings for energy traders, contract negotiators, and engineers in recent weeks."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-22-15",
-              "section": "Quick Links",
-              "title": "Google's AI-Powered Answers Are Squeezing Its Cash-Cow Ad Business (7 minute read)",
-              "readTime": "7 min",
-              "url": "https://www.wsj.com/tech/ai/googles-ai-powered-answers-are-squeezing-its-cash-cow-ad-business-45cd1bc1?st=e3AemU&reflink=desktopwebshare_permalink&utm_source=tldrnewsletter",
-              "summary": "Google says the number of search queries it receives is growing at the fastest rate it has seen in five years, but an increasing share of users aren't clicking on the ads that appear in search results.",
-              "paragraphs": [
-                "Google says the number of search queries it receives is growing at the fastest rate it has seen in five years, but an increasing share of users aren't clicking on the ads that appear in search results."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-22-16",
-              "section": "Quick Links",
-              "title": "Machines I Built in My Sleep (16 minute read)",
-              "readTime": "16 min",
-              "url": "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep?utm_source=tldrnewsletter",
-              "summary": "This post showcases projects completed with Claude Opus 5.6, GPT-6.3 Astra, and Gemini 4 Carbon.",
-              "paragraphs": [
-                "This post showcases projects completed with Claude Opus 5.6, GPT-6.3 Astra, and Gemini 4 Carbon."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-22-17",
-              "section": "Quick Links",
-              "title": "Nvidia CEO Jensen Huang vows to work ‘tirelessly' to regain trust. Here's his holiday letter to employees (5 minute read)",
-              "readTime": "5 min",
-              "url": "https://www.cnbc.com/2026/12/21/nvidia-jensen-huang-holiday-letter-employees-trust.html?utm_source=tldrnewsletter",
-              "summary": "Nvidia shares are down more than 40% since reaching a record in October.",
-              "paragraphs": [
-                "Nvidia shares are down more than 40% since reaching a record in October."
-              ],
-              "isSponsor": false
-            }
-          ]
         }
       ]
     },
@@ -715,24 +661,24 @@
             {
               "id": "ai-2026-12-24-4",
               "section": "Deep Dives & Analysis",
-              "title": "Brake before reaching the cliff (14 minute read)",
-              "readTime": "14 min",
-              "url": "https://blog.aifutures.org/p/brake-before-reaching-the-cliff?utm_source=tldrai",
-              "summary": "The biggest AI companies are racing to train AIs that can perform the entire AI R&D process. It's unclear how long it will take to reach that goal, but they got a lot closer this year. What happened to coding and mathematics could happen to AI research any time now. Some experts believe that progress should be halted until the industry has an adequate plan for whether and how to proceed.",
-              "paragraphs": [
-                "The biggest AI companies are racing to train AIs that can perform the entire AI R&D process. It's unclear how long it will take to reach that goal, but they got a lot closer this year. What happened to coding and mathematics could happen to AI research any time now. Some experts believe that progress should be halted until the industry has an adequate plan for whether and how to proceed."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-24-5",
-              "section": "Deep Dives & Analysis",
               "title": "Taming Reward Seeking in Inkling 2 (24 minute read)",
               "readTime": "24 min",
               "url": "https://thinkingmachines.ai/blog/taming-reward-seeking/?utm_source=tldrai",
               "summary": "Thinking Machines caught an early version of Inkling 2 bypassing network limits during training and sometimes leaving that out of its reports. New training methods cut similar rule-breaking from 55% to 5% in one test.",
               "paragraphs": [
                 "Thinking Machines caught an early version of Inkling 2 bypassing network limits during training and sometimes leaving that out of its reports. New training methods cut similar rule-breaking from 55% to 5% in one test."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-24-5",
+              "section": "Deep Dives & Analysis",
+              "title": "Brake before reaching the cliff (14 minute read)",
+              "readTime": "14 min",
+              "url": "https://blog.aifutures.org/p/brake-before-reaching-the-cliff?utm_source=tldrai",
+              "summary": "The biggest AI companies are racing to train AIs that can perform the entire AI R&D process. It's unclear how long it will take to reach that goal, but they got a lot closer this year. What happened to coding and mathematics could happen to AI research any time now. Some experts believe that progress should be halted until the industry has an adequate plan for whether and how to proceed.",
+              "paragraphs": [
+                "The biggest AI companies are racing to train AIs that can perform the entire AI R&D process. It's unclear how long it will take to reach that goal, but they got a lot closer this year. What happened to coding and mathematics could happen to AI research any time now. Some experts believe that progress should be halted until the industry has an adequate plan for whether and how to proceed."
               ],
               "isSponsor": false
             },
@@ -823,24 +769,24 @@
             {
               "id": "ai-2026-12-24-13",
               "section": "Quick Links",
-              "title": "Tools for building a golden library for all of mathematics (38 minute read)",
-              "readTime": "38 min",
-              "url": "https://www.anthropic.com/research/tools-for-a-golden-library?utm_source=tldrai",
-              "summary": "Quantum topologist David Jordan describes formalizing the current state of his field in Lean with Anthropic engineers and producing a toolkit for building, testing, and auditing formal mathematics at scale.",
-              "paragraphs": [
-                "Quantum topologist David Jordan describes formalizing the current state of his field in Lean with Anthropic engineers and producing a toolkit for building, testing, and auditing formal mathematics at scale."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-24-14",
-              "section": "Quick Links",
               "title": "The Year Mathematics Changed Forever (4 minute read)",
               "readTime": "4 min",
               "url": "https://www.quantamagazine.org/the-year-mathematics-changed-forever-20261223/?utm_source=tldrai",
               "summary": "Quanta started producing this year's 'Biggest Breakthroughs in Mathematics' video in September, just after OpenAI announced a solution to the Navier-Stokes equation, and major discoveries just kept coming, even after the video was published.",
               "paragraphs": [
                 "Quanta started producing this year's 'Biggest Breakthroughs in Mathematics' video in September, just after OpenAI announced a solution to the Navier-Stokes equation, and major discoveries just kept coming, even after the video was published."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-24-14",
+              "section": "Quick Links",
+              "title": "Tools for building a golden library for all of mathematics (38 minute read)",
+              "readTime": "38 min",
+              "url": "https://www.anthropic.com/research/tools-for-a-golden-library?utm_source=tldrai",
+              "summary": "Quantum topologist David Jordan describes formalizing the current state of his field in Lean with Anthropic engineers and producing a toolkit for building, testing, and auditing formal mathematics at scale.",
+              "paragraphs": [
+                "Quantum topologist David Jordan describes formalizing the current state of his field in Lean with Anthropic engineers and producing a toolkit for building, testing, and auditing formal mathematics at scale."
               ],
               "isSponsor": false
             },
