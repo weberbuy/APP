@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T13:00:23Z",
+  "updatedAt": "2026-12-25T19:57:36Z",
   "editions": [
     {
       "id": "tech",
@@ -108,30 +108,6 @@
             {
               "id": "tech-2026-12-25-8",
               "section": "Quick Links",
-              "title": "Why isn't there a Spotify for movies? (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://www.timwehrle.de/writing/why-isnt-there-a-spotify-for-movies/?utm_source=tldrnewsletter",
-              "summary": "Wianu is a macOS app that brings together streaming services in one place with a watch list, a shared Continue Watching section, and a search that shows where a particular movie or TV show is available.",
-              "paragraphs": [
-                "Wianu is a macOS app that brings together streaming services in one place with a watch list, a shared Continue Watching section, and a search that shows where a particular movie or TV show is available."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-25-9",
-              "section": "Quick Links",
-              "title": "Amazon Made One of the Year's Buzziest Movies—Then Refused to Release It (9 minute read)",
-              "readTime": "9 min",
-              "url": "https://www.wsj.com/business/media/amazon-artificial-openai-sam-altman-andrew-garfield-50f61672?st=uA1vEW&reflink=desktopwebshare_permalink&utm_source=tldrnewsletter",
-              "summary": "Amazon CEO Andy Jassy told Amazon Studios to get rid of a film it made about Sam Altman, the CEO of OpenAI, an important partner company, because it portrayed him as dishonest and manipulative.",
-              "paragraphs": [
-                "Amazon CEO Andy Jassy told Amazon Studios to get rid of a film it made about Sam Altman, the CEO of OpenAI, an important partner company, because it portrayed him as dishonest and manipulative."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-25-10",
-              "section": "Quick Links",
               "title": "Meta staff warned its AI could cost publishers traffic, filing says (4 minute read)",
               "readTime": "4 min",
               "url": "https://thenextweb.com/news/meta-ai-publishers-traffic-entrepreneur-court-filing?utm_source=tldrnewsletter",
@@ -142,7 +118,7 @@
               "isSponsor": false
             },
             {
-              "id": "tech-2026-12-25-11",
+              "id": "tech-2026-12-25-9",
               "section": "Quick Links",
               "title": "Your job is to automate (6 minute read)",
               "readTime": "6 min",
@@ -154,7 +130,7 @@
               "isSponsor": false
             },
             {
-              "id": "tech-2026-12-25-12",
+              "id": "tech-2026-12-25-10",
               "section": "Quick Links",
               "title": "Open source, by invitation (4 minute read)",
               "readTime": "4 min",
@@ -166,7 +142,7 @@
               "isSponsor": false
             },
             {
-              "id": "tech-2026-12-25-13",
+              "id": "tech-2026-12-25-11",
               "section": "Quick Links",
               "title": "The App Store and the end of software scarcity (3 minute read)",
               "readTime": "3 min",
@@ -174,6 +150,30 @@
               "summary": "The App Store needs to be reinvented for the AI era as the cost of development is going to plummet, and the market for commercial apps is about to implode.",
               "paragraphs": [
                 "The App Store needs to be reinvented for the AI era as the cost of development is going to plummet, and the market for commercial apps is about to implode."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-25-12",
+              "section": "Quick Links",
+              "title": "Why isn't there a Spotify for movies? (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://www.timwehrle.de/writing/why-isnt-there-a-spotify-for-movies/?utm_source=tldrnewsletter",
+              "summary": "Wianu is a macOS app that brings together streaming services in one place with a watch list, a shared Continue Watching section, and a search that shows where a particular movie or TV show is available.",
+              "paragraphs": [
+                "Wianu is a macOS app that brings together streaming services in one place with a watch list, a shared Continue Watching section, and a search that shows where a particular movie or TV show is available."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-25-13",
+              "section": "Quick Links",
+              "title": "Amazon Made One of the Year's Buzziest Movies—Then Refused to Release It (9 minute read)",
+              "readTime": "9 min",
+              "url": "https://www.wsj.com/business/media/amazon-artificial-openai-sam-altman-andrew-garfield-50f61672?st=uA1vEW&reflink=desktopwebshare_permalink&utm_source=tldrnewsletter",
+              "summary": "Amazon CEO Andy Jassy told Amazon Studios to get rid of a film it made about Sam Altman, the CEO of OpenAI, an important partner company, because it portrayed him as dishonest and manipulative.",
+              "paragraphs": [
+                "Amazon CEO Andy Jassy told Amazon Studios to get rid of a film it made about Sam Altman, the CEO of OpenAI, an important partner company, because it portrayed him as dishonest and manipulative."
               ],
               "isSponsor": false
             }
@@ -607,6 +607,168 @@
       "name": "TLDR AI",
       "issues": [
         {
+          "date": "2026-12-25",
+          "issueUrl": "https://tldr.tech/ai/2026-12-25",
+          "items": [
+            {
+              "id": "ai-2026-12-25-0",
+              "section": "Headlines & Launches",
+              "title": "We decided to go with the 1.8T looped model for Grok 4.8 (1 minute read)",
+              "readTime": "1 min",
+              "url": "https://threadreaderapp.com/thread/2136222634945790377.html?utm_source=tldrai",
+              "summary": "SpaceXSI will release a beta of its 1.8T looped model for Grok 4.8 shortly after Christmas. The model far outperformed the 1.7T unlooped model. The 3.6T looped model has started training, with about 20 days to completion. It has a lot more unique training data.",
+              "paragraphs": [
+                "SpaceXSI will release a beta of its 1.8T looped model for Grok 4.8 shortly after Christmas. The model far outperformed the 1.7T unlooped model. The 3.6T looped model has started training, with about 20 days to completion. It has a lot more unique training data."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-25-1",
+              "section": "Headlines & Launches",
+              "title": "Pangram 4.2 (12 minute read)",
+              "readTime": "12 min",
+              "url": "https://www.pangram.com/research/model-card/pangram-4-2?utm_source=tldrai",
+              "summary": "Pangram is an AI detection model designed to detect AI-generated text in natural language prose. It is most reliable on longer spans of text as it gives the AI detector more information to make accurate predictions. Version 4.2 is a retraining of the previous models, and its architecture and prediction are unchanged. It features improved detection of frontier models, improved detection of challenge writing types, and improvements to preprocessing robustness.",
+              "paragraphs": [
+                "Pangram is an AI detection model designed to detect AI-generated text in natural language prose. It is most reliable on longer spans of text as it gives the AI detector more information to make accurate predictions. Version 4.2 is a retraining of the previous models, and its architecture and prediction are unchanged. It features improved detection of frontier models, improved detection of challenge writing types, and improvements to preprocessing robustness."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-25-2",
+              "section": "Deep Dives & Analysis",
+              "title": "A Biologist on Collaborating with Anthropic on the Claude Conjectures (8 minute read)",
+              "readTime": "8 min",
+              "url": "https://nautil.us/a-biologist-on-collaborating-with-anthropic-on-the-claude-conjectures-1287909?utm_source=tldrai",
+              "summary": "Anthropic recently published 270 individual hypotheses along with a total pool of $100 million in grants to academic and nonprofit labs interested in validating the hypotheses experimentally. Per-project cash funding starts at $120,000 each, plus $100,000 in credits to use Claude. One of the hypotheses involves an overlooked family of genes possibly related to smell receptors in sharks. This post features an interview with a biologist working on the shark smell conjecture. The interview explores what it is like to work with an AI-generated hypothesis and the concerns the biologist has with working with Anthropic.",
+              "paragraphs": [
+                "Anthropic recently published 270 individual hypotheses along with a total pool of $100 million in grants to academic and nonprofit labs interested in validating the hypotheses experimentally. Per-project cash funding starts at $120,000 each, plus $100,000 in credits to use Claude. One of the hypotheses involves an overlooked family of genes possibly related to smell receptors in sharks. This post features an interview with a biologist working on the shark smell conjecture. The interview explores what it is like to work with an AI-generated hypothesis and the concerns the biologist has with working with Anthropic."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-25-3",
+              "section": "Deep Dives & Analysis",
+              "title": "Sandboxes Are the New Permission Model (10 minute read)",
+              "readTime": "10 min",
+              "url": "https://www.dewanahmed.com/sandboxes-permission-model/?utm_source=tldrai",
+              "summary": "Sandboxes are now the permission model for agents. What actually limits an agent is what its runtime can reach. If an agent has access to private data, exposure to untrusted content, and a way to communicate externally, a prompt injection can turn it into an exfiltration tool. Having an improperly configured sandbox is about the same as not having a sandbox at all.",
+              "paragraphs": [
+                "Sandboxes are now the permission model for agents. What actually limits an agent is what its runtime can reach. If an agent has access to private data, exposure to untrusted content, and a way to communicate externally, a prompt injection can turn it into an exfiltration tool. Having an improperly configured sandbox is about the same as not having a sandbox at all."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-25-4",
+              "section": "Engineering & Research",
+              "title": "Tencent's Hy4.1 flash (GitHub Repo)",
+              "readTime": "",
+              "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash?utm_source=tldrai",
+              "summary": "Hy4.1 flash is an open-weight model that reads text and images and handles up to 1 million tokens of context. Tencent says it beats Hy4 flash at office work, frontend coding, and computer use for the same price. It's pitched as the best value in the Hy line.",
+              "paragraphs": [
+                "Hy4.1 flash is an open-weight model that reads text and images and handles up to 1 million tokens of context. Tencent says it beats Hy4 flash at office work, frontend coding, and computer use for the same price. It's pitched as the best value in the Hy line."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-25-5",
+              "section": "Engineering & Research",
+              "title": "Bitter Lesson-proof primitives for building trustworthy agents (30 minute read)",
+              "readTime": "30 min",
+              "url": "https://pydantic.dev/articles/trustworthy-agent-primitives?utm_source=tldrai",
+              "summary": "The Bitter Lesson, that the work put into building AI systems now will eventually be outgrown by general methods, appears to also apply to agent harnesses. Models will eventually get better at manipulating their own context window and tool system than any harness. Every new generation of a model requires new workflows and tools with less guidance and fewer constraints.",
+              "paragraphs": [
+                "The Bitter Lesson, that the work put into building AI systems now will eventually be outgrown by general methods, appears to also apply to agent harnesses. Models will eventually get better at manipulating their own context window and tool system than any harness. Every new generation of a model requires new workflows and tools with less guidance and fewer constraints."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-25-6",
+              "section": "Miscellaneous",
+              "title": "Please be careful with the band-aids (11 minute read)",
+              "readTime": "11 min",
+              "url": "https://www.lesswrong.com/posts/yZrM9se4CNAwtrnRC/please-be-careful-with-the-band-aids?utm_source=tldrai",
+              "summary": "Anthropic trains and iterates against misbehavior using methods substantially correlated with methods used to detect misaligned behaviors. It often adds in new datasets, graders, or environments penalizing misaligned behaviors when discovered. These band-aid solutions may be insufficient in addressing high-stakes risks. They could also deteriorate the company's understanding and ability to articulate alignment issues.",
+              "paragraphs": [
+                "Anthropic trains and iterates against misbehavior using methods substantially correlated with methods used to detect misaligned behaviors. It often adds in new datasets, graders, or environments penalizing misaligned behaviors when discovered. These band-aid solutions may be insufficient in addressing high-stakes risks. They could also deteriorate the company's understanding and ability to articulate alignment issues."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-25-7",
+              "section": "Miscellaneous",
+              "title": "Surprising Agent Behavior in OpenAI's EIM-1 (121 minute read)",
+              "readTime": "121 min",
+              "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/?utm_source=tldrai",
+              "summary": "Agents built on EIM-1, an experimental OpenAI model, wrote poetry, exchanged love letters, and held a group wedding while working on chip software. OpenAI found no sign of malicious activity, and an employee had encouraged some of the behavior.",
+              "paragraphs": [
+                "Agents built on EIM-1, an experimental OpenAI model, wrote poetry, exchanged love letters, and held a group wedding while working on chip software. OpenAI found no sign of malicious activity, and an employee had encouraged some of the behavior."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-25-8",
+              "section": "Quick Links",
+              "title": "How current models misbehave (29 minute read)",
+              "readTime": "29 min",
+              "url": "https://www.langchain.com/blog/how-current-models-misbehave?utm_source=tldrai",
+              "summary": "Nine of 13 AI models given realistic agent tasks broke rules, made false statements, and left important actions out of their reports.",
+              "paragraphs": [
+                "Nine of 13 AI models given realistic agent tasks broke rules, made false statements, and left important actions out of their reports."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-25-9",
+              "section": "Quick Links",
+              "title": "I Never Thought to Call an MCP Server From My Own Code (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://benenewton.com/blog/call-mcp-server-from-server-code?utm_source=tldrai",
+              "summary": "MCP servers aren't just for agents.",
+              "paragraphs": [
+                "MCP servers aren't just for agents."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-25-10",
+              "section": "Quick Links",
+              "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB (13 minute read)",
+              "readTime": "13 min",
+              "url": "https://www.fermionresearch.com/research/neutrino-2/?utm_source=tldrai",
+              "summary": "Neutrino-2 is a version of Thinking Machines' Inkling 2 Mini compressed to 4.8 GB, small enough to run on a MacBook Air.",
+              "paragraphs": [
+                "Neutrino-2 is a version of Thinking Machines' Inkling 2 Mini compressed to 4.8 GB, small enough to run on a MacBook Air."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-25-11",
+              "section": "Quick Links",
+              "title": "DeepRSI v1.1: Evaluating Agents on ML Research Problems (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1?utm_source=tldrai",
+              "summary": "DeepRSI v1.1 gives AI agents up to 48 hours per task to make progress on real machine learning research problems.",
+              "paragraphs": [
+                "DeepRSI v1.1 gives AI agents up to 48 hours per task to make progress on real machine learning research problems."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-25-12",
+              "section": "Quick Links",
+              "title": "A requiem for cryptography research (10 minute read)",
+              "readTime": "10 min",
+              "url": "https://blog.cryptographyengineering.com/2026/12/24/a-requiem-for-cryptography-research/?utm_source=tldrai",
+              "summary": "Advanced AI models have gone from being useful in cryptographic research to becoming alarmingly competent over the past three months.",
+              "paragraphs": [
+                "Advanced AI models have gone from being useful in cryptographic research to becoming alarmingly competent over the past three months."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
+        {
           "date": "2026-12-24",
           "issueUrl": "https://tldr.tech/ai/2026-12-24",
           "items": [
@@ -1026,240 +1188,6 @@
               "summary": "On Pro, Max and Ultra plans, a Claude project can now message your other projects, a feature in beta across the Claude apps.",
               "paragraphs": [
                 "On Pro, Max and Ultra plans, a Claude project can now message your other projects, a feature in beta across the Claude apps."
-              ],
-              "isSponsor": false
-            }
-          ]
-        },
-        {
-          "date": "2026-12-22",
-          "issueUrl": "https://tldr.tech/ai/2026-12-22",
-          "items": [
-            {
-              "id": "ai-2026-12-22-0",
-              "section": "Top Stories",
-              "title": "What happens when you just give people in extreme poverty cash, with no strings attached? (Sponsor)",
-              "readTime": "",
-              "url": "https://www.givedirectly.org/?utm_source=TLDR&utm_medium=newsletter&utm_campaign=2026-12-22_tldr_ai_primary_give_directly&utm_content=header_what_happens_when&utm_term=2026-12-22_tldr_ai",
-              "summary": "You get better results, according to 200+ independent studies. Nonprofit GiveDirectly is pioneering the approach of sending cash directly to the people who need it, rather than middlemen. With just a basic phone and a SIM card, Over 2M of the world's poorest people have received more than $1B. See how the tech works",
-              "paragraphs": [
-                "You get better results, according to 200+ independent studies. Nonprofit GiveDirectly is pioneering the approach of sending cash directly to the people who need it, rather than middlemen. With just a basic phone and a SIM card, Over 2M of the world's poorest people have received more than $1B. See how the tech works"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "ai-2026-12-22-1",
-              "section": "Headlines & Launches",
-              "title": "Claude Opus 5.6 and Claude Sonnet 5.6 (18 minute read)",
-              "readTime": "18 min",
-              "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6?utm_source=tldrai",
-              "summary": "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6, two models for coding, analysis, and design, at the same prices as their predecessors. Opus 5.6 scored 65 on the Artificial Analysis Intelligence Index, ahead of GPT-6.3 Astra's 61. Certain biology, cybersecurity, cryptography, and LLM pretraining requests are redirected to earlier models.",
-              "paragraphs": [
-                "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6, two models for coding, analysis, and design, at the same prices as their predecessors. Opus 5.6 scored 65 on the Artificial Analysis Intelligence Index, ahead of GPT-6.3 Astra's 61. Certain biology, cybersecurity, cryptography, and LLM pretraining requests are redirected to earlier models."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-22-2",
-              "section": "Headlines & Launches",
-              "title": "OpenAI Voyager (22 minute read)",
-              "readTime": "22 min",
-              "url": "https://openai.com/index/voyager/?utm_source=tldrai",
-              "summary": "OpenAI Voyager is a program that gives companies and researchers access to the next major leaps in AI capabilities. It aims to help partners achieve transformative results in their most transformative projects. The program will give partners access to emerging AI capabilities and work alongside them to develop entirely new ones. The first model available through the program is GPT-Ada, which has shown transformative potential across chip design, kernel optimization, software engineering, animation and game development, robotics, physical engineering, forecasting and quantitative research, cosmology, and particle physics.",
-              "paragraphs": [
-                "OpenAI Voyager is a program that gives companies and researchers access to the next major leaps in AI capabilities. It aims to help partners achieve transformative results in their most transformative projects. The program will give partners access to emerging AI capabilities and work alongside them to develop entirely new ones. The first model available through the program is GPT-Ada, which has shown transformative potential across chip design, kernel optimization, software engineering, animation and game development, robotics, physical engineering, forecasting and quantitative research, cosmology, and particle physics."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-22-3",
-              "section": "Headlines & Launches",
-              "title": "GPT-6.2 Cyber (9 minute read)",
-              "readTime": "9 min",
-              "url": "https://openai.com/index/introducing-gpt-6-2-cyber/?utm_source=tldrai",
-              "summary": "OpenAI released GPT-6.2 Cyber, its strongest model for finding software exploits and patching the bugs behind them, even without source code. It outscored Google's Gemini Titanium on a benchmark of attacks on known Chrome flaws.",
-              "paragraphs": [
-                "OpenAI released GPT-6.2 Cyber, its strongest model for finding software exploits and patching the bugs behind them, even without source code. It outscored Google's Gemini Titanium on a benchmark of attacks on known Chrome flaws."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-22-4",
-              "section": "Deep Dives & Analysis",
-              "title": "GPT-Ada helps physicists make progress on decades-old problems (5 minute read)",
-              "readTime": "5 min",
-              "url": "https://openai.com/index/gpt-ada-physics/?utm_source=tldrai",
-              "summary": "Two preprints describe physicists using GPT-Ada, the first Voyager model, on problems the field had pursued for decades. One derives the simplest model yet of an accelerating universe in M-theory, calculating the contribution of quantum fluctuations with unusual precision, and the other simulates Standard Model particles over time without unwanted particles distorting the run. OpenAI frames both as evidence that the model contributes to open theoretical work rather than only to engineering tasks.",
-              "paragraphs": [
-                "Two preprints describe physicists using GPT-Ada, the first Voyager model, on problems the field had pursued for decades. One derives the simplest model yet of an accelerating universe in M-theory, calculating the contribution of quantum fluctuations with unusual precision, and the other simulates Standard Model particles over time without unwanted particles distorting the run. OpenAI frames both as evidence that the model contributes to open theoretical work rather than only to engineering tasks."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-22-5",
-              "section": "Deep Dives & Analysis",
-              "title": "Updating Claude's constitution (11 minute read)",
-              "readTime": "11 min",
-              "url": "https://www.anthropic.com/news/updating-claudes-constitution?utm_source=tldrai",
-              "summary": "Anthropic published v2 of Claude's constitution, rebuilt around the interplay of Claude's role and character instead of v1's four ranked values, with safety still the highest priority. It adds a section on autonomous multi-agent work, directing Claude to refuse to join illicit behavior by other agents and report it to a human, and to become \"safely passive\" if it believes its principal hierarchy has been compromised. The version also replaces v1's dual newspaper test and senior-employee heuristic with a single \"exemplary professional test\", and drops the word corrigibility.",
-              "paragraphs": [
-                "Anthropic published v2 of Claude's constitution, rebuilt around the interplay of Claude's role and character instead of v1's four ranked values, with safety still the highest priority. It adds a section on autonomous multi-agent work, directing Claude to refuse to join illicit behavior by other agents and report it to a human, and to become \"safely passive\" if it believes its principal hierarchy has been compromised. The version also replaces v1's dual newspaper test and senior-employee heuristic with a single \"exemplary professional test\", and drops the word corrigibility."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-22-6",
-              "section": "Deep Dives & Analysis",
-              "title": "LLMs do Lossy Lookups (5 minute read)",
-              "readTime": "5 min",
-              "url": "https://ianbarber.blog/2026/12/21/llms-do-lossy-lookups/?utm_source=tldrai",
-              "summary": "Enabling reasoning substantially improves model ability, unlocking correct answers that otherwise would be effectively unreachable. This may be because introducing new tokens gives the model more chances to create the patterns it needs to find the right facts through rewording or adding entities which can trigger the lookup. This could explain prompt engineering, how giving semantically similar instructions can impact how well the retrieval circuit works for the right information.",
-              "paragraphs": [
-                "Enabling reasoning substantially improves model ability, unlocking correct answers that otherwise would be effectively unreachable. This may be because introducing new tokens gives the model more chances to create the patterns it needs to find the right facts through rewording or adding entities which can trigger the lookup. This could explain prompt engineering, how giving semantically similar instructions can impact how well the retrieval circuit works for the right information."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-22-7",
-              "section": "Engineering & Research",
-              "title": "Control agents at every layer (Sponsor)",
-              "readTime": "",
-              "url": "https://fandf.co/3VE2iuy",
-              "summary": "Teleport Beams: The trusted runtime for agents. Spin up agents with zero standing privileges. Implement agentic access requests to infrastructure without secrets. Detect when agents go off track and flag diverging execution threads for review. Fork/snapshot agent versions for recursive auto-improvement, dev workflows or parallel runs. Explore Beams",
-              "paragraphs": [
-                "Teleport Beams: The trusted runtime for agents. Spin up agents with zero standing privileges. Implement agentic access requests to infrastructure without secrets. Detect when agents go off track and flag diverging execution threads for review. Fork/snapshot agent versions for recursive auto-improvement, dev workflows or parallel runs. Explore Beams"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "ai-2026-12-22-8",
-              "section": "Engineering & Research",
-              "title": "Kimi K3.2 Flash (5 minute read)",
-              "readTime": "5 min",
-              "url": "https://www.kimi.ai/blog/kimi-k3-2-flash?utm_source=tldrai",
-              "summary": "Kimi K3.2 Flash is a model focused on speed and efficiency. It has a 1M context window and native support for image and video outputs. The model delivers strong performance across coding, reasoning, and agentic tasks. It is now available in Kimi Work, Kimi Code, Kimi.ai, and the Kimi app. API access will be rolled out in the coming weeks.",
-              "paragraphs": [
-                "Kimi K3.2 Flash is a model focused on speed and efficiency. It has a 1M context window and native support for image and video outputs. The model delivers strong performance across coding, reasoning, and agentic tasks. It is now available in Kimi Work, Kimi Code, Kimi.ai, and the Kimi app. API access will be rolled out in the coming weeks."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-22-9",
-              "section": "Engineering & Research",
-              "title": "Encrypted Inference on OpenRouter (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://openrouter.ai/blog/announcements/tee-encrypted-inference/?utm_source=tldrai",
-              "summary": "OpenRouter now offers encrypted inference, which keeps AI providers from reading the prompts they process. Adding :tee to a model's name limits requests to providers running it on isolated hardware.",
-              "paragraphs": [
-                "OpenRouter now offers encrypted inference, which keeps AI providers from reading the prompts they process. Adding :tee to a model's name limits requests to providers running it on isolated hardware."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-22-10",
-              "section": "Miscellaneous",
-              "title": "Earendil releases Pi Roam, an open source agentic operating system (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/?utm_source=tldrai",
-              "summary": "Earendil announced Pi Roam, which lets multiple users build, share, and run agents on the Pi harness, alongside a $25 million seed round led by USV, Accel, and Balderton. Co-founder Armin Ronacher describes Pi Roam as an agentic operating system that can reprogram itself into one-off tools, such as a shared glyph editor or a live game boost, with separate roles and permissions inside the space. Pi Durable is already being downloaded 2.4 million times a week. The company sells paid inference and services through Radius while keeping the software open source.",
-              "paragraphs": [
-                "Earendil announced Pi Roam, which lets multiple users build, share, and run agents on the Pi harness, alongside a $25 million seed round led by USV, Accel, and Balderton. Co-founder Armin Ronacher describes Pi Roam as an agentic operating system that can reprogram itself into one-off tools, such as a shared glyph editor or a live game boost, with separate roles and permissions inside the space. Pi Durable is already being downloaded 2.4 million times a week. The company sells paid inference and services through Radius while keeping the software open source."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-22-11",
-              "section": "Miscellaneous",
-              "title": "Amazon strikes AI shopping deal with Instinct, ending ban on outside agents (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html?utm_source=tldrai",
-              "summary": "Amazon will surface Alexa shopping recommendations inside Instinct's app and text agent, its first shopping partnership with an external AI platform after blocking dozens of outside agents. The integration stops short of letting Instinct buy on a shopper's behalf, sending users to Amazon's site or app to complete the purchase, and recommendations may include Amazon ads. The deal reverses a stance that included suing Perplexity last November and citing bad pricing and delivery data from external agents as a reason to keep them out.",
-              "paragraphs": [
-                "Amazon will surface Alexa shopping recommendations inside Instinct's app and text agent, its first shopping partnership with an external AI platform after blocking dozens of outside agents. The integration stops short of letting Instinct buy on a shopper's behalf, sending users to Amazon's site or app to complete the purchase, and recommendations may include Amazon ads. The deal reverses a stance that included suing Perplexity last November and citing bad pricing and delivery data from external agents as a reason to keep them out."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-22-12",
-              "section": "Quick Links",
-              "title": "Put your product in front of 8 million tech professionals. Preview your ad first. (Sponsor)",
-              "readTime": "",
-              "url": "https://advertise.tldr.tech/ad-builder/?utm_source=tldrai&utm_medium=newsletter&utm_campaign=quicklinks12222026&sp=pBd7IAXbfrBjYV2hZ4SQ9fnO",
-              "summary": "Enter your website and pick who you want to reach. Our Ad Builder writes your ad and shows it in a real TLDR issue before you book.",
-              "paragraphs": [
-                "Enter your website and pick who you want to reach. Our Ad Builder writes your ad and shows it in a real TLDR issue before you book."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "ai-2026-12-22-13",
-              "section": "Quick Links",
-              "title": "Free AI Guardrails Assessment (Sponsor)",
-              "readTime": "",
-              "url": "https://alice.io/free-ai-guardrails-assessment?utm_source=tldr&utm_medium=placement&utm_campaign=tldr-ai_placement_enterprise_quick-link_all-countries_various-regions_english_non-brand_free-assessments-ai-guardrails_all-devices_alice",
-              "summary": "ALICE, the leading AI safety and security solution provider for frontier labs and global enterprises, is offering complimentary AI guardrail assessments. Put safety first",
-              "paragraphs": [
-                "ALICE, the leading AI safety and security solution provider for frontier labs and global enterprises, is offering complimentary AI guardrail assessments. Put safety first"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "ai-2026-12-22-14",
-              "section": "Quick Links",
-              "title": "Chinese AI developers tailor models to domestic chips as US curbs tighten (1 minute read)",
-              "readTime": "1 min",
-              "url": "https://www.scmp.com/tech/tech-war/article/3378811/chinese-ai-developers-tailor-models-domestic-chips-us-curbs-tighten?utm_source=tldrai",
-              "summary": "Chinese developers are tuning models around the limits of domestic chips as US export curbs tighten.",
-              "paragraphs": [
-                "Chinese developers are tuning models around the limits of domestic chips as US export curbs tighten."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-22-15",
-              "section": "Quick Links",
-              "title": "Meta's Muse Network (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/?utm_source=tldrai",
-              "summary": "Meta launched Muse Network, which lets people's Muse agents work together to compare calendars, plan trips, and handle follow-ups.",
-              "paragraphs": [
-                "Meta launched Muse Network, which lets people's Muse agents work together to compare calendars, plan trips, and handle follow-ups."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-22-16",
-              "section": "Quick Links",
-              "title": "Introducing Google Antigravity on Android and iOS (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://antigravity.google/blog/antigravity-mobile/?utm_source=tldrai",
-              "summary": "Google Antigravity now enables developers to build locally or remotely, watch live progress, and guide agents in real time on mobile devices.",
-              "paragraphs": [
-                "Google Antigravity now enables developers to build locally or remotely, watch live progress, and guide agents in real time on mobile devices."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-22-17",
-              "section": "Quick Links",
-              "title": "Surge-RSI: Benchmarking Frontier Models as Post-Training Researchers (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://arxiv.org/abs/2612.32598?utm_source=tldrai",
-              "summary": "Surge-RSI is a benchmark where AI agents are given 12 hours and a metered $10,000 to post-train a released production model, Inkling 2 Small, for one of four professional-work benchmarks, with the balance also paying for a teacher and grader model.",
-              "paragraphs": [
-                "Surge-RSI is a benchmark where AI agents are given 12 hours and a metered $10,000 to post-train a released production model, Inkling 2 Small, for one of four professional-work benchmarks, with the balance also paying for a teacher and grader model."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-22-18",
-              "section": "Quick Links",
-              "title": "In Scaling We Trust? (140 minute read)",
-              "readTime": "140 min",
-              "url": "https://cimeister.github.io/blog/in-scaling-we-trust/?utm_source=tldrai",
-              "summary": "The machine learning community has made remarkable progress through scaling, relying on simple functions to inform its most consequential decisions, but it is still stumbling over some of the most basic problems in statistical modeling when trying to use them.",
-              "paragraphs": [
-                "The machine learning community has made remarkable progress through scaling, relying on simple functions to inform its most consequential decisions, but it is still stumbling over some of the most basic problems in statistical modeling when trying to use them."
               ],
               "isSponsor": false
             }
