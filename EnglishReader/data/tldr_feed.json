@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T20:01:59Z",
+  "updatedAt": "2026-12-25T06:00:40Z",
   "editions": [
     {
       "id": "tech",
@@ -2604,18 +2604,6 @@
             {
               "id": "infosec-2026-12-23-4",
               "section": "Strategies & Tactics",
-              "title": "Inside an ARTEX Operator Workflow: How Automation Scales Credential Theft and Follow-on Access (17 minute read)",
-              "readTime": "17 min",
-              "url": "https://www.rapid7.com/blog/post/inside-an-artex-operator-workflow-how-automation-scales-credential-theft-and-follow-on-access/?utm_source=tldrinfosec",
-              "summary": "An ARTEX operator ran intrusions as a throughput pipeline, loading targets in batches of 500 into the AI-enabled offensive testing platform and tracking credentials collected per hour. The files identified exposed Jenkins, Docker, and Coolify services as targets and contained 174 n8n credential records plus 310 secret candidates. Rapid7 tested none of the secrets and found too little evidence to confirm a victim count or name an actor. Defenders should take management interfaces off the public internet, replace long-lived secrets with short-lived workload-bound credentials, and alert on IAM enumeration followed by key creation or bulk secret-store reads followed by new external logins.",
-              "paragraphs": [
-                "An ARTEX operator ran intrusions as a throughput pipeline, loading targets in batches of 500 into the AI-enabled offensive testing platform and tracking credentials collected per hour. The files identified exposed Jenkins, Docker, and Coolify services as targets and contained 174 n8n credential records plus 310 secret candidates. Rapid7 tested none of the secrets and found too little evidence to confirm a victim count or name an actor. Defenders should take management interfaces off the public internet, replace long-lived secrets with short-lived workload-bound credentials, and alert on IAM enumeration followed by key creation or bulk secret-store reads followed by new external logins."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "infosec-2026-12-23-5",
-              "section": "Strategies & Tactics",
               "title": "Humans in the Loop, Agents on the Wire: State of AI in Cyber Operations (30 minute read)",
               "readTime": "30 min",
               "url": "https://www.sekoia.com/blog/humans-in-the-loop-agents-on-the-wire-state-of-ai-in-cyber-operations?utm_source=tldrinfosec",
@@ -2626,7 +2614,7 @@
               "isSponsor": false
             },
             {
-              "id": "infosec-2026-12-23-6",
+              "id": "infosec-2026-12-23-5",
               "section": "Strategies & Tactics",
               "title": "What To Do When You Suspect a Security Event In Your AWS Account (5 minute read)",
               "readTime": "5 min",
@@ -2634,6 +2622,18 @@
               "summary": "AWS published a comprehensive guide on how to respond to a security event in your AWS account that goes from opening the initial support case to post-remediation hardening. After opening a support case, users should begin by taking immediate, reversible actions or use the AWS containment runbooks to contain and remove the attacker while preserving evidence. After the immediate containment operations, users should check other accounts and potential backdoors to ensure the attacker is fully removed and then run post-incident hardening.",
               "paragraphs": [
                 "AWS published a comprehensive guide on how to respond to a security event in your AWS account that goes from opening the initial support case to post-remediation hardening. After opening a support case, users should begin by taking immediate, reversible actions or use the AWS containment runbooks to contain and remove the attacker while preserving evidence. After the immediate containment operations, users should check other accounts and potential backdoors to ensure the attacker is fully removed and then run post-incident hardening."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "infosec-2026-12-23-6",
+              "section": "Strategies & Tactics",
+              "title": "Inside an ARTEX Operator Workflow: How Automation Scales Credential Theft and Follow-on Access (17 minute read)",
+              "readTime": "17 min",
+              "url": "https://www.rapid7.com/blog/post/inside-an-artex-operator-workflow-how-automation-scales-credential-theft-and-follow-on-access/?utm_source=tldrinfosec",
+              "summary": "An ARTEX operator ran intrusions as a throughput pipeline, loading targets in batches of 500 into the AI-enabled offensive testing platform and tracking credentials collected per hour. The files identified exposed Jenkins, Docker, and Coolify services as targets and contained 174 n8n credential records plus 310 secret candidates. Rapid7 tested none of the secrets and found too little evidence to confirm a victim count or name an actor. Defenders should take management interfaces off the public internet, replace long-lived secrets with short-lived workload-bound credentials, and alert on IAM enumeration followed by key creation or bulk secret-store reads followed by new external logins.",
+              "paragraphs": [
+                "An ARTEX operator ran intrusions as a throughput pipeline, loading targets in batches of 500 into the AI-enabled offensive testing platform and tracking credentials collected per hour. The files identified exposed Jenkins, Docker, and Coolify services as targets and contained 174 n8n credential records plus 310 secret candidates. Rapid7 tested none of the secrets and found too little evidence to confirm a victim count or name an actor. Defenders should take management interfaces off the public internet, replace long-lived secrets with short-lived workload-bound credentials, and alert on IAM enumeration followed by key creation or bulk secret-store reads followed by new external logins."
               ],
               "isSponsor": false
             },
