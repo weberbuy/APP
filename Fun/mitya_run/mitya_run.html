@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>米提亞快跑 - 慢速舒適奇幻版</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  body {
+    background: #1e293b;
+    color: #fff;
+    font-family: "Microsoft JhengHei", system-ui, sans-serif;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    touch-action: none;
+  }
+  #game-wrap {
+    position: relative;
+    width: 100vw;
+    max-width: 480px;
+    height: 100vh;
+    max-height: 840px;
+    overflow: hidden;
+    box-shadow: 0 0 36px rgba(0,0,0,0.55);
+  }
+  canvas { display: block; width: 100%; height: 100%; }
+  #hud {
+    position: absolute; top: 12px; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    pointer-events: none; z-index: 5;
+  }
+  .hud-box {
+    background: rgba(255, 255, 255, 0.85);
+    color: #1e293b;
+    border: 2px solid #f59e0b;
+    border-radius: 14px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .hud-big { font-size: 20px; color: #d97706; }
+  #chaser-bar-wrap {
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    width: 72%; height: 12px; background: rgba(15,23,42,0.55);
+    border-radius: 99px; overflow: hidden; border: 2px solid rgba(255,255,255,0.7);
+    z-index: 5; pointer-events: none;
+  }
+  #chaser-bar {
+    height: 100%; width: 15%;
+    background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);
+    transition: width 0.25s;
+  }
+  #overlay {
+    position: absolute; inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(4px);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 10; text-align: center; padding: 24px;
+  }
+  #overlay h1 {
+    font-size: 34px; color: #fde047; margin-bottom: 10px;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  }
+  #overlay p { font-size: 14px; color: #f1f5f9; line-height: 1.7; margin-bottom: 22px; }
+  .btn {
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    color: #fff; border: 2px solid #fff; border-radius: 999px;
+    padding: 13px 38px; font-size: 19px; font-weight: bold;
+    cursor: pointer; box-shadow: 0 6px 20px rgba(249,115,22,0.45);
+    transition: transform 0.1s;
+  }
+  .btn:active { transform: scale(0.95); }
+  #controls-hint { margin-top: 18px; font-size: 12px; color: #cbd5e1; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div id="game-wrap">
+  <canvas id="c"></canvas>
+  <div id="hud">
+    <div class="hud-box">
+      <div>距離 <span id="dist" class="hud-big">0</span> m</div>
+      <div>金幣 <span id="coins" style="color:#ca8a04;">0</span></div>
+    </div>
+    <div class="hud-box" style="text-align:right;">
+      <div>最高 <span id="best" style="color:#0284c7;">0</span> m</div>
+      <div id="status" style="font-size:12px;color:#16a34a;">狀態：安全領先</div>
+    </div>
+  </div>
+  <div id="chaser-bar-wrap"><div id="chaser-bar"></div></div>
+
+  <div id="overlay">
+    <h1 id="ov-title">米提亞快跑</h1>
+    <p id="ov-desc">
+      穿梭在明亮的浮空遺蹟石道，躲避路障與橫樑！<br>
+      已調降起始速度，享受流暢的跳躍、滑行與吃金幣手感。
+    </p>
+    <button class="btn" id="start-btn">開始奔跑</button>
+    <div id="controls-hint">
+      電腦：← → / A D 換道 ｜ ↑ / W / 空白鍵 跳躍 ｜ ↓ / S 滑行<br>
+      手機：直接在螢幕上滑動上下左右
+    </div>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const wrap = document.getElementById('game-wrap');
+const distEl = document.getElementById('dist');
+const coinsEl = document.getElementById('coins');
+const bestEl = document.getElementById('best');
+const statusEl = document.getElementById('status');
+const chaserBar = document.getElementById('chaser-bar');
+const overlay = document.getElementById('overlay');
+const ovTitle = document.getElementById('ov-title');
+const ovDesc = document.getElementById('ov-desc');
+const startBtn = document.getElementById('start-btn');
+
+let W, H;
+function resize() {
+  W = canvas.width = wrap.clientWidth;
+  H = canvas.height = wrap.clientHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+// Audio
+let actx;
+function playTone(freq, type, dur, vol=0.07) {
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator();
+    const g = actx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime + dur);
+  } catch(e){}
+}
+
+let best = Number(localStorage.getItem('mitya_best_v2') || 0);
+bestEl.textContent = best;
+
+let running = false;
+let lane = 1;
+let targetX = 1;
+let playerY = 0;
+let vy = 0;
+let sliding = 0;
+let speed = 11; // Slower start speed
+let distance = 0;
+let coins = 0;
+let chaserDanger = 12; // 0..100
+let invuln = 0;
+let objects = [];
+let trees = [];
+let spawnTimer = 0;
+let roadOffset = 0;
+let animTime = 0;
+let lastTime = 0;
+
+function initScenery() {
+  trees = [];
+  for (let i = 0; i < 10; i++) {
+    trees.push({ side: -1, z: i * 11 + 5, kind: i % 3 });
+    trees.push({ side: 1, z: i * 11 + 8, kind: (i + 1) % 3 });
+  }
+}
+
+function resetGame() {
+  lane = 1; targetX = 1;
+  playerY = 0; vy = 0; sliding = 0;
+  speed = 11; distance = 0; coins = 0;
+  chaserDanger = 12; invuln = 0;
+  objects = []; spawnTimer = 1.0;
+  animTime = 0;
+  initScenery();
+  running = true;
+  overlay.style.display = 'none';
+  lastTime = performance.now();
+  requestAnimationFrame(loop);
+}
+startBtn.addEventListener('click', resetGame);
+
+function moveLeft() { if (running && lane > 0) { lane--; playTone(330, 'sine', 0.06); } }
+function moveRight() { if (running && lane < 2) { lane++; playTone(370, 'sine', 0.06); } }
+function jump() {
+  if (running && playerY === 0) {
+    vy = 13.8; sliding = 0;
+    playTone(540, 'triangle', 0.14);
+  }
+}
+function slide() {
+  if (running) {
+    if (playerY > 0) vy = -18;
+    sliding = 0.65;
+    playTone(230, 'sine', 0.1, 0.06);
+  }
+}
+
+window.addEventListener('keydown', e => {
+  if (['ArrowLeft','a','A'].includes(e.key)) moveLeft();
+  if (['ArrowRight','d','D'].includes(e.key)) moveRight();
+  if (['ArrowUp','w','W',' '].includes(e.key)) { e.preventDefault(); jump(); }
+  if (['ArrowDown','s','S'].includes(e.key)) slide();
+});
+
+let tx = 0, ty = 0;
+wrap.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive:true});
+wrap.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx;
+  const dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > Math.abs(dy)) {
+    if (dx > 22) moveRight(); else if (dx < -22) moveLeft();
+  } else {
+    if (dy < -22) jump(); else if (dy > 22) slide();
+  }
+}, {passive:true});
+
+function spawnWave() {
+  const r = Math.random();
+  const baseZ = 100;
+  if (r < 0.35) {
+    const l = Math.floor(Math.random() * 3);
+    objects.push({ type: 'low', lane: l, z: baseZ });
+    for (let i = 0; i < 4; i++) objects.push({ type: 'coin', lane: l, z: baseZ + i * 5, y: 2.3 });
+  } else if (r < 0.65) {
+    const l = Math.floor(Math.random() * 3);
+    objects.push({ type: 'high', lane: l, z: baseZ });
+    for (let i = 0; i < 3; i++) objects.push({ type: 'coin', lane: l, z: baseZ + i * 5, y: 0.45 });
+  } else if (r < 0.85) {
+    const safe = Math.floor(Math.random() * 3);
+    for (let l = 0; l < 3; l++) {
+      if (l !== safe) objects.push({ type: 'wall', lane: l, z: baseZ });
+    }
+    for (let i = 0; i < 4; i++) objects.push({ type: 'coin', lane: safe, z: baseZ - 5 + i * 5, y: 0.5 });
+  } else {
+    const l = Math.floor(Math.random() * 3);
+    for (let i = 0; i < 5; i++) objects.push({ type: 'coin', lane: l, z: baseZ + i * 5, y: 0.5 });
+  }
+}
+
+function project(lanePos, z, hOffset = 0) {
+  const horizonY = H * 0.36;
+  const depth = Math.max(0.05, z / 100);
+  const scale = 1 / (depth * 3.6 + 0.25);
+  const roadW = W * 0.90 * scale;
+  const laneW = roadW / 3;
+  const x = W / 2 + (lanePos - 1) * laneW;
+  const y = horizonY + (H - horizonY) * (1 / (z * 0.062 + 1)) - hOffset * 28 * scale;
+  return { x, y, scale };
+}
+
+function drawBackground(horizonY) {
+  // Bright fantasy sky
+  const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
+  sky.addColorStop(0, '#38bdf8');
+  sky.addColorStop(0.55, '#bae6fd');
+  sky.addColorStop(1, '#fef9c3');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, horizonY);
+
+  // Soft sun glow
+  const sun = ctx.createRadialGradient(W * 0.78, horizonY * 0.32, 6, W * 0.78, horizonY * 0.32, 75);
+  sun.addColorStop(0, 'rgba(255,255,255,0.95)');
+  sun.addColorStop(0.4, 'rgba(254,240,138,0.6)');
+  sun.addColorStop(1, 'rgba(254,240,138,0)');
+  ctx.fillStyle = sun;
+  ctx.fillRect(0, 0, W, horizonY);
+
+  // Fluffy clouds
+  ctx.fillStyle = 'rgba(255,255,255,0.82)';
+  const drift = (animTime * 8) % (W + 160);
+  for (let i = 0; i < 3; i++) {
+    const cx = ((i * 190 + drift) % (W + 160)) - 80;
+    const cy = horizonY * (0.25 + (i % 2) * 0.16);
+    ctx.beginPath();
+    ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+    ctx.arc(cx + 16, cy - 8, 22, 0, Math.PI * 2);
+    ctx.arc(cx + 36, cy, 16, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Distant floating islands / mountains
+  ctx.fillStyle = '#93c5fd';
+  ctx.beginPath();
+  ctx.moveTo(0, horizonY);
+  ctx.lineTo(W * 0.15, horizonY - 48);
+  ctx.lineTo(W * 0.32, horizonY - 18);
+  ctx.lineTo(W * 0.52, horizonY - 62);
+  ctx.lineTo(W * 0.74, horizonY - 22);
+  ctx.lineTo(W * 0.90, horizonY - 52);
+  ctx.lineTo(W, horizonY - 12);
+  ctx.lineTo(W, horizonY);
+  ctx.closePath();
+  ctx.fill();
+
+  // Rolling green hills
+  ctx.fillStyle = '#86efac';
+  ctx.beginPath();
+  ctx.moveTo(0, horizonY);
+  ctx.quadraticCurveTo(W * 0.25, horizonY - 26, W * 0.5, horizonY - 6);
+  ctx.quadraticCurveTo(W * 0.78, horizonY - 28, W, horizonY);
+  ctx.closePath();
+  ctx.fill();
+
+  // Ground meadow
+  const meadow = ctx.createLinearGradient(0, horizonY, 0, H);
+  meadow.addColorStop(0, '#4ade80');
+  meadow.addColorStop(1, '#16a34a');
+  ctx.fillStyle = meadow;
+  ctx.fillRect(0, horizonY, W, H - horizonY);
+}
+
+function drawScenery() {
+  for (const t of trees) {
+    const lanePos = t.side < 0 ? -0.95 : 2.95;
+    const p = project(lanePos, t.z, 0);
+    const s = p.scale;
+    if (t.kind === 0) {
+      // Fantasy ruin pillar
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(p.x - 10 * s, p.y - 68 * s, 20 * s, 68 * s);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(p.x - 14 * s, p.y - 74 * s, 28 * s, 10 * s);
+      ctx.fillRect(p.x - 14 * s, p.y - 8 * s, 28 * s, 8 * s);
+    } else {
+      // Stylized tree
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(p.x - 5 * s, p.y - 28 * s, 10 * s, 28 * s);
+      ctx.fillStyle = t.kind === 1 ? '#15803d' : '#22c55e';
+      ctx.beginPath();
+      ctx.arc(p.x, p.y - 38 * s, 22 * s, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      ctx.beginPath();
+      ctx.arc(p.x - 6 * s, p.y - 44 * s, 8 * s, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+}
+
+function drawRunner(x, y, s, opts) {
+  const { bodyColor, hairColor, accentColor, isSliding, phase, isChaser } = opts;
+  const swing = Math.sin(phase) * 8 * s;
+
+  ctx.save();
+  ctx.translate(x, y);
+
+  // Legs
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = Math.max(2, 6 * s);
+  ctx.lineCap = 'round';
+  if (!isSliding) {
+    ctx.beginPath();
+    ctx.moveTo(-6 * s, -16 * s);
+    ctx.lineTo(-8 * s + swing * 0.6, -2 * s);
+    ctx.moveTo(6 * s, -16 * s);
+    ctx.lineTo(8 * s - swing * 0.6, -2 * s);
+    ctx.stroke();
+  }
+
+  // Body / Dress / Cape
+  if (isSliding) {
+    ctx.fillStyle = bodyColor;
+    ctx.beginPath();
+    ctx.roundRect(-20 * s, -22 * s, 40 * s, 18 * s, 8 * s);
+    ctx.fill();
+  } else {
+    // Cape fluttering behind
+    ctx.fillStyle = accentColor;
+    ctx.beginPath();
+    ctx.moveTo(-12 * s, -42 * s);
+    ctx.lineTo(12 * s, -42 * s);
+    ctx.lineTo(18 * s + swing * 0.4, -14 * s);
+    ctx.lineTo(-18 * s + swing * 0.4, -14 * s);
+    ctx.closePath();
+    ctx.fill();
+
+    // Torso
+    ctx.fillStyle = bodyColor;
+    ctx.beginPath();
+    ctx.roundRect(-13 * s, -44 * s, 26 * s, 28 * s, 7 * s);
+    ctx.fill();
+  }
+
+  // Head
+  const headY = isSliding ? -28 * s : -56 * s;
+  ctx.fillStyle = '#fde68a';
+  ctx.beginPath();
+  ctx.arc(0, headY, 13 * s, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Hair / Hat
+  ctx.fillStyle = hairColor;
+  ctx.beginPath();
+  ctx.arc(0, headY - 3 * s, 13.5 * s, Math.PI, 0);
+  ctx.fill();
+
+  // Side hair / ponytail
+  ctx.beginPath();
+  ctx.ellipse(-13 * s, headY + 2 * s, 4 * s, 9 * s, 0.3, 0, Math.PI * 2);
+  ctx.ellipse(13 * s, headY + 2 * s, 4 * s, 9 * s, -0.3, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Cute beret / crown accent
+  if (!isChaser) {
+    ctx.fillStyle = '#ef4444';
+    ctx.beginPath();
+    ctx.ellipse(0, headY - 12 * s, 14 * s, 6 * s, -0.1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#fef08a';
+    ctx.beginPath();
+    ctx.arc(7 * s, headY - 13 * s, 3 * s, 0, Math.PI * 2);
+    ctx.fill();
+  } else {
+    // Chaser headband
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(-13 * s, headY - 8 * s, 26 * s, 4 * s);
+  }
+
+  ctx.restore();
+}
+
+function gameOver() {
+  running = false;
+  playTone(150, 'sawtooth', 0.35, 0.1);
+  const d = Math.floor(distance);
+  if (d > best) { best = d; localStorage.setItem('mitya_best_v2', best); bestEl.textContent = best; }
+  ovTitle.textContent = '被追上啦！';
+  ovDesc.innerHTML = `本次距離：<b>${d} m</b><br>收集金幣：<b>${coins}</b> 枚<br>歷史最高：<b>${best} m</b>`;
+  startBtn.textContent = '再跑一次';
+  overlay.style.display = 'flex';
+}
+
+function loop(now) {
+  if (!running) return;
+  const dt = Math.min(0.05, (now - lastTime) / 1000);
+  lastTime = now;
+  animTime += dt;
+
+  // Gentle speed progression (comfortable pace)
+  speed = Math.min(22, 11 + distance * 0.012);
+  distance += speed * dt * 0.85;
+  roadOffset = (roadOffset + speed * dt * 2.2) % 15;
+  chaserDanger = Math.max(8, chaserDanger - dt * 2.8);
+  if (invuln > 0) invuln -= dt;
+
+  targetX += (lane - targetX) * Math.min(1, dt * 15);
+  if (sliding > 0) sliding -= dt;
+
+  playerY += vy * dt;
+  if (playerY > 0) vy -= 33 * dt;
+  else { playerY = 0; vy = 0; }
+
+  spawnTimer -= dt;
+  if (spawnTimer <= 0) {
+    spawnWave();
+    spawnTimer = Math.max(1.05, 2.0 - speed * 0.035);
+  }
+
+  for (const t of trees) {
+    t.z -= speed * dt * 2.2;
+    if (t.z < 1) t.z += 110;
+  }
+
+  for (let i = objects.length - 1; i >= 0; i--) {
+    const o = objects[i];
+    o.z -= speed * dt * 2.2;
+
+    if (o.z < 12.2 && o.z > 6.8 && Math.abs(o.lane - targetX) < 0.45) {
+      if (o.type === 'coin') {
+        coins++; playTone(880, 'sine', 0.08, 0.05);
+        objects.splice(i, 1);
+        continue;
+      } else if (invuln <= 0) {
+        let hit = false;
+        if (o.type === 'low' && playerY < 1.2) hit = true;
+        if (o.type === 'high' && sliding <= 0) hit = true;
+        if (o.type === 'wall') hit = true;
+        if (hit) {
+          chaserDanger += 42;
+          invuln = 1.0;
+          speed = Math.max(9.5, speed - 2.5);
+          playTone(160, 'square', 0.16, 0.08);
+          objects.splice(i, 1);
+          if (chaserDanger >= 100) {
+            gameOver();
+            return;
+          }
+          continue;
+        }
+      }
+    }
+    if (o.z < -4) objects.splice(i, 1);
+  }
+
+  const horizonY = H * 0.36;
+  drawBackground(horizonY);
+
+  // Stone-paved fantasy road
+  const pTL = project(-0.5, 100), pTR = project(2.5, 100);
+  const pBL = project(-0.5, 0), pBR = project(2.5, 0);
+  ctx.fillStyle = '#e7e5e4';
+  ctx.beginPath();
+  ctx.moveTo(pTL.x, pTL.y); ctx.lineTo(pTR.x, pTR.y);
+  ctx.lineTo(pBR.x, pBR.y); ctx.lineTo(pBL.x, pBL.y);
+  ctx.closePath(); ctx.fill();
+
+  // Golden side borders
+  ctx.strokeStyle = '#f59e0b';
+  ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(pTL.x, pTL.y); ctx.lineTo(pBL.x, pBL.y); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pTR.x, pTR.y); ctx.lineTo(pBR.x, pBR.y); ctx.stroke();
+
+  // Lane dividers
+  ctx.strokeStyle = 'rgba(120,113,108,0.45)';
+  ctx.lineWidth = 2;
+  for (let l = 0.5; l <= 1.5; l += 1) {
+    const t = project(l, 100), b = project(l, 0);
+    ctx.beginPath(); ctx.moveTo(t.x, t.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  }
+
+  // Stone tile cross lines
+  ctx.strokeStyle = 'rgba(168,162,158,0.5)';
+  for (let z = roadOffset; z < 100; z += 15) {
+    const a = project(-0.5, z), b = project(2.5, z);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  }
+
+  drawScenery();
+
+  // Draw objects back-to-front
+  objects.sort((a, b) => b.z - a.z);
+  for (const o of objects) {
+    const p = project(o.lane, o.z, o.y || 0);
+    const s = p.scale;
+    if (o.type === 'coin') {
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath(); ctx.arc(p.x, p.y - 12 * s, 11 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2 * s; ctx.stroke();
+      ctx.fillStyle = '#fef9c3';
+      ctx.beginPath(); ctx.arc(p.x - 3 * s, p.y - 15 * s, 3 * s, 0, Math.PI * 2); ctx.fill();
+    } else if (o.type === 'low') {
+      // Wooden fence barrier
+      ctx.fillStyle = '#92400e';
+      ctx.fillRect(p.x - 28 * s, p.y - 26 * s, 56 * s, 26 * s);
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillRect(p.x - 28 * s, p.y - 18 * s, 56 * s, 6 * s);
+    } else if (o.type === 'high') {
+      // Ruin arch beam
+      ctx.fillStyle = '#78716c';
+      ctx.fillRect(p.x - 32 * s, p.y - 72 * s, 8 * s, 72 * s);
+      ctx.fillRect(p.x + 24 * s, p.y - 72 * s, 8 * s, 72 * s);
+      ctx.fillStyle = '#ea580c';
+      ctx.fillRect(p.x - 34 * s, p.y - 72 * s, 68 * s, 26 * s);
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(p.x - 26 * s, p.y - 62 * s, 52 * s, 5 * s);
+    } else if (o.type === 'wall') {
+      // Big ancient stone block
+      ctx.fillStyle = '#57534e';
+      ctx.fillRect(p.x - 30 * s, p.y - 74 * s, 60 * s, 74 * s);
+      ctx.strokeStyle = '#d6d3d1'; ctx.lineWidth = 2 * s;
+      ctx.strokeRect(p.x - 30 * s, p.y - 74 * s, 60 * s, 74 * s);
+    }
+  }
+
+  // Player shadow & runner
+  const pl = project(targetX, 9.5, playerY);
+  const sh = project(targetX, 9.5, 0);
+  ctx.fillStyle = 'rgba(0,0,0,0.28)';
+  ctx.beginPath(); ctx.ellipse(sh.x, sh.y, 18 * sh.scale, 6 * sh.scale, 0, 0, Math.PI * 2); ctx.fill();
+
+  ctx.save();
+  if (invuln > 0 && Math.floor(invuln * 14) % 2 === 0) ctx.globalAlpha = 0.45;
+  drawRunner(pl.x, pl.y, pl.scale, {
+    bodyColor: '#dc2626',
+    hairColor: '#fde047',
+    accentColor: '#ffffff',
+    isSliding: sliding > 0,
+    phase: animTime * 11,
+    isChaser: false
+  });
+  ctx.restore();
+
+  // Chaser behind player (moves closer as chaserDanger rises)
+  const chaserZ = Math.max(2.0, 6.2 - (chaserDanger / 100) * 4.2);
+  const ch = project(targetX, chaserZ, 0);
+  ctx.save();
+  ctx.globalAlpha = 0.92;
+  drawRunner(ch.x, ch.y, ch.scale * 0.95, {
+    bodyColor: '#1d4ed8',
+    hairColor: '#fef08a',
+    accentColor: '#93c5fd',
+    isSliding: false,
+    phase: animTime * 12.5,
+    isChaser: true
+  });
+  ctx.restore();
+
+  // HUD
+  distEl.textContent = Math.floor(distance);
+  coinsEl.textContent = coins;
+  chaserBar.style.width = Math.min(100, chaserDanger) + '%';
+  statusEl.textContent = chaserDanger > 60 ? '警告：快被追上囉！' : '狀態：安全領先';
+  statusEl.style.color = chaserDanger > 60 ? '#dc2626' : '#16a34a';
+
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
