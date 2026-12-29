@@ -1,10 +1,220 @@
 {
-  "updatedAt": "2026-12-28T23:52:06Z",
+  "updatedAt": "2026-12-29T13:00:32Z",
   "editions": [
     {
       "id": "tech",
       "name": "TLDR Tech",
       "issues": [
+        {
+          "date": "2026-12-29",
+          "issueUrl": "https://tldr.tech/tech/2026-12-29",
+          "items": [
+            {
+              "id": "tech-2026-12-29-0",
+              "section": "Top Stories",
+              "title": "Three days left: pay once for SABCOR INDEX, never again. (Sponsor)",
+              "readTime": "",
+              "url": "https://join.sabcor.co/?utm_source=tldr&utm_medium=newsletter&utm_campaign=Primary12292026",
+              "summary": "SABCOR INDEX alerts you when a world event is likely to affect a stock you hold, with the reasoning, and stays silent the rest of the time. Until December 31, lifetime access is $699, paid once. From January 1 it's $990 every year. iPhone and Android apps arrive in February, and every future feature is included. You have 14 days to change your mind. Try the free demo.",
+              "paragraphs": [
+                "SABCOR INDEX alerts you when a world event is likely to affect a stock you hold, with the reasoning, and stays silent the rest of the time. Until December 31, lifetime access is $699, paid once. From January 1 it's $990 every year. iPhone and Android apps arrive in February, and every future feature is included. You have 14 days to change your mind. Try the free demo."
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "tech-2026-12-29-1",
+              "section": "Big Tech & Startups",
+              "title": "OpenAI adds iPhone and iPad app previews to Codex Cloud (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://www.testingcatalog.com/openai-adds-iphone-and-ipad-app-previews-to-codex-cloud/?utm_source=tldrnewsletter",
+              "summary": "Live iPhone and iPad previews are now available on Codex Cloud. The feature allows users to build and preview iOS apps without setting up Xcode. ChatGPT Plus, Pro, and Business users can select a cloud environment in Codex and start building. Apple Watch previews aren't supported, and users still need a Mac with Xcode to build, sign, and install apps.",
+              "paragraphs": [
+                "Live iPhone and iPad previews are now available on Codex Cloud. The feature allows users to build and preview iOS apps without setting up Xcode. ChatGPT Plus, Pro, and Business users can select a cloud environment in Codex and start building. Apple Watch previews aren't supported, and users still need a Mac with Xcode to build, sign, and install apps."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-29-2",
+              "section": "Big Tech & Startups",
+              "title": "Anthropic under fire for hoovering up metadata on Claude users (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://www.theregister.com/security/2026/12/28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502?utm_source=tldrnewsletter",
+              "summary": "The Windows and macOS versions of Claude Desktop previously included a device inspection module that collected large volumes of data from users. The data could be enough to build a detailed profile of a customer. Anthropic confirmed the use of the module but says current versions of Claude Desktop no longer contain it. The company claims it was a test to help it catch account farms and people who resell access to Claude and that it didn't read chats.",
+              "paragraphs": [
+                "The Windows and macOS versions of Claude Desktop previously included a device inspection module that collected large volumes of data from users. The data could be enough to build a detailed profile of a customer. Anthropic confirmed the use of the module but says current versions of Claude Desktop no longer contain it. The company claims it was a test to help it catch account farms and people who resell access to Claude and that it didn't read chats."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-29-3",
+              "section": "Science & Futuristic Technology",
+              "title": "The US Can't Afford To Lose the Race to the Moon (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://www.bloomberg.com/opinion/articles/2026-12-28/the-race-to-the-moon-is-a-national-security-imperative?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODUzMDM3NSwiZXhwIjoxNzk5MTM1MTc1LCJhcnRpY2xlSWQiOiJUUVIzVUhLR0lGUEwwMCIsImJjb25uZWN0SWQiOiI2QjRFOEJDNTlCNEM0MjE1OEEzMzEyN0Y4Njg1Nzk4RCJ9.tSM3HtGRCNlFogSLpzHvEQuuV9TczBJetwTtKtt9i8A?utm_source=tldrnewsletter",
+              "summary": "The race to return humans to the Moon is a national security imperative in the race for space. The Moon will likely be developed as a fuel depot for rockets and as an alternative launch area. Whoever gets to the Moon first will be able to claim the best ground and have some authority to begin setting rules. The US can't afford to lose the contest, especially amid China's rapid military build out.",
+              "paragraphs": [
+                "The race to return humans to the Moon is a national security imperative in the race for space. The Moon will likely be developed as a fuel depot for rockets and as an alternative launch area. Whoever gets to the Moon first will be able to claim the best ground and have some authority to begin setting rules. The US can't afford to lose the contest, especially amid China's rapid military build out."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-29-4",
+              "section": "Science & Futuristic Technology",
+              "title": "China Has Edge Over US as It Races to Bring Robots to Battlefield (9 minute read)",
+              "readTime": "9 min",
+              "url": "https://www.wsj.com/world/china/china-has-edge-over-u-s-as-it-races-to-bring-robots-to-battlefield-97b8d3fb?st=pQMctF&reflink=desktopwebshare_permalink&utm_source=tldrnewsletter",
+              "summary": "The Chinese military is experimenting with robots across a range of applications. According to US officials, President Xi has set a deadline of next year for the Chinese military to be capable of taking Taiwan by force. A humanoid robot soldier was recently unveiled at an airshow in Zhuhai. A video of the robot demonstration is available in the article.",
+              "paragraphs": [
+                "The Chinese military is experimenting with robots across a range of applications. According to US officials, President Xi has set a deadline of next year for the Chinese military to be capable of taking Taiwan by force. A humanoid robot soldier was recently unveiled at an airshow in Zhuhai. A video of the robot demonstration is available in the article."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-29-5",
+              "section": "Programming, Design & Data Science",
+              "title": "Reach 7 million tech professionals reading TLDR (Sponsor)",
+              "readTime": "",
+              "url": "https://advertise.tldr.tech/?utm_source=tldr&utm_medium=newsletter&utm_campaign=secondary12292026&sp=MqBi9XEI-q5arA_xVI8oBVMD",
+              "summary": "Ads get ignored on social media but not in TLDR! Across 14 newsletters, from AI and security to marketing and design, reach developers, PMs, marketers, founders and other tech leaders where they actually pay attention. Whether you want pipeline, leads or event sign-ups, learn more about sponsorship opportunities.",
+              "paragraphs": [
+                "Ads get ignored on social media but not in TLDR! Across 14 newsletters, from AI and security to marketing and design, reach developers, PMs, marketers, founders and other tech leaders where they actually pay attention. Whether you want pipeline, leads or event sign-ups, learn more about sponsorship opportunities."
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "tech-2026-12-29-6",
+              "section": "Programming, Design & Data Science",
+              "title": "Beyond the Git bottleneck: scaling Git on any server (14 minute read)",
+              "readTime": "14 min",
+              "url": "https://www.source.dev/journal/beyond-the-git-bottleneck?utm_source=tldrnewsletter",
+              "summary": "More and more teams are running into Git scaling issues as agentic coding drives more code checkouts. Addressing this bottleneck is a key step to rebuilding core developer infrastructure for the AI-native era. SourceFS makes Git checkouts 26 times faster, reduces network transfer by 99.9%, and cuts local disk usage by 99.7%, without modifying the Git server or client.",
+              "paragraphs": [
+                "More and more teams are running into Git scaling issues as agentic coding drives more code checkouts. Addressing this bottleneck is a key step to rebuilding core developer infrastructure for the AI-native era. SourceFS makes Git checkouts 26 times faster, reduces network transfer by 99.9%, and cuts local disk usage by 99.7%, without modifying the Git server or client."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-29-7",
+              "section": "Programming, Design & Data Science",
+              "title": "Why open source repos are closing pull requests (8 minute read)",
+              "readTime": "8 min",
+              "url": "https://flaviocopes.com/issues-only/?utm_source=tldrnewsletter",
+              "summary": "Some open source maintainers are now only accepting issues and not pull requests as AI is clogging up their trackers. AI is finding bugs that nobody has ever hit in production. Dismissing these diffs safely is expensive and draining. An issues-only workflow skips external diffs completely.",
+              "paragraphs": [
+                "Some open source maintainers are now only accepting issues and not pull requests as AI is clogging up their trackers. AI is finding bugs that nobody has ever hit in production. Dismissing these diffs safely is expensive and draining. An issues-only workflow skips external diffs completely."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-29-8",
+              "section": "Miscellaneous",
+              "title": "Ridiculous Predictions (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://kevinkelly.substack.com/p/ridiculous-predictions?utm_source=tldrnewsletter",
+              "summary": "Almost all predictions are wrong. The ones that are right are a rounding error. However, some predictions are more productive than others. This post lists some more ridiculous predictions that probably won't happen in the next few years, but may still be possible.",
+              "paragraphs": [
+                "Almost all predictions are wrong. The ones that are right are a rounding error. However, some predictions are more productive than others. This post lists some more ridiculous predictions that probably won't happen in the next few years, but may still be possible."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-29-9",
+              "section": "Miscellaneous",
+              "title": "Humane (11 minute read)",
+              "readTime": "11 min",
+              "url": "https://www.yanirnulman.com/humane?utm_source=tldrnewsletter",
+              "summary": "Humane was one of the earliest attempts to turn frontier AI, novel hardware, and new interfaces into a mass-market consumer product. Realizing this vision was far from easy. This post tells the story of how the company developed and launched the Humane AI Pin. The launch was a sobering lesson in hubris, product decision-making, and how to communicate the value of AI before people were using it in their daily lives.",
+              "paragraphs": [
+                "Humane was one of the earliest attempts to turn frontier AI, novel hardware, and new interfaces into a mass-market consumer product. Realizing this vision was far from easy. This post tells the story of how the company developed and launched the Humane AI Pin. The launch was a sobering lesson in hubris, product decision-making, and how to communicate the value of AI before people were using it in their daily lives."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-29-10",
+              "section": "Quick Links",
+              "title": "Why people don't use RSS readers (34 minute read)",
+              "readTime": "34 min",
+              "url": "https://dynomight.net/feed-readers/?utm_source=tldrnewsletter",
+              "summary": "Most RSS readers don't provide a very good experience.",
+              "paragraphs": [
+                "Most RSS readers don't provide a very good experience."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-29-11",
+              "section": "Quick Links",
+              "title": "Google's rigged plan for rivals, publishers, and itself (13 minute read)",
+              "readTime": "13 min",
+              "url": "https://rickysutton.substack.com/p/googles-rigged-plan-for-rivals-publishers?utm_source=tldrnewsletter",
+              "summary": "The court that ruled Google an illegal monopolist could end up protecting its lead on AI answers and the ad market that comes with it.",
+              "paragraphs": [
+                "The court that ruled Google an illegal monopolist could end up protecting its lead on AI answers and the ad market that comes with it."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-29-12",
+              "section": "Quick Links",
+              "title": "A techno-optimist's musings ahead of 2027 (14 minute read)",
+              "readTime": "14 min",
+              "url": "https://ashe.ai/blog/on-the-strangeness/?utm_source=tldrnewsletter",
+              "summary": "2027 will be the year in which we realize new forms of expansion and understanding as old systems break down and we build new and better systems.",
+              "paragraphs": [
+                "2027 will be the year in which we realize new forms of expansion and understanding as old systems break down and we build new and better systems."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-29-13",
+              "section": "Quick Links",
+              "title": "TLDR is hiring curators for TLDR AI, Product, and Hardware! (TLDR Curator, 2-5 hrs/week)",
+              "readTime": "",
+              "url": "https://danni763618.typeform.com/to/oJ5zfSvi?utm_source=tldrnewsletter",
+              "summary": "Help write for TLDR AI, TLDR Hardware, or TLDR Product! Our curators have been invited to Google I/O and OpenAI DevDay, scouted for Tier 1 VCs, and get early access to unreleased TLDR products. If you work in AI, product, or hardware, apply here in 3 quick questions.",
+              "paragraphs": [
+                "Help write for TLDR AI, TLDR Hardware, or TLDR Product! Our curators have been invited to Google I/O and OpenAI DevDay, scouted for Tier 1 VCs, and get early access to unreleased TLDR products. If you work in AI, product, or hardware, apply here in 3 quick questions."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-29-14",
+              "section": "Quick Links",
+              "title": "AI's Impact on Jobs Is Becoming Clearer (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://www.wsj.com/tech/ai/ais-impact-on-jobs-is-becoming-clearer-14191e1a?st=rfec7r&reflink=desktopwebshare_permalink&utm_source=tldrnewsletter",
+              "summary": "AI's biggest impact on the labor market is through the data center build-out.",
+              "paragraphs": [
+                "AI's biggest impact on the labor market is through the data center build-out."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-29-15",
+              "section": "Quick Links",
+              "title": "Amazon Makeshift Delivery Hubs Bring ‘Chaos' to NYC Sidewalks (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-23/amazon-makeshift-delivery-hubs-bring-chaos-to-nyc-sidewalks?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODUyMDg2OSwiZXhwIjoxNzk5MTI1NjY5LCJhcnRpY2xlSWQiOiJUUTI5NktUOTZPU00wMCIsImJjb25uZWN0SWQiOiIwOThFNzNDQTE5QTA0RDkxODEyQzQ4MjcwRDZERTI0QiJ9.46hKBdbNp800VRV2P0LH_IM9hoRUQ539iBtJ9zh4ExQ&utm_source=tldrnewsletter",
+              "summary": "Amazon's trucks stay double-parked on New York City streets for hours.",
+              "paragraphs": [
+                "Amazon's trucks stay double-parked on New York City streets for hours."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-29-16",
+              "section": "Quick Links",
+              "title": "The AI is here (1 minute read)",
+              "readTime": "1 min",
+              "url": "https://blog.alexmaccaw.com/the-ai-is-here/?utm_source=tldrnewsletter",
+              "summary": "The perplexity curves that OpenAI and Anthropic recently published indicate that both labs have reached early-ASI internally, and recursive self-improvement is already underway.",
+              "paragraphs": [
+                "The perplexity curves that OpenAI and Anthropic recently published indicate that both labs have reached early-ASI internally, and recursive self-improvement is already underway."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
         {
           "date": "2026-12-28",
           "issueUrl": "https://tldr.tech/tech/2026-12-28",
@@ -350,204 +560,6 @@
               "summary": "Amazon CEO Andy Jassy told Amazon Studios to get rid of a film it made about Sam Altman, the CEO of OpenAI, an important partner company, because it portrayed him as dishonest and manipulative.",
               "paragraphs": [
                 "Amazon CEO Andy Jassy told Amazon Studios to get rid of a film it made about Sam Altman, the CEO of OpenAI, an important partner company, because it portrayed him as dishonest and manipulative."
-              ],
-              "isSponsor": false
-            }
-          ]
-        },
-        {
-          "date": "2026-12-24",
-          "issueUrl": "https://tldr.tech/tech/2026-12-24",
-          "items": [
-            {
-              "id": "tech-2026-12-24-0",
-              "section": "Top Stories",
-              "title": "You own chip stocks. An export rule changed overnight. Would you know by morning? (Sponsor)",
-              "readTime": "",
-              "url": "https://join.sabcor.co/?utm_source=tldr&utm_medium=newsletter&utm_campaign=Primary12242026&utm_content=header_you_own_chip&utm_term=2026-12-24_tldr",
-              "summary": "Most investors find out from the price. SABCOR INDEX tracks world events as they break and matches them to your holdings in My Exposure. If an event is likely to affect a position you own, you get one alert, with the reasoning, before the market opens. No noise, no predictions. Christmas offer: lifetime access for $699, paid once, instead of $990 a year. Ends December 31. Try the free demo.",
-              "paragraphs": [
-                "Most investors find out from the price. SABCOR INDEX tracks world events as they break and matches them to your holdings in My Exposure. If an event is likely to affect a position you own, you get one alert, with the reasoning, before the market opens. No noise, no predictions. Christmas offer: lifetime access for $699, paid once, instead of $990 a year. Ends December 31. Try the free demo."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-24-1",
-              "section": "Big Tech & Startups",
-              "title": "Tesla delivers its first Cybercab to a private customer (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer?utm_source=tldrnewsletter",
-              "summary": "Tesla has delivered its first Cybercab to an external customer. The company is selling the two-seater robotaxi, which lacks a steering wheel or pedals, to select private buyers for $29,990, with an additional $299 monthly subscription. The vehicles can only operate in restricted areas. Federal regulators are still investigating whether the Cybercab meets vehicle safety standards.",
-              "paragraphs": [
-                "Tesla has delivered its first Cybercab to an external customer. The company is selling the two-seater robotaxi, which lacks a steering wheel or pedals, to select private buyers for $29,990, with an additional $299 monthly subscription. The vehicles can only operate in restricted areas. Federal regulators are still investigating whether the Cybercab meets vehicle safety standards."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-24-2",
-              "section": "Big Tech & Startups",
-              "title": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government' (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/?utm_source=tldrnewsletter",
-              "summary": "OpenAI CEO Sam Altman has called on the US government to start a new federal agency tasked with protecting the public from AI harms while also ensuring that people benefit from the technology. Other AI company leaders have also agreed that it is necessary to slow the pace of AI advancement, but note that doing so will require coordination among frontier labs and global governments. Altman's proposed agency would oversee the most capable AI labs and ensure that their systems abide by common capability limits and meet safety case requirements. The agency would eventually place limits on how smart AI can be relative to people to ensure that people stay in control of the future.",
-              "paragraphs": [
-                "OpenAI CEO Sam Altman has called on the US government to start a new federal agency tasked with protecting the public from AI harms while also ensuring that people benefit from the technology. Other AI company leaders have also agreed that it is necessary to slow the pace of AI advancement, but note that doing so will require coordination among frontier labs and global governments. Altman's proposed agency would oversee the most capable AI labs and ensure that their systems abide by common capability limits and meet safety case requirements. The agency would eventually place limits on how smart AI can be relative to people to ensure that people stay in control of the future."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-24-3",
-              "section": "Science & Futuristic Technology",
-              "title": "Neuralink Completes First Surgery of LINK Pivotal Study (1 minute read)",
-              "readTime": "1 min",
-              "url": "https://neuralink.com/updates/neuralink-completes-first-surgery-of-link-pivotal-study/?utm_source=tldrnewsletter",
-              "summary": "The first participant in Neuralink's LINK Pivotal study has received their implant. The study will work with participants with amyotrophic lateral sclerosis (ALS) to explore how telepathic computer control can help restore independence in their daily lives. The procedure was performed by surgeons at The Miami Project to Cure Paralysis and the Department of Neurological Surgery at the University of Miami Miller School of Medicine.",
-              "paragraphs": [
-                "The first participant in Neuralink's LINK Pivotal study has received their implant. The study will work with participants with amyotrophic lateral sclerosis (ALS) to explore how telepathic computer control can help restore independence in their daily lives. The procedure was performed by surgeons at The Miami Project to Cure Paralysis and the Department of Neurological Surgery at the University of Miami Miller School of Medicine."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-24-4",
-              "section": "Science & Futuristic Technology",
-              "title": "The strange death of intellectual life (15 minute read)",
-              "readTime": "15 min",
-              "url": "https://www.aporiamagazine.com/p/the-strange-death-of-intellectual?utm_source=tldrnewsletter",
-              "summary": "AI will deplete and eventually destroy human intellectual life. Models keep improving at a rate that surpasses some of the most bullish forecasts. The technology's impacts on the fields of software development and mathematics have been devastating. The pursuit of human excellence is shuddering to a halt, and it is perplexing how some prominent intellectuals seem indifferent or are even celebrating our impending intellectual obsolescence.",
-              "paragraphs": [
-                "AI will deplete and eventually destroy human intellectual life. Models keep improving at a rate that surpasses some of the most bullish forecasts. The technology's impacts on the fields of software development and mathematics have been devastating. The pursuit of human excellence is shuddering to a halt, and it is perplexing how some prominent intellectuals seem indifferent or are even celebrating our impending intellectual obsolescence."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-24-5",
-              "section": "Programming, Design & Data Science",
-              "title": "Put your product in front of 8 million tech professionals. Preview your ad first. (Sponsor)",
-              "readTime": "",
-              "url": "https://advertise.tldr.tech/ad-builder/?utm_source=tldr&utm_medium=newsletter&utm_campaign=secondary12242026&sp=lblfe4Zq_J_rWVl0ExXOtb1x",
-              "summary": "Enter your website, pick who you want to reach and choose your goal, from pipeline to event sign-ups. Our Ad Builder writes your ad and shows it in a real TLDR issue, so you see it as readers will. Get pricing and book your campaign there too.",
-              "paragraphs": [
-                "Enter your website, pick who you want to reach and choose your goal, from pipeline to event sign-ups. Our Ad Builder writes your ad and shows it in a real TLDR issue, so you see it as readers will. Get pricing and book your campaign there too."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-24-6",
-              "section": "Programming, Design & Data Science",
-              "title": "The future of frontend will be malleable software (11 minute read)",
-              "readTime": "11 min",
-              "url": "https://alexop.dev/posts/the-future-of-frontends/?utm_source=tldrnewsletter",
-              "summary": "Malleable software is software that users can add features to. This allows customers to build custom features that the developer never thought of adding. This post looks at how this idea could be implemented in a web store. It shows how developers can go straight from a customer conversation to a working change using a software factory.",
-              "paragraphs": [
-                "Malleable software is software that users can add features to. This allows customers to build custom features that the developer never thought of adding. This post looks at how this idea could be implemented in a web store. It shows how developers can go straight from a customer conversation to a working change using a software factory."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-24-7",
-              "section": "Programming, Design & Data Science",
-              "title": "My favorite software in 2026 (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://luke.hsiao.dev/blog/favorite-software-2026/?utm_source=tldrnewsletter",
-              "summary": "Engineers are always refining the tools in their toolboxes. This post contains a list of tools recommended by Luke Hsiao, a software engineer who has previously worked at Google and Nvidia. He writes a similar post every year. This year's theme is agent-era tooling.",
-              "paragraphs": [
-                "Engineers are always refining the tools in their toolboxes. This post contains a list of tools recommended by Luke Hsiao, a software engineer who has previously worked at Google and Nvidia. He writes a similar post every year. This year's theme is agent-era tooling."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-24-8",
-              "section": "Miscellaneous",
-              "title": "Field Notes on Amazon's Writing Culture, Six-Month Update (13 minute read)",
-              "readTime": "13 min",
-              "url": "https://robotgirlgang.com/2026/12/23/field-notes-on-amazons-writing-culture-six-month-update/?utm_source=tldrnewsletter",
-              "summary": "AI adoption has not resulted in the production cornucopia that AI labs have promised. Speed is not a substitute for quality in decision-making outcomes. This applies even more so in the knowledge labor space. Workplace slop and its cognitive effects put everyone into decision debt as poorly informed and insufficiently thought-through decisions compound. This drives a negative flywheel where a saturated information environment drives poor engagement with work products, which drives lower-quality work products, which then feeds into further poor engagement.",
-              "paragraphs": [
-                "AI adoption has not resulted in the production cornucopia that AI labs have promised. Speed is not a substitute for quality in decision-making outcomes. This applies even more so in the knowledge labor space. Workplace slop and its cognitive effects put everyone into decision debt as poorly informed and insufficiently thought-through decisions compound. This drives a negative flywheel where a saturated information environment drives poor engagement with work products, which drives lower-quality work products, which then feeds into further poor engagement."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-24-9",
-              "section": "Miscellaneous",
-              "title": "Capabilities, replacement, and power (28 minute read)",
-              "readTime": "28 min",
-              "url": "https://eigenthoughts.substack.com/p/capabilities-replacement-and-power?utm_source=tldrnewsletter",
-              "summary": "Capability is the wrong lens through which to consider replacement. It really depends on who has a say in shaping the outcomes of cognitive work and who is merely subject to it. AI systems can already do most of the cognitive work that humans do today. Discussions of capability and replacement are inescapably tied to politics.",
-              "paragraphs": [
-                "Capability is the wrong lens through which to consider replacement. It really depends on who has a say in shaping the outcomes of cognitive work and who is merely subject to it. AI systems can already do most of the cognitive work that humans do today. Discussions of capability and replacement are inescapably tied to politics."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-24-10",
-              "section": "Quick Links",
-              "title": "fframes (GitHub Repo)",
-              "readTime": "",
-              "url": "https://github.com/dmtrKovalenko/fframes?utm_source=tldrnewsletter",
-              "summary": "fframes is a framework for rendering videos from code where every frame is an SVG tree returned by a Rust function.",
-              "paragraphs": [
-                "fframes is a framework for rendering videos from code where every frame is an SVG tree returned by a Rust function."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-24-11",
-              "section": "Quick Links",
-              "title": "My skills were getting in the way (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://akdarrah.com/posts/my-skills-were-getting-in-the-way?utm_source=tldrnewsletter",
-              "summary": "A lot of older skills and rules made for previous generations of AI models are now obsolete and may actually be getting in the way.",
-              "paragraphs": [
-                "A lot of older skills and rules made for previous generations of AI models are now obsolete and may actually be getting in the way."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-24-12",
-              "section": "Quick Links",
-              "title": "AI Labs Are Fighting Commoditization (With Politics) (15 minute read)",
-              "readTime": "15 min",
-              "url": "https://weightythoughts.com/p/ai-labs-are-fighting-commoditization?utm_source=tldrnewsletter",
-              "summary": "AI labs are trying to secure their own future at the cost of a worse future for society overall.",
-              "paragraphs": [
-                "AI labs are trying to secure their own future at the cost of a worse future for society overall."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-24-13",
-              "section": "Quick Links",
-              "title": "Words are Power, Words are Code (5 minute read)",
-              "readTime": "5 min",
-              "url": "https://docs.google.com/document/d/1cF24Rja1ZaV03KUS27XVI4jzGfe7lCC5ObUg7FZ5gek/edit?tab=t.h8ahs57343en#heading=h.pjusd1iqfkkw&utm_source=tldrnewsletter",
-              "summary": "Valuable people are getting better at ignoring AI-generated slop.",
-              "paragraphs": [
-                "Valuable people are getting better at ignoring AI-generated slop."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-24-14",
-              "section": "Quick Links",
-              "title": "On AI Reverse Engineering (5 minute read)",
-              "readTime": "5 min",
-              "url": "https://blog.mozilla.ai/on-ai-reverse-engineering?utm_source=tldrnewsletter",
-              "summary": "It is possible to do reverse engineering with local models like Inkling 2 Mini or Qwen4-35B-A3B.",
-              "paragraphs": [
-                "It is possible to do reverse engineering with local models like Inkling 2 Mini or Qwen4-35B-A3B."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-24-15",
-              "section": "Quick Links",
-              "title": "How we moved from AWS to Hetzner in three weeks (14 minute read)",
-              "readTime": "14 min",
-              "url": "https://eaternity.org/blog/aws-to-hetzner-in-three-weeks/?utm_source=tldrnewsletter",
-              "summary": "Eaternity's move from AWS to Hetzner will save an estimated 84% on its bill.",
-              "paragraphs": [
-                "Eaternity's move from AWS to Hetzner will save an estimated 84% on its bill."
               ],
               "isSponsor": false
             }
