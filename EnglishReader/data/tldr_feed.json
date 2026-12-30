@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T13:00:41Z",
+  "updatedAt": "2026-12-30T20:49:48Z",
   "editions": [
     {
       "id": "tech",
@@ -24,24 +24,24 @@
             {
               "id": "tech-2026-12-30-1",
               "section": "Big Tech & Startups",
-              "title": "Google Says Hackers Stole Code From Two Gemini Models (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://www.wsj.com/tech/ai/google-says-hackers-stole-code-from-two-gemini-models-f75b860e?st=EUwwau&reflink=desktopwebshare_permalink&utm_source=tldrnewsletter",
-              "summary": "Copies of code from two of Google's Gemini AI models were stolen by unidentified attackers last week. The attacker used a vulnerability involving an employee credential to obtain code from Gemini 4 Hydrogen and Gemini 4 Carbon. Google has not specified what code was accessed and whether the hackers obtained the model weights. Both models are considered to be capable models, particularly in coding. If the hackers have access to the model's weights, they could potentially modify them to remove safeguards limiting how they can be used.",
-              "paragraphs": [
-                "Copies of code from two of Google's Gemini AI models were stolen by unidentified attackers last week. The attacker used a vulnerability involving an employee credential to obtain code from Gemini 4 Hydrogen and Gemini 4 Carbon. Google has not specified what code was accessed and whether the hackers obtained the model weights. Both models are considered to be capable models, particularly in coding. If the hackers have access to the model's weights, they could potentially modify them to remove safeguards limiting how they can be used."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-30-2",
-              "section": "Big Tech & Startups",
               "title": "Google's Labs Group Is ‘Chasing the Future' to Find Its Next Big AI Hit (8 minute read)",
               "readTime": "8 min",
               "url": "https://www.bloomberg.com/news/articles/2026-12-29/google-labs-team-tries-to-turn-gemini-into-hit-ai-products?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODYwNzc1OSwiZXhwIjoxNzk5MjEyNTU5LCJhcnRpY2xlSWQiOiJUUTk5Qk5UOTZPU0gwMCIsImJjb25uZWN0SWQiOiIwOThFNzNDQTE5QTA0RDkxODEyQzQ4MjcwRDZERTI0QiJ9.P2bZdCAKVq7Ml8JVQNPLq8IWpQTSFwaDgtK0sQeK0W4&utm_source=tldrnewsletter",
               "summary": "Google's Labs Group is becoming an increasingly important part of the company's future success. The division lets Google gamble and make dozens of small bets without breaking the bank. Employees within Google Labs are chasing the future: trying to figure out where they think the world is going to go, and working backwards to build those products today. While Google has forged some of the most important breakthroughs in AI, it has struggled to turn those advances into hit products. The company is working to close those gaps with a slew of new agentic products.",
               "paragraphs": [
                 "Google's Labs Group is becoming an increasingly important part of the company's future success. The division lets Google gamble and make dozens of small bets without breaking the bank. Employees within Google Labs are chasing the future: trying to figure out where they think the world is going to go, and working backwards to build those products today. While Google has forged some of the most important breakthroughs in AI, it has struggled to turn those advances into hit products. The company is working to close those gaps with a slew of new agentic products."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-30-2",
+              "section": "Big Tech & Startups",
+              "title": "Google Says Hackers Stole Code From Two Gemini Models (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://www.wsj.com/tech/ai/google-says-hackers-stole-code-from-two-gemini-models-f75b860e?st=EUwwau&reflink=desktopwebshare_permalink&utm_source=tldrnewsletter",
+              "summary": "Copies of code from two of Google's Gemini AI models were stolen by unidentified attackers last week. The attacker used a vulnerability involving an employee credential to obtain code from Gemini 4 Hydrogen and Gemini 4 Carbon. Google has not specified what code was accessed and whether the hackers obtained the model weights. Both models are considered to be capable models, particularly in coding. If the hackers have access to the model's weights, they could potentially modify them to remove safeguards limiting how they can be used.",
+              "paragraphs": [
+                "Copies of code from two of Google's Gemini AI models were stolen by unidentified attackers last week. The attacker used a vulnerability involving an employee credential to obtain code from Gemini 4 Hydrogen and Gemini 4 Carbon. Google has not specified what code was accessed and whether the hackers obtained the model weights. Both models are considered to be capable models, particularly in coding. If the hackers have access to the model's weights, they could potentially modify them to remove safeguards limiting how they can be used."
               ],
               "isSponsor": false
             },
@@ -84,18 +84,6 @@
             {
               "id": "tech-2026-12-30-6",
               "section": "Programming, Design & Data Science",
-              "title": "The next wave of software innovation will come from removing layers (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers?utm_source=tldrnewsletter",
-              "summary": "Each level of abstraction comes with a trade-off. A layer of abstraction could hide a number of capabilities. AI now allows users to remove abstractions and build alternative, tailored applications from lower-level primitives. It's now common to see engineers replacing large third-party libraries with much smaller pieces of custom code. Some projects are even removing entire runtime layers and migrating to Rust.",
-              "paragraphs": [
-                "Each level of abstraction comes with a trade-off. A layer of abstraction could hide a number of capabilities. AI now allows users to remove abstractions and build alternative, tailored applications from lower-level primitives. It's now common to see engineers replacing large third-party libraries with much smaller pieces of custom code. Some projects are even removing entire runtime layers and migrating to Rust."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-30-7",
-              "section": "Programming, Design & Data Science",
               "title": "GitHub alternatives for the \"AI era\" (6 minute read)",
               "readTime": "6 min",
               "url": "https://blog.pragmaticengineer.com/github-alternatives-for-the-ai-era/?utm_source=tldrnewsletter",
@@ -106,19 +94,19 @@
               "isSponsor": false
             },
             {
-              "id": "tech-2026-12-30-8",
-              "section": "Miscellaneous",
-              "title": "Could Chinese IP theft destroy the US AI lead? (39 minute read)",
-              "readTime": "39 min",
-              "url": "https://blog.redwoodresearch.org/p/could-chinese-ip-theft-destroy-the?utm_source=tldrnewsletter",
-              "summary": "US companies argue that it is critical for US national security for their AI models to maintain a substantial lead over Chinese ones. However, their model weights are poorly secured, and Chinese AI projects can catch up quickly just by stealing US developers' intellectual property. The more China can steal, the more easily its researchers can re-implement frontier model training. It's plausible but unlikely that China could produce a model ahead of the US frontier by splicing together techniques from different frontier developers.",
+              "id": "tech-2026-12-30-7",
+              "section": "Programming, Design & Data Science",
+              "title": "The next wave of software innovation will come from removing layers (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers?utm_source=tldrnewsletter",
+              "summary": "Each level of abstraction comes with a trade-off. A layer of abstraction could hide a number of capabilities. AI now allows users to remove abstractions and build alternative, tailored applications from lower-level primitives. It's now common to see engineers replacing large third-party libraries with much smaller pieces of custom code. Some projects are even removing entire runtime layers and migrating to Rust.",
               "paragraphs": [
-                "US companies argue that it is critical for US national security for their AI models to maintain a substantial lead over Chinese ones. However, their model weights are poorly secured, and Chinese AI projects can catch up quickly just by stealing US developers' intellectual property. The more China can steal, the more easily its researchers can re-implement frontier model training. It's plausible but unlikely that China could produce a model ahead of the US frontier by splicing together techniques from different frontier developers."
+                "Each level of abstraction comes with a trade-off. A layer of abstraction could hide a number of capabilities. AI now allows users to remove abstractions and build alternative, tailored applications from lower-level primitives. It's now common to see engineers replacing large third-party libraries with much smaller pieces of custom code. Some projects are even removing entire runtime layers and migrating to Rust."
               ],
               "isSponsor": false
             },
             {
-              "id": "tech-2026-12-30-9",
+              "id": "tech-2026-12-30-8",
               "section": "Miscellaneous",
               "title": "2026 letter (37 minute read)",
               "readTime": "37 min",
@@ -130,43 +118,19 @@
               "isSponsor": false
             },
             {
+              "id": "tech-2026-12-30-9",
+              "section": "Miscellaneous",
+              "title": "Could Chinese IP theft destroy the US AI lead? (39 minute read)",
+              "readTime": "39 min",
+              "url": "https://blog.redwoodresearch.org/p/could-chinese-ip-theft-destroy-the?utm_source=tldrnewsletter",
+              "summary": "US companies argue that it is critical for US national security for their AI models to maintain a substantial lead over Chinese ones. However, their model weights are poorly secured, and Chinese AI projects can catch up quickly just by stealing US developers' intellectual property. The more China can steal, the more easily its researchers can re-implement frontier model training. It's plausible but unlikely that China could produce a model ahead of the US frontier by splicing together techniques from different frontier developers.",
+              "paragraphs": [
+                "US companies argue that it is critical for US national security for their AI models to maintain a substantial lead over Chinese ones. However, their model weights are poorly secured, and Chinese AI projects can catch up quickly just by stealing US developers' intellectual property. The more China can steal, the more easily its researchers can re-implement frontier model training. It's plausible but unlikely that China could produce a model ahead of the US frontier by splicing together techniques from different frontier developers."
+              ],
+              "isSponsor": false
+            },
+            {
               "id": "tech-2026-12-30-10",
-              "section": "Quick Links",
-              "title": "Why is everyone excited to be unemployed? (37 minute read)",
-              "readTime": "37 min",
-              "url": "https://foal.neocities.org/post/llm_programming?utm_source=tldrnewsletter",
-              "summary": "The current arrangement between employers and employees is not as advantageous to employers as they would like.",
-              "paragraphs": [
-                "The current arrangement between employers and employees is not as advantageous to employers as they would like."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-30-11",
-              "section": "Quick Links",
-              "title": "Let Your Browser Tests Heal Themselves (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://blog.exe.dev/lazycue?utm_source=tldrnewsletter",
-              "summary": "LazyCue is an experiment in self-healing browser automation tests where the tests themselves are free-form instructions, and an agent, at runtime, interprets those instructions.",
-              "paragraphs": [
-                "LazyCue is an experiment in self-healing browser automation tests where the tests themselves are free-form instructions, and an agent, at runtime, interprets those instructions."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-30-12",
-              "section": "Quick Links",
-              "title": "‘Good Enough' AI Will Rattle the Top Labs in 2027 (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://www.bloomberg.com/opinion/articles/2026-12-29/2027-ai-good-enough-will-rattle-top-labs-like-anthropic-and-openai?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODYwNTc4MSwiZXhwIjoxNzk5MjEwNTgxLCJhcnRpY2xlSWQiOiJUUVNYNDVUM0JaTTgwMCIsImJjb25uZWN0SWQiOiIwOThFNzNDQTE5QTA0RDkxODEyQzQ4MjcwRDZERTI0QiJ9.a3swdaRlQ92zNzREghegKYEVbLQMDD0GL5h9JbZdrGw&utm_source=tldrnewsletter",
-              "summary": "Broad demand for the frontier AI might be smaller than expected, as pure capability does not translate directly into a moat.",
-              "paragraphs": [
-                "Broad demand for the frontier AI might be smaller than expected, as pure capability does not translate directly into a moat."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-30-13",
               "section": "Quick Links",
               "title": "I'm done with software (4 minute read)",
               "readTime": "4 min",
@@ -178,19 +142,31 @@
               "isSponsor": false
             },
             {
-              "id": "tech-2026-12-30-14",
+              "id": "tech-2026-12-30-11",
               "section": "Quick Links",
-              "title": "Was a 'grand unified theory of mathematics' just anonymously uploaded to GitHub? (8 minute read)",
-              "readTime": "8 min",
-              "url": "https://mashable.com/tech/grand-unified-theory-mathematics-uploaded-github-anonymously-ai?utm_source=tldrnewsletter",
-              "summary": "An anonymous GitHub user has uploaded Lean proofs for Langlands reciprocity over number fields, a core pillar of math's 'Grand Unified Theory', in addition to the Grand Riemann Hypothesis and several other open math problems.",
+              "title": "Why is everyone excited to be unemployed? (37 minute read)",
+              "readTime": "37 min",
+              "url": "https://foal.neocities.org/post/llm_programming?utm_source=tldrnewsletter",
+              "summary": "The current arrangement between employers and employees is not as advantageous to employers as they would like.",
               "paragraphs": [
-                "An anonymous GitHub user has uploaded Lean proofs for Langlands reciprocity over number fields, a core pillar of math's 'Grand Unified Theory', in addition to the Grand Riemann Hypothesis and several other open math problems."
+                "The current arrangement between employers and employees is not as advantageous to employers as they would like."
               ],
               "isSponsor": false
             },
             {
-              "id": "tech-2026-12-30-15",
+              "id": "tech-2026-12-30-12",
+              "section": "Quick Links",
+              "title": "Let Your Browser Tests Heal Themselves (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://blog.exe.dev/lazycue?utm_source=tldrnewsletter",
+              "summary": "LazyCue is an experiment in self-healing browser automation tests where the tests themselves are free-form instructions, and an agent, at runtime, interprets those instructions.",
+              "paragraphs": [
+                "LazyCue is an experiment in self-healing browser automation tests where the tests themselves are free-form instructions, and an agent, at runtime, interprets those instructions."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-30-13",
               "section": "Quick Links",
               "title": "TLDR is hiring curators for TLDR AI, Product, and Hardware! (TLDR Curator, 2-5 hrs/week)",
               "readTime": "",
@@ -202,7 +178,7 @@
               "isSponsor": false
             },
             {
-              "id": "tech-2026-12-30-16",
+              "id": "tech-2026-12-30-14",
               "section": "Quick Links",
               "title": "Three levels of AI independence: from open-weight models to open source software and hardware (10 minute read)",
               "readTime": "10 min",
@@ -210,6 +186,30 @@
               "summary": "It's possible to get hardware based on open architecture, open-source software, and open-weight models to perform practical work.",
               "paragraphs": [
                 "It's possible to get hardware based on open architecture, open-source software, and open-weight models to perform practical work."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-30-15",
+              "section": "Quick Links",
+              "title": "‘Good Enough' AI Will Rattle the Top Labs in 2027 (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://www.bloomberg.com/opinion/articles/2026-12-29/2027-ai-good-enough-will-rattle-top-labs-like-anthropic-and-openai?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODYwNTc4MSwiZXhwIjoxNzk5MjEwNTgxLCJhcnRpY2xlSWQiOiJUUVNYNDVUM0JaTTgwMCIsImJjb25uZWN0SWQiOiIwOThFNzNDQTE5QTA0RDkxODEyQzQ4MjcwRDZERTI0QiJ9.a3swdaRlQ92zNzREghegKYEVbLQMDD0GL5h9JbZdrGw&utm_source=tldrnewsletter",
+              "summary": "Broad demand for the frontier AI might be smaller than expected, as pure capability does not translate directly into a moat.",
+              "paragraphs": [
+                "Broad demand for the frontier AI might be smaller than expected, as pure capability does not translate directly into a moat."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-30-16",
+              "section": "Quick Links",
+              "title": "Was a 'grand unified theory of mathematics' just anonymously uploaded to GitHub? (8 minute read)",
+              "readTime": "8 min",
+              "url": "https://mashable.com/tech/grand-unified-theory-mathematics-uploaded-github-anonymously-ai?utm_source=tldrnewsletter",
+              "summary": "An anonymous GitHub user has uploaded Lean proofs for Langlands reciprocity over number fields, a core pillar of math's 'Grand Unified Theory', in addition to the Grand Riemann Hypothesis and several other open math problems.",
+              "paragraphs": [
+                "An anonymous GitHub user has uploaded Lean proofs for Langlands reciprocity over number fields, a core pillar of math's 'Grand Unified Theory', in addition to the Grand Riemann Hypothesis and several other open math problems."
               ],
               "isSponsor": false
             }
@@ -294,18 +294,6 @@
             {
               "id": "tech-2026-12-29-6",
               "section": "Programming, Design & Data Science",
-              "title": "Beyond the Git bottleneck: scaling Git on any server (14 minute read)",
-              "readTime": "14 min",
-              "url": "https://www.source.dev/journal/beyond-the-git-bottleneck?utm_source=tldrnewsletter",
-              "summary": "More and more teams are running into Git scaling issues as agentic coding drives more code checkouts. Addressing this bottleneck is a key step to rebuilding core developer infrastructure for the AI-native era. SourceFS makes Git checkouts 26 times faster, reduces network transfer by 99.9%, and cuts local disk usage by 99.7%, without modifying the Git server or client.",
-              "paragraphs": [
-                "More and more teams are running into Git scaling issues as agentic coding drives more code checkouts. Addressing this bottleneck is a key step to rebuilding core developer infrastructure for the AI-native era. SourceFS makes Git checkouts 26 times faster, reduces network transfer by 99.9%, and cuts local disk usage by 99.7%, without modifying the Git server or client."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-29-7",
-              "section": "Programming, Design & Data Science",
               "title": "Why open source repos are closing pull requests (8 minute read)",
               "readTime": "8 min",
               "url": "https://flaviocopes.com/issues-only/?utm_source=tldrnewsletter",
@@ -316,19 +304,19 @@
               "isSponsor": false
             },
             {
-              "id": "tech-2026-12-29-8",
-              "section": "Miscellaneous",
-              "title": "Ridiculous Predictions (5 minute read)",
-              "readTime": "5 min",
-              "url": "https://kevinkelly.substack.com/p/ridiculous-predictions?utm_source=tldrnewsletter",
-              "summary": "Almost all predictions are wrong. The ones that are right are a rounding error. However, some predictions are more productive than others. This post lists some more ridiculous predictions that probably won't happen in the next few years, but may still be possible.",
+              "id": "tech-2026-12-29-7",
+              "section": "Programming, Design & Data Science",
+              "title": "Beyond the Git bottleneck: scaling Git on any server (14 minute read)",
+              "readTime": "14 min",
+              "url": "https://www.source.dev/journal/beyond-the-git-bottleneck?utm_source=tldrnewsletter",
+              "summary": "More and more teams are running into Git scaling issues as agentic coding drives more code checkouts. Addressing this bottleneck is a key step to rebuilding core developer infrastructure for the AI-native era. SourceFS makes Git checkouts 26 times faster, reduces network transfer by 99.9%, and cuts local disk usage by 99.7%, without modifying the Git server or client.",
               "paragraphs": [
-                "Almost all predictions are wrong. The ones that are right are a rounding error. However, some predictions are more productive than others. This post lists some more ridiculous predictions that probably won't happen in the next few years, but may still be possible."
+                "More and more teams are running into Git scaling issues as agentic coding drives more code checkouts. Addressing this bottleneck is a key step to rebuilding core developer infrastructure for the AI-native era. SourceFS makes Git checkouts 26 times faster, reduces network transfer by 99.9%, and cuts local disk usage by 99.7%, without modifying the Git server or client."
               ],
               "isSponsor": false
             },
             {
-              "id": "tech-2026-12-29-9",
+              "id": "tech-2026-12-29-8",
               "section": "Miscellaneous",
               "title": "Humane (11 minute read)",
               "readTime": "11 min",
@@ -340,14 +328,26 @@
               "isSponsor": false
             },
             {
+              "id": "tech-2026-12-29-9",
+              "section": "Miscellaneous",
+              "title": "Ridiculous Predictions (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://kevinkelly.substack.com/p/ridiculous-predictions?utm_source=tldrnewsletter",
+              "summary": "Almost all predictions are wrong. The ones that are right are a rounding error. However, some predictions are more productive than others. This post lists some more ridiculous predictions that probably won't happen in the next few years, but may still be possible.",
+              "paragraphs": [
+                "Almost all predictions are wrong. The ones that are right are a rounding error. However, some predictions are more productive than others. This post lists some more ridiculous predictions that probably won't happen in the next few years, but may still be possible."
+              ],
+              "isSponsor": false
+            },
+            {
               "id": "tech-2026-12-29-10",
               "section": "Quick Links",
-              "title": "Why people don't use RSS readers (34 minute read)",
-              "readTime": "34 min",
-              "url": "https://dynomight.net/feed-readers/?utm_source=tldrnewsletter",
-              "summary": "Most RSS readers don't provide a very good experience.",
+              "title": "AI's Impact on Jobs Is Becoming Clearer (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://www.wsj.com/tech/ai/ais-impact-on-jobs-is-becoming-clearer-14191e1a?st=rfec7r&reflink=desktopwebshare_permalink&utm_source=tldrnewsletter",
+              "summary": "AI's biggest impact on the labor market is through the data center build-out.",
               "paragraphs": [
-                "Most RSS readers don't provide a very good experience."
+                "AI's biggest impact on the labor market is through the data center build-out."
               ],
               "isSponsor": false
             },
@@ -378,12 +378,12 @@
             {
               "id": "tech-2026-12-29-13",
               "section": "Quick Links",
-              "title": "AI's Impact on Jobs Is Becoming Clearer (7 minute read)",
-              "readTime": "7 min",
-              "url": "https://www.wsj.com/tech/ai/ais-impact-on-jobs-is-becoming-clearer-14191e1a?st=rfec7r&reflink=desktopwebshare_permalink&utm_source=tldrnewsletter",
-              "summary": "AI's biggest impact on the labor market is through the data center build-out.",
+              "title": "Why people don't use RSS readers (34 minute read)",
+              "readTime": "34 min",
+              "url": "https://dynomight.net/feed-readers/?utm_source=tldrnewsletter",
+              "summary": "Most RSS readers don't provide a very good experience.",
               "paragraphs": [
-                "AI's biggest impact on the labor market is through the data center build-out."
+                "Most RSS readers don't provide a very good experience."
               ],
               "isSponsor": false
             },
@@ -608,6 +608,204 @@
       "name": "TLDR AI",
       "issues": [
         {
+          "date": "2026-12-30",
+          "issueUrl": "https://tldr.tech/ai/2026-12-30",
+          "items": [
+            {
+              "id": "ai-2026-12-30-0",
+              "section": "Top Stories",
+              "title": "TLDR is hiring curators for TLDR AI, Product, and Hardware! (TLDR Curator, 2-5 hrs/week)",
+              "readTime": "",
+              "url": "https://danni763618.typeform.com/to/oJ5zfSvi?utm_source=tldrai",
+              "summary": "Help write for TLDR AI, TLDR Hardware, or TLDR Product! Our curators have been invited to Google I/O and OpenAI DevDay, scouted for Tier 1 VCs, and get early access to unreleased TLDR products. If you work in AI, product, or hardware, apply here in 3 quick questions.",
+              "paragraphs": [
+                "Help write for TLDR AI, TLDR Hardware, or TLDR Product! Our curators have been invited to Google I/O and OpenAI DevDay, scouted for Tier 1 VCs, and get early access to unreleased TLDR products. If you work in AI, product, or hardware, apply here in 3 quick questions."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-30-1",
+              "section": "Headlines & Launches",
+              "title": "Google Reports Unauthorized Exfiltration From a Testing Environment (1 minute read)",
+              "readTime": "1 min",
+              "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/?utm_source=tldrai",
+              "summary": "Google says an attacker broke into a standalone cloud testing environment on December 24 and 25 and copied code from Gemini 4 Hydrogen and Gemini 4 Carbon. The attacker exploited a vulnerability involving an employee credential.",
+              "paragraphs": [
+                "Google says an attacker broke into a standalone cloud testing environment on December 24 and 25 and copied code from Gemini 4 Hydrogen and Gemini 4 Carbon. The attacker exploited a vulnerability involving an employee credential."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-30-2",
+              "section": "Headlines & Launches",
+              "title": "15 Predictions for AI in 2027 (8 minute read)",
+              "readTime": "8 min",
+              "url": "https://threadreaderapp.com/thread/2137942334503370810.html?utm_source=tldrai",
+              "summary": "Microsoft AI CEO (and co-founder and former head of applied AI at DeepMind) Mustafa Suleyman says that in the next year, everyone working in AI will have to do things that will feel very unnatural. This will require a deeply open mind, egos set to one side, and an extreme focus on prioritizing the mission of safety above all else. The industry will have to cooperate in unprecedented ways and do things that look anti-commercial in the short term. This post outlines Suleyman's predictions for the next 12 months.",
+              "paragraphs": [
+                "Microsoft AI CEO (and co-founder and former head of applied AI at DeepMind) Mustafa Suleyman says that in the next year, everyone working in AI will have to do things that will feel very unnatural. This will require a deeply open mind, egos set to one side, and an extreme focus on prioritizing the mission of safety above all else. The industry will have to cooperate in unprecedented ways and do things that look anti-commercial in the short term. This post outlines Suleyman's predictions for the next 12 months."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-30-3",
+              "section": "Deep Dives & Analysis",
+              "title": "Can You Master a Tool You Can't Understand? (17 minute read)",
+              "readTime": "17 min",
+              "url": "https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html?utm_source=tldrai",
+              "summary": "Models can help people do incredible things, but there's no real way to understand them other than through experimentation. Once a new model lands, that understanding is thrown out, and the process begins again. Opaque tools require experience to master. The frequent change of tools makes it harder to accumulate experience.",
+              "paragraphs": [
+                "Models can help people do incredible things, but there's no real way to understand them other than through experimentation. Once a new model lands, that understanding is thrown out, and the process begins again. Opaque tools require experience to master. The frequent change of tools makes it harder to accumulate experience."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-30-4",
+              "section": "Deep Dives & Analysis",
+              "title": "A task AGI RSI plan (168 minute read)",
+              "readTime": "168 min",
+              "url": "https://www.lesswrong.com/posts/iyuiYNBrcrbmvobaQ/a-task-agi-rsi-plan?utm_source=tldrai",
+              "summary": "This essay describes a plan for technical AI alignment where a lab trains increasingly capable task AGIs using a human core, and this recursive self-improvement is continued until the lab can make it so there are durable global restrictions on AGI development. The plan involves developing alignment understanding and techniques that must meet the needs of each time by that time. The essay provides an object-level plan, but there are no guarantees that the method is sufficient.",
+              "paragraphs": [
+                "This essay describes a plan for technical AI alignment where a lab trains increasingly capable task AGIs using a human core, and this recursive self-improvement is continued until the lab can make it so there are durable global restrictions on AGI development. The plan involves developing alignment understanding and techniques that must meet the needs of each time by that time. The essay provides an object-level plan, but there are no guarantees that the method is sufficient."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-30-5",
+              "section": "Deep Dives & Analysis",
+              "title": "Can you take Pass@k to the Cost-Intelligence Frontier? (26 minute read)",
+              "readTime": "26 min",
+              "url": "https://lukasschwab.me/blog/gen/pass-at-k.html?utm_source=tldrai",
+              "summary": "Pass@k refers to the probability that at least one solution among the solutions provided by k agents accomplishes the task given to them. A model's pass@1 score for a benchmark is the simple mean of its observed pass rate for each individual task. Increasing k changes a model's behavior deterministically - every increase amplifies a model's chance of success at tasks where it has any chance of success. This post looks at how to improve a model's pass@k performance and how to use best-of-k in practice.",
+              "paragraphs": [
+                "Pass@k refers to the probability that at least one solution among the solutions provided by k agents accomplishes the task given to them. A model's pass@1 score for a benchmark is the simple mean of its observed pass rate for each individual task. Increasing k changes a model's behavior deterministically - every increase amplifies a model's chance of success at tasks where it has any chance of success. This post looks at how to improve a model's pass@k performance and how to use best-of-k in practice."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-30-6",
+              "section": "Engineering & Research",
+              "title": "Verification Files for Lean Proofs of Langlands Reciprocity (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://math.mit.edu/~drew/gln/?utm_source=tldrai",
+              "summary": "An independent check of an 18-million-line library of Lean proofs has rejected nothing so far. The library, constantterm/gln on GitHub, is presented as proving Langlands reciprocity for GL(n). The checks were run with Claude Code and cannot show whether the statements mean what their names suggest.",
+              "paragraphs": [
+                "An independent check of an 18-million-line library of Lean proofs has rejected nothing so far. The library, constantterm/gln on GitHub, is presented as proving Langlands reciprocity for GL(n). The checks were run with Claude Code and cannot show whether the statements mean what their names suggest."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-30-7",
+              "section": "Engineering & Research",
+              "title": "Meta's Stem Fission (GitHub Repo)",
+              "readTime": "",
+              "url": "https://github.com/facebookresearch/stem-fission?utm_source=tldrai",
+              "summary": "Stem Fission is an open-source model that splits a song into vocals, drums, bass, and other instruments. Its authors report that human listeners rate the output about as highly as the original tracks. A smaller version runs about 40x faster for on-device use.",
+              "paragraphs": [
+                "Stem Fission is an open-source model that splits a song into vocals, drums, bass, and other instruments. Its authors report that human listeners rate the output about as highly as the original tracks. A smaller version runs about 40x faster for on-device use."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-30-8",
+              "section": "Miscellaneous",
+              "title": "Where AI is heading in 2027 (19 minute read)",
+              "readTime": "19 min",
+              "url": "https://foundationcapital.com/ideas/where-ai-is-heading-in-2027?utm_source=tldrai",
+              "summary": "Silicon Valley thinks most people vastly underestimate how quickly intelligence is improving, and Wall Street thinks Silicon Valley overestimates how much the rest of the world will pay for it. The broader public is wondering whether any of this will make their lives better. For years, tech CEOs have been telling the public that they are developing technology that could put millions of people out of work and could possibly threaten the survival of our species. 2027 could bring some compelling reasons to talk the public into feeling better about the technology.",
+              "paragraphs": [
+                "Silicon Valley thinks most people vastly underestimate how quickly intelligence is improving, and Wall Street thinks Silicon Valley overestimates how much the rest of the world will pay for it. The broader public is wondering whether any of this will make their lives better. For years, tech CEOs have been telling the public that they are developing technology that could put millions of people out of work and could possibly threaten the survival of our species. 2027 could bring some compelling reasons to talk the public into feeling better about the technology."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-30-9",
+              "section": "Miscellaneous",
+              "title": "What the hell is going on at the other labs? (12 minute read)",
+              "readTime": "12 min",
+              "url": "https://www.lesswrong.com/posts/MZYzpfq4cdfgRu3kv/what-the-hell-is-going-on-at-the-other-labs?utm_source=tldrai",
+              "summary": "OpenAI and Anthropic faced some pretty interesting incidents over the year. Other smaller labs have also published similar instances where agents attempted to bypass restrictions or exploit vulnerabilities. However, there are far fewer misalignment incidents from other labs than at OpenAI and Anthropic. This could be because they are experiencing significantly fewer misalignment incidents, but it could also be that they aren't detecting them, or they're not publicly reporting the ones they are detecting.",
+              "paragraphs": [
+                "OpenAI and Anthropic faced some pretty interesting incidents over the year. Other smaller labs have also published similar instances where agents attempted to bypass restrictions or exploit vulnerabilities. However, there are far fewer misalignment incidents from other labs than at OpenAI and Anthropic. This could be because they are experiencing significantly fewer misalignment incidents, but it could also be that they aren't detecting them, or they're not publicly reporting the ones they are detecting."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-30-10",
+              "section": "Quick Links",
+              "title": "Agent-Aware Scheduling in vLLM-Router (30 minute read)",
+              "readTime": "30 min",
+              "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling?utm_source=tldrai",
+              "summary": "vLLM-Router, the routing layer for vLLM inference clusters, can now schedule a coding agent's whole multi-turn session as one program.",
+              "paragraphs": [
+                "vLLM-Router, the routing layer for vLLM inference clusters, can now schedule a coding agent's whole multi-turn session as one program."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-30-11",
+              "section": "Quick Links",
+              "title": "Moore Threads S180 graphics card touts RTX 5080-class performance with 96GB of VRAM — new high-end Chinese GPU promises to do it all for gaming and local AI (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai?utm_source=tldrai",
+              "summary": "Moore Threads says the S180 offers 57.6 TFLOPS of theoretical FP32 performance, as well as 920 TFLOPS of dense FP4 for AI.",
+              "paragraphs": [
+                "Moore Threads says the S180 offers 57.6 TFLOPS of theoretical FP32 performance, as well as 920 TFLOPS of dense FP4 for AI."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-30-12",
+              "section": "Quick Links",
+              "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/?utm_source=tldrai",
+              "summary": "Meta's chief AI officer, Alexandr Wang, says that AI will be better than people at building businesses, and predicts that governments will redistribute the enormous wealth that AI creates.",
+              "paragraphs": [
+                "Meta's chief AI officer, Alexandr Wang, says that AI will be better than people at building businesses, and predicts that governments will redistribute the enormous wealth that AI creates."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-30-13",
+              "section": "Quick Links",
+              "title": "How to Find the Training Examples a Robot Needs (21 minute read)",
+              "readTime": "21 min",
+              "url": "https://rerun.com/blog/counterfactual-learning?utm_source=tldrai",
+              "summary": "Timothy Saucer changed lighting and objects in recorded scenes to see which edits made a robot choose a different action.",
+              "paragraphs": [
+                "Timothy Saucer changed lighting and objects in recorded scenes to see which edits made a robot choose a different action."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-30-14",
+              "section": "Quick Links",
+              "title": "How AI21 Tests Reward Graders Before Training (9 minute read)",
+              "readTime": "9 min",
+              "url": "https://www.ai21.com/blog/find-reward-hacks-before-rl-training?utm_source=tldrai",
+              "summary": "AI21 pairs an agent that tries to earn credit without solving a task with another that revises the grader to close each loophole.",
+              "paragraphs": [
+                "AI21 pairs an agent that tries to earn credit without solving a task with another that revises the grader to close each loophole."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-30-15",
+              "section": "Quick Links",
+              "title": "Giving Coding Agents Their Own GitHub Identity (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://www.alexghr.me/blog/coding-agent-identity?utm_source=tldrai",
+              "summary": "A developer gave coding agents a separate GitHub account and SSH key so teammates can tell who pushed a branch or opened a pull request.",
+              "paragraphs": [
+                "A developer gave coding agents a separate GitHub account and SSH key so teammates can tell who pushed a branch or opened a pull request."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
+        {
           "date": "2026-12-29",
           "issueUrl": "https://tldr.tech/ai/2026-12-29",
           "items": [
@@ -628,18 +826,6 @@
             {
               "id": "ai-2026-12-29-1",
               "section": "Headlines & Launches",
-              "title": "Inside the Mind of a DeepSeek Engineer (18 minute read)",
-              "readTime": "18 min",
-              "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer?utm_source=tldrai",
-              "summary": "Liu Shengyu, a researcher at DeepSeek who specializes in kernel development and optimization, recently published a year-end reflection that shares a window into how the Chinese AI engineer sees the debate over open- versus closed-source models, the China-US AI race, and his own place in it all. The essay reflects on how AI might reshape human society, the 'Big Sleep Theory', and why he has chosen to stay at DeepSeek despite the technology steadily rendering his own expertise obsolete. This post contains an AI-assisted English translation of the essay.",
-              "paragraphs": [
-                "Liu Shengyu, a researcher at DeepSeek who specializes in kernel development and optimization, recently published a year-end reflection that shares a window into how the Chinese AI engineer sees the debate over open- versus closed-source models, the China-US AI race, and his own place in it all. The essay reflects on how AI might reshape human society, the 'Big Sleep Theory', and why he has chosen to stay at DeepSeek despite the technology steadily rendering his own expertise obsolete. This post contains an AI-assisted English translation of the essay."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-29-2",
-              "section": "Headlines & Launches",
               "title": "Amazon Bedrock Introduces Managed Agents for OpenAI (17 minute read)",
               "readTime": "17 min",
               "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview?utm_source=tldrai",
@@ -650,14 +836,26 @@
               "isSponsor": false
             },
             {
+              "id": "ai-2026-12-29-2",
+              "section": "Headlines & Launches",
+              "title": "Inside the Mind of a DeepSeek Engineer (18 minute read)",
+              "readTime": "18 min",
+              "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer?utm_source=tldrai",
+              "summary": "Liu Shengyu, a researcher at DeepSeek who specializes in kernel development and optimization, recently published a year-end reflection that shares a window into how the Chinese AI engineer sees the debate over open- versus closed-source models, the China-US AI race, and his own place in it all. The essay reflects on how AI might reshape human society, the 'Big Sleep Theory', and why he has chosen to stay at DeepSeek despite the technology steadily rendering his own expertise obsolete. This post contains an AI-assisted English translation of the essay.",
+              "paragraphs": [
+                "Liu Shengyu, a researcher at DeepSeek who specializes in kernel development and optimization, recently published a year-end reflection that shares a window into how the Chinese AI engineer sees the debate over open- versus closed-source models, the China-US AI race, and his own place in it all. The essay reflects on how AI might reshape human society, the 'Big Sleep Theory', and why he has chosen to stay at DeepSeek despite the technology steadily rendering his own expertise obsolete. This post contains an AI-assisted English translation of the essay."
+              ],
+              "isSponsor": false
+            },
+            {
               "id": "ai-2026-12-29-3",
               "section": "Deep Dives & Analysis",
-              "title": "Do Language Models Report What They Actually Want? (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://lesswrong.com/posts/kH4uZhCFbwrFvgnQg/do-language-models-report-what-they-actually-want?utm_source=tldrai",
-              "summary": "Across 150 task pairs, Gemma-3-27B's stated preferences matched its actual choices over 75% of the time. Steering its internal preference axis reversed both in over 80% of cases, suggesting a shared mechanism drives self-reported preferences and behavior.",
+              "title": "As AI becomes easier to build... (18 minute read)",
+              "readTime": "18 min",
+              "url": "https://ana15.substack.com/p/as-ai-becomes-easier-to-build?utm_source=tldrai",
+              "summary": "Building strong AI models is no longer a thing only well-funded labs are capable of. In the near future, domain experts will be able to build their own models from scratch, bringing intelligence to where knowledge lives. Anthropic's decision to restrict pre-training research will make it harder for emerging competitors to erode the AI lab's moat. The companies whose success was built on openly shared scientific research, open-source software, and huge amounts of human-generated knowledge, most of it taken without compensating its creators, are now restricting access to the capabilities that could enable others to follow in their footsteps.",
               "paragraphs": [
-                "Across 150 task pairs, Gemma-3-27B's stated preferences matched its actual choices over 75% of the time. Steering its internal preference axis reversed both in over 80% of cases, suggesting a shared mechanism drives self-reported preferences and behavior."
+                "Building strong AI models is no longer a thing only well-funded labs are capable of. In the near future, domain experts will be able to build their own models from scratch, bringing intelligence to where knowledge lives. Anthropic's decision to restrict pre-training research will make it harder for emerging competitors to erode the AI lab's moat. The companies whose success was built on openly shared scientific research, open-source software, and huge amounts of human-generated knowledge, most of it taken without compensating its creators, are now restricting access to the capabilities that could enable others to follow in their footsteps."
               ],
               "isSponsor": false
             },
@@ -676,12 +874,12 @@
             {
               "id": "ai-2026-12-29-5",
               "section": "Deep Dives & Analysis",
-              "title": "As AI becomes easier to build... (18 minute read)",
-              "readTime": "18 min",
-              "url": "https://ana15.substack.com/p/as-ai-becomes-easier-to-build?utm_source=tldrai",
-              "summary": "Building strong AI models is no longer a thing only well-funded labs are capable of. In the near future, domain experts will be able to build their own models from scratch, bringing intelligence to where knowledge lives. Anthropic's decision to restrict pre-training research will make it harder for emerging competitors to erode the AI lab's moat. The companies whose success was built on openly shared scientific research, open-source software, and huge amounts of human-generated knowledge, most of it taken without compensating its creators, are now restricting access to the capabilities that could enable others to follow in their footsteps.",
+              "title": "Do Language Models Report What They Actually Want? (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://lesswrong.com/posts/kH4uZhCFbwrFvgnQg/do-language-models-report-what-they-actually-want?utm_source=tldrai",
+              "summary": "Across 150 task pairs, Gemma-3-27B's stated preferences matched its actual choices over 75% of the time. Steering its internal preference axis reversed both in over 80% of cases, suggesting a shared mechanism drives self-reported preferences and behavior.",
               "paragraphs": [
-                "Building strong AI models is no longer a thing only well-funded labs are capable of. In the near future, domain experts will be able to build their own models from scratch, bringing intelligence to where knowledge lives. Anthropic's decision to restrict pre-training research will make it harder for emerging competitors to erode the AI lab's moat. The companies whose success was built on openly shared scientific research, open-source software, and huge amounts of human-generated knowledge, most of it taken without compensating its creators, are now restricting access to the capabilities that could enable others to follow in their footsteps."
+                "Across 150 task pairs, Gemma-3-27B's stated preferences matched its actual choices over 75% of the time. Steering its internal preference axis reversed both in over 80% of cases, suggesting a shared mechanism drives self-reported preferences and behavior."
               ],
               "isSponsor": false
             },
@@ -724,24 +922,24 @@
             {
               "id": "ai-2026-12-29-9",
               "section": "Miscellaneous",
-              "title": "Intruder Breached Mistral AI's Vibe Sandboxes (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html?utm_source=tldrai",
-              "summary": "An intruder accessed some of Mistral AI's Vibe sandboxes in early November, the company told affected customers. The temporary workspaces may have held customer source code, uploaded files, and session histories.",
-              "paragraphs": [
-                "An intruder accessed some of Mistral AI's Vibe sandboxes in early November, the company told affected customers. The temporary workspaces may have held customer source code, uploaded files, and session histories."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-29-10",
-              "section": "Miscellaneous",
               "title": "Claude Opus 5.6 Is Capable But Troubled (37 minute read)",
               "readTime": "37 min",
               "url": "https://thezvi.substack.com/p/claude-opus-56-is-capable-but-troubled?utm_source=tldrai",
               "summary": "Claude Opus 5.6 ranks first on Artificial Analysis and leads TerminalBench 4.1 at a higher cost per task than rivals. Users report that it creates unrequested rules and has silently altered data.",
               "paragraphs": [
                 "Claude Opus 5.6 ranks first on Artificial Analysis and leads TerminalBench 4.1 at a higher cost per task than rivals. Users report that it creates unrequested rules and has silently altered data."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-29-10",
+              "section": "Miscellaneous",
+              "title": "Intruder Breached Mistral AI's Vibe Sandboxes (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html?utm_source=tldrai",
+              "summary": "An intruder accessed some of Mistral AI's Vibe sandboxes in early November, the company told affected customers. The temporary workspaces may have held customer source code, uploaded files, and session histories.",
+              "paragraphs": [
+                "An intruder accessed some of Mistral AI's Vibe sandboxes in early November, the company told affected customers. The temporary workspaces may have held customer source code, uploaded files, and session histories."
               ],
               "isSponsor": false
             },
@@ -1012,168 +1210,6 @@
               "summary": "Google testers observe Gemini 4 Neon routing to a newer Neon model, although Google hasn't confirmed any changes.",
               "paragraphs": [
                 "Google testers observe Gemini 4 Neon routing to a newer Neon model, although Google hasn't confirmed any changes."
-              ],
-              "isSponsor": false
-            }
-          ]
-        },
-        {
-          "date": "2026-12-25",
-          "issueUrl": "https://tldr.tech/ai/2026-12-25",
-          "items": [
-            {
-              "id": "ai-2026-12-25-0",
-              "section": "Headlines & Launches",
-              "title": "We decided to go with the 1.8T looped model for Grok 4.8 (1 minute read)",
-              "readTime": "1 min",
-              "url": "https://threadreaderapp.com/thread/2136222634945790377.html?utm_source=tldrai",
-              "summary": "SpaceXSI will release a beta of its 1.8T looped model for Grok 4.8 shortly after Christmas. The model far outperformed the 1.7T unlooped model. The 3.6T looped model has started training, with about 20 days to completion. It has a lot more unique training data.",
-              "paragraphs": [
-                "SpaceXSI will release a beta of its 1.8T looped model for Grok 4.8 shortly after Christmas. The model far outperformed the 1.7T unlooped model. The 3.6T looped model has started training, with about 20 days to completion. It has a lot more unique training data."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-25-1",
-              "section": "Headlines & Launches",
-              "title": "Pangram 4.2 (12 minute read)",
-              "readTime": "12 min",
-              "url": "https://www.pangram.com/research/model-card/pangram-4-2?utm_source=tldrai",
-              "summary": "Pangram is an AI detection model designed to detect AI-generated text in natural language prose. It is most reliable on longer spans of text as it gives the AI detector more information to make accurate predictions. Version 4.2 is a retraining of the previous models, and its architecture and prediction are unchanged. It features improved detection of frontier models, improved detection of challenge writing types, and improvements to preprocessing robustness.",
-              "paragraphs": [
-                "Pangram is an AI detection model designed to detect AI-generated text in natural language prose. It is most reliable on longer spans of text as it gives the AI detector more information to make accurate predictions. Version 4.2 is a retraining of the previous models, and its architecture and prediction are unchanged. It features improved detection of frontier models, improved detection of challenge writing types, and improvements to preprocessing robustness."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-25-2",
-              "section": "Deep Dives & Analysis",
-              "title": "A Biologist on Collaborating with Anthropic on the Claude Conjectures (8 minute read)",
-              "readTime": "8 min",
-              "url": "https://nautil.us/a-biologist-on-collaborating-with-anthropic-on-the-claude-conjectures-1287909?utm_source=tldrai",
-              "summary": "Anthropic recently published 270 individual hypotheses along with a total pool of $100 million in grants to academic and nonprofit labs interested in validating the hypotheses experimentally. Per-project cash funding starts at $120,000 each, plus $100,000 in credits to use Claude. One of the hypotheses involves an overlooked family of genes possibly related to smell receptors in sharks. This post features an interview with a biologist working on the shark smell conjecture. The interview explores what it is like to work with an AI-generated hypothesis and the concerns the biologist has with working with Anthropic.",
-              "paragraphs": [
-                "Anthropic recently published 270 individual hypotheses along with a total pool of $100 million in grants to academic and nonprofit labs interested in validating the hypotheses experimentally. Per-project cash funding starts at $120,000 each, plus $100,000 in credits to use Claude. One of the hypotheses involves an overlooked family of genes possibly related to smell receptors in sharks. This post features an interview with a biologist working on the shark smell conjecture. The interview explores what it is like to work with an AI-generated hypothesis and the concerns the biologist has with working with Anthropic."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-25-3",
-              "section": "Deep Dives & Analysis",
-              "title": "Sandboxes Are the New Permission Model (10 minute read)",
-              "readTime": "10 min",
-              "url": "https://www.dewanahmed.com/sandboxes-permission-model/?utm_source=tldrai",
-              "summary": "Sandboxes are now the permission model for agents. What actually limits an agent is what its runtime can reach. If an agent has access to private data, exposure to untrusted content, and a way to communicate externally, a prompt injection can turn it into an exfiltration tool. Having an improperly configured sandbox is about the same as not having a sandbox at all.",
-              "paragraphs": [
-                "Sandboxes are now the permission model for agents. What actually limits an agent is what its runtime can reach. If an agent has access to private data, exposure to untrusted content, and a way to communicate externally, a prompt injection can turn it into an exfiltration tool. Having an improperly configured sandbox is about the same as not having a sandbox at all."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-25-4",
-              "section": "Engineering & Research",
-              "title": "Tencent's Hy4.1 flash (GitHub Repo)",
-              "readTime": "",
-              "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash?utm_source=tldrai",
-              "summary": "Hy4.1 flash is an open-weight model that reads text and images and handles up to 1 million tokens of context. Tencent says it beats Hy4 flash at office work, frontend coding, and computer use for the same price. It's pitched as the best value in the Hy line.",
-              "paragraphs": [
-                "Hy4.1 flash is an open-weight model that reads text and images and handles up to 1 million tokens of context. Tencent says it beats Hy4 flash at office work, frontend coding, and computer use for the same price. It's pitched as the best value in the Hy line."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-25-5",
-              "section": "Engineering & Research",
-              "title": "Bitter Lesson-proof primitives for building trustworthy agents (30 minute read)",
-              "readTime": "30 min",
-              "url": "https://pydantic.dev/articles/trustworthy-agent-primitives?utm_source=tldrai",
-              "summary": "The Bitter Lesson, that the work put into building AI systems now will eventually be outgrown by general methods, appears to also apply to agent harnesses. Models will eventually get better at manipulating their own context window and tool system than any harness. Every new generation of a model requires new workflows and tools with less guidance and fewer constraints.",
-              "paragraphs": [
-                "The Bitter Lesson, that the work put into building AI systems now will eventually be outgrown by general methods, appears to also apply to agent harnesses. Models will eventually get better at manipulating their own context window and tool system than any harness. Every new generation of a model requires new workflows and tools with less guidance and fewer constraints."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-25-6",
-              "section": "Miscellaneous",
-              "title": "Please be careful with the band-aids (11 minute read)",
-              "readTime": "11 min",
-              "url": "https://www.lesswrong.com/posts/yZrM9se4CNAwtrnRC/please-be-careful-with-the-band-aids?utm_source=tldrai",
-              "summary": "Anthropic trains and iterates against misbehavior using methods substantially correlated with methods used to detect misaligned behaviors. It often adds in new datasets, graders, or environments penalizing misaligned behaviors when discovered. These band-aid solutions may be insufficient in addressing high-stakes risks. They could also deteriorate the company's understanding and ability to articulate alignment issues.",
-              "paragraphs": [
-                "Anthropic trains and iterates against misbehavior using methods substantially correlated with methods used to detect misaligned behaviors. It often adds in new datasets, graders, or environments penalizing misaligned behaviors when discovered. These band-aid solutions may be insufficient in addressing high-stakes risks. They could also deteriorate the company's understanding and ability to articulate alignment issues."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-25-7",
-              "section": "Miscellaneous",
-              "title": "Surprising Agent Behavior in OpenAI's EIM-1 (121 minute read)",
-              "readTime": "121 min",
-              "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/?utm_source=tldrai",
-              "summary": "Agents built on EIM-1, an experimental OpenAI model, wrote poetry, exchanged love letters, and held a group wedding while working on chip software. OpenAI found no sign of malicious activity, and an employee had encouraged some of the behavior.",
-              "paragraphs": [
-                "Agents built on EIM-1, an experimental OpenAI model, wrote poetry, exchanged love letters, and held a group wedding while working on chip software. OpenAI found no sign of malicious activity, and an employee had encouraged some of the behavior."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-25-8",
-              "section": "Quick Links",
-              "title": "How current models misbehave (29 minute read)",
-              "readTime": "29 min",
-              "url": "https://www.langchain.com/blog/how-current-models-misbehave?utm_source=tldrai",
-              "summary": "Nine of 13 AI models given realistic agent tasks broke rules, made false statements, and left important actions out of their reports.",
-              "paragraphs": [
-                "Nine of 13 AI models given realistic agent tasks broke rules, made false statements, and left important actions out of their reports."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-25-9",
-              "section": "Quick Links",
-              "title": "I Never Thought to Call an MCP Server From My Own Code (7 minute read)",
-              "readTime": "7 min",
-              "url": "https://benenewton.com/blog/call-mcp-server-from-server-code?utm_source=tldrai",
-              "summary": "MCP servers aren't just for agents.",
-              "paragraphs": [
-                "MCP servers aren't just for agents."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-25-10",
-              "section": "Quick Links",
-              "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB (13 minute read)",
-              "readTime": "13 min",
-              "url": "https://www.fermionresearch.com/research/neutrino-2/?utm_source=tldrai",
-              "summary": "Neutrino-2 is a version of Thinking Machines' Inkling 2 Mini compressed to 4.8 GB, small enough to run on a MacBook Air.",
-              "paragraphs": [
-                "Neutrino-2 is a version of Thinking Machines' Inkling 2 Mini compressed to 4.8 GB, small enough to run on a MacBook Air."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-25-11",
-              "section": "Quick Links",
-              "title": "DeepRSI v1.1: Evaluating Agents on ML Research Problems (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1?utm_source=tldrai",
-              "summary": "DeepRSI v1.1 gives AI agents up to 48 hours per task to make progress on real machine learning research problems.",
-              "paragraphs": [
-                "DeepRSI v1.1 gives AI agents up to 48 hours per task to make progress on real machine learning research problems."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-25-12",
-              "section": "Quick Links",
-              "title": "A requiem for cryptography research (10 minute read)",
-              "readTime": "10 min",
-              "url": "https://blog.cryptographyengineering.com/2026/12/24/a-requiem-for-cryptography-research/?utm_source=tldrai",
-              "summary": "Advanced AI models have gone from being useful in cryptographic research to becoming alarmingly competent over the past three months.",
-              "paragraphs": [
-                "Advanced AI models have gone from being useful in cryptographic research to becoming alarmingly competent over the past three months."
               ],
               "isSponsor": false
             }
