@@ -1,10 +1,208 @@
 {
-  "updatedAt": "2026-12-31T00:37:01Z",
+  "updatedAt": "2026-12-31T13:00:25Z",
   "editions": [
     {
       "id": "tech",
       "name": "TLDR Tech",
       "issues": [
+        {
+          "date": "2026-12-31",
+          "issueUrl": "https://tldr.tech/tech/2026-12-31",
+          "items": [
+            {
+              "id": "tech-2026-12-31-0",
+              "section": "Top Stories",
+              "title": "Reach 7 million tech professionals reading TLDR (Sponsor)",
+              "readTime": "",
+              "url": "https://advertise.tldr.tech/?utm_source=tldr&utm_medium=newsletter&utm_campaign=primary12312026&sp=UkJCkxywwEr4D1l19DU94VBy",
+              "summary": "Ads get ignored on social media but not in TLDR! Reach developers, PMs, marketers, founders and other tech leaders where they actually pay attention. Learn more about sponsorship opportunities.",
+              "paragraphs": [
+                "Ads get ignored on social media but not in TLDR! Reach developers, PMs, marketers, founders and other tech leaders where they actually pay attention. Learn more about sponsorship opportunities."
+              ],
+              "isSponsor": true
+            },
+            {
+              "id": "tech-2026-12-31-1",
+              "section": "Big Tech & Startups",
+              "title": "OpenAI's chip guru considers going ‘full vertical' (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://www.semafor.com/article/12/30/2026/openais-chip-guru-considers-going-full-vertical?utm_source=tldrnewsletter",
+              "summary": "OpenAI's Jalapeño chips represent a crucial step for the company. The in-house chip allows OpenAI to bring down the cost of inference and increase its margins. However, the chips are useless unless they can be powered and efficiently networked together. Faster and more energy-efficient optical connections are gaining traction in OpenAI's new data center builds. Its chips are also increasingly being designed around high-bandwidth memory.",
+              "paragraphs": [
+                "OpenAI's Jalapeño chips represent a crucial step for the company. The in-house chip allows OpenAI to bring down the cost of inference and increase its margins. However, the chips are useless unless they can be powered and efficiently networked together. Faster and more energy-efficient optical connections are gaining traction in OpenAI's new data center builds. Its chips are also increasingly being designed around high-bandwidth memory."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-31-2",
+              "section": "Big Tech & Startups",
+              "title": "Musk Says SpaceX's Anthropic Access Restored After Dispute (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-30/spacex-and-tesla-lose-anthropic-access-after-covertly-lifting-models-nyt?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODY5NjA1MywiZXhwIjoxNzk5MzAwODUzLCJhcnRpY2xlSWQiOiJUUVY3QzNLSkg2VjQwMCIsImJjb25uZWN0SWQiOiIwOThFNzNDQTE5QTA0RDkxODEyQzQ4MjcwRDZERTI0QiJ9.fH6tfbPMb1ZgA4rIv13lINM6hkI7bqrVQ5br3GytqFE&utm_source=tldrnewsletter",
+              "summary": "SpaceX and Anthropic have resolved their differences over access to Anthropic's AI models. SpaceX had earlier shut off its employees' access to Anthropic's models after Anthropic complained that SpaceX's engineers were covertly using the technology to develop their own competing products. A report recently revealed that Grok engineers used Anthropic to improve their own models for more than a year. Elon Musk said that the number of Anthropic's coding examples Grok used for training was 'microscopic' and 'irrelevant'.",
+              "paragraphs": [
+                "SpaceX and Anthropic have resolved their differences over access to Anthropic's AI models. SpaceX had earlier shut off its employees' access to Anthropic's models after Anthropic complained that SpaceX's engineers were covertly using the technology to develop their own competing products. A report recently revealed that Grok engineers used Anthropic to improve their own models for more than a year. Elon Musk said that the number of Anthropic's coding examples Grok used for training was 'microscopic' and 'irrelevant'."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-31-3",
+              "section": "Science & Futuristic Technology",
+              "title": "Do we still need preprints? (1 minute read)",
+              "readTime": "1 min",
+              "url": "https://moritz.so/thoughts/future-information-exchange/?utm_source=tldrnewsletter",
+              "summary": "Most fields could be formalized by 2030. At this point, it may no longer make sense to publish a preprint for formalized fields. The sheer volume of breakthroughs will mean that fewer and fewer people will have the time and mental capacity to read and understand the full text. The people who would read the preprint could just have an agent tailor an explanation to their preferences based on the formal source.",
+              "paragraphs": [
+                "Most fields could be formalized by 2030. At this point, it may no longer make sense to publish a preprint for formalized fields. The sheer volume of breakthroughs will mean that fewer and fewer people will have the time and mental capacity to read and understand the full text. The people who would read the preprint could just have an agent tailor an explanation to their preferences based on the formal source."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-31-4",
+              "section": "Science & Futuristic Technology",
+              "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/?utm_source=tldrnewsletter",
+              "summary": "Mathematical discoveries made by AI labs have put some widely used encryption algorithms at risk. The named algorithms are DSA, deprecated Diffie-Hellman groups, Elliptic Curve Pairing-based cryptography, and cryptography based on Prime Field Elliptic Curves other than P-384 and P-521. DSA, the deprecated Diffie-Hellman groups, and pairing-based cryptography have been described as the most vulnerable and should be mitigated immediately. There is no information about the weaknesses, how practical an attack would be, or any reported exploitation.",
+              "paragraphs": [
+                "Mathematical discoveries made by AI labs have put some widely used encryption algorithms at risk. The named algorithms are DSA, deprecated Diffie-Hellman groups, Elliptic Curve Pairing-based cryptography, and cryptography based on Prime Field Elliptic Curves other than P-384 and P-521. DSA, the deprecated Diffie-Hellman groups, and pairing-based cryptography have been described as the most vulnerable and should be mitigated immediately. There is no information about the weaknesses, how practical an attack would be, or any reported exploitation."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-31-5",
+              "section": "Programming, Design & Data Science",
+              "title": "TLDR is hiring curators for TLDR AI, Product, and Hardware! (TLDR Curator, 2-5 hrs/week)",
+              "readTime": "",
+              "url": "https://danni763618.typeform.com/to/oJ5zfSvi?utm_source=tldrnewsletter",
+              "summary": "Help write for TLDR AI, TLDR Hardware, or TLDR Product! Our curators have been invited to Google I/O and OpenAI DevDay, scouted for Tier 1 VCs, and get early access to unreleased TLDR products. If you work in AI, product, or hardware, apply here in 3 quick questions.",
+              "paragraphs": [
+                "Help write for TLDR AI, TLDR Hardware, or TLDR Product! Our curators have been invited to Google I/O and OpenAI DevDay, scouted for Tier 1 VCs, and get early access to unreleased TLDR products. If you work in AI, product, or hardware, apply here in 3 quick questions."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-31-6",
+              "section": "Programming, Design & Data Science",
+              "title": "Break or die (8 minute read)",
+              "readTime": "8 min",
+              "url": "https://fzakaria.com/2026/12/30/break-or-die?utm_source=tldrnewsletter",
+              "summary": "Language ecosystems are usually built by an incredibly small group of dedicated contributors. AI has made it easier for people to contribute, so projects must be willing to break and evolve continuously to adapt. Languages have become a commodity. Users will be expected to adapt continuously and leverage AI and automation to keep up with the rapid pace of change.",
+              "paragraphs": [
+                "Language ecosystems are usually built by an incredibly small group of dedicated contributors. AI has made it easier for people to contribute, so projects must be willing to break and evolve continuously to adapt. Languages have become a commodity. Users will be expected to adapt continuously and leverage AI and automation to keep up with the rapid pace of change."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-31-7",
+              "section": "Programming, Design & Data Science",
+              "title": "The Faster I can Build, the Slower I need to Write (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://olshansky.info/tix/2026-12-23-we-are-entering-the-software-singularity?utm_source=tldrnewsletter",
+              "summary": "In a world where everything can be done quickly, there's value in slowing down. Sometimes it's better to write and take notes by hand, and get away from screens. Writing can force you to slow down, reflect on what you've read, and clarify your thinking. Rebuilding existing products or compounding is easy, but creating something new, with all that ambiguity, is still difficult.",
+              "paragraphs": [
+                "In a world where everything can be done quickly, there's value in slowing down. Sometimes it's better to write and take notes by hand, and get away from screens. Writing can force you to slow down, reflect on what you've read, and clarify your thinking. Rebuilding existing products or compounding is easy, but creating something new, with all that ambiguity, is still difficult."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-31-8",
+              "section": "Miscellaneous",
+              "title": "Nobody asked for this AI future (15 minute read)",
+              "readTime": "15 min",
+              "url": "https://www.natesilver.net/p/nobody-asked-for-this-ai-future?utm_source=tldrnewsletter",
+              "summary": "Alexandr Wang, the chief AI officer at Meta, recently made controversial remarks about humanity's inevitable disempowerment. These views are widespread in Silicon Valley - Wang only admitted to a politically inconvenient truth. The overwhelming majority of people don't want the world the frontier labs claim to be bringing in, even with the supposed upsides. This is a real political problem, not just a PR issue.",
+              "paragraphs": [
+                "Alexandr Wang, the chief AI officer at Meta, recently made controversial remarks about humanity's inevitable disempowerment. These views are widespread in Silicon Valley - Wang only admitted to a politically inconvenient truth. The overwhelming majority of people don't want the world the frontier labs claim to be bringing in, even with the supposed upsides. This is a real political problem, not just a PR issue."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-31-9",
+              "section": "Miscellaneous",
+              "title": "RSS is the best social media network/platform/protocol, here's why (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html?utm_source=tldrnewsletter",
+              "summary": "It is trivial to write a program that generates RSS. Hosting doesn't require a sizable piece of server software. Notifications are specifically opt-in, and there's no way for people to ping you. Replying to a post involves writing a considered response on your own blog.",
+              "paragraphs": [
+                "It is trivial to write a program that generates RSS. Hosting doesn't require a sizable piece of server software. Notifications are specifically opt-in, and there's no way for people to ping you. Replying to a post involves writing a considered response on your own blog."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-31-10",
+              "section": "Quick Links",
+              "title": "tgk: Terminal Graphics Kit (GitHub Repo)",
+              "readTime": "",
+              "url": "https://github.com/terminal-graphics/tgk?utm_source=tldrnewsletter",
+              "summary": "tgk brings real, interactive, animated graphics, with extremely high performance, into the terminal.",
+              "paragraphs": [
+                "tgk brings real, interactive, animated graphics, with extremely high performance, into the terminal."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-31-11",
+              "section": "Quick Links",
+              "title": "AI is taking away my vacation (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://mikolajbiernat.com/blog/ai-is-taking-away-my-vacation?utm_source=tldrnewsletter",
+              "summary": "Taking a break means risking being left behind.",
+              "paragraphs": [
+                "Taking a break means risking being left behind."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-31-12",
+              "section": "Quick Links",
+              "title": "Wet Pixels (GitHub Repo)",
+              "readTime": "",
+              "url": "https://github.com/DeadInternetStudios/wet-pixels?utm_source=tldrnewsletter",
+              "summary": "The Wet Pixels AI skill enables agents to make any kind of pixel-art game in Godot or any other engine.",
+              "paragraphs": [
+                "The Wet Pixels AI skill enables agents to make any kind of pixel-art game in Godot or any other engine."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-31-13",
+              "section": "Quick Links",
+              "title": "Ladybird is now available for Windows (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://ladybird.org/posts/windows-alpha/?utm_source=tldrnewsletter",
+              "summary": "The native Windows build of Ladybird, which uses the same engine as on macOS and Linux, integrates with various Windows services like spell checking and media controls.",
+              "paragraphs": [
+                "The native Windows build of Ladybird, which uses the same engine as on macOS and Linux, integrates with various Windows services like spell checking and media controls."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-31-14",
+              "section": "Quick Links",
+              "title": "Michael's Python and Tech Predictions for 2027 (9 minute read)",
+              "readTime": "9 min",
+              "url": "https://mkennedy.codes/posts/michaels-python-and-tech-predictions-for-2027/?utm_source=tldrnewsletter",
+              "summary": "Python will increase in popularity, more developers will choose to use AI coding agents, CVEs and other critical bugs will diminish, free-threaded Python will barely have gained adoption, the AI bubble won't pop, and hyperscale clouds will host relatively fewer web apps.",
+              "paragraphs": [
+                "Python will increase in popularity, more developers will choose to use AI coding agents, CVEs and other critical bugs will diminish, free-threaded Python will barely have gained adoption, the AI bubble won't pop, and hyperscale clouds will host relatively fewer web apps."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-31-15",
+              "section": "Quick Links",
+              "title": "Mozilla says Europe's DMA helped Firefox gain 8 million users (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://9to5mac.com/2026/12/30/mozilla-says-europes-dma-helped-firefox-gain-8-million-users/?utm_source=tldrnewsletter",
+              "summary": "Firefox holds a 5% share of the browser market in Europe, where it is required to display a browser choice screen, and a 3% share in the US.",
+              "paragraphs": [
+                "Firefox holds a 5% share of the browser market in Europe, where it is required to display a browser choice screen, and a 3% share in the US."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
         {
           "date": "2026-12-30",
           "issueUrl": "https://tldr.tech/tech/2026-12-30",
@@ -424,182 +622,6 @@
               "isSponsor": false
             }
           ]
-        },
-        {
-          "date": "2026-12-28",
-          "issueUrl": "https://tldr.tech/tech/2026-12-28",
-          "items": [
-            {
-              "id": "tech-2026-12-28-0",
-              "section": "Top Stories",
-              "title": "Every Step Was Authorized. The Coding Agent Was Still Compromised. 📘 Get the Ultimate Guide to Securing Coding Agents (eBook) (Sponsor)",
-              "readTime": "",
-              "url": "https://zenity.io/resources/ebooks/guide-to-securing-coding-agents?utm_source=tldr&utm_medium=sponsored&utm_campaign=tldr-ai-newsletter&utm_content=primary-1228",
-              "summary": "Claude Code, Cursor, and Codex run with your developers' credentials, and the most effective attacks stay within authorization: legitimate identity, authorized tool, permitted action, wrong intent. EDR, DLP, and IAM can't see intent. In a recent CSA survey, 47% of IT and security professionals reported an AI agent security incident in the past year.\n\n🔌 Using MCP servers? Zenity's MCP Server Security Reportcovers supply chain attacks, rug-pull updates, tool poisoning, and how to sandbox and approve servers.\n\n🧪 Subscribe to Zenity Labs for the latest research on breaking and securing AI agents.",
-              "paragraphs": [
-                "Claude Code, Cursor, and Codex run with your developers' credentials, and the most effective attacks stay within authorization: legitimate identity, authorized tool, permitted action, wrong intent. EDR, DLP, and IAM can't see intent. In a recent CSA survey, 47% of IT and security professionals reported an AI agent security incident in the past year.",
-                "🔌 Using MCP servers? Zenity's MCP Server Security Reportcovers supply chain attacks, rug-pull updates, tool poisoning, and how to sandbox and approve servers.",
-                "🧪 Subscribe to Zenity Labs for the latest research on breaking and securing AI agents."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "tech-2026-12-28-1",
-              "section": "Big Tech & Startups",
-              "title": "Amazon Is Discussing AI Shopping Deals With Meta and OpenAI (5 minute read)",
-              "readTime": "5 min",
-              "url": "https://www.thekeyword.co/news/amazon-meta-openai-agent-talks?utm_source=tldrnewsletter",
-              "summary": "Amazon is in talks to connect its store to the AI agents built by Meta and OpenAI. No agreement has been announced yet. The talks center on concerns about data collection, fees, and advertising. Amazon's deal with Instinct, which allows the agent to make recommendations while Amazon keeps the customer account and checkout, shows the terms that Amazon has accepted so far.",
-              "paragraphs": [
-                "Amazon is in talks to connect its store to the AI agents built by Meta and OpenAI. No agreement has been announced yet. The talks center on concerns about data collection, fees, and advertising. Amazon's deal with Instinct, which allows the agent to make recommendations while Amazon keeps the customer account and checkout, shows the terms that Amazon has accepted so far."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-28-2",
-              "section": "Big Tech & Startups",
-              "title": "Nvidia plans to become a frontier model company (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers?utm_source=tldrnewsletter",
-              "summary": "Nvidia plans to develop its own frontier AI models while retaining ownership of its AI hardware and renting it out to customers wherever there are concerns about its ultimate use. The company plans to offer open foundation models that are close to the capabilities of leading general-purpose proprietary LLMs and can be tuned for specialized applications. The initiative could put Nvidia in direct competition with its largest customers. It could also turn the company into one of the largest recipients of recurring revenue.",
-              "paragraphs": [
-                "Nvidia plans to develop its own frontier AI models while retaining ownership of its AI hardware and renting it out to customers wherever there are concerns about its ultimate use. The company plans to offer open foundation models that are close to the capabilities of leading general-purpose proprietary LLMs and can be tuned for specialized applications. The initiative could put Nvidia in direct competition with its largest customers. It could also turn the company into one of the largest recipients of recurring revenue."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-28-3",
-              "section": "Science & Futuristic Technology",
-              "title": "A Golden Age for the Living (7 minute read)",
-              "readTime": "7 min",
-              "url": "https://snscratchpad.com/posts/a-golden-age-for-the-living/?utm_source=tldrnewsletter",
-              "summary": "Historians may one day look back and call this the golden age of AI, but many believe they are living in dark times. Our ambition should be to improve the lives of the people who are here now, not just to create things that future generations will marvel at. How quickly we advance to building with intelligence will determine how widely the benefits of frontier intelligence will be felt. We need to measure progress by outcomes, keep authority with the people, build institutions that learn, and collaborate across borders to give people more say over their futures. A golden age only feels golden to the people who have agency in it.",
-              "paragraphs": [
-                "Historians may one day look back and call this the golden age of AI, but many believe they are living in dark times. Our ambition should be to improve the lives of the people who are here now, not just to create things that future generations will marvel at. How quickly we advance to building with intelligence will determine how widely the benefits of frontier intelligence will be felt. We need to measure progress by outcomes, keep authority with the people, build institutions that learn, and collaborate across borders to give people more say over their futures. A golden age only feels golden to the people who have agency in it."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-28-4",
-              "section": "Science & Futuristic Technology",
-              "title": "What If Everything Goes Right? (32 minute read)",
-              "readTime": "32 min",
-              "url": "https://centuryofbio.com/p/what-if?utm_source=tldrnewsletter",
-              "summary": "The frontier labs are doing biology research, with billions of dollars of investment flowing into the space. AI will deliver real change, but it will take time. Better measurement technologies and more data are required to unlock AI's full potential for biology. AGI will churn out breakthrough drugs at the rate that it has been solving longstanding mathematical problems.",
-              "paragraphs": [
-                "The frontier labs are doing biology research, with billions of dollars of investment flowing into the space. AI will deliver real change, but it will take time. Better measurement technologies and more data are required to unlock AI's full potential for biology. AGI will churn out breakthrough drugs at the rate that it has been solving longstanding mathematical problems."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-28-5",
-              "section": "Programming, Design & Data Science",
-              "title": "Cognitive-Adaptive UIs (9 minute read)",
-              "readTime": "9 min",
-              "url": "https://blog.mgechev.com/2026/12/23/cognitive-adaptive-ui-system1-system2/?utm_source=tldrnewsletter",
-              "summary": "Cognitive-Adaptive UIs infer users' current cognitive mode directly from subtle browser behavioral signals and pair that with an AI to adapt the interface over multiple interactions. They fit best in multi-screen, high-consideration web apps where the same person naturally shifts between casual browsing and careful verification across a session. A fixed, muscle-memory layout is almost always better for focused single-purpose utilities.",
-              "paragraphs": [
-                "Cognitive-Adaptive UIs infer users' current cognitive mode directly from subtle browser behavioral signals and pair that with an AI to adapt the interface over multiple interactions. They fit best in multi-screen, high-consideration web apps where the same person naturally shifts between casual browsing and careful verification across a session. A fixed, muscle-memory layout is almost always better for focused single-purpose utilities."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-28-6",
-              "section": "Programming, Design & Data Science",
-              "title": "Managers, here's why you should still hire human engineers (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://www.seangoedecke.com/managers-heres-why-you-should-still-hire-human-engineers/?utm_source=tldrnewsletter",
-              "summary": "Large language models, despite being able to prove the Riemann Hypothesis, still aren't ready to completely replace human engineers. An agent in the hands of a very competent engineer will perform totally differently to that same model in the hands of a non-technical person. Even very capable models still can't be trusted to come up with new ideas, and they do strange things that humans would never do. Taking expert humans out of the loop will cause these strange behaviors to persist and magnify over time.",
-              "paragraphs": [
-                "Large language models, despite being able to prove the Riemann Hypothesis, still aren't ready to completely replace human engineers. An agent in the hands of a very competent engineer will perform totally differently to that same model in the hands of a non-technical person. Even very capable models still can't be trusted to come up with new ideas, and they do strange things that humans would never do. Taking expert humans out of the loop will cause these strange behaviors to persist and magnify over time."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-28-7",
-              "section": "Miscellaneous",
-              "title": "End Of An Era (18 minute read)",
-              "readTime": "18 min",
-              "url": "https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era?utm_source=tldrnewsletter",
-              "summary": "Traditional software is about to collapse. The last bastion will be creative projects like games, where taste, storytelling, and audience matter. It's no longer safe or smart to share what you're working on ahead of time. Competitors are using AI to scrape all the products in their categories and using the data to inform their products. Planning for the future, dreaming bigger, and building up a whole new set of skills will be the only way to survive the softwarepocalypse.",
-              "paragraphs": [
-                "Traditional software is about to collapse. The last bastion will be creative projects like games, where taste, storytelling, and audience matter. It's no longer safe or smart to share what you're working on ahead of time. Competitors are using AI to scrape all the products in their categories and using the data to inform their products. Planning for the future, dreaming bigger, and building up a whole new set of skills will be the only way to survive the softwarepocalypse."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-28-8",
-              "section": "Miscellaneous",
-              "title": "Going slow vs going fast (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://www.il.moi/going-slow-vs-going-fast/?utm_source=tldrnewsletter",
-              "summary": "Going fast is obvious: fast is what you've been told you have to do everywhere, all the time. Some of the most fruitful periods of your life can come from slowing down and learning things that don't have an immediate benefit. Slowing down allows you to explore things you are curious about. Once you've committed to a decision, go fast, but go slow between the chapters of your life.",
-              "paragraphs": [
-                "Going fast is obvious: fast is what you've been told you have to do everywhere, all the time. Some of the most fruitful periods of your life can come from slowing down and learning things that don't have an immediate benefit. Slowing down allows you to explore things you are curious about. Once you've committed to a decision, go fast, but go slow between the chapters of your life."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-28-9",
-              "section": "Quick Links",
-              "title": "25 Things AI won't do in 2027 (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://arnoldkling.substack.com/p/25-things-ai-wont-do-in-2027?utm_source=tldrnewsletter",
-              "summary": "People saying that the singularity is near are living in a bubble.",
-              "paragraphs": [
-                "People saying that the singularity is near are living in a bubble."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-28-10",
-              "section": "Quick Links",
-              "title": "From Billionaire, To Broke (49 minute read)",
-              "readTime": "49 min",
-              "url": "https://threadreaderapp.com/thread/2136994379936256395.html?utm_source=tldrnewsletter",
-              "summary": "Live life based on your own standards rather than scoring it based on others' opinions.",
-              "paragraphs": [
-                "Live life based on your own standards rather than scoring it based on others' opinions."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-28-11",
-              "section": "Quick Links",
-              "title": "Fabric (8 minute read)",
-              "readTime": "8 min",
-              "url": "https://stevekrouse.com/fabric?utm_source=tldrnewsletter",
-              "summary": "Fabric is a protocol for malleable software that allows developers to build apps with friends and agents, and keep changing those apps while they use them.",
-              "paragraphs": [
-                "Fabric is a protocol for malleable software that allows developers to build apps with friends and agents, and keep changing those apps while they use them."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-28-12",
-              "section": "Quick Links",
-              "title": "The end of an era (13 minute read)",
-              "readTime": "13 min",
-              "url": "https://www.coryzue.com/writing/the-end-of-an-era/?utm_source=tldrnewsletter",
-              "summary": "Indie hacking today often means finding a trend and grabbing as much cash as possible before AI destroys the category, and the successful hackers are the ones who don't mind using AI to put more slop into the world.",
-              "paragraphs": [
-                "Indie hacking today often means finding a trend and grabbing as much cash as possible before AI destroys the category, and the successful hackers are the ones who don't mind using AI to put more slop into the world."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-28-13",
-              "section": "Quick Links",
-              "title": "Endings and Beginnings (14 minute read)",
-              "readTime": "14 min",
-              "url": "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/?utm_source=tldrnewsletter",
-              "summary": "It's clear that profound changes are happening in the software industry, and some people will not come along as engineering moves in this direction.",
-              "paragraphs": [
-                "It's clear that profound changes are happening in the software industry, and some people will not come along as engineering moves in this direction."
-              ],
-              "isSponsor": false
-            }
-          ]
         }
       ]
     },
@@ -850,24 +872,24 @@
             {
               "id": "ai-2026-12-29-3",
               "section": "Deep Dives & Analysis",
-              "title": "As AI becomes easier to build... (18 minute read)",
-              "readTime": "18 min",
-              "url": "https://ana15.substack.com/p/as-ai-becomes-easier-to-build?utm_source=tldrai",
-              "summary": "Building strong AI models is no longer a thing only well-funded labs are capable of. In the near future, domain experts will be able to build their own models from scratch, bringing intelligence to where knowledge lives. Anthropic's decision to restrict pre-training research will make it harder for emerging competitors to erode the AI lab's moat. The companies whose success was built on openly shared scientific research, open-source software, and huge amounts of human-generated knowledge, most of it taken without compensating its creators, are now restricting access to the capabilities that could enable others to follow in their footsteps.",
-              "paragraphs": [
-                "Building strong AI models is no longer a thing only well-funded labs are capable of. In the near future, domain experts will be able to build their own models from scratch, bringing intelligence to where knowledge lives. Anthropic's decision to restrict pre-training research will make it harder for emerging competitors to erode the AI lab's moat. The companies whose success was built on openly shared scientific research, open-source software, and huge amounts of human-generated knowledge, most of it taken without compensating its creators, are now restricting access to the capabilities that could enable others to follow in their footsteps."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-29-4",
-              "section": "Deep Dives & Analysis",
               "title": "Open Problems for AI Evaluations (14 minute read)",
               "readTime": "14 min",
               "url": "https://www.argmin.net/p/open-problems-for-ai-evaluations?utm_source=tldrai",
               "summary": "Any controlled measurement of model properties is, at best, a partial view of the real thing. Evals give the public a very patchy view of real-world usage and impacts, and they provide very little information about anything the companies choose to keep private. AI's status as a product delivered by megacorps means that knowledge does not confer power. The technology is unprecedentedly transformational, so the public should not accept only precedented amounts of leverage over it.",
               "paragraphs": [
                 "Any controlled measurement of model properties is, at best, a partial view of the real thing. Evals give the public a very patchy view of real-world usage and impacts, and they provide very little information about anything the companies choose to keep private. AI's status as a product delivered by megacorps means that knowledge does not confer power. The technology is unprecedentedly transformational, so the public should not accept only precedented amounts of leverage over it."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-29-4",
+              "section": "Deep Dives & Analysis",
+              "title": "As AI becomes easier to build... (18 minute read)",
+              "readTime": "18 min",
+              "url": "https://ana15.substack.com/p/as-ai-becomes-easier-to-build?utm_source=tldrai",
+              "summary": "Building strong AI models is no longer a thing only well-funded labs are capable of. In the near future, domain experts will be able to build their own models from scratch, bringing intelligence to where knowledge lives. Anthropic's decision to restrict pre-training research will make it harder for emerging competitors to erode the AI lab's moat. The companies whose success was built on openly shared scientific research, open-source software, and huge amounts of human-generated knowledge, most of it taken without compensating its creators, are now restricting access to the capabilities that could enable others to follow in their footsteps.",
+              "paragraphs": [
+                "Building strong AI models is no longer a thing only well-funded labs are capable of. In the near future, domain experts will be able to build their own models from scratch, bringing intelligence to where knowledge lives. Anthropic's decision to restrict pre-training research will make it harder for emerging competitors to erode the AI lab's moat. The companies whose success was built on openly shared scientific research, open-source software, and huge amounts of human-generated knowledge, most of it taken without compensating its creators, are now restricting access to the capabilities that could enable others to follow in their footsteps."
               ],
               "isSponsor": false
             },
