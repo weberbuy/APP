@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T20:49:48Z",
+  "updatedAt": "2026-12-31T00:37:01Z",
   "editions": [
     {
       "id": "tech",
@@ -24,24 +24,24 @@
             {
               "id": "tech-2026-12-30-1",
               "section": "Big Tech & Startups",
-              "title": "Google's Labs Group Is ‘Chasing the Future' to Find Its Next Big AI Hit (8 minute read)",
-              "readTime": "8 min",
-              "url": "https://www.bloomberg.com/news/articles/2026-12-29/google-labs-team-tries-to-turn-gemini-into-hit-ai-products?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODYwNzc1OSwiZXhwIjoxNzk5MjEyNTU5LCJhcnRpY2xlSWQiOiJUUTk5Qk5UOTZPU0gwMCIsImJjb25uZWN0SWQiOiIwOThFNzNDQTE5QTA0RDkxODEyQzQ4MjcwRDZERTI0QiJ9.P2bZdCAKVq7Ml8JVQNPLq8IWpQTSFwaDgtK0sQeK0W4&utm_source=tldrnewsletter",
-              "summary": "Google's Labs Group is becoming an increasingly important part of the company's future success. The division lets Google gamble and make dozens of small bets without breaking the bank. Employees within Google Labs are chasing the future: trying to figure out where they think the world is going to go, and working backwards to build those products today. While Google has forged some of the most important breakthroughs in AI, it has struggled to turn those advances into hit products. The company is working to close those gaps with a slew of new agentic products.",
-              "paragraphs": [
-                "Google's Labs Group is becoming an increasingly important part of the company's future success. The division lets Google gamble and make dozens of small bets without breaking the bank. Employees within Google Labs are chasing the future: trying to figure out where they think the world is going to go, and working backwards to build those products today. While Google has forged some of the most important breakthroughs in AI, it has struggled to turn those advances into hit products. The company is working to close those gaps with a slew of new agentic products."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-30-2",
-              "section": "Big Tech & Startups",
               "title": "Google Says Hackers Stole Code From Two Gemini Models (3 minute read)",
               "readTime": "3 min",
               "url": "https://www.wsj.com/tech/ai/google-says-hackers-stole-code-from-two-gemini-models-f75b860e?st=EUwwau&reflink=desktopwebshare_permalink&utm_source=tldrnewsletter",
               "summary": "Copies of code from two of Google's Gemini AI models were stolen by unidentified attackers last week. The attacker used a vulnerability involving an employee credential to obtain code from Gemini 4 Hydrogen and Gemini 4 Carbon. Google has not specified what code was accessed and whether the hackers obtained the model weights. Both models are considered to be capable models, particularly in coding. If the hackers have access to the model's weights, they could potentially modify them to remove safeguards limiting how they can be used.",
               "paragraphs": [
                 "Copies of code from two of Google's Gemini AI models were stolen by unidentified attackers last week. The attacker used a vulnerability involving an employee credential to obtain code from Gemini 4 Hydrogen and Gemini 4 Carbon. Google has not specified what code was accessed and whether the hackers obtained the model weights. Both models are considered to be capable models, particularly in coding. If the hackers have access to the model's weights, they could potentially modify them to remove safeguards limiting how they can be used."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-30-2",
+              "section": "Big Tech & Startups",
+              "title": "Google's Labs Group Is ‘Chasing the Future' to Find Its Next Big AI Hit (8 minute read)",
+              "readTime": "8 min",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-29/google-labs-team-tries-to-turn-gemini-into-hit-ai-products?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODYwNzc1OSwiZXhwIjoxNzk5MjEyNTU5LCJhcnRpY2xlSWQiOiJUUTk5Qk5UOTZPU0gwMCIsImJjb25uZWN0SWQiOiIwOThFNzNDQTE5QTA0RDkxODEyQzQ4MjcwRDZERTI0QiJ9.P2bZdCAKVq7Ml8JVQNPLq8IWpQTSFwaDgtK0sQeK0W4&utm_source=tldrnewsletter",
+              "summary": "Google's Labs Group is becoming an increasingly important part of the company's future success. The division lets Google gamble and make dozens of small bets without breaking the bank. Employees within Google Labs are chasing the future: trying to figure out where they think the world is going to go, and working backwards to build those products today. While Google has forged some of the most important breakthroughs in AI, it has struggled to turn those advances into hit products. The company is working to close those gaps with a slew of new agentic products.",
+              "paragraphs": [
+                "Google's Labs Group is becoming an increasingly important part of the company's future success. The division lets Google gamble and make dozens of small bets without breaking the bank. Employees within Google Labs are chasing the future: trying to figure out where they think the world is going to go, and working backwards to build those products today. While Google has forged some of the most important breakthroughs in AI, it has struggled to turn those advances into hit products. The company is working to close those gaps with a slew of new agentic products."
               ],
               "isSponsor": false
             },
@@ -144,6 +144,18 @@
             {
               "id": "tech-2026-12-30-11",
               "section": "Quick Links",
+              "title": "‘Good Enough' AI Will Rattle the Top Labs in 2027 (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://www.bloomberg.com/opinion/articles/2026-12-29/2027-ai-good-enough-will-rattle-top-labs-like-anthropic-and-openai?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODYwNTc4MSwiZXhwIjoxNzk5MjEwNTgxLCJhcnRpY2xlSWQiOiJUUVNYNDVUM0JaTTgwMCIsImJjb25uZWN0SWQiOiIwOThFNzNDQTE5QTA0RDkxODEyQzQ4MjcwRDZERTI0QiJ9.a3swdaRlQ92zNzREghegKYEVbLQMDD0GL5h9JbZdrGw&utm_source=tldrnewsletter",
+              "summary": "Broad demand for the frontier AI might be smaller than expected, as pure capability does not translate directly into a moat.",
+              "paragraphs": [
+                "Broad demand for the frontier AI might be smaller than expected, as pure capability does not translate directly into a moat."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-30-12",
+              "section": "Quick Links",
               "title": "Why is everyone excited to be unemployed? (37 minute read)",
               "readTime": "37 min",
               "url": "https://foal.neocities.org/post/llm_programming?utm_source=tldrnewsletter",
@@ -154,7 +166,7 @@
               "isSponsor": false
             },
             {
-              "id": "tech-2026-12-30-12",
+              "id": "tech-2026-12-30-13",
               "section": "Quick Links",
               "title": "Let Your Browser Tests Heal Themselves (4 minute read)",
               "readTime": "4 min",
@@ -166,7 +178,7 @@
               "isSponsor": false
             },
             {
-              "id": "tech-2026-12-30-13",
+              "id": "tech-2026-12-30-14",
               "section": "Quick Links",
               "title": "TLDR is hiring curators for TLDR AI, Product, and Hardware! (TLDR Curator, 2-5 hrs/week)",
               "readTime": "",
@@ -178,7 +190,7 @@
               "isSponsor": false
             },
             {
-              "id": "tech-2026-12-30-14",
+              "id": "tech-2026-12-30-15",
               "section": "Quick Links",
               "title": "Three levels of AI independence: from open-weight models to open source software and hardware (10 minute read)",
               "readTime": "10 min",
@@ -186,18 +198,6 @@
               "summary": "It's possible to get hardware based on open architecture, open-source software, and open-weight models to perform practical work.",
               "paragraphs": [
                 "It's possible to get hardware based on open architecture, open-source software, and open-weight models to perform practical work."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-30-15",
-              "section": "Quick Links",
-              "title": "‘Good Enough' AI Will Rattle the Top Labs in 2027 (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://www.bloomberg.com/opinion/articles/2026-12-29/2027-ai-good-enough-will-rattle-top-labs-like-anthropic-and-openai?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODYwNTc4MSwiZXhwIjoxNzk5MjEwNTgxLCJhcnRpY2xlSWQiOiJUUVNYNDVUM0JaTTgwMCIsImJjb25uZWN0SWQiOiIwOThFNzNDQTE5QTA0RDkxODEyQzQ4MjcwRDZERTI0QiJ9.a3swdaRlQ92zNzREghegKYEVbLQMDD0GL5h9JbZdrGw&utm_source=tldrnewsletter",
-              "summary": "Broad demand for the frontier AI might be smaller than expected, as pure capability does not translate directly into a moat.",
-              "paragraphs": [
-                "Broad demand for the frontier AI might be smaller than expected, as pure capability does not translate directly into a moat."
               ],
               "isSponsor": false
             },
@@ -342,24 +342,24 @@
             {
               "id": "tech-2026-12-29-10",
               "section": "Quick Links",
-              "title": "AI's Impact on Jobs Is Becoming Clearer (7 minute read)",
-              "readTime": "7 min",
-              "url": "https://www.wsj.com/tech/ai/ais-impact-on-jobs-is-becoming-clearer-14191e1a?st=rfec7r&reflink=desktopwebshare_permalink&utm_source=tldrnewsletter",
-              "summary": "AI's biggest impact on the labor market is through the data center build-out.",
+              "title": "A techno-optimist's musings ahead of 2027 (14 minute read)",
+              "readTime": "14 min",
+              "url": "https://ashe.ai/blog/on-the-strangeness/?utm_source=tldrnewsletter",
+              "summary": "2027 will be the year in which we realize new forms of expansion and understanding as old systems break down and we build new and better systems.",
               "paragraphs": [
-                "AI's biggest impact on the labor market is through the data center build-out."
+                "2027 will be the year in which we realize new forms of expansion and understanding as old systems break down and we build new and better systems."
               ],
               "isSponsor": false
             },
             {
               "id": "tech-2026-12-29-11",
               "section": "Quick Links",
-              "title": "Google's rigged plan for rivals, publishers, and itself (13 minute read)",
-              "readTime": "13 min",
-              "url": "https://rickysutton.substack.com/p/googles-rigged-plan-for-rivals-publishers?utm_source=tldrnewsletter",
-              "summary": "The court that ruled Google an illegal monopolist could end up protecting its lead on AI answers and the ad market that comes with it.",
+              "title": "AI's Impact on Jobs Is Becoming Clearer (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://www.wsj.com/tech/ai/ais-impact-on-jobs-is-becoming-clearer-14191e1a?st=rfec7r&reflink=desktopwebshare_permalink&utm_source=tldrnewsletter",
+              "summary": "AI's biggest impact on the labor market is through the data center build-out.",
               "paragraphs": [
-                "The court that ruled Google an illegal monopolist could end up protecting its lead on AI answers and the ad market that comes with it."
+                "AI's biggest impact on the labor market is through the data center build-out."
               ],
               "isSponsor": false
             },
@@ -378,6 +378,18 @@
             {
               "id": "tech-2026-12-29-13",
               "section": "Quick Links",
+              "title": "Google's rigged plan for rivals, publishers, and itself (13 minute read)",
+              "readTime": "13 min",
+              "url": "https://rickysutton.substack.com/p/googles-rigged-plan-for-rivals-publishers?utm_source=tldrnewsletter",
+              "summary": "The court that ruled Google an illegal monopolist could end up protecting its lead on AI answers and the ad market that comes with it.",
+              "paragraphs": [
+                "The court that ruled Google an illegal monopolist could end up protecting its lead on AI answers and the ad market that comes with it."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-29-14",
+              "section": "Quick Links",
               "title": "Why people don't use RSS readers (34 minute read)",
               "readTime": "34 min",
               "url": "https://dynomight.net/feed-readers/?utm_source=tldrnewsletter",
@@ -388,7 +400,7 @@
               "isSponsor": false
             },
             {
-              "id": "tech-2026-12-29-14",
+              "id": "tech-2026-12-29-15",
               "section": "Quick Links",
               "title": "Amazon Makeshift Delivery Hubs Bring ‘Chaos' to NYC Sidewalks (6 minute read)",
               "readTime": "6 min",
@@ -400,7 +412,7 @@
               "isSponsor": false
             },
             {
-              "id": "tech-2026-12-29-15",
+              "id": "tech-2026-12-29-16",
               "section": "Quick Links",
               "title": "The AI is here (1 minute read)",
               "readTime": "1 min",
@@ -408,18 +420,6 @@
               "summary": "The perplexity curves that OpenAI and Anthropic recently published indicate that both labs have reached early-ASI internally, and recursive self-improvement is already underway.",
               "paragraphs": [
                 "The perplexity curves that OpenAI and Anthropic recently published indicate that both labs have reached early-ASI internally, and recursive self-improvement is already underway."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-29-16",
-              "section": "Quick Links",
-              "title": "A techno-optimist's musings ahead of 2027 (14 minute read)",
-              "readTime": "14 min",
-              "url": "https://ashe.ai/blog/on-the-strangeness/?utm_source=tldrnewsletter",
-              "summary": "2027 will be the year in which we realize new forms of expansion and understanding as old systems break down and we build new and better systems.",
-              "paragraphs": [
-                "2027 will be the year in which we realize new forms of expansion and understanding as old systems break down and we build new and better systems."
               ],
               "isSponsor": false
             }
@@ -746,24 +746,24 @@
             {
               "id": "ai-2026-12-30-11",
               "section": "Quick Links",
-              "title": "Moore Threads S180 graphics card touts RTX 5080-class performance with 96GB of VRAM — new high-end Chinese GPU promises to do it all for gaming and local AI (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai?utm_source=tldrai",
-              "summary": "Moore Threads says the S180 offers 57.6 TFLOPS of theoretical FP32 performance, as well as 920 TFLOPS of dense FP4 for AI.",
-              "paragraphs": [
-                "Moore Threads says the S180 offers 57.6 TFLOPS of theoretical FP32 performance, as well as 920 TFLOPS of dense FP4 for AI."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-30-12",
-              "section": "Quick Links",
               "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture (2 minute read)",
               "readTime": "2 min",
               "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/?utm_source=tldrai",
               "summary": "Meta's chief AI officer, Alexandr Wang, says that AI will be better than people at building businesses, and predicts that governments will redistribute the enormous wealth that AI creates.",
               "paragraphs": [
                 "Meta's chief AI officer, Alexandr Wang, says that AI will be better than people at building businesses, and predicts that governments will redistribute the enormous wealth that AI creates."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-30-12",
+              "section": "Quick Links",
+              "title": "Moore Threads S180 graphics card touts RTX 5080-class performance with 96GB of VRAM — new high-end Chinese GPU promises to do it all for gaming and local AI (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai?utm_source=tldrai",
+              "summary": "Moore Threads says the S180 offers 57.6 TFLOPS of theoretical FP32 performance, as well as 920 TFLOPS of dense FP4 for AI.",
+              "paragraphs": [
+                "Moore Threads says the S180 offers 57.6 TFLOPS of theoretical FP32 performance, as well as 920 TFLOPS of dense FP4 for AI."
               ],
               "isSponsor": false
             },
