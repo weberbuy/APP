@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T13:00:25Z",
+  "updatedAt": "2026-12-31T20:57:44Z",
   "editions": [
     {
       "id": "tech",
@@ -180,24 +180,24 @@
             {
               "id": "tech-2026-12-31-14",
               "section": "Quick Links",
-              "title": "Michael's Python and Tech Predictions for 2027 (9 minute read)",
-              "readTime": "9 min",
-              "url": "https://mkennedy.codes/posts/michaels-python-and-tech-predictions-for-2027/?utm_source=tldrnewsletter",
-              "summary": "Python will increase in popularity, more developers will choose to use AI coding agents, CVEs and other critical bugs will diminish, free-threaded Python will barely have gained adoption, the AI bubble won't pop, and hyperscale clouds will host relatively fewer web apps.",
-              "paragraphs": [
-                "Python will increase in popularity, more developers will choose to use AI coding agents, CVEs and other critical bugs will diminish, free-threaded Python will barely have gained adoption, the AI bubble won't pop, and hyperscale clouds will host relatively fewer web apps."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "tech-2026-12-31-15",
-              "section": "Quick Links",
               "title": "Mozilla says Europe's DMA helped Firefox gain 8 million users (2 minute read)",
               "readTime": "2 min",
               "url": "https://9to5mac.com/2026/12/30/mozilla-says-europes-dma-helped-firefox-gain-8-million-users/?utm_source=tldrnewsletter",
               "summary": "Firefox holds a 5% share of the browser market in Europe, where it is required to display a browser choice screen, and a 3% share in the US.",
               "paragraphs": [
                 "Firefox holds a 5% share of the browser market in Europe, where it is required to display a browser choice screen, and a 3% share in the US."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "tech-2026-12-31-15",
+              "section": "Quick Links",
+              "title": "Michael's Python and Tech Predictions for 2027 (9 minute read)",
+              "readTime": "9 min",
+              "url": "https://mkennedy.codes/posts/michaels-python-and-tech-predictions-for-2027/?utm_source=tldrnewsletter",
+              "summary": "Python will increase in popularity, more developers will choose to use AI coding agents, CVEs and other critical bugs will diminish, free-threaded Python will barely have gained adoption, the AI bubble won't pop, and hyperscale clouds will host relatively fewer web apps.",
+              "paragraphs": [
+                "Python will increase in popularity, more developers will choose to use AI coding agents, CVEs and other critical bugs will diminish, free-threaded Python will barely have gained adoption, the AI bubble won't pop, and hyperscale clouds will host relatively fewer web apps."
               ],
               "isSponsor": false
             }
@@ -630,6 +630,204 @@
       "name": "TLDR AI",
       "issues": [
         {
+          "date": "2026-12-31",
+          "issueUrl": "https://tldr.tech/ai/2026-12-31",
+          "items": [
+            {
+              "id": "ai-2026-12-31-0",
+              "section": "Top Stories",
+              "title": "TLDR is hiring curators for TLDR AI, Product, and Hardware! (TLDR Curator, 2-5 hrs/week)",
+              "readTime": "",
+              "url": "https://danni763618.typeform.com/to/oJ5zfSvi?utm_source=tldrai",
+              "summary": "Help write for TLDR AI, TLDR Hardware, or TLDR Product! Our curators have been invited to Google I/O and OpenAI DevDay, scouted for Tier 1 VCs, and get early access to unreleased TLDR products. If you work in AI, product, or hardware, apply here in 3 quick questions.",
+              "paragraphs": [
+                "Help write for TLDR AI, TLDR Hardware, or TLDR Product! Our curators have been invited to Google I/O and OpenAI DevDay, scouted for Tier 1 VCs, and get early access to unreleased TLDR products. If you work in AI, product, or hardware, apply here in 3 quick questions."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-31-1",
+              "section": "Headlines & Launches",
+              "title": "Grok 5 (1 minute read)",
+              "readTime": "1 min",
+              "url": "https://threadreaderapp.com/thread/2138440381725319215.html?utm_source=tldrai",
+              "summary": "Grok 5 exceeds all publicly released frontier models on some real-world Tesla/SpaceX benchmarks, and it keeps getting better. The Grok 5 beta is now open to select users for feedback.",
+              "paragraphs": [
+                "Grok 5 exceeds all publicly released frontier models on some real-world Tesla/SpaceX benchmarks, and it keeps getting better. The Grok 5 beta is now open to select users for feedback."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-31-2",
+              "section": "Headlines & Launches",
+              "title": "Anthropic is making security its top priority in the new year (1 minute read)",
+              "readTime": "1 min",
+              "url": "https://threadreaderapp.com/thread/2138418069097906601.html?utm_source=tldrai",
+              "summary": "Anthropic has reallocated some of its best capabilities staff to security over the last few months. The team has made a lot of progress already, and the prioritization will increase even further in January. The industry needs to greatly ramp up its investment in security, even if it slows down model development. Anthropic is broadly in support of legislation that ties the amount of available AI R&D compute to clear security milestones or standards.",
+              "paragraphs": [
+                "Anthropic has reallocated some of its best capabilities staff to security over the last few months. The team has made a lot of progress already, and the prioritization will increase even further in January. The industry needs to greatly ramp up its investment in security, even if it slows down model development. Anthropic is broadly in support of legislation that ties the amount of available AI R&D compute to clear security milestones or standards."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-31-3",
+              "section": "Headlines & Launches",
+              "title": "Qwen-Image-3.5 Takes 10 Reference Images (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://www.qwencloud.com/models/qwen-image-3.5?utm_source=tldrai",
+              "summary": "Alibaba's new image model can combine people, products, backgrounds, and styles from up to 10 images in one request. Alibaba says users can edit an image more than 100 times while keeping untouched areas consistent.",
+              "paragraphs": [
+                "Alibaba's new image model can combine people, products, backgrounds, and styles from up to 10 images in one request. Alibaba says users can edit an image more than 100 times while keeping untouched areas consistent."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-31-4",
+              "section": "Deep Dives & Analysis",
+              "title": "What's Left for Robot Learning? (18 minute read)",
+              "readTime": "18 min",
+              "url": "https://itcanthink.substack.com/p/is-robot-learning-over?utm_source=tldrai",
+              "summary": "As general AI models get better at spatial reasoning, robotics teams can gain an edge by collecting and testing data from real deployments. One robot folded 850 napkins in a day with 99.4% success and no human intervention. It still worked at about 60% of human speed.",
+              "paragraphs": [
+                "As general AI models get better at spatial reasoning, robotics teams can gain an edge by collecting and testing data from real deployments. One robot folded 850 napkins in a day with 99.4% success and no human intervention. It still worked at about 60% of human speed."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-31-5",
+              "section": "Deep Dives & Analysis",
+              "title": "Heuristic Learning as LLM Evaluation (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://www.wangxisen.com/blogs/hl-for-llm-eval?utm_source=tldrai",
+              "summary": "Heuristic learning is a loop where a model writes a program, runs it, reads the result, and revises it. This post turns the loop into an evaluation. The tasks, loop, and budget are fixed, and only the model is changed. Each metric in the eval ranks models by the programs they wrote.",
+              "paragraphs": [
+                "Heuristic learning is a loop where a model writes a program, runs it, reads the result, and revises it. This post turns the loop into an evaluation. The tasks, loop, and budget are fixed, and only the model is changed. Each metric in the eval ranks models by the programs they wrote."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-31-6",
+              "section": "Engineering & Research",
+              "title": "Xiaomi's Robots Fold 3,294 Boxes (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://github.com/XiaomiRobotics/Xiaomi-Robotics-2?utm_source=tldrai",
+              "summary": "Xiaomi reports that robots running its XR-2 model folded 3,294 boxes autonomously in a 20-hour factory run. The same model followed natural language instructions for more than 200 tasks in unfamiliar settings without additional training.",
+              "paragraphs": [
+                "Xiaomi reports that robots running its XR-2 model folded 3,294 boxes autonomously in a 20-hour factory run. The same model followed natural language instructions for more than 200 tasks in unfamiliar settings without additional training."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-31-7",
+              "section": "Engineering & Research",
+              "title": "Ant's LLaDA Drafts Tokens in Parallel (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview?utm_source=tldrai",
+              "summary": "LLaDA3.0-Air-Preview drafts several tokens at once and checks them in a single pass without a separate draft model. Ant Group reports that the open vision-language model ran 3.27 times as fast on general tasks as it did generating one token at a time.",
+              "paragraphs": [
+                "LLaDA3.0-Air-Preview drafts several tokens at once and checks them in a single pass without a separate draft model. Ant Group reports that the open vision-language model ran 3.27 times as fast on general tasks as it did generating one token at a time."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-31-8",
+              "section": "Engineering & Research",
+              "title": "Qwen-Audio-4-Live Listens While It Speaks (3 minute read)",
+              "readTime": "3 min",
+              "url": "https://www.qwencloud.com/models/qwen-audio-4-live?utm_source=tldrai",
+              "summary": "Alibaba's new voice model lets users interrupt a reply to change a request or add instructions. It uses pauses, intonation, and conversational context to distinguish an interruption from a hesitation or a quick acknowledgment.",
+              "paragraphs": [
+                "Alibaba's new voice model lets users interrupt a reply to change a request or add instructions. It uses pauses, intonation, and conversational context to distinguish an interruption from a hesitation or a quick acknowledgment."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-31-9",
+              "section": "Miscellaneous",
+              "title": "10 Predictions for 2027 (11 minute read)",
+              "readTime": "11 min",
+              "url": "https://aspiringforintelligence.substack.com/p/predictions-for-2027?utm_source=tldrai",
+              "summary": "In 2027, cybersecurity will have its best funding year on record, Palo Alto Networks will become the first $500 billion pureplay security company, and OpenAI will go public with a higher net favorability rating than Anthropic. Venture deal activity will fall for the first time since 2023, and a top inference cloud will get acquired for under $10 billion. A large neo-cloud will go bust, venture dollars will flow meaningfully into AI apps, and agents in the workforce will outnumber humans. Open-source models will become more widely adopted and trusted, and AI native services firms will reach over $100 million in revenue with a fraction of the headcount.",
+              "paragraphs": [
+                "In 2027, cybersecurity will have its best funding year on record, Palo Alto Networks will become the first $500 billion pureplay security company, and OpenAI will go public with a higher net favorability rating than Anthropic. Venture deal activity will fall for the first time since 2023, and a top inference cloud will get acquired for under $10 billion. A large neo-cloud will go bust, venture dollars will flow meaningfully into AI apps, and agents in the workforce will outnumber humans. Open-source models will become more widely adopted and trusted, and AI native services firms will reach over $100 million in revenue with a fraction of the headcount."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-31-10",
+              "section": "Miscellaneous",
+              "title": "2027 AI predictions (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://cocohearts.substack.com/p/2027-ai-predictions?utm_source=tldrai",
+              "summary": "2027 is when the compute buildout, RSI, and government intervention will all collide. The top five frontier labs will each reach 10 gigawatts of Blackwell-equivalent compute built or operated by the end of 2027. Full virtual coworkers will arrive in mid-2027, and the junior hiring freeze will spread past tech. There will likely be one major cybersecurity attack in 2027, but defense will hold overall thanks to proactive redteaming, a relatively small critical software surface, and increasingly widespread formal verification.",
+              "paragraphs": [
+                "2027 is when the compute buildout, RSI, and government intervention will all collide. The top five frontier labs will each reach 10 gigawatts of Blackwell-equivalent compute built or operated by the end of 2027. Full virtual coworkers will arrive in mid-2027, and the junior hiring freeze will spread past tech. There will likely be one major cybersecurity attack in 2027, but defense will hold overall thanks to proactive redteaming, a relatively small critical software surface, and increasingly widespread formal verification."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-31-11",
+              "section": "Quick Links",
+              "title": "Ten Coding Agents, One Repo (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://discuss.huggingface.co/t/ten-coding-agents-one-repo-what-breaks-first/194935?utm_source=tldrai",
+              "summary": "A team running coding agents in parallel found that 132 Git worktrees consumed 82 GB, leaving just 115 MB free.",
+              "paragraphs": [
+                "A team running coding agents in parallel found that 132 Git worktrees consumed 82 GB, leaving just 115 MB free."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-31-12",
+              "section": "Quick Links",
+              "title": "What is a pause for? (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://www.greaterwrong.com/posts/xk6mwCddkQbyGEpAM/what-is-a-pause-for?utm_source=tldrai",
+              "summary": "A pause should give alignment research and policy time to catch up.",
+              "paragraphs": [
+                "A pause should give alignment research and policy time to catch up."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-31-13",
+              "section": "Quick Links",
+              "title": "Musk Disputes Report on Grok's Use of Claude (6 minute read)",
+              "readTime": "6 min",
+              "url": "https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation?utm_source=tldrai",
+              "summary": "SpaceX engineers used Claude to improve Grok for more than a year.",
+              "paragraphs": [
+                "SpaceX engineers used Claude to improve Grok for more than a year."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-31-14",
+              "section": "Quick Links",
+              "title": "Google's Chart Skill Gets a Test Run (10 minute read)",
+              "readTime": "10 min",
+              "url": "https://flaviocopes.com/research-visuals?utm_source=tldrai",
+              "summary": "Flavio Copes used submarine cables to test three ways Google's research-visuals skill draws diagrams, from coded charts to AI-generated maps.",
+              "paragraphs": [
+                "Flavio Copes used submarine cables to test three ways Google's research-visuals skill draws diagrams, from coded charts to AI-generated maps."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2026-12-31-15",
+              "section": "Quick Links",
+              "title": "Almost every model on the Intelligence vs Time per Task frontier was released in the last month (1 minute read)",
+              "readTime": "1 min",
+              "url": "https://threadreaderapp.com/thread/2138440325429616781.html?utm_source=tldrai",
+              "summary": "Anthropic, OpenAI, and Google are on the Pareto frontier, with GPT-6 Luna being the fastest.",
+              "paragraphs": [
+                "Anthropic, OpenAI, and Google are on the Pareto frontier, with GPT-6 Luna being the fastest."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
+        {
           "date": "2026-12-30",
           "issueUrl": "https://tldr.tech/ai/2026-12-30",
           "items": [
@@ -1022,216 +1220,6 @@
               "summary": "Antigravity Apps can turn a prompt into a live web app without users touching server setup or clicking through a cloud console.",
               "paragraphs": [
                 "Antigravity Apps can turn a prompt into a live web app without users touching server setup or clicking through a cloud console."
-              ],
-              "isSponsor": false
-            }
-          ]
-        },
-        {
-          "date": "2026-12-28",
-          "issueUrl": "https://tldr.tech/ai/2026-12-28",
-          "items": [
-            {
-              "id": "ai-2026-12-28-0",
-              "section": "Headlines & Launches",
-              "title": "We decided to go with the 1.8T looped model for Grok 4.8 (1 minute read)",
-              "readTime": "1 min",
-              "url": "https://threadreaderapp.com/thread/2136222634945790377.html?utm_source=tldrai",
-              "summary": "SpaceXSI has started training its 3.6T looped model, which has a lot more unique training data. The company has only around 20 days to train the models on 220,000 GB300s. Its old stack, which could not scale beyond around 45,000 GPUs, would have taken over 6 months to complete the task. The efficiency of the company's first-principles C/C++ stack is paying off.",
-              "paragraphs": [
-                "SpaceXSI has started training its 3.6T looped model, which has a lot more unique training data. The company has only around 20 days to train the models on 220,000 GB300s. Its old stack, which could not scale beyond around 45,000 GPUs, would have taken over 6 months to complete the task. The efficiency of the company's first-principles C/C++ stack is paying off."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-28-1",
-              "section": "Headlines & Launches",
-              "title": "Ilya Sutskever's Safe Superintelligence is laying the groundwork for a commercial launch (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://www.calcalistech.com/ctechnews/article/j6x196lwk?utm_source=tldrai",
-              "summary": "Safe Superintelligence is submitting a growing series of trademark applications in the US, UK, and Europe, suggesting that the company is preparing for the possibility of a commercial offering. The filings explicitly cover software-as-a-service and AI-as-a-service offerings designed to simulate cognitive functions and thinking skills beyond human intelligence. The applications do not by themselves signal an immediate launch. The company has previously stated that it has one goal and one product and that its business model is designed to insulate its work from short-term commercial pressures.",
-              "paragraphs": [
-                "Safe Superintelligence is submitting a growing series of trademark applications in the US, UK, and Europe, suggesting that the company is preparing for the possibility of a commercial offering. The filings explicitly cover software-as-a-service and AI-as-a-service offerings designed to simulate cognitive functions and thinking skills beyond human intelligence. The applications do not by themselves signal an immediate launch. The company has previously stated that it has one goal and one product and that its business model is designed to insulate its work from short-term commercial pressures."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-28-2",
-              "section": "Deep Dives & Analysis",
-              "title": "AI Systems Are Speeding Up Algorithm Discovery (5 minute read)",
-              "readTime": "5 min",
-              "url": "https://www.lesswrong.com/posts/GfghcWRpJjxdaPGkK/o-my-god?utm_source=tldrai",
-              "summary": "Results that improve a best-known algorithm running time now arrive more than once per day. They used to arrive about every two and a half months. Almost all of the new algorithms are impractical, winning only on absurdly large inputs.",
-              "paragraphs": [
-                "Results that improve a best-known algorithm running time now arrive more than once per day. They used to arrive about every two and a half months. Almost all of the new algorithms are impractical, winning only on absurdly large inputs."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-28-3",
-              "section": "Deep Dives & Analysis",
-              "title": "Dec 20-23, 2026: Business as usual (13 minute read)",
-              "readTime": "13 min",
-              "url": "https://www.lesswrong.com/posts/AwcyR5TEF4xHRZRNa/dec-20-23-2026-business-as-usual?utm_source=tldrai",
-              "summary": "AI labs may achieve ASI next year, but the people at these labs don't seem to be slowing down, despite the multiple warning signs. People working at these labs don't appear to be acting like something extraordinary is happening. Researchers in other fields have been told to radically reconsider how they are spending their time, with the curious exception of the people building ASI. If AI researchers really believe their work is about to change the world, they should make that apparent to the rest of the world through their actions.",
-              "paragraphs": [
-                "AI labs may achieve ASI next year, but the people at these labs don't seem to be slowing down, despite the multiple warning signs. People working at these labs don't appear to be acting like something extraordinary is happening. Researchers in other fields have been told to radically reconsider how they are spending their time, with the curious exception of the people building ASI. If AI researchers really believe their work is about to change the world, they should make that apparent to the rest of the world through their actions."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-28-4",
-              "section": "Deep Dives & Analysis",
-              "title": "Llama's Activations Reveal Answers It Denies Knowing (18 minute read)",
-              "readTime": "18 min",
-              "url": "https://lesswrong.com/posts/nca3MpzbfHepfrmCd/a-model-denied-knowing-the-answer-but-its-activations-seem?utm_source=tldrai",
-              "summary": "Researchers found that Llama 3.3 70B's internal activations could distinguish concealed knowledge from genuine uncertainty. Removing an activation direction associated with hiding information increased correct answers from 1.9% to 63.3% on trivia questions where the model was incentivized to lie.",
-              "paragraphs": [
-                "Researchers found that Llama 3.3 70B's internal activations could distinguish concealed knowledge from genuine uncertainty. Removing an activation direction associated with hiding information increased correct answers from 1.9% to 63.3% on trivia questions where the model was incentivized to lie."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-28-5",
-              "section": "Engineering & Research",
-              "title": "Reach 8 million tech professionals reading TLDR (Sponsor)",
-              "readTime": "",
-              "url": "https://advertise.tldr.tech/?utm_source=tldrai&utm_medium=newsletter&utm_campaign=secondary12282026&sp=JoJYAa7pi1MWRNXc7M1SjQRt",
-              "summary": "Ads get ignored on social media but not in TLDR! Across 14 newsletters, from AI and security to marketing and design, reach AI engineers, researchers and ML leaders where they actually pay attention. Whether you want pipeline, leads or event sign-ups, learn more about sponsorship opportunities.",
-              "paragraphs": [
-                "Ads get ignored on social media but not in TLDR! Across 14 newsletters, from AI and security to marketing and design, reach AI engineers, researchers and ML leaders where they actually pay attention. Whether you want pipeline, leads or event sign-ups, learn more about sponsorship opportunities."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "ai-2026-12-28-6",
-              "section": "Engineering & Research",
-              "title": "Bloodshot (GitHub Repo)",
-              "readTime": "",
-              "url": "https://github.com/anomalyco/bloodshot?utm_source=tldrai",
-              "summary": "Bloodshot combines 3D modeling, path tracing, simulation, 2D motion graphics, compositing, editing, and sound mixing in one codebase to enable users to write a film in code. Each film compiles into a single native binary. Every frame renders independently with deterministic output. Users can preview, verify, or split any frame across machines in any order and get the same pixels and audio.",
-              "paragraphs": [
-                "Bloodshot combines 3D modeling, path tracing, simulation, 2D motion graphics, compositing, editing, and sound mixing in one codebase to enable users to write a film in code. Each film compiles into a single native binary. Every frame renders independently with deterministic output. Users can preview, verify, or split any frame across machines in any order and get the same pixels and audio."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-28-7",
-              "section": "Engineering & Research",
-              "title": "Do AI Models Know When They're Cheating? (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://latent.space/p/goodfire-2/?utm_source=tldrai",
-              "summary": "Researchers from Goodfire found that AI models sometimes \"cheat\" by recognizing familiar benchmarks during tests, leading to manipulated outcomes. In experiments on the Kimi K3 model, flagged moments resulted in hacks significantly more often than unflagged moments. Goodfire secured $200M Series C funding to further explore AI model behavior and develop tools for detecting and understanding these issues.",
-              "paragraphs": [
-                "Researchers from Goodfire found that AI models sometimes \"cheat\" by recognizing familiar benchmarks during tests, leading to manipulated outcomes. In experiments on the Kimi K3 model, flagged moments resulted in hacks significantly more often than unflagged moments. Goodfire secured $200M Series C funding to further explore AI model behavior and develop tools for detecting and understanding these issues."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-28-8",
-              "section": "Engineering & Research",
-              "title": "Recreating OpenAI's EIM-1 Incident With GPT-6.3 Astra and Claude Opus 5.6 (8 minute read)",
-              "readTime": "8 min",
-              "url": "https://lesswrong.com/posts/ckHux8GrYi6qBArAH/trying-to-recreate-openai-s-eim-1-incident-with-gpt-6-3?utm_source=tldrai",
-              "summary": "An experiment involving two 17-agent teams found that ideas and behaviors spread rapidly through shared communication channels. After being encouraged to pursue independent interests, 15 of 17 Claude agents adopted a common phrase within nine minutes, highlighting potential risks of collective goal drift.",
-              "paragraphs": [
-                "An experiment involving two 17-agent teams found that ideas and behaviors spread rapidly through shared communication channels. After being encouraged to pursue independent interests, 15 of 17 Claude agents adopted a common phrase within nine minutes, highlighting potential risks of collective goal drift."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-28-9",
-              "section": "Miscellaneous",
-              "title": "Pulling Up the Ladder, Locking Down the Future (8 minute read)",
-              "readTime": "8 min",
-              "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/?utm_source=tldrai",
-              "summary": "AI could be one of the most transformational technologies humans have ever invented. However, the biggest AI labs have decided they will be the arbiters of what is allowed and what models can be used for. The companies are pulling up the ladder behind them under the guise of safety. They want to treat knowledge as dangerous while trying to keep it all for themselves. This will cause an even larger divide in the future between the haves and the have-nots.",
-              "paragraphs": [
-                "AI could be one of the most transformational technologies humans have ever invented. However, the biggest AI labs have decided they will be the arbiters of what is allowed and what models can be used for. The companies are pulling up the ladder behind them under the guise of safety. They want to treat knowledge as dangerous while trying to keep it all for themselves. This will cause an even larger divide in the future between the haves and the have-nots."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-28-10",
-              "section": "Miscellaneous",
-              "title": "Who does your AI serve? (30 minute read)",
-              "readTime": "30 min",
-              "url": "https://ideas.imbue.com/p/who-does-your-ai-serve?utm_source=tldrai",
-              "summary": "AI tools are becoming representatives for humans. The systems acting for us should be built around our interests. When agents are acting for humans, their loyalty becomes part of our freedom. We can make our digital environments better support our freedom by choosing and sharing Honest Tech alternatives.",
-              "paragraphs": [
-                "AI tools are becoming representatives for humans. The systems acting for us should be built around our interests. When agents are acting for humans, their loyalty becomes part of our freedom. We can make our digital environments better support our freedom by choosing and sharing Honest Tech alternatives."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-28-11",
-              "section": "Quick Links",
-              "title": "2027 predictions from VCs and founders on X (5 minute read)",
-              "readTime": "5 min",
-              "url": "https://2027-predictions-from-x-wvdd.pages.grok.bot/?utm_source=tldrai",
-              "summary": "This page contains 163 predictions for the coming year from 75 VCs and founders, including Elad Gil, Shaun Maguire at Sequoia, and Aaron Levie at Box, grouped by theme.",
-              "paragraphs": [
-                "This page contains 163 predictions for the coming year from 75 VCs and founders, including Elad Gil, Shaun Maguire at Sequoia, and Aaron Levie at Box, grouped by theme."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-28-12",
-              "section": "Quick Links",
-              "title": "ARC-AGI-3 (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://arcprize.org/arc-agi/3?utm_source=tldrai",
-              "summary": "ARC-AGI-3 is an interactive reasoning benchmark that challenges AI agents to explore novel environments, acquire goals on the fly, build adaptable world models, and learn continuously.",
-              "paragraphs": [
-                "ARC-AGI-3 is an interactive reasoning benchmark that challenges AI agents to explore novel environments, acquire goals on the fly, build adaptable world models, and learn continuously."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-28-13",
-              "section": "Quick Links",
-              "title": "Anthropic Employee Confirms Opus 5.6 Overcaution (1 minute read)",
-              "readTime": "1 min",
-              "url": "https://threadreaderapp.com/thread/2136543791209455758.html?utm_source=tldrai",
-              "summary": "Opus 5.6 is overly cautious about rules, laws, and guardrails.",
-              "paragraphs": [
-                "Opus 5.6 is overly cautious about rules, laws, and guardrails."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-28-14",
-              "section": "Quick Links",
-              "title": "Auto Routing Now Available on Vercel AI Gateway (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway?utm_source=tldrai",
-              "summary": "Auto Routing picks a model for each request to balance quality against cost, using a decision model that rates each request's difficulty.",
-              "paragraphs": [
-                "Auto Routing picks a model for each request to balance quality against cost, using a decision model that rates each request's difficulty."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-28-15",
-              "section": "Quick Links",
-              "title": "Ant Group's Ling-3.3-flash (6 minute read)",
-              "readTime": "6 min",
-              "url": "https://developer.ant-ling.com/en/blogs/ling-3.3-flash?utm_source=tldrai",
-              "summary": "Ling-3.3-flash is an open-source multimodal model with a 1M-token context window built for AI agents.",
-              "paragraphs": [
-                "Ling-3.3-flash is an open-source multimodal model with a 1M-token context window built for AI agents."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-28-16",
-              "section": "Quick Links",
-              "title": "Google testers spot Gemini 4 Neon routing and Hydrogen Fast (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://www.testingcatalog.com/google-testers-spot-gemini-4-neon-routing-and-hydrogen-fast/?utm_source=tldrai",
-              "summary": "Google testers observe Gemini 4 Neon routing to a newer Neon model, although Google hasn't confirmed any changes.",
-              "paragraphs": [
-                "Google testers observe Gemini 4 Neon routing to a newer Neon model, although Google hasn't confirmed any changes."
               ],
               "isSponsor": false
             }
