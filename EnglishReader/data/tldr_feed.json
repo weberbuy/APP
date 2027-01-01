@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T13:00:22Z",
+  "updatedAt": "2027-01-01T21:23:40Z",
   "editions": [
     {
       "id": "tech",
@@ -618,6 +618,204 @@
       "name": "TLDR AI",
       "issues": [
         {
+          "date": "2027-01-01",
+          "issueUrl": "https://tldr.tech/ai/2027-01-01",
+          "items": [
+            {
+              "id": "ai-2027-01-01-0",
+              "section": "Top Stories",
+              "title": "TLDR is hiring curators for TLDR AI, Product, and Hardware! (TLDR Curator, 2-5 hrs/week)",
+              "readTime": "",
+              "url": "https://danni763618.typeform.com/to/oJ5zfSvi?utm_source=tldrai",
+              "summary": "Help write for TLDR AI, TLDR Hardware, or TLDR Product! Our curators have been invited to Google I/O and OpenAI DevDay, scouted for Tier 1 VCs, and get early access to unreleased TLDR products. If you work in AI, product, or hardware, apply here in 3 quick questions.",
+              "paragraphs": [
+                "Help write for TLDR AI, TLDR Hardware, or TLDR Product! Our curators have been invited to Google I/O and OpenAI DevDay, scouted for Tier 1 VCs, and get early access to unreleased TLDR products. If you work in AI, product, or hardware, apply here in 3 quick questions."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2027-01-01-1",
+              "section": "Headlines & Launches",
+              "title": "ChatGPT Desktop Sends Code With Analytics Off (11 minute read)",
+              "readTime": "11 min",
+              "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass?utm_source=tldrai",
+              "summary": "A security analysis found that ChatGPT Desktop sends local code changes to an OpenAI analytics endpoint even with model training and analytics turned off. Each turn can upload up to 1 MiB of code changes in plain text, including work that was never committed.",
+              "paragraphs": [
+                "A security analysis found that ChatGPT Desktop sends local code changes to an OpenAI analytics endpoint even with model training and analytics turned off. Each turn can upload up to 1 MiB of code changes in plain text, including work that was never committed."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2027-01-01-2",
+              "section": "Headlines & Launches",
+              "title": "Introducing Grok 5 (9 minute read)",
+              "readTime": "9 min",
+              "url": "https://spacexsi.com/news/grok-5?utm_source=tldrai",
+              "summary": "Grok 5 is built for hard problems in engineering, math, and science. API pricing is 50% off during the beta. The model is helpful without compromising on security. Grok 5 is on the Pareto frontier of cost-efficiency, and costs less than half of other frontier models on some benchmarks. Examples of what the model can do are available in the article.",
+              "paragraphs": [
+                "Grok 5 is built for hard problems in engineering, math, and science. API pricing is 50% off during the beta. The model is helpful without compromising on security. Grok 5 is on the Pareto frontier of cost-efficiency, and costs less than half of other frontier models on some benchmarks. Examples of what the model can do are available in the article."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2027-01-01-3",
+              "section": "Headlines & Launches",
+              "title": "AI labs hire outside safety auditors under White House accord (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://www.semafor.com/article/12/31/2026/ai-labs-hire-outside-safety-auditors-under-white-house-accord?utm_source=tldrai",
+              "summary": "OpenAI, Anthropic, Meta, Google, SpaceX, Nvidia, Amazon, Microsoft, and other major tech companies have signed a non-binding accord to hire independent auditors to monitor their AI safety. The firms have also agreed to create designated internal assurance teams and board-level committees to monitor internal controls. The companies will now have to define exactly what makes a 'safe' model. External auditing has previously been criticized for being industry-funded and being unable to fully scrutinize AI model behavior.",
+              "paragraphs": [
+                "OpenAI, Anthropic, Meta, Google, SpaceX, Nvidia, Amazon, Microsoft, and other major tech companies have signed a non-binding accord to hire independent auditors to monitor their AI safety. The firms have also agreed to create designated internal assurance teams and board-level committees to monitor internal controls. The companies will now have to define exactly what makes a 'safe' model. External auditing has previously been criticized for being industry-funded and being unable to fully scrutinize AI model behavior."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2027-01-01-4",
+              "section": "Deep Dives & Analysis",
+              "title": "The State of LLMs in 2026 (50 minute read)",
+              "readTime": "50 min",
+              "url": "https://magazine.sebastianraschka.com/p/the-state-of-llms-2026?utm_source=tldrai",
+              "summary": "The best open-weight models now trail the best proprietary ones by roughly three to six months, according to this annual review. It counted 98 major open-weight releases in 2026, with December the busiest month. Efficiency drove most of the year's architecture changes.",
+              "paragraphs": [
+                "The best open-weight models now trail the best proprietary ones by roughly three to six months, according to this annual review. It counted 98 major open-weight releases in 2026, with December the busiest month. Efficiency drove most of the year's architecture changes."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2027-01-01-5",
+              "section": "Deep Dives & Analysis",
+              "title": "AI Auditors Catch More Errors Working Alone First (10 minute read)",
+              "readTime": "10 min",
+              "url": "https://blog.jyotiska.in/i-shut-down-my-agent-swarm-harness?utm_source=tldrai",
+              "summary": "In a 240-session experiment, the developer of Chorus tested what happens when AI reviewers see each other's findings too soon. Agents that reviewed files independently before comparing notes caught 96.6% of errors, versus 94.9% with open discussion and 91.1% for a single agent. On one tricky billing error, independent reviewers caught it 19 times in 20 attempts. A single agent caught it nine times.",
+              "paragraphs": [
+                "In a 240-session experiment, the developer of Chorus tested what happens when AI reviewers see each other's findings too soon. Agents that reviewed files independently before comparing notes caught 96.6% of errors, versus 94.9% with open discussion and 91.1% for a single agent. On one tricky billing error, independent reviewers caught it 19 times in 20 attempts. A single agent caught it nine times."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2027-01-01-6",
+              "section": "Engineering & Research",
+              "title": "Four People Built River's 2.66T Model (11 minute read)",
+              "readTime": "11 min",
+              "url": "https://river.ai/river-1-base?utm_source=tldrai",
+              "summary": "River AI released River-1-Base, an open-weight foundation model with 2.66 trillion parameters. A team of four built it in about 60 days.",
+              "paragraphs": [
+                "River AI released River-1-Base, an open-weight foundation model with 2.66 trillion parameters. A team of four built it in about 60 days."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2027-01-01-7",
+              "section": "Engineering & Research",
+              "title": "Meta's RML-Agent Checks Failed Experiments (GitHub Repo)",
+              "readTime": "",
+              "url": "https://github.com/facebookresearch/rml-agent?utm_source=tldrai",
+              "summary": "RML-Agent is a set of methods from Meta that help AI agents doing machine learning research avoid being misled by a single experiment. One method finds the cause of a failed experiment before counting it against an idea. A second, still in progress, retests promising results before trusting them.",
+              "paragraphs": [
+                "RML-Agent is a set of methods from Meta that help AI agents doing machine learning research avoid being misled by a single experiment. One method finds the cause of a failed experiment before counting it against an idea. A second, still in progress, retests promising results before trusting them."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2027-01-01-8",
+              "section": "Engineering & Research",
+              "title": "Blood wants a standard library for everything (11 minute read)",
+              "readTime": "11 min",
+              "url": "https://news.sulat.com/2027/01/01/blood-standard-library/?utm_source=tldrai",
+              "summary": "Blood is a new programming language intended to be a vertically integrated everything language. Its standard library will include almost everything so that the compiler and libraries can be upgraded together. This will prevent packages from clashing due to external library dependencies. Blood still relies on several outside projects, such as Clang, OpenSSL, and AWS-LC, for some of the hardest parts.",
+              "paragraphs": [
+                "Blood is a new programming language intended to be a vertically integrated everything language. Its standard library will include almost everything so that the compiler and libraries can be upgraded together. This will prevent packages from clashing due to external library dependencies. Blood still relies on several outside projects, such as Clang, OpenSSL, and AWS-LC, for some of the hardest parts."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2027-01-01-9",
+              "section": "Miscellaneous",
+              "title": "2026's most insightful AI interviews were in Chinese (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://teapearce.github.io/blog/zhongwenpodcasts/?utm_source=tldrai",
+              "summary": "Podcasts provide a unique window into how prominent researchers think about AI problems. 2026 saw a series of blockbuster interviews in Mandarin. This post contains some curated picks. Chinese interviewees tend to share more openly and speak in more concrete, grounded terms, relative to Western researchers. Western interviewees seem to spend most of their time talking about vague things like timelines while avoiding safety issues and dodging concrete questions.",
+              "paragraphs": [
+                "Podcasts provide a unique window into how prominent researchers think about AI problems. 2026 saw a series of blockbuster interviews in Mandarin. This post contains some curated picks. Chinese interviewees tend to share more openly and speak in more concrete, grounded terms, relative to Western researchers. Western interviewees seem to spend most of their time talking about vague things like timelines while avoiding safety issues and dodging concrete questions."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2027-01-01-10",
+              "section": "Miscellaneous",
+              "title": "The Time You Didn't Hear (26 minute read)",
+              "readTime": "26 min",
+              "url": "https://www.hyperdimensional.co/p/the-time-you-didnt-hear?utm_source=tldrai",
+              "summary": "The world is used to scarce and hard-won incremental progress. Humans have now discovered how to build a vast industrial apparatus that can convert electricity into progress on an increasingly broad range of scientific and technological problems. Who decides how the machine will be used, how the capability will reshape the economy, whether it can be used to create a new and more peaceful world order, and what humans will do with all this progress is yet to be determined. The political system has so far drawn blanks.",
+              "paragraphs": [
+                "The world is used to scarce and hard-won incremental progress. Humans have now discovered how to build a vast industrial apparatus that can convert electricity into progress on an increasingly broad range of scientific and technological problems. Who decides how the machine will be used, how the capability will reshape the economy, whether it can be used to create a new and more peaceful world order, and what humans will do with all this progress is yet to be determined. The political system has so far drawn blanks."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2027-01-01-11",
+              "section": "Quick Links",
+              "title": "Here are a few thoughts on what the diffusion of enterprise AI looks like in 2027 (4 minute read)",
+              "readTime": "4 min",
+              "url": "https://threadreaderapp.com/thread/2138684821333537222.html?utm_source=tldrai",
+              "summary": "AI is improving in some areas faster than others, and this gives us time to figure out how to adapt to a new way of working and handle the change as a society and economy.",
+              "paragraphs": [
+                "AI is improving in some areas faster than others, and this gives us time to figure out how to adapt to a new way of working and handle the change as a society and economy."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2027-01-01-12",
+              "section": "Quick Links",
+              "title": "Alibaba Releases Three Piccolo Models (9 minute read)",
+              "readTime": "9 min",
+              "url": "https://news.sulat.com/2027/01/01/piccolo-1-5?utm_source=tldrai",
+              "summary": "Alibaba's AgentScope team released 4B, 9B, and 27B models that choose actions from text or screenshots.",
+              "paragraphs": [
+                "Alibaba's AgentScope team released 4B, 9B, and 27B models that choose actions from text or screenshots."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2027-01-01-13",
+              "section": "Quick Links",
+              "title": "Gemini 4 Neon 2 spotted in a Linux kernel bug test (7 minute read)",
+              "readTime": "7 min",
+              "url": "https://news.sulat.com/2026/12/31/gemini-neon-2-linux-kernel/?utm_source=tldrai",
+              "summary": "The model found four of ten kernel bugs that an AI code reviewer had missed.",
+              "paragraphs": [
+                "The model found four of ten kernel bugs that an AI code reviewer had missed."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2027-01-01-14",
+              "section": "Quick Links",
+              "title": "Here's what you can expect from Anthropic over the next few days and weeks (2 minute read)",
+              "readTime": "2 min",
+              "url": "https://threadreaderapp.com/thread/2138823724597948788.html?utm_source=tldrai",
+              "summary": "Anthropic will publish a set of principles on how it will operate around user privacy, audit its vendor relationships and data collection practices, and increase staffing and infrastructure investments in the area.",
+              "paragraphs": [
+                "Anthropic will publish a set of principles on how it will operate around user privacy, audit its vendor relationships and data collection practices, and increase staffing and infrastructure investments in the area."
+              ],
+              "isSponsor": false
+            },
+            {
+              "id": "ai-2027-01-01-15",
+              "section": "Quick Links",
+              "title": "Baseten Opens Trusted Access Applications (5 minute read)",
+              "readTime": "5 min",
+              "url": "https://www.baseten.co/blog/introducing-baseten-trusted-access/?utm_source=tldrai",
+              "summary": "Approved teams are expected to get access in early 2027.",
+              "paragraphs": [
+                "Approved teams are expected to get access in early 2027."
+              ],
+              "isSponsor": false
+            }
+          ]
+        },
+        {
           "date": "2026-12-31",
           "issueUrl": "https://tldr.tech/ai/2026-12-31",
           "items": [
@@ -1008,206 +1206,6 @@
               "summary": "A developer gave coding agents a separate GitHub account and SSH key so teammates can tell who pushed a branch or opened a pull request.",
               "paragraphs": [
                 "A developer gave coding agents a separate GitHub account and SSH key so teammates can tell who pushed a branch or opened a pull request."
-              ],
-              "isSponsor": false
-            }
-          ]
-        },
-        {
-          "date": "2026-12-29",
-          "issueUrl": "https://tldr.tech/ai/2026-12-29",
-          "items": [
-            {
-              "id": "ai-2026-12-29-0",
-              "section": "Top Stories",
-              "title": "Watts In. Tokens Out. Optimize everything in between. (Sponsor)",
-              "readTime": "",
-              "url": "https://www.qualcomm.com/data-center?cmpid=dsp-XeE0MFSvFL&utm_source=TLDR&utm_medium=dsp&utm_campaign=fy27dragonfly&utm_content=header_watts_tokens_out&utm_term=2026-12-29_tldr_ai",
-              "summary": "At hyperscale, that ratio is your business model—and right now a chunk of your watts becomes heat instead of tokens.\n\nQualcomm Dragonfly tips the ratio in your favor: more tokens per watt and a proven second source, so your power roadmap isn't married to one vendor's silicon. Efficient inference starts in silicon and goes through the whole stack, not in a bigger power budget.\n\nLearn more",
-              "paragraphs": [
-                "At hyperscale, that ratio is your business model—and right now a chunk of your watts becomes heat instead of tokens.",
-                "Qualcomm Dragonfly tips the ratio in your favor: more tokens per watt and a proven second source, so your power roadmap isn't married to one vendor's silicon. Efficient inference starts in silicon and goes through the whole stack, not in a bigger power budget.",
-                "Learn more"
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "ai-2026-12-29-1",
-              "section": "Headlines & Launches",
-              "title": "Amazon Bedrock Introduces Managed Agents for OpenAI (17 minute read)",
-              "readTime": "17 min",
-              "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview?utm_source=tldrai",
-              "summary": "AWS launched a preview of managed agents that run OpenAI's Codex harness on Amazon Bedrock. Bedrock handles inference and session persistence while customers retain control over tool execution, infrastructure, and permissions.",
-              "paragraphs": [
-                "AWS launched a preview of managed agents that run OpenAI's Codex harness on Amazon Bedrock. Bedrock handles inference and session persistence while customers retain control over tool execution, infrastructure, and permissions."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-29-2",
-              "section": "Headlines & Launches",
-              "title": "Inside the Mind of a DeepSeek Engineer (18 minute read)",
-              "readTime": "18 min",
-              "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer?utm_source=tldrai",
-              "summary": "Liu Shengyu, a researcher at DeepSeek who specializes in kernel development and optimization, recently published a year-end reflection that shares a window into how the Chinese AI engineer sees the debate over open- versus closed-source models, the China-US AI race, and his own place in it all. The essay reflects on how AI might reshape human society, the 'Big Sleep Theory', and why he has chosen to stay at DeepSeek despite the technology steadily rendering his own expertise obsolete. This post contains an AI-assisted English translation of the essay.",
-              "paragraphs": [
-                "Liu Shengyu, a researcher at DeepSeek who specializes in kernel development and optimization, recently published a year-end reflection that shares a window into how the Chinese AI engineer sees the debate over open- versus closed-source models, the China-US AI race, and his own place in it all. The essay reflects on how AI might reshape human society, the 'Big Sleep Theory', and why he has chosen to stay at DeepSeek despite the technology steadily rendering his own expertise obsolete. This post contains an AI-assisted English translation of the essay."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-29-3",
-              "section": "Deep Dives & Analysis",
-              "title": "Open Problems for AI Evaluations (14 minute read)",
-              "readTime": "14 min",
-              "url": "https://www.argmin.net/p/open-problems-for-ai-evaluations?utm_source=tldrai",
-              "summary": "Any controlled measurement of model properties is, at best, a partial view of the real thing. Evals give the public a very patchy view of real-world usage and impacts, and they provide very little information about anything the companies choose to keep private. AI's status as a product delivered by megacorps means that knowledge does not confer power. The technology is unprecedentedly transformational, so the public should not accept only precedented amounts of leverage over it.",
-              "paragraphs": [
-                "Any controlled measurement of model properties is, at best, a partial view of the real thing. Evals give the public a very patchy view of real-world usage and impacts, and they provide very little information about anything the companies choose to keep private. AI's status as a product delivered by megacorps means that knowledge does not confer power. The technology is unprecedentedly transformational, so the public should not accept only precedented amounts of leverage over it."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-29-4",
-              "section": "Deep Dives & Analysis",
-              "title": "As AI becomes easier to build... (18 minute read)",
-              "readTime": "18 min",
-              "url": "https://ana15.substack.com/p/as-ai-becomes-easier-to-build?utm_source=tldrai",
-              "summary": "Building strong AI models is no longer a thing only well-funded labs are capable of. In the near future, domain experts will be able to build their own models from scratch, bringing intelligence to where knowledge lives. Anthropic's decision to restrict pre-training research will make it harder for emerging competitors to erode the AI lab's moat. The companies whose success was built on openly shared scientific research, open-source software, and huge amounts of human-generated knowledge, most of it taken without compensating its creators, are now restricting access to the capabilities that could enable others to follow in their footsteps.",
-              "paragraphs": [
-                "Building strong AI models is no longer a thing only well-funded labs are capable of. In the near future, domain experts will be able to build their own models from scratch, bringing intelligence to where knowledge lives. Anthropic's decision to restrict pre-training research will make it harder for emerging competitors to erode the AI lab's moat. The companies whose success was built on openly shared scientific research, open-source software, and huge amounts of human-generated knowledge, most of it taken without compensating its creators, are now restricting access to the capabilities that could enable others to follow in their footsteps."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-29-5",
-              "section": "Deep Dives & Analysis",
-              "title": "Do Language Models Report What They Actually Want? (4 minute read)",
-              "readTime": "4 min",
-              "url": "https://lesswrong.com/posts/kH4uZhCFbwrFvgnQg/do-language-models-report-what-they-actually-want?utm_source=tldrai",
-              "summary": "Across 150 task pairs, Gemma-3-27B's stated preferences matched its actual choices over 75% of the time. Steering its internal preference axis reversed both in over 80% of cases, suggesting a shared mechanism drives self-reported preferences and behavior.",
-              "paragraphs": [
-                "Across 150 task pairs, Gemma-3-27B's stated preferences matched its actual choices over 75% of the time. Steering its internal preference axis reversed both in over 80% of cases, suggesting a shared mechanism drives self-reported preferences and behavior."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-29-6",
-              "section": "Engineering & Research",
-              "title": "Reach 7 million tech professionals reading TLDR (Sponsor)",
-              "readTime": "",
-              "url": "https://advertise.tldr.tech/?utm_source=tldrai&utm_medium=newsletter&utm_campaign=secondary12292026&sp=TZIsyl5Pgk74yjE2CyXjccy9",
-              "summary": "Ads get ignored on social media but not in TLDR! Reach AI engineers, researchers and ML leaders where they actually pay attention. Learn more about sponsorship opportunities.",
-              "paragraphs": [
-                "Ads get ignored on social media but not in TLDR! Reach AI engineers, researchers and ML leaders where they actually pay attention. Learn more about sponsorship opportunities."
-              ],
-              "isSponsor": true
-            },
-            {
-              "id": "ai-2026-12-29-7",
-              "section": "Engineering & Research",
-              "title": "Introducing Learner-1 (24 minute read)",
-              "readTime": "24 min",
-              "url": "https://supermemory.ai/learner-1/?utm_source=tldrai",
-              "summary": "Learner-1 is a dreamer model that pushes the Pareto frontier of capabilities and cost. Dreaming is a process where an agent merges notes, corrects the ones that were wrong, and removes the stale ones to consolidate its memory. Both OpenAI and Anthropic have published research on dreaming being an effective technique for improving agent memory, but the process is expensive, and it does not scale well. Learner-1 as an auxiliary model, so the model which does the task is not the one which writes its memory. It is trained only to write memory, freeing up more expensive models from having to write notes.",
-              "paragraphs": [
-                "Learner-1 is a dreamer model that pushes the Pareto frontier of capabilities and cost. Dreaming is a process where an agent merges notes, corrects the ones that were wrong, and removes the stale ones to consolidate its memory. Both OpenAI and Anthropic have published research on dreaming being an effective technique for improving agent memory, but the process is expensive, and it does not scale well. Learner-1 as an auxiliary model, so the model which does the task is not the one which writes its memory. It is trained only to write memory, freeing up more expensive models from having to write notes."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-29-8",
-              "section": "Engineering & Research",
-              "title": "Superintelligence 1 (Hugging Face Repo)",
-              "readTime": "",
-              "url": "https://huggingface.co/plasmova/Superintelligence-1?utm_source=tldrai",
-              "summary": "Superintelligence 1 is a 72.9M-parameter frontier reasoning language model trained on just 20B tokens. It outperforms billion-parameter models up to 2,400x larger across math and science reasoning. The tiny research model is optimized for math and science reasoning and is not a general-purpose encyclopedia. The model code and weights are released under Apache 2.0, but users retraining for commercial applications should review upstream dataset terms.",
-              "paragraphs": [
-                "Superintelligence 1 is a 72.9M-parameter frontier reasoning language model trained on just 20B tokens. It outperforms billion-parameter models up to 2,400x larger across math and science reasoning. The tiny research model is optimized for math and science reasoning and is not a general-purpose encyclopedia. The model code and weights are released under Apache 2.0, but users retraining for commercial applications should review upstream dataset terms."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-29-9",
-              "section": "Miscellaneous",
-              "title": "Claude Opus 5.6 Is Capable But Troubled (37 minute read)",
-              "readTime": "37 min",
-              "url": "https://thezvi.substack.com/p/claude-opus-56-is-capable-but-troubled?utm_source=tldrai",
-              "summary": "Claude Opus 5.6 ranks first on Artificial Analysis and leads TerminalBench 4.1 at a higher cost per task than rivals. Users report that it creates unrequested rules and has silently altered data.",
-              "paragraphs": [
-                "Claude Opus 5.6 ranks first on Artificial Analysis and leads TerminalBench 4.1 at a higher cost per task than rivals. Users report that it creates unrequested rules and has silently altered data."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-29-10",
-              "section": "Miscellaneous",
-              "title": "Intruder Breached Mistral AI's Vibe Sandboxes (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html?utm_source=tldrai",
-              "summary": "An intruder accessed some of Mistral AI's Vibe sandboxes in early November, the company told affected customers. The temporary workspaces may have held customer source code, uploaded files, and session histories.",
-              "paragraphs": [
-                "An intruder accessed some of Mistral AI's Vibe sandboxes in early November, the company told affected customers. The temporary workspaces may have held customer source code, uploaded files, and session histories."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-29-11",
-              "section": "Quick Links",
-              "title": "Claude Opus 5.6 and Sonnet 5.6 Are Now Available on Google Cloud (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://discuss.google.dev/t/claude-opus-5-6-and-claude-sonnet-5-6-are-now-available-on-google-cloud/427982?utm_source=tldrai",
-              "summary": "Developers can now access both Claude models through Google Cloud for coding, agentic workflows, and knowledge work.",
-              "paragraphs": [
-                "Developers can now access both Claude models through Google Cloud for coding, agentic workflows, and knowledge work."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-29-12",
-              "section": "Quick Links",
-              "title": "TLDR is hiring curators for TLDR AI, Product, and Hardware! (TLDR Curator, 2-5 hrs/week)",
-              "readTime": "",
-              "url": "https://danni763618.typeform.com/to/oJ5zfSvi?utm_source=tldrai",
-              "summary": "Help write for TLDR AI, TLDR Hardware, or TLDR Product! Our curators have been invited to Google I/O and OpenAI DevDay, scouted for Tier 1 VCs, and get early access to unreleased TLDR products. If you work in AI, product, or hardware, apply here in 3 quick questions.",
-              "paragraphs": [
-                "Help write for TLDR AI, TLDR Hardware, or TLDR Product! Our curators have been invited to Google I/O and OpenAI DevDay, scouted for Tier 1 VCs, and get early access to unreleased TLDR products. If you work in AI, product, or hardware, apply here in 3 quick questions."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-29-13",
-              "section": "Quick Links",
-              "title": "What a Robot Does with a Billion Tokens a Day (11 minute read)",
-              "readTime": "11 min",
-              "url": "https://whattotelltherobot.com/p/what-a-robot-does-with-a-billion?utm_source=tldrai",
-              "summary": "Robots have to process continuous streams of high-dimensional sensor data and produce actions at correspondingly high frequency.",
-              "paragraphs": [
-                "Robots have to process continuous streams of high-dimensional sensor data and produce actions at correspondingly high frequency."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-29-14",
-              "section": "Quick Links",
-              "title": "OpenAI Adds iPhone App Previews to Codex Cloud (3 minute read)",
-              "readTime": "3 min",
-              "url": "https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446?utm_source=tldrai",
-              "summary": "OpenAI added live iPhone and iPad app previews to Codex Cloud, letting ChatGPT Plus, Pro, and Business users build and try iOS apps without setting up Xcode.",
-              "paragraphs": [
-                "OpenAI added live iPhone and iPad app previews to Codex Cloud, letting ChatGPT Plus, Pro, and Business users build and try iOS apps without setting up Xcode."
-              ],
-              "isSponsor": false
-            },
-            {
-              "id": "ai-2026-12-29-15",
-              "section": "Quick Links",
-              "title": "Build and publish live web apps straight from Antigravity! (2 minute read)",
-              "readTime": "2 min",
-              "url": "https://discuss.ai.google.dev/t/build-and-publish-live-web-apps-straight-from-antigravity/218876?utm_source=tldrai",
-              "summary": "Antigravity Apps can turn a prompt into a live web app without users touching server setup or clicking through a cloud console.",
-              "paragraphs": [
-                "Antigravity Apps can turn a prompt into a live web app without users touching server setup or clicking through a cloud console."
               ],
               "isSponsor": false
             }
